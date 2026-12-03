@@ -68,6 +68,7 @@ export function useDemoPatientColumns({ selectable = false }: { selectable?: boo
           label: t("columns.department"),
           filter: {
             variant: "multiSelect",
+            display: "count", // many options: show how many are chosen, not the names
             options: demoDepartments.map((value) => ({ value, label: t(`departments.${value}`) })),
           },
         },

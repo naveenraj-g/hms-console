@@ -27,11 +27,14 @@ export function DataTableFacetedFilter<TData extends RowData, TValue>({
   column,
   title,
   options,
+  display = "labels",
 }: {
   column: Column<DataTableFeatures, TData, TValue>;
   /** Already translated, e.g. "Status". */
   title: string;
   options: Option[];
+  /** "labels": show the chosen names. "count": show only how many are chosen. */
+  display?: "labels" | "count";
 }) {
   const t = useTranslations("table.filter");
   const selected = new Set((column.getFilterValue() as string[] | undefined) ?? []);
@@ -51,22 +54,26 @@ export function DataTableFacetedFilter<TData extends RowData, TValue>({
         {selected.size > 0 && (
           <>
             <span aria-hidden="true" className="mx-1 h-4 w-px bg-border" />
-            <Badge variant="secondary" className="lg:hidden">
+            {/* Small screens, and "count" mode everywhere, show just the number. */}
+            <Badge variant="secondary" className={cn(display === "labels" && "lg:hidden")}>
               {selected.size}
+              <span className="sr-only">{t("selected", { count: selected.size })}</span>
             </Badge>
-            <span className="hidden gap-1 lg:flex">
-              {selected.size > 2 ? (
-                <Badge variant="secondary">{t("selected", { count: selected.size })}</Badge>
-              ) : (
-                options
-                  .filter((option) => selected.has(option.value))
-                  .map((option) => (
-                    <Badge key={option.value} variant="secondary">
-                      {option.label}
-                    </Badge>
-                  ))
-              )}
-            </span>
+            {display === "labels" && (
+              <span className="hidden gap-1 lg:flex">
+                {selected.size > 2 ? (
+                  <Badge variant="secondary">{t("selected", { count: selected.size })}</Badge>
+                ) : (
+                  options
+                    .filter((option) => selected.has(option.value))
+                    .map((option) => (
+                      <Badge key={option.value} variant="secondary">
+                        {option.label}
+                      </Badge>
+                    ))
+                )}
+              </span>
+            )}
           </>
         )}
       </PopoverTrigger>

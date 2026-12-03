@@ -71,6 +71,7 @@ export function DataTableToolbar<TData extends RowData>({
           column={column}
           title={column.columnDef.meta?.label ?? column.id}
           options={column.columnDef.meta?.filter?.options ?? []}
+          display={column.columnDef.meta?.filter?.display}
         />
       ))}
 

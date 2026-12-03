@@ -76,6 +76,7 @@ Shared table: `src/modules/shared/client/table` (import from the barrel `@/modul
 - A real page must also call `getSession()` and check permissions on the server; the proxy only checks that a session cookie exists. Never trust the URL: always go through `parseTableQuery`.
 - TanStack ships agent skills in the packages. Before changing table code load them with `npx @tanstack/intent@latest list` and `npx @tanstack/intent@latest load @tanstack/table-core#table-features` (also `@tanstack/react-table#getting-started`, `#table-state`; then follow the links to the feature reference, e.g. `references/client-vs-server.md`).
 - Faceting is deliberately not registered: filter options come from `meta.filter.options`, and client facets would only see the loaded page of a server table. Server-side counts must come from the data source.
+- Filter button display is set per column: `meta.filter.display` is `"labels"` (default: shows the chosen names, "N selected" past two) or `"count"` (only the number; use it for long names or many options so the toolbar does not overflow). The demo uses labels for Status and count for Department.
 - Not ported from the old app (add when needed): grid/card view, export dialog, date and slider filters, per-column text filters, column pinning and resizing, row expansion, row-height density.
 
 ## Git
