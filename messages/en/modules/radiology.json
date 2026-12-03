@@ -1,0 +1,15 @@
+{
+  "modules": {
+    "radiology": {
+      "name": "Radiology",
+      "summary": "Schedule imaging, record the study and share the report.",
+      "overview": "Imaging requests are scheduled against equipment and rooms. Radiologists report on the study, and the finished report is available to the requesting doctor straight away.",
+      "covers": [
+        "Imaging requests and modality scheduling",
+        "Study status from arrival to completion",
+        "Structured reporting and addenda",
+        "Report sharing with the requesting doctor"
+      ]
+    }
+  }
+}

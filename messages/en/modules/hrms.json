@@ -1,0 +1,16 @@
+{
+  "modules": {
+    "hrms": {
+      "name": "HR management",
+      "summary": "Staff records, attendance, leave and payroll for the hospital.",
+      "overview": "Employee records, rosters and leave sit alongside the clinical roster, so a doctor's availability in appointments matches their actual attendance.",
+      "covers": [
+        "Employee records and credentials",
+        "Rosters, attendance and leave",
+        "Payroll preparation",
+        "Training and compliance tracking"
+      ],
+      "note": "FHIR has no payroll or leave resources. Those parts of this module use the hospital's own data model; only clinical staff identity and roles map to FHIR."
+    }
+  }
+}

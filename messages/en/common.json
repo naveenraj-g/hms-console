@@ -1,0 +1,30 @@
+{
+  "common": {
+    "brand": "DrGodly",
+    "brandSuffix": "HMS",
+    "nav": {
+      "label": "Main",
+      "mobileLabel": "Mobile",
+      "openMenu": "Open menu",
+      "modules": "Modules",
+      "fhir": "FHIR R4",
+      "about": "About"
+    },
+    "actions": {
+      "signIn": "Sign in",
+      "openConsole": "Open console",
+      "browseModules": "Browse modules",
+      "howFhirIsUsed": "How FHIR is used"
+    },
+    "footer": {
+      "tagline": "A modular hospital management system built on FHIR R4, with one sign-in across every department.",
+      "explore": "Explore",
+      "staff": "Staff",
+      "console": "Console",
+      "copyright": "© 2026 DrGodly. All rights reserved."
+    },
+    "language": {
+      "label": "Language"
+    }
+  }
+}

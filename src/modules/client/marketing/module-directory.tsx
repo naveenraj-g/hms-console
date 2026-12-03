@@ -1,9 +1,13 @@
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { modulesByCategory } from "@/modules/shared/marketing/modules-data";
 import { CapMarker } from "./cap-marker";
 
 /** Ruled directory of every module, grouped by department. */
 export function ModuleDirectory({ showSummary = false }: { showSummary?: boolean }) {
+  const tCategories = useTranslations("categories");
+  const tModules = useTranslations("modules");
+
   return (
     <div className="divide-y divide-(--dg-line) border-y border-(--dg-line)">
       {modulesByCategory().map(({ category, items }) => (
@@ -15,9 +19,9 @@ export function ModuleDirectory({ showSummary = false }: { showSummary?: boolean
           <div className="space-y-2">
             <h3 id={`cat-${category.id}`} className="flex items-center gap-3 text-xl font-semibold">
               <CapMarker color={category.cap} />
-              {category.name}
+              {tCategories(`${category.id}.name`)}
             </h3>
-            <p className="text-sm text-(--dg-muted)">{category.blurb}</p>
+            <p className="text-sm text-(--dg-muted)">{tCategories(`${category.id}.blurb`)}</p>
           </div>
 
           <ul className={showSummary ? "grid gap-x-10 gap-y-5 sm:grid-cols-2" : "flex flex-wrap gap-x-6 gap-y-2"}>
@@ -27,9 +31,9 @@ export function ModuleDirectory({ showSummary = false }: { showSummary?: boolean
                   href={`/modules/${m.slug}`}
                   className="font-medium underline decoration-(--dg-line) underline-offset-4 hover:decoration-(--dg-primary)"
                 >
-                  {m.name}
+                  {tModules(`${m.slug}.name`)}
                 </Link>
-                {showSummary && <p className="mt-1 text-sm text-(--dg-muted)">{m.summary}</p>}
+                {showSummary && <p className="mt-1 text-sm text-(--dg-muted)">{tModules(`${m.slug}.summary`)}</p>}
               </li>
             ))}
           </ul>

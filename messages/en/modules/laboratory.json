@@ -1,0 +1,15 @@
+{
+  "modules": {
+    "laboratory": {
+      "name": "Laboratory",
+      "summary": "Order tests, track samples and release validated reports.",
+      "overview": "Test orders from the doctor's desk reach the lab with the patient context attached. Samples are tracked from collection to result, and validated reports flow back to the chart and the bill.",
+      "covers": [
+        "Test catalogue, panels and reference ranges",
+        "Sample collection, labelling and tracking",
+        "Result entry, validation and amendments",
+        "Report delivery to the chart and patient portal"
+      ]
+    }
+  }
+}

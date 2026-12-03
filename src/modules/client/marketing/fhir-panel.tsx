@@ -1,28 +1,31 @@
+import { useTranslations } from "next-intl";
 import { CapMarker } from "./cap-marker";
-import { categories } from "@/modules/shared/marketing/modules-data";
+import { getCategory, getModule, type ModuleSlug } from "@/modules/shared/marketing/modules-data";
 
-const cap = (id: string) => categories.find((c) => c.id === id)!.cap;
+const readerSlugs: ModuleSlug[] = ["ward-bed-management", "pharmacy", "laboratory", "op-ip-billing"];
 
 /**
  * Hero artefact: one FHIR Encounter, and the modules that read or write it.
- * The JSON is an illustrative example, not live data.
+ * The JSON is an illustrative example, not live data (and is not translated).
  */
 export function FhirPanel() {
-  const readers = [
-    { name: "Ward & bed management", cap: cap("inpatient") },
-    { name: "Pharmacy", cap: cap("inpatient") },
-    { name: "Laboratory", cap: cap("clinical") },
-    { name: "OP / IP billing", cap: cap("billing") },
-  ];
+  const t = useTranslations("home.panel");
+  const tModules = useTranslations("modules");
+
+  const readers = readerSlugs.map((slug) => ({
+    slug,
+    name: tModules(`${slug}.name`),
+    cap: getCategory(getModule(slug)!.category).cap,
+  }));
 
   return (
     <figure className="overflow-hidden rounded-xl border border-(--dg-panel) bg-(--dg-panel) text-[#e6f1ef]">
       <figcaption className="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-2.5 text-xs text-[#9fc0bb]">
         <span className="dg-code">GET /Encounter/enc-2041</span>
-        <span>Example resource</span>
+        <span>{t("exampleResource")}</span>
       </figcaption>
 
-      <pre className="dg-code overflow-x-auto px-4 py-4" tabIndex={0} aria-label="Example FHIR Encounter resource">
+      <pre className="dg-code overflow-x-auto px-4 py-4" tabIndex={0} aria-label={t("ariaLabel")}>
         <code>
           <span className="block">{"{"}</span>
           <Line k="resourceType" v={'"Encounter"'} />
@@ -37,10 +40,10 @@ export function FhirPanel() {
       </pre>
 
       <div className="border-t border-white/10 px-4 py-4">
-        <p className="mb-3 text-sm text-[#9fc0bb]">Read and updated by</p>
+        <p className="mb-3 text-sm text-[#9fc0bb]">{t("readBy")}</p>
         <ul className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
           {readers.map((r) => (
-            <li key={r.name} className="flex items-center gap-2.5">
+            <li key={r.slug} className="flex items-center gap-2.5">
               <CapMarker color={r.cap} />
               {r.name}
             </li>

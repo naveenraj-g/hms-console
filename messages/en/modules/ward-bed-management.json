@@ -1,0 +1,15 @@
+{
+  "modules": {
+    "ward-bed-management": {
+      "name": "Ward & bed management",
+      "summary": "Admit, transfer and discharge patients with a live bed board.",
+      "overview": "Admissions allocate a bed, transfers move the patient between wards, and discharge releases the bed. Nursing and billing both work from the same admission record.",
+      "covers": [
+        "Admission and bed allocation",
+        "Ward transfers with history",
+        "Live bed occupancy by ward and class",
+        "Discharge workflow and summary hand-off"
+      ]
+    }
+  }
+}

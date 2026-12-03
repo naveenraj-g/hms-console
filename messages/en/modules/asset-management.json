@@ -1,0 +1,15 @@
+{
+  "modules": {
+    "asset-management": {
+      "name": "Asset management",
+      "summary": "Know where equipment is and when it was last serviced.",
+      "overview": "Each piece of equipment has a record covering location, warranty and service history. Maintenance is scheduled in advance, and breakdowns are logged against the asset.",
+      "covers": [
+        "Asset register with location and custodian",
+        "Preventive maintenance schedules",
+        "Breakdown and service history",
+        "Warranty and contract expiry alerts"
+      ]
+    }
+  }
+}

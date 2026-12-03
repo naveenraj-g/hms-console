@@ -1,0 +1,27 @@
+{
+  "fhir": {
+    "meta": {
+      "title": "FHIR R4 | DrGodly HMS",
+      "description": "How DrGodly HMS uses FHIR R4 resources, and which modules use each one."
+    },
+    "title": "Built on FHIR R4",
+    "intro": "FHIR is the healthcare standard for describing clinical and administrative data. DrGodly HMS stores its records as R4 resources, so every module speaks the same language.",
+    "reasons": {
+      "vocabulary": {
+        "title": "A shared vocabulary",
+        "text": "A patient, a visit and a lab result mean the same thing in every module, because they are the same FHIR resources."
+      },
+      "handoffs": {
+        "title": "Fewer hand-offs",
+        "text": "An order placed at the doctor's desk is the record the lab works from. It isn't re-keyed or exported."
+      },
+      "connect": {
+        "title": "Easier to connect",
+        "text": "Other FHIR-capable systems already know the shape of this data, so sharing it is a mapping exercise instead of a custom build."
+      }
+    },
+    "tableTitle": "Resources and the modules that use them",
+    "tableIntro": "{count} resources across the module catalogue. Each name links to its HL7 R4 definition.",
+    "resourceTitle": "{resource} in the HL7 FHIR R4 specification"
+  }
+}

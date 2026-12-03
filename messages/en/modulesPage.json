@@ -1,0 +1,20 @@
+{
+  "modulesPage": {
+    "meta": {
+      "title": "Modules | DrGodly HMS",
+      "description": "Every DrGodly HMS module, grouped by department, with the FHIR resources each one uses."
+    },
+    "title": "Hospital modules",
+    "intro": "{moduleCount} modules across {categoryCount} areas of the hospital. They share one patient record, so you can start with a few and add others later.",
+    "detail": {
+      "metaTitle": "{name} | DrGodly HMS",
+      "notFoundTitle": "Module not found | DrGodly HMS",
+      "breadcrumb": "Breadcrumb",
+      "whatItDoes": "What it does",
+      "whatItCovers": "What it covers",
+      "resources": "FHIR R4 resources",
+      "worksWith": "Works closely with",
+      "worksWithHint": "Modules that share the most resources with this one."
+    }
+  }
+}

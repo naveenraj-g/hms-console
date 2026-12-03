@@ -1,0 +1,15 @@
+{
+  "modules": {
+    "doctor-fee-accounting": {
+      "name": "Doctor fee accounting",
+      "summary": "Calculate consultant fees and shares from billed services.",
+      "overview": "Fee rules are configured once per consultant and service. As bills are settled, the system works out what each doctor is owed and prepares the payout.",
+      "covers": [
+        "Fee and revenue-share rules by doctor and service",
+        "Payout statements for a chosen period",
+        "Adjustments for refunds and cancelled services",
+        "Reconciliation against settled invoices"
+      ]
+    }
+  }
+}

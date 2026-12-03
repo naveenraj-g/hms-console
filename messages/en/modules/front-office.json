@@ -1,0 +1,15 @@
+{
+  "modules": {
+    "front-office": {
+      "name": "Front office",
+      "summary": "Register patients once and start every visit from the same record.",
+      "overview": "Reception creates the patient record, captures coverage details and opens the visit. Every other module reads that record instead of asking for the same details again.",
+      "covers": [
+        "Patient registration with duplicate checks",
+        "Visit and encounter creation for OP, IP and emergency",
+        "Coverage and referral details captured at the desk",
+        "Patient search by name, number or identifier"
+      ]
+    }
+  }
+}

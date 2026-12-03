@@ -1,0 +1,15 @@
+{
+  "modules": {
+    "medical-records": {
+      "name": "Medical records (MRD)",
+      "summary": "Index, code and retrieve patient records and documents.",
+      "overview": "The records department indexes documents, assigns diagnosis codes and handles requests for copies. Retrieval is logged, so there is a trail of who opened what.",
+      "covers": [
+        "Document indexing and retrieval",
+        "Diagnosis and procedure coding",
+        "Consent records and release of information",
+        "Access trail for every record opened"
+      ]
+    }
+  }
+}

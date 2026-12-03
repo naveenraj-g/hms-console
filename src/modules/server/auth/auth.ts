@@ -51,7 +51,7 @@ export const auth = betterAuth({
           pkce: true,
           // Sign-out also ends the IAM session (RP-initiated logout).
           // Must be registered under the IAM client's post logout redirect URIs.
-          postLogoutRedirectURI: `${process.env.NEXT_PUBLIC_APP_URL}/login`,
+          postLogoutRedirectURI: process.env.NEXT_PUBLIC_APP_URL,
         },
       ],
     }),

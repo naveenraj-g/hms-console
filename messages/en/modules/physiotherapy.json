@@ -1,0 +1,15 @@
+{
+  "modules": {
+    "physiotherapy": {
+      "name": "Physiotherapy",
+      "summary": "Plan sessions and record progress against treatment goals.",
+      "overview": "Therapists set treatment plans, book recurring sessions and record measurements as the patient recovers. Referring doctors can see progress without a phone call.",
+      "covers": [
+        "Referrals and treatment plans",
+        "Recurring session scheduling",
+        "Progress measurements and goals",
+        "Discharge summaries for the referrer"
+      ]
+    }
+  }
+}

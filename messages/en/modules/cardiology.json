@@ -1,0 +1,15 @@
+{
+  "modules": {
+    "cardiology": {
+      "name": "Cardiology",
+      "summary": "Keep cardiac tests, procedures and history in one place.",
+      "overview": "ECG, echo, stress tests and cardiac procedures are recorded against the patient and shown together, so a cardiologist sees the whole picture before the consultation starts.",
+      "covers": [
+        "Cardiac test orders and results",
+        "Procedure notes and device details",
+        "Longitudinal view of cardiac measurements",
+        "Reports for referring doctors"
+      ]
+    }
+  }
+}

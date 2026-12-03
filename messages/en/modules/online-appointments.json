@@ -1,0 +1,15 @@
+{
+  "modules": {
+    "online-appointments": {
+      "name": "Online appointments",
+      "summary": "Publish doctor schedules and let patients book open slots.",
+      "overview": "Clinics define schedules and slot lengths, and patients pick a time that is actually free. Front-office staff see the same queue and can rebook without calls.",
+      "covers": [
+        "Doctor schedules, slot lengths and leave",
+        "Booking, rescheduling and cancellation",
+        "Live queue for each clinic session",
+        "Reminders ahead of the appointment"
+      ]
+    }
+  }
+}

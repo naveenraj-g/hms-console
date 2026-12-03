@@ -1,0 +1,15 @@
+{
+  "modules": {
+    "dialysis": {
+      "name": "Dialysis",
+      "summary": "Schedule recurring sessions and chart each treatment.",
+      "overview": "Dialysis patients return on a fixed pattern. The module books chairs and machines, records each session's readings and keeps the long-term trend visible.",
+      "covers": [
+        "Recurring session scheduling by chair and machine",
+        "Per-session charting of vitals and parameters",
+        "Machine and consumable usage",
+        "Trend view across sessions"
+      ]
+    }
+  }
+}

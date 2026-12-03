@@ -1,0 +1,15 @@
+{
+  "modules": {
+    "blood-bank": {
+      "name": "Blood bank",
+      "summary": "Track blood from donor to transfusion.",
+      "overview": "Donations, components, compatibility testing and issue are recorded so that every unit can be traced to its donor and to the patient who received it.",
+      "covers": [
+        "Donor registration and screening",
+        "Component preparation and stock",
+        "Cross-match and issue",
+        "Transfusion records and reactions"
+      ]
+    }
+  }
+}

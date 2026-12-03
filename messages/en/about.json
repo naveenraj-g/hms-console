@@ -1,0 +1,44 @@
+{
+  "about": {
+    "meta": {
+      "title": "About | DrGodly HMS",
+      "description": "What DrGodly HMS is, how it is built, and the principles behind it."
+    },
+    "title": "About DrGodly HMS",
+    "intro": "DrGodly HMS is a hospital management system made of separate modules that share one FHIR R4 patient record.",
+    "principlesTitle": "What we believe",
+    "principles": {
+      "oneRecord": {
+        "title": "One record, many teams",
+        "text": "A hospital is many departments working on the same person. The system should hold one record they all share, not a copy per department."
+      },
+      "standards": {
+        "title": "Standards over private formats",
+        "text": "Data is stored as FHIR R4 resources. It stays understandable outside our own screens, now and later."
+      },
+      "modular": {
+        "title": "Modular by design",
+        "text": "Each department has its own module. Hospitals adopt what they need and add the rest when they are ready."
+      },
+      "identity": {
+        "title": "Identity in one place",
+        "text": "Sign-in, roles and organisations are managed centrally in DrGodly IAM. Modules ask who someone is; they don't each keep their own passwords."
+      }
+    },
+    "fitsTitle": "How it fits together",
+    "parts": {
+      "console": {
+        "name": "Console",
+        "text": "This web application. Staff sign in here and open the modules their role allows."
+      },
+      "fhirServer": {
+        "name": "FHIR server",
+        "text": "The backend that stores and serves records as FHIR R4 resources."
+      },
+      "iam": {
+        "name": "DrGodly IAM",
+        "text": "The identity service. It handles sign-in, consent, roles and organisations, and issues the tokens the console and backend trust."
+      }
+    }
+  }
+}

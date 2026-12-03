@@ -1,0 +1,32 @@
+{
+  "categories": {
+    "front-office": {
+      "name": "Patient & front office",
+      "blurb": "Registration, appointments and feedback: where every visit starts."
+    },
+    "billing": {
+      "name": "Billing & insurance",
+      "blurb": "Charges, claims and consultant payouts from one set of records."
+    },
+    "clinical": {
+      "name": "Clinical & diagnostics",
+      "blurb": "Doctors' notes, labs and imaging tied to the same patient chart."
+    },
+    "inpatient": {
+      "name": "Pharmacy & inpatient",
+      "blurb": "Medicines, beds and theatres for admitted patients."
+    },
+    "operations": {
+      "name": "Administration & operations",
+      "blurb": "Stock, records, equipment and staff behind the wards."
+    },
+    "specialized": {
+      "name": "Specialized care",
+      "blurb": "Department workflows that don't fit a general template."
+    },
+    "insight": {
+      "name": "Insight & support",
+      "blurb": "Dashboards for leadership and a queue for internal issues."
+    }
+  }
+}

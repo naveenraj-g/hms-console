@@ -1,0 +1,15 @@
+{
+  "modules": {
+    "mis-dashboard": {
+      "name": "MIS dashboard",
+      "summary": "See operations, clinical and financial figures as they happen.",
+      "overview": "Leadership dashboards read from the same records the departments are working in, so the numbers match what staff see on the floor.",
+      "covers": [
+        "Footfall, bed occupancy and turnaround times",
+        "Revenue and collection by department",
+        "Drill-down from a figure to its records",
+        "Scheduled reports for management"
+      ]
+    }
+  }
+}

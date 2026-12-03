@@ -1,0 +1,15 @@
+{
+  "modules": {
+    "op-ip-billing": {
+      "name": "OP / IP billing",
+      "summary": "Bill outpatient, inpatient and emergency care from posted charges.",
+      "overview": "Services ordered anywhere in the hospital post as charges against the patient's account. Billing staff review, package and settle them without retyping line items.",
+      "covers": [
+        "Charge capture from ordered services",
+        "Packages, deposits and interim bills for admissions",
+        "Self-pay, corporate and insured settlement",
+        "Refunds, credit notes and receipts"
+      ]
+    }
+  }
+}

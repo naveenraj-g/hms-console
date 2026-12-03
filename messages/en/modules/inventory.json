@@ -1,0 +1,15 @@
+{
+  "modules": {
+    "inventory": {
+      "name": "Inventory",
+      "summary": "Track supplies from purchase request to department use.",
+      "overview": "Store teams raise requests, receive deliveries and issue items to departments. Stock levels and consumption are visible per location, so shortages show up before they reach the ward.",
+      "covers": [
+        "Purchase requests and goods receipt",
+        "Stock by store, department and batch",
+        "Issue and return between locations",
+        "Reorder levels and consumption reports"
+      ]
+    }
+  }
+}

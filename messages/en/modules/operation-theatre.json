@@ -1,0 +1,15 @@
+{
+  "modules": {
+    "operation-theatre": {
+      "name": "Operation theatre",
+      "summary": "Plan lists, assign teams and document each procedure.",
+      "overview": "Surgeries are booked against theatres and teams, with the patient's pre-operative information to hand. Notes, consumables and charges are recorded as the case proceeds.",
+      "covers": [
+        "Theatre scheduling and list management",
+        "Surgeon, anaesthetist and nursing assignment",
+        "Operation notes and consumable usage",
+        "Charges posted to the patient's account"
+      ]
+    }
+  }
+}

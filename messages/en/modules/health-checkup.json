@@ -1,0 +1,15 @@
+{
+  "modules": {
+    "health-checkup": {
+      "name": "Master health checkup",
+      "summary": "Package preventive checkups from booking to final report.",
+      "overview": "Checkup packages bundle tests and consultations. A visitor is booked, moves through each station, and receives one consolidated report at the end.",
+      "covers": [
+        "Package definitions and pricing",
+        "Booking and station-by-station tracking",
+        "Consolidated report with doctor's summary",
+        "Corporate and individual billing"
+      ]
+    }
+  }
+}

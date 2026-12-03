@@ -1,0 +1,15 @@
+{
+  "modules": {
+    "pharmacy": {
+      "name": "Pharmacy",
+      "summary": "Dispense against prescriptions and keep medicine stock accurate.",
+      "overview": "Prescriptions arrive from the doctor's desk and are dispensed against batch-level stock. Substitutions, returns and billing are recorded on the same transaction.",
+      "covers": [
+        "Prescription queue for OP and IP",
+        "Batch, expiry and stock tracking",
+        "Substitution and return handling",
+        "Dispense records that feed the bill"
+      ]
+    }
+  }
+}

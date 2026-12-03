@@ -1,0 +1,16 @@
+{
+  "modules": {
+    "loyalty": {
+      "name": "Loyalty programme",
+      "summary": "Reward repeat patients with points and offers.",
+      "overview": "Configurable programmes award points or discounts for visits and services, with balances shown at billing.",
+      "covers": [
+        "Programme and tier rules",
+        "Points earned and redeemed at billing",
+        "Offers and campaigns",
+        "Member statements"
+      ],
+      "note": "Programme rules are hospital-specific. FHIR is used for patient, account and invoice references."
+    }
+  }
+}

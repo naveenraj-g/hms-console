@@ -1,0 +1,15 @@
+{
+  "modules": {
+    "dietary": {
+      "name": "Dietary",
+      "summary": "Turn diet orders into ward-wise meals.",
+      "overview": "Dietitians and doctors place diet orders, and kitchens see a ward-wise list of what to prepare and deliver. Changes to an order reach the kitchen the same day.",
+      "covers": [
+        "Diet orders by patient and meal",
+        "Ward-wise preparation lists",
+        "Dietitian assessments and counselling notes",
+        "Meal delivery and charge posting"
+      ]
+    }
+  }
+}

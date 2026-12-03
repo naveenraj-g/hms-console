@@ -1,0 +1,99 @@
+{
+  "home": {
+    "meta": {
+      "title": "DrGodly HMS: hospital management on FHIR R4",
+      "description": "A modular hospital management system on a FHIR R4 backend: registration, billing, labs, pharmacy, wards and more, working from one patient record."
+    },
+    "hero": {
+      "title": "Every department works from one patient record.",
+      "text": "DrGodly HMS covers registration, billing, labs, pharmacy and wards on a FHIR R4 backend. Each module reads and writes the same standard resources, so nothing is typed in twice."
+    },
+    "panel": {
+      "exampleResource": "Example resource",
+      "readBy": "Read and updated by",
+      "ariaLabel": "Example FHIR Encounter resource"
+    },
+    "journey": {
+      "title": "Follow one patient through the hospital",
+      "intro": "Each step is a different team and a different module, working on the same record.",
+      "step": "Step {number}",
+      "steps": {
+        "register": {
+          "title": "Register",
+          "text": "The front desk creates the patient and opens the visit."
+        },
+        "consult": {
+          "title": "Consult",
+          "text": "The doctor sees history and results, records the visit and places orders."
+        },
+        "investigate": {
+          "title": "Investigate",
+          "text": "Labs and imaging pick up the orders and return validated reports."
+        },
+        "treat": {
+          "title": "Treat",
+          "text": "Pharmacy dispenses, or the patient is admitted to a bed."
+        },
+        "bill": {
+          "title": "Bill and claim",
+          "text": "Charges collected during the visit become a bill and, where needed, an insurance claim."
+        }
+      }
+    },
+    "directory": {
+      "title": "Modules for every department",
+      "intro": "Pick the modules a hospital needs. Each has its own page with what it covers and the FHIR resources behind it."
+    },
+    "fhirTeaser": {
+      "title": "Built on FHIR R4, not bolted on",
+      "text": "FHIR is the standard way healthcare systems describe patients, visits, orders and results. Our modules store their data as FHIR resources from the start. That makes records easier to share with other systems, and it means one module's data is already in the shape the next module expects.",
+      "cta": "See every resource and module",
+      "listLabel": "Resources used by the most modules",
+      "moduleCount": "{count, plural, one {# module} other {# modules}}"
+    },
+    "access": {
+      "title": "Sign-in and access are handled once, for everything",
+      "points": {
+        "oneSignIn": {
+          "title": "One sign-in",
+          "text": "Staff sign in once through DrGodly IAM, using the standard OAuth 2.1 / OpenID Connect authorization code flow with PKCE."
+        },
+        "byRole": {
+          "title": "Access by role",
+          "text": "What someone can open depends on their organisation and role in IAM, so a pharmacist and a billing clerk see different modules."
+        },
+        "passwords": {
+          "title": "Passwords stay in IAM",
+          "text": "The console never sees a password. It receives a verified identity from IAM and keeps its own short session."
+        }
+      }
+    },
+    "faq": {
+      "title": "Common questions",
+      "items": {
+        "allModules": {
+          "q": "Do we have to use every module?",
+          "a": "No. Modules are separate, so a hospital can use the ones it needs. Because they share one record, adding another module later doesn't mean re-entering patient data."
+        },
+        "fhir": {
+          "q": "What does FHIR R4 change for us in practice?",
+          "a": "Data is stored in a published standard format instead of a private one. Modules agree on what a patient, visit or lab result looks like, and exchanging records with other FHIR systems is a mapping job rather than a rebuild."
+        },
+        "signIn": {
+          "q": "How do staff sign in?",
+          "a": "Through DrGodly IAM. Staff sign in there once and are returned to the console. Their role and organisation in IAM decide what they can open."
+        },
+        "resources": {
+          "q": "Where can I see which resources a module uses?",
+          "a": "Each module page lists its FHIR resources and links to the HL7 definition. The FHIR page shows the same information the other way round: every resource and the modules that use it."
+        }
+      }
+    },
+    "cta": {
+      "signedInTitle": "You're signed in.",
+      "signedOutTitle": "Already part of the hospital team?",
+      "signedInText": "Open the console to see your account and the sections available to you.",
+      "signedOutText": "Sign in with your DrGodly account to open the console."
+    }
+  }
+}

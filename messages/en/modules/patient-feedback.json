@@ -1,0 +1,15 @@
+{
+  "modules": {
+    "patient-feedback": {
+      "name": "Patient feedback",
+      "summary": "Collect responses after a visit and track them by department.",
+      "overview": "Short questionnaires go to patients after consultation or discharge. Responses are stored against the visit so quality teams can see which department a comment is about.",
+      "covers": [
+        "Configurable questionnaires per department",
+        "Responses linked to the visit that prompted them",
+        "Follow-up tasks for low scores",
+        "Trends by department and period"
+      ]
+    }
+  }
+}

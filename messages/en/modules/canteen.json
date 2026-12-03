@@ -1,0 +1,16 @@
+{
+  "modules": {
+    "canteen": {
+      "name": "Canteen",
+      "summary": "Run the staff and visitor canteen alongside the hospital.",
+      "overview": "Menus, purchases, billing and staff meal accounts for the hospital cafeteria, kept in the same system as the rest of operations.",
+      "covers": [
+        "Menus and item pricing",
+        "Purchases and stock for the kitchen",
+        "Counter billing and staff meal accounts",
+        "Departmental food requests"
+      ],
+      "note": "An operational module. It references locations and organisations but holds little clinical data."
+    }
+  }
+}

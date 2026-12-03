@@ -1,0 +1,15 @@
+{
+  "modules": {
+    "cssd": {
+      "name": "CSSD",
+      "summary": "Follow instrument sets through every sterilisation cycle.",
+      "overview": "Instrument sets are tracked through washing, packing, sterilising and issue. If a cycle fails, you can see exactly which sets and which cases were affected.",
+      "covers": [
+        "Instrument set definitions and counts",
+        "Cycle records with load and result",
+        "Issue to theatres and return",
+        "Recall when a cycle is flagged"
+      ]
+    }
+  }
+}

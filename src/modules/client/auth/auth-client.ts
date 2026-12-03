@@ -8,10 +8,25 @@ export const authClient = createAuthClient({
 
 export const { useSession, signOut } = authClient;
 
-/** Starts the authorization code + PKCE flow against the IAM server. */
-export function signInWithIam(callbackURL = "/") {
-  return authClient.signIn.social({
+export type AuthMode = "signin" | "signup";
+
+/**
+ * Starts the authorization code + PKCE flow and sends the browser straight to IAM.
+ * "signup" adds `prompt=create` (OIDC Prompt Create), which IAM answers with its
+ * sign-up page instead of the sign-in page.
+ */
+export async function startIamAuth(mode: AuthMode, callbackURL = "/") {
+  const { data, error } = await authClient.signIn.social({
     provider: process.env.NEXT_PUBLIC_BETTER_AUTH_PROVIDER_ID ?? "iam",
     callbackURL,
+    // We navigate ourselves so we can add `prompt=create` for sign-up.
+    disableRedirect: true,
   });
+
+  if (error || !data?.url) return { error: error?.message ?? "Could not start sign-in" };
+
+  const url = new URL(data.url);
+  if (mode === "signup") url.searchParams.set("prompt", "create");
+  window.location.assign(url.toString());
+  return { error: null };
 }

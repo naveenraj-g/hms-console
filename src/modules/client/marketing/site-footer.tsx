@@ -1,34 +1,37 @@
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import { AuthButton } from "@/modules/client/auth/auth-button";
 
 export function SiteFooter() {
+  const t = useTranslations("common");
+
   return (
     <footer className="mt-24 border-t border-(--dg-line)">
       <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="space-y-3">
-          <p className="text-lg font-semibold tracking-tight">DrGodly HMS</p>
-          <p className="dg-prose text-sm text-(--dg-muted)">
-            A modular hospital management system built on FHIR R4, with one sign-in across every
-            department.
+          <p className="text-lg font-semibold tracking-tight">
+            {t("brand")} {t("brandSuffix")}
           </p>
+          <p className="dg-prose text-sm text-(--dg-muted)">{t("footer.tagline")}</p>
         </div>
-        <nav aria-label="Explore" className="space-y-2 text-sm">
-          <p className="font-medium">Explore</p>
+        <nav aria-label={t("footer.explore")} className="space-y-2 text-sm">
+          <p className="font-medium">{t("footer.explore")}</p>
           <ul className="space-y-2 text-(--dg-muted)">
-            <li><Link href="/modules" className="hover:text-(--dg-ink)">Modules</Link></li>
-            <li><Link href="/fhir" className="hover:text-(--dg-ink)">FHIR R4</Link></li>
-            <li><Link href="/about" className="hover:text-(--dg-ink)">About</Link></li>
+            <li><Link href="/modules" className="hover:text-(--dg-ink)">{t("nav.modules")}</Link></li>
+            <li><Link href="/fhir" className="hover:text-(--dg-ink)">{t("nav.fhir")}</Link></li>
+            <li><Link href="/about" className="hover:text-(--dg-ink)">{t("nav.about")}</Link></li>
           </ul>
         </nav>
-        <nav aria-label="Account" className="space-y-2 text-sm">
-          <p className="font-medium">Staff</p>
+        <nav aria-label={t("footer.staff")} className="space-y-2 text-sm">
+          <p className="font-medium">{t("footer.staff")}</p>
           <ul className="space-y-2 text-(--dg-muted)">
-            <li><Link href="/login" className="hover:text-(--dg-ink)">Sign in</Link></li>
-            <li><Link href="/console" className="hover:text-(--dg-ink)">Console</Link></li>
+            <li><AuthButton mode="signin" variant="link" className="h-auto p-0 font-normal text-(--dg-muted) hover:text-(--dg-ink)" /></li>
+            <li><Link href="/console" className="hover:text-(--dg-ink)">{t("footer.console")}</Link></li>
           </ul>
         </nav>
       </div>
       <div className="border-t border-(--dg-line) py-5 text-center text-xs text-(--dg-muted)">
-        © 2026 DrGodly. All rights reserved.
+        {t("footer.copyright")}
       </div>
     </footer>
   );

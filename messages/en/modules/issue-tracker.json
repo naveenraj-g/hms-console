@@ -1,0 +1,15 @@
+{
+  "modules": {
+    "issue-tracker": {
+      "name": "Issue tracker",
+      "summary": "Log, assign and close operational and technical issues.",
+      "overview": "Staff raise an issue from wherever they are working. It is assigned, tracked against a due date and closed with a note, so nothing is lost in a message thread.",
+      "covers": [
+        "Issue logging with category and priority",
+        "Assignment and escalation",
+        "Status history and comments",
+        "Response-time reports"
+      ]
+    }
+  }
+}

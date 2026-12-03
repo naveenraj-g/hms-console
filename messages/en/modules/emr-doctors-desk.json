@@ -1,0 +1,15 @@
+{
+  "modules": {
+    "emr-doctors-desk": {
+      "name": "EMR doctor's desk",
+      "summary": "One screen for history, orders, notes and prescriptions.",
+      "overview": "Doctors see the patient's history, results and allergies, then record the consultation, order investigations and prescribe. Prescriptions go to the pharmacy without paper.",
+      "covers": [
+        "Problem list, allergies and past history",
+        "Consultation notes and diagnosis coding",
+        "Orders for labs, imaging and procedures",
+        "Electronic prescriptions and care plans"
+      ]
+    }
+  }
+}

@@ -2,10 +2,12 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { signOut } from "./auth-client";
 
 export function SignOutButton() {
+  const t = useTranslations("auth.buttons");
   const router = useRouter();
   const [pending, setPending] = useState(false);
 
@@ -20,7 +22,7 @@ export function SignOutButton() {
         setPending(false);
       }}
     >
-      {pending ? "Signing out…" : "Sign out"}
+      {pending ? t("signingOut") : t("signOut")}
     </Button>
   );
 }

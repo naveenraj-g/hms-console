@@ -1,0 +1,15 @@
+{
+  "modules": {
+    "insurance": {
+      "name": "Insurance management",
+      "summary": "Check eligibility, request approval and follow claims to settlement.",
+      "overview": "Coverage details live on the patient, so eligibility checks, pre-authorisation and claims start from data that is already there. Billing sees each claim's status next to the bill.",
+      "covers": [
+        "Eligibility checks against the insurer or TPA",
+        "Pre-authorisation requests and responses",
+        "Claim submission, query handling and resubmission",
+        "Settlement tracking against invoices"
+      ]
+    }
+  }
+}
