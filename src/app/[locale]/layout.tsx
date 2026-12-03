@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Inter, Noto_Sans_Devanagari, Noto_Sans_Tamil } from 
 import Script from "next/script";
 import NextTopLoader from "nextjs-toploader";
 import { NextIntlClientProvider } from "next-intl";
+import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { getLocale, getMessages } from "next-intl/server";
 import "../globals.css";
 import { cn } from "@/lib/utils";
@@ -67,7 +68,10 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
           {/* Thin progress bar on navigation, coloured by the accent (--progress-bar in themes.css). */}
           <NextTopLoader showSpinner={false} color="var(--progress-bar)" />
           <NextIntlClientProvider messages={clientMessages}>
-            <TooltipProvider>{children}</TooltipProvider>
+            {/* URL search-param state (nuqs) for every client component below. */}
+            <NuqsAdapter>
+              <TooltipProvider>{children}</TooltipProvider>
+            </NuqsAdapter>
           </NextIntlClientProvider>
         </ThemeProvider>
       </body>

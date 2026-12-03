@@ -1,13 +1,15 @@
 /**
- * URL <-> table query model for server-side tables. Framework-free, so the Server Component that
- * fetches the rows and the Client Component that renders the table share one definition.
+ * URL <-> table query model for server-side tables, built on nuqs (`nuqs/server` is framework-free,
+ * so the Server Component that fetches the rows and the Client Component that renders the table
+ * share one definition).
  *
  * URL shape (defaults are omitted, so a default table has a clean URL):
  *   ?page=2&size=20&sort=name.asc,date.desc&q=ravi&f.status=completed,cancelled
  *
- * Everything coming from the URL is untrusted. Parsing clamps numbers, whitelists sortable and
- * filterable columns, and caps lengths, so the result is safe to hand to a query builder.
+ * Everything coming from the URL is untrusted. The parsers clamp numbers, whitelist sortable and
+ * filterable columns and cap lengths, so the result is safe to hand to a query builder.
  */
+import { createLoader, createParser, type ParserMap } from "nuqs/server";
 
 export interface SortRule {
   id: string;
@@ -19,7 +21,7 @@ export interface TableQuery {
   page: number;
   pageSize: number;
   sort: SortRule[];
-  /** Global search text. */
+  /** Global search text (trimmed). */
   q: string;
   /** Multi-value column filters, keyed by column id. */
   filters: Record<string, string[]>;
@@ -39,110 +41,140 @@ export interface TableQueryConfig {
   maxSearchLength?: number;
 }
 
-export type RawSearchParams =
-  | URLSearchParams
-  | Record<string, string | string[] | undefined>;
+/** Flat nuqs state of one table: `page`, `size`, `sort`, `q` and one `f.<column>` per filter. */
+export type TableQueryState = Record<string, unknown>;
 
 const MAX_PAGE = 1_000_000;
 const MAX_SORT_RULES = 3;
 const MAX_FILTER_VALUES = 25;
 const MAX_VALUE_LENGTH = 100;
 
-const key = (config: TableQueryConfig, name: string) =>
-  config.prefix ? `${config.prefix}.${name}` : name;
+const keyOf = (config: TableQueryConfig, name: string) => (config.prefix ? `${config.prefix}.${name}` : name);
 
-function first(raw: RawSearchParams, name: string): string | undefined {
-  if (raw instanceof URLSearchParams) return raw.get(name) ?? undefined;
-  const value = raw[name];
-  return Array.isArray(value) ? value[0] : value;
-}
-
-function has(raw: RawSearchParams, name: string): boolean {
-  return raw instanceof URLSearchParams ? raw.has(name) : name in raw && raw[name] !== undefined;
-}
+export const filterKeyOf = (config: TableQueryConfig, columnId: string) => keyOf(config, `f.${columnId}`);
 
 export function getDefaultPageSize(config: TableQueryConfig): number {
   return config.defaultPageSize ?? config.pageSizes[0];
 }
 
-function defaultSortOf(config: TableQueryConfig): SortRule[] {
-  return (config.defaultSort ?? []).map((rule) => ({ ...rule }));
-}
-
-/** Turns `name.asc,date.desc` into rules, dropping unknown columns and duplicates. */
-function parseSort(value: string, config: TableQueryConfig): SortRule[] {
-  const seen = new Set<string>();
-  const rules: SortRule[] = [];
-  for (const part of value.split(",")) {
-    const [id, direction] = part.trim().split(".");
-    if (!id || !config.sortableColumns.includes(id) || seen.has(id)) continue;
-    seen.add(id);
-    rules.push({ id, desc: direction === "desc" });
-    if (rules.length === MAX_SORT_RULES) break;
-  }
-  return rules;
-}
-
-export function parseTableQuery(raw: RawSearchParams, config: TableQueryConfig): TableQuery {
-  const pageNumber = Number.parseInt(first(raw, key(config, "page")) ?? "", 10);
-  const page = Number.isFinite(pageNumber) ? Math.min(Math.max(pageNumber, 1), MAX_PAGE) : 1;
-
-  const sizeNumber = Number.parseInt(first(raw, key(config, "size")) ?? "", 10);
-  const pageSize = config.pageSizes.includes(sizeNumber) ? sizeNumber : getDefaultPageSize(config);
-
-  // `sort=` (present but empty) means "no sorting", which differs from "not in the URL" (default).
-  const sortParam = first(raw, key(config, "sort"));
-  const sort = has(raw, key(config, "sort")) ? parseSort(sortParam ?? "", config) : defaultSortOf(config);
-
-  const q = (first(raw, key(config, "q")) ?? "").trim().slice(0, config.maxSearchLength ?? 100);
-
-  const filters: Record<string, string[]> = {};
-  for (const id of config.filterableColumns) {
-    const value = first(raw, key(config, `f.${id}`));
-    if (!value) continue;
-    const values = [...new Set(value.split(",").map((v) => v.trim()).filter(Boolean))]
-      .map((v) => v.slice(0, MAX_VALUE_LENGTH))
-      .slice(0, MAX_FILTER_VALUES);
-    if (values.length) filters[id] = values;
-  }
-
-  return { page, pageSize, sort, q, filters };
-}
-
 const sameSort = (a: readonly SortRule[], b: readonly SortRule[]) =>
   a.length === b.length && a.every((rule, i) => rule.id === b[i].id && rule.desc === b[i].desc);
 
-/** Query -> URL params owned by this table. Defaults are omitted. */
-export function serializeTableQuery(query: TableQuery, config: TableQueryConfig): URLSearchParams {
-  const params = new URLSearchParams();
+const sameList = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((v, i) => v === b[i]);
 
-  if (query.page > 1) params.set(key(config, "page"), String(query.page));
-  if (query.pageSize !== getDefaultPageSize(config)) params.set(key(config, "size"), String(query.pageSize));
-  if (!sameSort(query.sort, defaultSortOf(config))) {
-    params.set(key(config, "sort"), query.sort.map((r) => `${r.id}.${r.desc ? "desc" : "asc"}`).join(","));
-  }
-  if (query.q) params.set(key(config, "q"), query.q);
+/** nuqs parsers for one table. Keep `config` a module-level constant so the result is stable. */
+export function createTableParsers(config: TableQueryConfig) {
+  const defaultSort = (config.defaultSort ?? []).map((rule) => ({ ...rule }));
+  const maxSearch = config.maxSearchLength ?? 100;
+
+  const parsers: ParserMap = {
+    [keyOf(config, "page")]: createParser<number>({
+      parse: (value) => {
+        const n = Number.parseInt(value, 10);
+        return Number.isFinite(n) ? Math.min(Math.max(n, 1), MAX_PAGE) : null;
+      },
+      serialize: String,
+    }).withDefault(1),
+
+    [keyOf(config, "size")]: createParser<number>({
+      parse: (value) => {
+        const n = Number.parseInt(value, 10);
+        return config.pageSizes.includes(n) ? n : null;
+      },
+      serialize: String,
+    }).withDefault(getDefaultPageSize(config)),
+
+    // `sort=` (present but empty) means "no sorting", which differs from "not in the URL" (default).
+    [keyOf(config, "sort")]: createParser<SortRule[]>({
+      parse: (value) => {
+        if (value === "") return [];
+        const seen = new Set<string>();
+        const rules: SortRule[] = [];
+        for (const part of value.split(",")) {
+          const [id, direction] = part.trim().split(".");
+          if (!id || !config.sortableColumns.includes(id) || seen.has(id)) continue;
+          seen.add(id);
+          rules.push({ id, desc: direction === "desc" });
+          if (rules.length === MAX_SORT_RULES) break;
+        }
+        return rules.length ? rules : null; // nothing valid -> fall back to the default sort
+      },
+      serialize: (rules) => rules.map((r) => `${r.id}.${r.desc ? "desc" : "asc"}`).join(","),
+      eq: sameSort,
+    }).withDefault(defaultSort),
+
+    // Not trimmed here: the input is bound to this value, trimming would eat the space between words
+    // while typing. `toTableQuery` trims for the data source.
+    [keyOf(config, "q")]: createParser<string>({
+      parse: (value) => value.slice(0, maxSearch),
+      serialize: (value) => value,
+    }).withDefault(""),
+  };
+
   for (const id of config.filterableColumns) {
-    const values = query.filters[id];
-    if (values?.length) params.set(key(config, `f.${id}`), values.join(","));
+    parsers[filterKeyOf(config, id)] = createParser<string[]>({
+      parse: (value) => {
+        const values = [...new Set(value.split(",").map((v) => v.trim()).filter(Boolean))]
+          .map((v) => v.slice(0, MAX_VALUE_LENGTH))
+          .slice(0, MAX_FILTER_VALUES);
+        return values.length ? values : null;
+      },
+      serialize: (values) => values.join(","),
+      eq: sameList,
+    }).withDefault([]);
   }
-  return params;
+
+  return parsers;
 }
 
-/** The param names this table owns, so other params on the page can be left untouched. */
-export function ownedParamNames(config: TableQueryConfig): string[] {
-  return [
-    key(config, "page"),
-    key(config, "size"),
-    key(config, "sort"),
-    key(config, "q"),
-    ...config.filterableColumns.map((id) => key(config, `f.${id}`)),
-  ];
+/** nuqs flat state -> the query shape used by data sources. */
+export function toTableQuery(state: TableQueryState, config: TableQueryConfig): TableQuery {
+  const filters: Record<string, string[]> = {};
+  for (const id of config.filterableColumns) {
+    const values = state[filterKeyOf(config, id)] as string[] | undefined;
+    if (values?.length) filters[id] = values;
+  }
+  return {
+    page: state[keyOf(config, "page")] as number,
+    pageSize: state[keyOf(config, "size")] as number,
+    sort: state[keyOf(config, "sort")] as SortRule[],
+    q: String(state[keyOf(config, "q")] ?? "").trim(),
+    filters,
+  };
 }
 
-/** Query with every filter, the search and the page reset (sort and page size are kept). */
-export function clearedQuery(query: TableQuery): TableQuery {
-  return { ...query, page: 1, q: "", filters: {} };
+/** Patch for the nuqs setter. `null` removes the param (back to its default). */
+export function toTablePatch(patch: Partial<TableQuery>, config: TableQueryConfig): TableQueryState {
+  const out: TableQueryState = {};
+  if (patch.page !== undefined) out[keyOf(config, "page")] = patch.page;
+  if (patch.pageSize !== undefined) out[keyOf(config, "size")] = patch.pageSize;
+  if (patch.sort !== undefined) out[keyOf(config, "sort")] = patch.sort;
+  if (patch.q !== undefined) out[keyOf(config, "q")] = patch.q;
+  if (patch.filters !== undefined) {
+    for (const id of config.filterableColumns) out[filterKeyOf(config, id)] = patch.filters[id] ?? [];
+  }
+  return out;
+}
+
+/** Patch that clears the search and every filter and returns to page 1 (sort and page size are kept). */
+export function clearPatch(config: TableQueryConfig): TableQueryState {
+  const out: TableQueryState = { [keyOf(config, "page")]: null, [keyOf(config, "q")]: null };
+  for (const id of config.filterableColumns) out[filterKeyOf(config, id)] = null;
+  return out;
+}
+
+export type RawSearchParams = URLSearchParams | Record<string, string | string[] | undefined>;
+
+const loaders = new WeakMap<TableQueryConfig, ReturnType<typeof createLoader>>();
+
+/** Server side: parse and validate the page's `searchParams` (already awaited) into a query. */
+export function parseTableQuery(raw: RawSearchParams, config: TableQueryConfig): TableQuery {
+  let load = loaders.get(config);
+  if (!load) {
+    load = createLoader(createTableParsers(config));
+    loaders.set(config, load);
+  }
+  return toTableQuery(load(raw), config);
 }
 
 export function hasActiveFilters(query: TableQuery): boolean {

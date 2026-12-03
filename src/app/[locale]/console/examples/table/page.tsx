@@ -54,8 +54,9 @@ export default async function TableExamplePage({ searchParams }: PageProps<"/[lo
 }
 
 async function ServerTable({ searchParams }: { searchParams: PageProps<"/[locale]/console/examples/table">["searchParams"] }) {
-  // 1. Validate the URL (untrusted input), 2. fetch one page, 3. render with the effective page.
+  // 1. Validate the URL (untrusted input), 2. fetch one page, 3. render it. The client table reads the
+  // same URL itself (nuqs), so only the rows and the total are passed down.
   const query = parseTableQuery(await searchParams, demoPatientsQueryConfig);
-  const { rows, rowCount, page } = await queryDemoPatients(query);
-  return <DemoPatientsServerTable rows={rows} rowCount={rowCount} query={{ ...query, page }} />;
+  const { rows, rowCount } = await queryDemoPatients(query);
+  return <DemoPatientsServerTable rows={rows} rowCount={rowCount} />;
 }

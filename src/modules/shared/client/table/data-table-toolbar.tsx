@@ -1,7 +1,7 @@
 "use client";
 
 import { SearchIcon, XIcon } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import type { ReactTable, RowData } from "@tanstack/react-table";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
@@ -10,9 +10,6 @@ import { Spinner } from "@/components/ui/spinner";
 import { DataTableFacetedFilter } from "./data-table-faceted-filter";
 import { DataTableViewOptions } from "./data-table-view-options";
 import type { DataTableFeatures } from "./features";
-import { useDebouncedCallback } from "./use-debounced-callback";
-
-const SEARCH_DELAY_MS = 300;
 
 interface DataTableToolbarProps<TData extends RowData> {
   table: ReactTable<DataTableFeatures, TData>;
@@ -22,7 +19,7 @@ interface DataTableToolbarProps<TData extends RowData> {
   isPending?: boolean;
   /**
    * Clears search and filters. Server tables pass `reset` from `useServerDataTable` so it is ONE
-   * navigation; the default (client tables) clears both through the table instance.
+   * URL update; the default (client tables) clears both through the table instance.
    */
   onReset?: () => void;
   /** Extra buttons, rendered after the filters. */
@@ -39,32 +36,13 @@ export function DataTableToolbar<TData extends RowData>({
 }: DataTableToolbarProps<TData>) {
   const t = useTranslations("table");
 
-  const committed = String(table.state.globalFilter ?? "");
-  const [draft, setDraft] = useState(committed);
-  const [seen, setSeen] = useState(committed);
-  const [lastSent, setLastSent] = useState(committed);
-
-  // The committed search can change from outside (reset, back button). Adopt it, but never let our
-  // own debounced commit, which arrives a moment later, overwrite what the user typed since.
-  if (committed !== seen) {
-    setSeen(committed);
-    if (committed !== lastSent) {
-      setLastSent(committed);
-      setDraft(committed);
-    }
-  }
-
-  const commit = useDebouncedCallback((value: string) => {
-    const next = value.trim();
-    setLastSent(next);
-    table.setGlobalFilter(next || undefined);
-  }, SEARCH_DELAY_MS);
-
+  // The input is bound straight to the table state. Server tables keep that state in the URL
+  // (nuqs updates it instantly and debounces the server request), so no local draft is needed.
+  const search = String(table.state.globalFilter ?? "");
   const filterColumns = table.getAllLeafColumns().filter((c) => c.columnDef.meta?.filter?.variant === "multiSelect");
-  const hasActiveFilters = committed !== "" || table.state.columnFilters.length > 0;
+  const hasActiveFilters = search !== "" || table.state.columnFilters.length > 0;
 
   function reset() {
-    setDraft("");
     if (onReset) return onReset();
     table.setColumnFilters([]);
     table.setGlobalFilter(undefined);
@@ -79,14 +57,11 @@ export function DataTableToolbar<TData extends RowData>({
         />
         <Input
           type="search"
-          value={draft}
+          value={search}
           placeholder={searchPlaceholder ?? t("search.placeholder")}
           aria-label={t("search.label")}
           className="pl-8"
-          onChange={(event) => {
-            setDraft(event.target.value);
-            commit(event.target.value);
-          }}
+          onChange={(event) => table.setGlobalFilter(event.target.value)}
         />
       </div>
 

@@ -8,29 +8,19 @@ import {
   useDataTable,
   useServerDataTable,
 } from "@/modules/shared/client/table";
-import type { TableQuery } from "@/modules/shared/entities/table/search-params";
 import { demoPatientsQueryConfig, type DemoPatient } from "@/modules/console/entities/demo-patients";
 import { useDemoPatientColumns } from "./demo-patients-columns";
 
 const getRowId = (row: DemoPatient) => row.id;
 
 /** Server-side: the server returned ONE page; the URL holds the query. */
-export function DemoPatientsServerTable({
-  rows,
-  rowCount,
-  query,
-}: {
-  rows: DemoPatient[];
-  rowCount: number;
-  query: TableQuery;
-}) {
+export function DemoPatientsServerTable({ rows, rowCount }: { rows: DemoPatient[]; rowCount: number }) {
   const t = useTranslations("table.demo");
   const columns = useDemoPatientColumns();
   const { table, isPending, reset } = useServerDataTable({
     columns,
     data: rows,
     rowCount,
-    query,
     config: demoPatientsQueryConfig,
     getRowId,
   });
