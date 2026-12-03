@@ -1,0 +1,86 @@
+{
+  "table": {
+    "search": {
+      "placeholder": "Search…",
+      "label": "Search the table",
+      "clear": "Clear search"
+    },
+    "filter": {
+      "reset": "Reset",
+      "selected": "{count} selected",
+      "none": "No options found.",
+      "clear": "Clear filter",
+      "searchIn": "Filter {label}"
+    },
+    "view": {
+      "trigger": "View",
+      "columns": "Show columns"
+    },
+    "sort": {
+      "asc": "Ascending",
+      "desc": "Descending",
+      "clear": "Clear sort",
+      "hide": "Hide column",
+      "sortBy": "Sort by {label}"
+    },
+    "pagination": {
+      "rowsPerPage": "Rows per page",
+      "range": "{from}–{to} of {total}",
+      "empty": "No rows",
+      "page": "Page {page} of {pages}",
+      "first": "First page",
+      "previous": "Previous page",
+      "next": "Next page",
+      "last": "Last page",
+      "selected": "{count, plural, one {# row selected} other {# rows selected}}"
+    },
+    "states": {
+      "loading": "Loading…",
+      "refreshing": "Updating results…",
+      "empty": "No results.",
+      "emptyHint": "Try changing the search or the filters."
+    },
+    "selection": {
+      "selectAll": "Select all rows on this page",
+      "selectRow": "Select row"
+    },
+    "actions": {
+      "open": "Open row actions"
+    },
+    "demo": {
+      "meta": {
+        "title": "Data table example | DrGodly HMS"
+      },
+      "title": "Data table example",
+      "intro": "Sample patient visits (not real data). The first table is server-side: sorting, search, filters and paging go into the address bar and the server returns one page. The second is client-side: all rows are already in the browser.",
+      "serverTitle": "Server-side, state in the URL",
+      "serverText": "Try sorting, searching, filtering and paging, then refresh the page or use the back button.",
+      "clientTitle": "Client-side, all rows in memory",
+      "clientText": "The same columns, with the first 40 rows loaded in the browser.",
+      "searchPlaceholder": "Search name, ID or doctor",
+      "columns": {
+        "mrn": "Patient ID",
+        "name": "Name",
+        "department": "Department",
+        "doctor": "Doctor",
+        "status": "Status",
+        "visit": "Last visit"
+      },
+      "status": {
+        "scheduled": "Scheduled",
+        "inProgress": "In progress",
+        "completed": "Completed",
+        "cancelled": "Cancelled"
+      },
+      "departments": {
+        "cardiology": "Cardiology",
+        "orthopedics": "Orthopaedics",
+        "pediatrics": "Paediatrics",
+        "neurology": "Neurology",
+        "general": "General medicine",
+        "radiology": "Radiology"
+      },
+      "copyId": "Copy patient ID"
+    }
+  }
+}

@@ -47,6 +47,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
     auth: { buttons: messages.auth.buttons },
     common: { language: messages.common.language },
     appearance: messages.appearance,
+    table: messages.table,
   };
 
   return (
