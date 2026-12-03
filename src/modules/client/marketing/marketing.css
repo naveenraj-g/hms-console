@@ -1,0 +1,68 @@
+/* Scoped theme for the public (marketing) pages. Light only. */
+.dg {
+  --dg-paper: #f3f7f6;
+  --dg-surface: #ffffff;
+  --dg-ink: #14323a;
+  --dg-muted: #4f6a73;
+  --dg-line: #d3e0de;
+  --dg-primary: #0b6b67;
+  --dg-primary-soft: #ddefec;
+  --dg-panel: #14323a;
+
+  /* Re-point shadcn tokens so Button, Accordion, Table etc. match. */
+  --background: var(--dg-paper);
+  --foreground: var(--dg-ink);
+  --card: var(--dg-surface);
+  --card-foreground: var(--dg-ink);
+  --primary: var(--dg-primary);
+  --primary-foreground: #ffffff;
+  --secondary: var(--dg-primary-soft);
+  --secondary-foreground: var(--dg-ink);
+  --muted: var(--dg-primary-soft);
+  --muted-foreground: var(--dg-muted);
+  --accent: var(--dg-primary-soft);
+  --accent-foreground: var(--dg-ink);
+  --border: var(--dg-line);
+  --input: var(--dg-line);
+  --ring: var(--dg-primary);
+
+  color-scheme: light;
+  background: var(--dg-paper);
+  color: var(--dg-ink);
+  font-family: var(--font-dg), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.dg h1,
+.dg h2,
+.dg h3 {
+  letter-spacing: -0.015em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.dg .dg-code {
+  font-family: var(--font-dg-mono), ui-monospace, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+
+.dg a:focus-visible,
+.dg summary:focus-visible {
+  outline: 2px solid var(--dg-primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.dg .dg-prose {
+  max-width: 62ch;
+}
+
+/* Mobile menu: no JS needed. */
+.dg details.dg-menu > summary {
+  list-style: none;
+}
+.dg details.dg-menu > summary::-webkit-details-marker {
+  display: none;
+}

@@ -1,8 +1,8 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
-import { headers } from "next/headers";
 import Link from "next/link";
-import { auth } from "@/modules/server/auth/auth";
-import { SignInButton } from "@/modules/client/auth/sign-in-button";
+import { redirect } from "next/navigation";
+import { getSession } from "@/modules/server/auth/get-session";
 import { SignOutButton } from "@/modules/client/auth/sign-out-button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -14,38 +14,21 @@ import {
 } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 
-export default function Home() {
+export const metadata: Metadata = { title: "Console | DrGodly HMS" };
+
+export default function ConsolePage() {
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center gap-6 p-6">
       <Suspense fallback={<Skeleton className="h-80 w-full" />}>
-        <AuthStatus />
+        <Account />
       </Suspense>
     </main>
   );
 }
 
-async function AuthStatus() {
-  const session = await auth.api.getSession({ headers: await headers() });
-
-  if (!session) {
-    return (
-      <Card>
-        <CardHeader>
-          <div className="flex items-center justify-between">
-            <CardTitle>HMS Console</CardTitle>
-            <Badge variant="secondary">Signed out</Badge>
-          </div>
-          <CardDescription>
-            Sign in with your DrGodly account to continue. New here? You can
-            create an account on the sign-in page.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <SignInButton callbackURL="/" />
-        </CardContent>
-      </Card>
-    );
-  }
+async function Account() {
+  const session = await getSession();
+  if (!session) redirect("/login");
 
   const { user, session: s } = session;
 
@@ -78,24 +61,22 @@ async function AuthStatus() {
               </div>
             ))}
           </dl>
-          <SignOutButton />
+          <div className="flex items-center gap-3">
+            <SignOutButton />
+            <Link href="/" className="text-sm underline underline-offset-4">
+              Back to site
+            </Link>
+          </div>
         </CardContent>
       </Card>
 
       <Card>
         <CardHeader>
           <CardTitle>Sections</CardTitle>
-          <CardDescription>
-            Available modules will be listed here.
-          </CardDescription>
+          <CardDescription>Available modules will be listed here.</CardDescription>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-muted-foreground">
-            Nothing to show yet.{" "}
-            <Link href="/login" className="underline">
-              Login page
-            </Link>
-          </p>
+          <p className="text-sm text-muted-foreground">Nothing to show yet.</p>
         </CardContent>
       </Card>
     </>
