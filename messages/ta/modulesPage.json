@@ -1,0 +1,20 @@
+{
+  "modulesPage": {
+    "meta": {
+      "title": "தொகுதிகள் | DrGodly HMS",
+      "description": "DrGodly HMS-இன் அனைத்துத் தொகுதிகளும் துறைவாரியாக, ஒவ்வொன்றும் பயன்படுத்தும் FHIR வளங்களுடன்."
+    },
+    "title": "மருத்துவமனைத் தொகுதிகள்",
+    "intro": "மருத்துவமனையின் {categoryCount} பகுதிகளில் {moduleCount} தொகுதிகள். அவை ஒரே நோயாளி பதிவைப் பகிர்கின்றன, எனவே சிலவற்றுடன் தொடங்கிப் பின்னர் மேலும் சேர்க்கலாம்.",
+    "detail": {
+      "metaTitle": "{name} | DrGodly HMS",
+      "notFoundTitle": "தொகுதி கிடைக்கவில்லை | DrGodly HMS",
+      "breadcrumb": "வழிப்பாதை",
+      "whatItDoes": "இது என்ன செய்கிறது",
+      "whatItCovers": "இதில் அடங்குபவை",
+      "resources": "FHIR R4 வளங்கள்",
+      "worksWith": "இவற்றுடன் நெருக்கமாகச் செயல்படுகிறது",
+      "worksWithHint": "இதனுடன் அதிக வளங்களைப் பகிரும் தொகுதிகள்."
+    }
+  }
+}

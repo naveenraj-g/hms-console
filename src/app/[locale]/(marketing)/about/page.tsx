@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { PageHeader } from "@/modules/client/marketing/page-header";
+import { PageHeader } from "@/modules/marketing/client/page-header";
 
 const principleKeys = ["oneRecord", "standards", "modular", "identity"] as const;
 const partKeys = ["console", "fhirServer", "iam"] as const;

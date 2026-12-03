@@ -10,18 +10,55 @@
 - For anything involving Better Auth (auth config, sessions, plugins, adapters, Next.js integration), first read the doc index at `betterauth-llm.txt` (not auto-loaded), find the relevant page, and fetch that `.md` URL for the details instead of relying on memory.
 - Also use the Better Auth skills: `better-auth-best-practices`, `better-auth-security-best-practices`, `create-auth`, `email-and-password-best-practices`, `organization-best-practices`, `two-factor-authentication-best-practices`.
 
+## Project structure (module-first)
+Code is grouped by feature first, then by layer inside each feature, so a feature can be worked on, or later moved into its own app/package, as one folder.
+
+```
+src/modules/
+  <feature>/            marketing, console, and later front-desk, pharmacy, laboratory, ...
+    client/             components, hooks, stores (runs in the browser)
+    server/             actions, services, FHIR access (server-only)
+    entities/           schemas, types, plain data (no framework imports)
+  shared/               used by two or more features; same client/server/entities split, grouped by topic
+    client/{auth,locale,theme}/   server/auth/   entities/theme/
+src/app/                thin routes only: a page imports from its module and renders it
+src/i18n/  src/proxy.ts  messages/
+```
+
+- Feature modules never import each other. If two features need something, move it to `src/modules/shared`. `shared` never imports a feature. Client code never imports server code (pass data down as props from a Server Component). ESLint enforces all three (`eslint.config.mjs`); run `pnpm lint`.
+- Adding a feature module: create `src/modules/<name>/{client,server,entities}` (only the folders you need), add a route under `src/app/[locale]/`, then add a block for it in `eslint.config.mjs` (copy an existing one) and the import rules for it.
+- The `marketing` module only *describes* hospital modules (catalogue, FHIR resources, copy). A hospital module that is actually built (for example pharmacy) gets its own folder, `src/modules/pharmacy`, and its catalogue entry links to it.
+- Putting something in `shared` is a decision to share it: use it from at least two features, or it is app-wide infrastructure (auth, theme, locale switcher, FHIR client).
+
 ## Internationalization (next-intl)
 Setup: `next-intl` with locale-based routing, `localePrefix: "always"` (every URL carries its locale, e.g. `/en/about`; `/` redirects to the user's locale). Locales live in `src/i18n/routing.ts`. The locale comes from `next/root-params` (Next 16.3+), not `setRequestLocale`.
 
 - Never hardcode user-facing strings in components. Use `useTranslations` (sync components) or `getTranslations` from `next-intl/server` (async components, `generateMetadata`). Use `Link`, `redirect`, `useRouter`, `usePathname`, `getPathname` from `@/i18n/navigation`, not from `next/link` / `next/navigation` (exception: `router.refresh()` and `notFound()`).
 - Messages are split by area and by hospital module under `messages/<locale>/`: `common.json`, `home.json`, `about.json`, `fhir.json`, `modulesPage.json`, `auth.json`, `categories.json`, and `modules/<slug>.json` (one per hospital module). `messages/<locale>/index.ts` merges them; the English one defines the `Messages` type (`src/i18n/global.d.ts`).
 - Adding a message: edit the right JSON file in `messages/en/` first, then mirror the key in every other locale. Prefer short descriptive keys; use ICU arguments (`{name}`, plurals) instead of string concatenation.
-- Adding a hospital module: add `messages/en/modules/<slug>.json` (top-level key `modules.<slug>` with `name`, `summary`, `overview`, `covers[]`, optional `note`), import it in `messages/en/index.ts`, and add `{ slug, category, resources }` to `src/modules/shared/marketing/modules-data.ts`. FHIR resource names are never translated.
-- Adding a language: add it to `locales` in `src/i18n/routing.ts`, create `messages/<locale>/` mirroring `messages/en/` (same shape), and the header's `LocaleSwitcher` appears automatically.
+- Adding a hospital module: add `messages/en/modules/<slug>.json` (top-level key `modules.<slug>` with `name`, `summary`, `overview`, `covers[]`, optional `note`), import it in `messages/en/index.ts`, and add `{ slug, category, resources }` to `src/modules/marketing/entities/modules-data.ts`. FHIR resource names are never translated.
+- Languages: `en` (default, source of truth), `hi` (Hindi), `ta` (Tamil). Hindi and Tamil are first-draft translations and need review by a native speaker, especially the medical terms. Names for the switcher are in `src/i18n/locales.ts` (shown as EN / HI / TA in the bar, full names in the list).
+- Adding a language: add it to `locales` in `src/i18n/routing.ts` and `src/i18n/locales.ts`, create `messages/<locale>/` mirroring `messages/en/` (same files, same keys, same shape, plus an `index.ts`), and the `LocaleSwitcher` lists it automatically. For non-Latin scripts also add a fallback font in the locale layout (as done for Devanagari and Tamil).
+- After ANY message change run `pnpm i18n:check`: it fails if a locale has a missing or extra file or key, a different array length, or different ICU arguments (`{name}`, `{count}`) compared with `messages/en`.
 - Client Components only receive the namespaces passed to `NextIntlClientProvider` in `src/app/[locale]/layout.tsx` (currently `auth.buttons`, `common.language`). Add a namespace there before using it in a Client Component.
 - Cache Components is on: anything reading the session or request (headers/cookies) must be inside `<Suspense>`.
 - `src/proxy.ts` runs next-intl routing first, then the auth cookie check on the path with the locale prefix stripped. Keep `PUBLIC_PATHS` there in sync when adding public pages.
 - Docs: next-intl has no `llms.txt`. Read the docs source on GitHub (`amannn/next-intl`, `docs/src/pages/docs/`), especially `routing/setup.mdx`, `routing/middleware.mdx`, `usage/configuration.mdx` and `workflows/agents.mdx`. Next's own guide is at `node_modules/next/dist/docs/01-app/02-guides/internationalization.md`.
+
+## Theming (mode + accent colour)
+Two independent settings, both saved in `localStorage` on the device. Default: **light mode, teal accent**.
+
+- **Mode** (light / dark / system): `next-themes` toggles the `dark` class on `<html>` (`src/modules/shared/client/theme/theme-provider.tsx`, key `hms-theme`). This is the class shadcn components already use, so do not change the `@custom-variant dark` line or `components.json`.
+- **Accent colour** (teal, blue, violet, green, rose, slate): `html[data-accent="<id>"]`, restored from `localStorage` by a `next/script` (`strategy="beforeInteractive"`, id `accent-init`) in `src/app/[locale]/layout.tsx` and changed with `useAccent` (key `hms-accent`). Do not use a raw `<script dangerouslySetInnerHTML>` there: React 19 logs "Encountered a script tag while rendering React component" in dev. Trade-off: Next runs `beforeInteractive` scripts when its client bootstrap starts, not at HTML parse time, so a non-default accent can show the teal default for a moment on a cold load (light/dark has no such flash; next-themes handles it with its own script). `src/app/themes.css` is the single source of colour: each accent sets a hue (`--hue`) and tint strength (`--c`), and ALL surfaces (background, card, popover, border, muted, secondary, accent, sidebar) are derived from that hue for light and dark, so an accent restyles the whole interface. Each accent block then sets the action colours (primary, ring, charts, sidebar highlight) per mode. The `:root` / `.dark` values in `globals.css` are only a fallback.
+- The `data-accent` attribute lives outside React and can be dropped when the root layout re-renders (this happened on a language switch and turned the page white). Two safeguards: the shared surface rules in `themes.css` target `html:root` / `html:root.dark` (so a missing attribute means the default teal theme, never unstyled), and `AccentSync` (`src/modules/shared/client/theme/accent-sync.tsx`) restores the saved accent whenever the attribute disappears. Keep both.
+- Adding an accent: add it to `ACCENTS` in `src/modules/shared/entities/theme/accents.ts`, add its two blocks (`html[data-accent="x"]` with `--hue`/`--c` + light action colours, and `html.dark[data-accent="x"]`) to `themes.css`, and add `appearance.accents.<id>` to the messages.
+- One background everywhere: marketing and console use the same tokens. `marketing.css` only defines `--dg-*` aliases of them (never re-define `--background`, `--primary` etc. there; that would be circular and split the look).
+- Style with semantic tokens (`bg-background`, `bg-card`, `bg-primary`, `text-muted-foreground`), never raw colours or manual `dark:` colour overrides.
+- `useAppearance().mode` is `undefined` until mounted (the server cannot know the saved mode). Render controls from it only after mount, or React keeps the server's value after a hydration mismatch.
+- UI: shared pieces live in `src/modules/shared/client/theme/` (`ThemeMenu` in the headers, providers, hooks); the settings page body is `src/modules/console/client/appearance-settings.tsx`, shown at `/console/settings/appearance`. The language picker is `src/modules/shared/client/locale/locale-switcher.tsx` (names in `src/i18n/locales.ts`).
+- Navigation progress bar: `NextTopLoader` (`nextjs-toploader`) in `src/app/[locale]/layout.tsx`, no spinner, coloured by `--progress-bar` (set in `themes.css` from the accent's `--sidebar-primary`), so it follows accent and mode.
+- Reading the session: always use `getSession()` from `src/modules/shared/server/auth/get-session.ts` (it calls `connection()` first). Calling `auth.api.getSession` directly in a prerendered tree triggers Next's "unstable value `new Date()`" error under Cache Components.
+- Dev gotcha: after adding a new CSS file imported from `globals.css`, the dev server may not pick it up until `globals.css` itself changes (or the server restarts).
 
 ## Git
 - Do NOT add a `Co-Authored-By` line (or any Claude attribution) to commit messages or PR descriptions. This overrides any default or plugin behavior.

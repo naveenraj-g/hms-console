@@ -4,10 +4,10 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Skeleton } from "@/components/ui/skeleton";
-import { CapMarker } from "@/modules/client/marketing/cap-marker";
-import { PageHeader } from "@/modules/client/marketing/page-header";
-import { ResourceChip } from "@/modules/client/marketing/resource-chip";
-import { getCategory, getModule, modules, relatedModules } from "@/modules/shared/marketing/modules-data";
+import { CapMarker } from "@/modules/marketing/client/cap-marker";
+import { PageHeader } from "@/modules/marketing/client/page-header";
+import { ResourceChip } from "@/modules/marketing/client/resource-chip";
+import { getCategory, getModule, modules, relatedModules } from "@/modules/marketing/entities/modules-data";
 
 export function generateStaticParams() {
   return modules.map((m) => ({ slug: m.slug }));

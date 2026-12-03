@@ -1,0 +1,48 @@
+{
+  "appearance": {
+    "menu": {
+      "trigger": "Appearance",
+      "mode": "Mode",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System",
+      "accent": "Accent colour"
+    },
+    "accents": {
+      "teal": "Teal",
+      "blue": "Blue",
+      "violet": "Violet",
+      "green": "Green",
+      "rose": "Rose",
+      "slate": "Slate"
+    },
+    "nav": {
+      "console": "Console",
+      "appearance": "Appearance"
+    },
+    "page": {
+      "meta": {
+        "title": "Appearance | DrGodly HMS"
+      },
+      "title": "Appearance",
+      "intro": "Choose how the console looks. Your choice is saved on this device.",
+      "modeTitle": "Mode",
+      "modeText": "Light, dark, or follow your device.",
+      "accentTitle": "Accent colour",
+      "accentText": "Used for buttons, links and highlights.",
+      "previewTitle": "Preview",
+      "previewText": "These are the real components, so they change as you choose.",
+      "resetTitle": "Reset to default",
+      "resetText": "Teal accent, light mode.",
+      "reset": "Reset"
+    },
+    "preview": {
+      "primary": "Primary action",
+      "secondary": "Secondary",
+      "outline": "Outline",
+      "active": "Active",
+      "draft": "Draft",
+      "progress": "Records synced"
+    }
+  }
+}

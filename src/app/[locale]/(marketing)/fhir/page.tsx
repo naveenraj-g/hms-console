@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { PageHeader } from "@/modules/client/marketing/page-header";
-import { ResourceChip } from "@/modules/client/marketing/resource-chip";
-import { resourceIndex } from "@/modules/shared/marketing/modules-data";
+import { PageHeader } from "@/modules/marketing/client/page-header";
+import { ResourceChip } from "@/modules/marketing/client/resource-chip";
+import { resourceIndex } from "@/modules/marketing/entities/modules-data";
 
 const reasonKeys = ["vocabulary", "handoffs", "connect"] as const;
 

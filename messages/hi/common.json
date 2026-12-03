@@ -1,0 +1,29 @@
+{
+  "common": {
+    "brand": "DrGodly",
+    "brandSuffix": "HMS",
+    "nav": {
+      "label": "मुख्य",
+      "mobileLabel": "मोबाइल",
+      "openMenu": "मेन्यू खोलें",
+      "modules": "मॉड्यूल",
+      "fhir": "FHIR R4",
+      "about": "हमारे बारे में"
+    },
+    "actions": {
+      "openConsole": "कंसोल खोलें",
+      "browseModules": "मॉड्यूल देखें",
+      "howFhirIsUsed": "FHIR का उपयोग कैसे होता है"
+    },
+    "footer": {
+      "tagline": "FHIR R4 पर बना मॉड्यूलर हॉस्पिटल मैनेजमेंट सिस्टम, जिसमें हर विभाग के लिए एक ही साइन-इन है।",
+      "explore": "देखें",
+      "staff": "स्टाफ",
+      "console": "कंसोल",
+      "copyright": "© 2026 DrGodly. सर्वाधिकार सुरक्षित।"
+    },
+    "language": {
+      "label": "भाषा"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "common": {
+    "brand": "DrGodly",
+    "brandSuffix": "HMS",
+    "nav": {
+      "label": "முதன்மை",
+      "mobileLabel": "மொபைல்",
+      "openMenu": "மெனுவைத் திற",
+      "modules": "தொகுதிகள்",
+      "fhir": "FHIR R4",
+      "about": "எங்களைப் பற்றி"
+    },
+    "actions": {
+      "openConsole": "கன்சோலைத் திற",
+      "browseModules": "தொகுதிகளைப் பார்",
+      "howFhirIsUsed": "FHIR எவ்வாறு பயன்படுகிறது"
+    },
+    "footer": {
+      "tagline": "FHIR R4-இல் அமைந்த தொகுதி முறை மருத்துவமனை மேலாண்மை அமைப்பு. எல்லாத் துறைகளுக்கும் ஒரே உள்நுழைவு.",
+      "explore": "பார்க்க",
+      "staff": "பணியாளர்கள்",
+      "console": "கன்சோல்",
+      "copyright": "© 2026 DrGodly. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
+    },
+    "language": {
+      "label": "மொழி"
+    }
+  }
+}

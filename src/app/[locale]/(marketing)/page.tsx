@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { Hero } from "@/modules/client/marketing/hero";
-import { PatientJourney } from "@/modules/client/marketing/patient-journey";
-import { ModuleDirectory } from "@/modules/client/marketing/module-directory";
-import { FhirTeaser } from "@/modules/client/marketing/fhir-teaser";
-import { AccessSection } from "@/modules/client/marketing/access-section";
-import { FaqSection } from "@/modules/client/marketing/faq-section";
-import { CtaBand } from "@/modules/client/marketing/cta-band";
-import { CtaWithSession } from "@/modules/server/auth/session-slots";
+import { Hero } from "@/modules/marketing/client/hero";
+import { PatientJourney } from "@/modules/marketing/client/patient-journey";
+import { ModuleDirectory } from "@/modules/marketing/client/module-directory";
+import { FhirTeaser } from "@/modules/marketing/client/fhir-teaser";
+import { AccessSection } from "@/modules/marketing/client/access-section";
+import { FaqSection } from "@/modules/marketing/client/faq-section";
+import { CtaBand } from "@/modules/marketing/client/cta-band";
+import { CtaWithSession } from "@/modules/marketing/server/session-slots";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("home.meta");

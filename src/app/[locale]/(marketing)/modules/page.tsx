@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { PageHeader } from "@/modules/client/marketing/page-header";
-import { ModuleDirectory } from "@/modules/client/marketing/module-directory";
-import { categories, modules } from "@/modules/shared/marketing/modules-data";
+import { PageHeader } from "@/modules/marketing/client/page-header";
+import { ModuleDirectory } from "@/modules/marketing/client/module-directory";
+import { categories, modules } from "@/modules/marketing/entities/modules-data";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("modulesPage.meta");

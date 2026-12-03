@@ -1,0 +1,20 @@
+{
+  "modulesPage": {
+    "meta": {
+      "title": "मॉड्यूल | DrGodly HMS",
+      "description": "DrGodly HMS के सभी मॉड्यूल, विभाग के अनुसार, और हर एक के FHIR रिसोर्स।"
+    },
+    "title": "हॉस्पिटल मॉड्यूल",
+    "intro": "अस्पताल के {categoryCount} क्षेत्रों में {moduleCount} मॉड्यूल। ये एक ही मरीज़ रिकॉर्ड साझा करते हैं, इसलिए आप कुछ से शुरू करके बाद में और जोड़ सकते हैं।",
+    "detail": {
+      "metaTitle": "{name} | DrGodly HMS",
+      "notFoundTitle": "मॉड्यूल नहीं मिला | DrGodly HMS",
+      "breadcrumb": "ब्रेडक्रंब",
+      "whatItDoes": "यह क्या करता है",
+      "whatItCovers": "इसमें क्या शामिल है",
+      "resources": "FHIR R4 रिसोर्स",
+      "worksWith": "इनके साथ मिलकर काम करता है",
+      "worksWithHint": "वे मॉड्यूल जो इससे सबसे ज़्यादा रिसोर्स साझा करते हैं।"
+    }
+  }
+}

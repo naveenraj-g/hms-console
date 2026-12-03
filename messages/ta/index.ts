@@ -1,0 +1,81 @@
+/**
+ * Tamil messages. Mirrors messages/en: same files, same keys, same shape.
+ * Keep ICU arguments such as {name} and {count} unchanged; only the surrounding text is translated.
+ */
+import common from "./common.json";
+import home from "./home.json";
+import about from "./about.json";
+import fhir from "./fhir.json";
+import modulesPage from "./modulesPage.json";
+import auth from "./auth.json";
+import appearance from "./appearance.json";
+import categories from "./categories.json";
+import m_asset_management from "./modules/asset-management.json";
+import m_blood_bank from "./modules/blood-bank.json";
+import m_canteen from "./modules/canteen.json";
+import m_cardiology from "./modules/cardiology.json";
+import m_cssd from "./modules/cssd.json";
+import m_dialysis from "./modules/dialysis.json";
+import m_dietary from "./modules/dietary.json";
+import m_doctor_fee_accounting from "./modules/doctor-fee-accounting.json";
+import m_emr_doctors_desk from "./modules/emr-doctors-desk.json";
+import m_front_office from "./modules/front-office.json";
+import m_health_checkup from "./modules/health-checkup.json";
+import m_hrms from "./modules/hrms.json";
+import m_insurance from "./modules/insurance.json";
+import m_inventory from "./modules/inventory.json";
+import m_issue_tracker from "./modules/issue-tracker.json";
+import m_laboratory from "./modules/laboratory.json";
+import m_loyalty from "./modules/loyalty.json";
+import m_medical_records from "./modules/medical-records.json";
+import m_mis_dashboard from "./modules/mis-dashboard.json";
+import m_online_appointments from "./modules/online-appointments.json";
+import m_op_ip_billing from "./modules/op-ip-billing.json";
+import m_operation_theatre from "./modules/operation-theatre.json";
+import m_patient_feedback from "./modules/patient-feedback.json";
+import m_pharmacy from "./modules/pharmacy.json";
+import m_physiotherapy from "./modules/physiotherapy.json";
+import m_radiology from "./modules/radiology.json";
+import m_ward_bed_management from "./modules/ward-bed-management.json";
+
+const messages = {
+  ...common,
+  ...home,
+  ...about,
+  ...fhir,
+  ...modulesPage,
+  ...auth,
+  ...appearance,
+  ...categories,
+  modules: {
+    ...m_asset_management.modules,
+    ...m_blood_bank.modules,
+    ...m_canteen.modules,
+    ...m_cardiology.modules,
+    ...m_cssd.modules,
+    ...m_dialysis.modules,
+    ...m_dietary.modules,
+    ...m_doctor_fee_accounting.modules,
+    ...m_emr_doctors_desk.modules,
+    ...m_front_office.modules,
+    ...m_health_checkup.modules,
+    ...m_hrms.modules,
+    ...m_insurance.modules,
+    ...m_inventory.modules,
+    ...m_issue_tracker.modules,
+    ...m_laboratory.modules,
+    ...m_loyalty.modules,
+    ...m_medical_records.modules,
+    ...m_mis_dashboard.modules,
+    ...m_online_appointments.modules,
+    ...m_op_ip_billing.modules,
+    ...m_operation_theatre.modules,
+    ...m_patient_feedback.modules,
+    ...m_pharmacy.modules,
+    ...m_physiotherapy.modules,
+    ...m_radiology.modules,
+    ...m_ward_bed_management.modules,
+  },
+};
+
+export default messages;

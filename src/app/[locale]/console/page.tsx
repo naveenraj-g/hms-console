@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { Link, redirect } from "@/i18n/navigation";
-import { getSession } from "@/modules/server/auth/get-session";
-import { SignOutButton } from "@/modules/client/auth/sign-out-button";
+import { getSession } from "@/modules/shared/server/auth/get-session";
+import { SignOutButton } from "@/modules/shared/client/auth/sign-out-button";
 import { Badge } from "@/components/ui/badge";
 import {
   Card,

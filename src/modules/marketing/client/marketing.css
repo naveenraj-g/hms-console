@@ -1,0 +1,62 @@
+/*
+ * Marketing pages. Colour comes from the shared theme tokens (src/app/themes.css), the same
+ * ones the console uses, so the whole app has one background and follows mode + accent.
+ * The --dg-* names below are only aliases used by the marketing components.
+ */
+.dg {
+  --dg-paper: var(--background);
+  --dg-surface: var(--card);
+  --dg-ink: var(--foreground);
+  --dg-muted: var(--muted-foreground);
+  --dg-line: var(--border);
+  --dg-primary: var(--primary);
+  --dg-primary-soft: color-mix(in oklab, var(--primary) 12%, var(--card));
+
+  /* Hero code panel: always a dark surface, tinted by the accent hue. */
+  --dg-panel: oklch(0.27 0.035 var(--hue, 186));
+  --dg-panel-border: var(--dg-panel);
+
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-dg), var(--font-deva), var(--font-tamil), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.dark .dg {
+  --dg-panel: oklch(0.13 0.015 var(--hue, 186));
+  --dg-panel-border: var(--border);
+}
+
+.dg h1,
+.dg h2,
+.dg h3 {
+  letter-spacing: -0.015em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.dg .dg-code {
+  font-family: var(--font-dg-mono), ui-monospace, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+
+.dg a:focus-visible,
+.dg summary:focus-visible {
+  outline: 2px solid var(--dg-primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.dg .dg-prose {
+  max-width: 62ch;
+}
+
+/* Mobile menu: no JS needed. */
+.dg details.dg-menu > summary {
+  list-style: none;
+}
+.dg details.dg-menu > summary::-webkit-details-marker {
+  display: none;
+}
