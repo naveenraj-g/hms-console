@@ -35,6 +35,8 @@ export interface IamOrganization {
 }
 
 export interface IamContext {
+  /** The organisation (tenant) the user is acting for. The FHIR gateway scopes every request by it. */
+  activeOrganizationId: string | null;
   activeRole: string | null;
   /** Where IAM wants this role to land after sign-in. Untrusted: validate before redirecting. */
   activeRoleRedirectUrl: string | null;
@@ -73,6 +75,7 @@ function parseNode(raw: unknown, depth: number): IamMenuNode | null {
 export function parseIamContext(claims: unknown): IamContext {
   const c = isRecord(claims) ? claims : {};
   return {
+    activeOrganizationId: asString(c.activeOrganizationId),
     activeRole: asString(c.activeRole),
     activeRoleRedirectUrl: asString(c.activeRoleRedirectUrl),
     apps: asArray(c.apps).flatMap((raw): IamApp[] => {

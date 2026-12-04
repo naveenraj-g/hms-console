@@ -17,7 +17,8 @@
     "items": {
       "dashboard": "Dashboard",
       "appearance": "Appearance",
-      "dataTable": "Data table"
+      "dataTable": "Data table",
+      "form": "Form"
     },
     "user": {
       "menu": "Account menu"

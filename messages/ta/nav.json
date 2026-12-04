@@ -17,7 +17,8 @@
     "items": {
       "dashboard": "டாஷ்போர்டு",
       "appearance": "தோற்றம்",
-      "dataTable": "தரவு அட்டவணை"
+      "dataTable": "தரவு அட்டவணை",
+      "form": "படிவம்"
     },
     "user": {
       "menu": "கணக்கு மெனு"

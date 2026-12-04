@@ -46,16 +46,9 @@ export function AppLauncher({ apps }: { apps: readonly LauncherApp[] }) {
           <ul className="grid grid-cols-3 gap-1">
             {apps.map((app) => (
               <li key={app.id} className="contents">
-                {app.external ? (
-                  // Another application (the legacy app): a normal link, signed in through the same IAM session.
-                  <a href={app.href} rel="noopener" className={tileClass}>
-                    {tile(app)}
-                  </a>
-                ) : (
-                  <Link href={app.href} onClick={() => setOpen(false)} className={tileClass}>
-                    {tile(app)}
-                  </Link>
-                )}
+                <Link href={app.href} onClick={() => setOpen(false)} className={tileClass}>
+                  {tile(app)}
+                </Link>
               </li>
             ))}
           </ul>

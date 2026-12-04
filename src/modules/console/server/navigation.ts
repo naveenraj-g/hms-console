@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { servedAppPath } from "@/modules/shared/entities/auth/post-login";
 import { getRequestIamContext } from "@/modules/shared/server/auth/iam-context";
-import { launcherApps, parseLegacyOrigin, type LauncherApp } from "../entities/launcher";
+import { launcherApps, type LauncherApp } from "../entities/launcher";
 import { CONSOLE_NAV, navAppFromIam, type NavApp } from "../entities/navigation";
 
 /**
@@ -39,17 +39,15 @@ export async function getNavigation(): Promise<NavApp[]> {
 }
 
 /**
- * Tiles for the app launcher: the console itself, then every application IAM gives the user
- * (opened here or in the legacy app, see `launcherApps`). `LEGACY_APP_ORIGIN` is the legacy app's
- * origin, for example http://localhost:4000. Call inside <Suspense>.
+ * Tiles for the app launcher: the console itself, then every application IAM gives the user that this
+ * console serves (see `launcherApps`). Call inside <Suspense>.
  */
 export async function getLauncherApps(): Promise<LauncherApp[]> {
   const [t, iam] = await Promise.all([getTranslations("nav"), getRequestIamContext()]);
-  const consoleTile: LauncherApp = { id: "console", slug: "console", name: t("consoleApp"), href: "/console", external: false };
+  const consoleTile: LauncherApp = { id: "console", slug: "console", name: t("consoleApp"), href: "/console" };
 
   const modules = launcherApps(iam?.apps ?? [], {
     toPath: (href) => servedAppPath(href, routing.locales),
-    legacyOrigin: parseLegacyOrigin(process.env.LEGACY_APP_ORIGIN),
   });
   return [consoleTile, ...modules];
 }
