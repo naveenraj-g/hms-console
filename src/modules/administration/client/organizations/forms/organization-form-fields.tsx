@@ -6,7 +6,7 @@ import { useFieldArray, type Control, type UseFormReturn } from "react-hook-form
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AddressFields, ContactPointFields, HumanNameFields, IdentifierFields, ReferenceField, RowList } from "@/modules/shared/client/fhir";
-import { FormConcept, FormInput, FormSwitch } from "@/modules/shared/client/forms";
+import { FormConcept, FormInput, FormSwitch, useErrorTab } from "@/modules/shared/client/forms";
 import { emptyCodeableConcept, emptyContactPoint, emptyIdentifier, emptyAddress, emptyReference } from "@/modules/shared/entities/fhir";
 import { emptyOrganizationContact, type TOrganizationForm } from "../../../entities/organization";
 
@@ -64,17 +64,7 @@ export function OrganizationFormFields({
     contacts: contacts.fields.length,
     endpoints: endpoints.fields.length,
   };
-  const withErrors = new Set(TAB_ORDER.filter((id) => TAB_FIELDS[id].some((field) => formState.errors[field])));
-
-  // After a rejected submit (in the browser or on the server), show the first tab that has a problem. Done
-  // while rendering (React's "adjust state when a value changes" pattern), not in an effect, and only when a
-  // submit finishes, so the user's own tab changes are never overridden.
-  const [seen, setSeen] = useState({ submitCount: formState.submitCount, serverError });
-  if (seen.submitCount !== formState.submitCount || seen.serverError !== serverError) {
-    setSeen({ submitCount: formState.submitCount, serverError });
-    const first = TAB_ORDER.find((id) => withErrors.has(id));
-    if (first) setTab(first);
-  }
+  const withErrors = useErrorTab(TAB_ORDER, TAB_FIELDS, formState, serverError, setTab);
 
   return (
     <Tabs value={tab} onValueChange={(value) => setTab(value as TabId)}>

@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "title": "Locations | DrGodly HMS"
+  },
+  "title": "Locations",
+  "intro": "Buildings, wards, rooms and other places. They are stored on the FHIR server and are used by every module.",
+  "new": "New location",
+  "searchPlaceholder": "Search by name",
+  "columns": {
+    "name": "Name",
+    "physicalType": "Kind",
+    "city": "City",
+    "phone": "Phone",
+    "status": "Status",
+    "updated": "Updated",
+    "actions": "Actions"
+  },
+  "status": {
+    "active": "Active",
+    "suspended": "Suspended",
+    "inactive": "Inactive"
+  },
+  "actions": {
+    "label": "Actions",
+    "edit": "Edit {name}",
+    "delete": "Delete {name}"
+  },
+  "delete": {
+    "title": "Delete this location?",
+    "description": "{name} will be removed from the FHIR server. This cannot be undone.",
+    "confirm": "Delete",
+    "deleting": "Deleting…",
+    "cancel": "Cancel",
+    "done": "Location deleted",
+    "doneDetail": "{name} was removed."
+  }
+}

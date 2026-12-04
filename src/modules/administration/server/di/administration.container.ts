@@ -2,6 +2,14 @@ import "server-only";
 
 import { createContainer } from "@evyweb/ioctopus";
 import { graphQLClient, type GraphQLClient } from "@/modules/shared/server/graphql";
+import { createLocationUseCase, type CreateLocation } from "../application/locations/create-location.usecase";
+import { deleteLocationUseCase, type DeleteLocation } from "../application/locations/delete-location.usecase";
+import { getLocationUseCase, type GetLocation } from "../application/locations/get-location.usecase";
+import { listLocationsUseCase, type ListLocations } from "../application/locations/list-locations.usecase";
+import { searchLocationOptionsUseCase, type SearchLocationOptions } from "../application/locations/search-locations.usecase";
+import { updateLocationUseCase, type UpdateLocation } from "../application/locations/update-location.usecase";
+import type { LocationsService } from "../domain/locations.service";
+import { LocationsGraphqlService } from "../infrastructure/locations/locations.graphql.service";
 import { createOrganizationUseCase, type CreateOrganization } from "../application/organizations/create-organization.usecase";
 import { deleteOrganizationUseCase, type DeleteOrganization } from "../application/organizations/delete-organization.usecase";
 import { getOrganizationUseCase, type GetOrganization } from "../application/organizations/get-organization.usecase";
@@ -29,6 +37,13 @@ interface AdministrationRegistry {
   GetOrganization: GetOrganization;
   UpdateOrganization: UpdateOrganization;
   DeleteOrganization: DeleteOrganization;
+  LocationsService: LocationsService;
+  ListLocations: ListLocations;
+  GetLocation: GetLocation;
+  CreateLocation: CreateLocation;
+  UpdateLocation: UpdateLocation;
+  DeleteLocation: DeleteLocation;
+  SearchLocationOptions: SearchLocationOptions;
 }
 
 const container = createContainer<AdministrationRegistry>();
@@ -45,6 +60,15 @@ container.bind("CreateOrganization").toHigherOrderFunction(createOrganizationUse
 container.bind("GetOrganization").toHigherOrderFunction(getOrganizationUseCase, ["OrganizationsService"]);
 container.bind("UpdateOrganization").toHigherOrderFunction(updateOrganizationUseCase, ["OrganizationsService"]);
 container.bind("DeleteOrganization").toHigherOrderFunction(deleteOrganizationUseCase, ["OrganizationsService"]);
+
+// Locations
+container.bind("LocationsService").toClass(LocationsGraphqlService, ["GraphQLClient"]);
+container.bind("ListLocations").toHigherOrderFunction(listLocationsUseCase, ["LocationsService"]);
+container.bind("GetLocation").toHigherOrderFunction(getLocationUseCase, ["LocationsService"]);
+container.bind("CreateLocation").toHigherOrderFunction(createLocationUseCase, ["LocationsService"]);
+container.bind("UpdateLocation").toHigherOrderFunction(updateLocationUseCase, ["LocationsService"]);
+container.bind("DeleteLocation").toHigherOrderFunction(deleteLocationUseCase, ["LocationsService"]);
+container.bind("SearchLocationOptions").toHigherOrderFunction(searchLocationOptionsUseCase, ["LocationsService"]);
 
 /**
  * Resolve a dependency of this module: `administration("ListOrganizations")`. The signature is the typed

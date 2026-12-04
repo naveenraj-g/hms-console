@@ -4,10 +4,9 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "@/components/ui/toast";
 import { useRouter } from "@/i18n/navigation";
-import { FormServerError, useActionForm } from "@/modules/shared/client/forms";
+import { FormActions, FormServerError, useActionForm } from "@/modules/shared/client/forms";
 import { OrganizationUpdateSchema, type Organization } from "../../../entities/organization";
 import type { updateOrganizationAction } from "../../../server/actions/update-organization.action";
-import { OrganizationFormActions } from "./organization-form-actions";
 import { OrganizationFormFields } from "./organization-form-fields";
 
 /** Edit form: the same fields as create, filled with the stored organization. The action comes from the page as a prop. */
@@ -30,7 +29,7 @@ export function EditOrganizationForm({ action, organization }: { action: typeof 
     <form onSubmit={handleSubmitWithAction} noValidate className="flex flex-col gap-6" aria-busy={isPending}>
       <FormServerError error={serverError} />
       <OrganizationFormFields form={form as never} serverError={serverError} selfReference={`Organization/${organization.id}`} />
-      <OrganizationFormActions isPending={isPending} submit={t("submit")} submitting={t("submitting")} cancel={t("cancel")} />
+      <FormActions isPending={isPending} submit={t("submit")} submitting={t("submitting")} cancel={t("cancel")} cancelHref="/administration/organizations" />
     </form>
   );
 }

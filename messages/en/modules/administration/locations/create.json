@@ -1,0 +1,14 @@
+{
+  "create": {
+    "meta": {
+      "title": "New location | DrGodly HMS"
+    },
+    "title": "New location",
+    "intro": "Add a building, ward, room or other place. Only the name is required.",
+    "submit": "Create location",
+    "submitting": "Creating…",
+    "cancel": "Cancel",
+    "saved": "Location created",
+    "savedDetail": "{name} was added."
+  }
+}

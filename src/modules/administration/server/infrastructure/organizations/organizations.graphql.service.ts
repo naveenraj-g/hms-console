@@ -1,5 +1,6 @@
 import type { Actor } from "@/modules/shared/entities/auth/actor";
 import { NotFoundError } from "@/modules/shared/server/errors";
+import { ADDRESS_KEYS, IDENTIFIER_KEYS, TELECOM_KEYS, elements } from "@/modules/shared/server/fhir/field-map";
 import type { GraphQLClient } from "@/modules/shared/server/graphql";
 import type { Organization } from "../../../entities/organization";
 import type { ListOrganizationsQuery, OrganizationCommand, OrganizationsService, Page } from "../../domain/organizations.service";
@@ -11,12 +12,6 @@ import {
   updateOrganization,
 } from "./organization.documents";
 import { toFhirInput, toFhirPatch, toFhirSort, toOrganization } from "./organization.mapper";
-
-/** `from.k` -> `to.k` for each key, so a FHIR datatype's elements land on the form row's inputs. */
-const elements = (from: string, to: string, keys: string[]) => Object.fromEntries(keys.map((key) => [`${from}.${key}`, `${to}.${key}`]));
-const PERIOD = ["period.start", "period.end"];
-const TELECOM = ["system", "value", "use", "rank", ...PERIOD];
-const ADDRESS = ["use", "type", "text", "city", "district", "state", "postalCode", "country", ...PERIOD];
 
 /**
  * Where FHIR errors that name an element (`expression`) go on the form. Keys are FHIR paths without the
@@ -36,11 +31,11 @@ const FIELD_MAP: Record<string, string> = {
   "endpoint.*.reference": "endpoints.*.reference",
   partOf: "partOf.reference",
   "partOf.reference": "partOf.reference",
-  ...elements("identifier.*", "identifiers.*", ["use", "system", "value", ...PERIOD]),
+  ...elements("identifier.*", "identifiers.*", IDENTIFIER_KEYS),
   "identifier.*.type": "identifiers.*.type",
   "identifier.*.type.coding.*.code": "identifiers.*.type",
-  ...elements("telecom.*", "telecoms.*", TELECOM),
-  ...elements("address.*", "addresses.*", ADDRESS),
+  ...elements("telecom.*", "telecoms.*", TELECOM_KEYS),
+  ...elements("address.*", "addresses.*", ADDRESS_KEYS),
   "address.*.line.*": "addresses.*.line",
   "address.*.line": "addresses.*.line",
   "contact.*.purpose": "contacts.*.purpose",
@@ -49,8 +44,8 @@ const FIELD_MAP: Record<string, string> = {
   "contact.*.name.given.*": "contacts.*.name.given",
   "contact.*.name.prefix.*": "contacts.*.name.prefix",
   "contact.*.name.suffix.*": "contacts.*.name.suffix",
-  ...elements("contact.*.telecom.*", "contacts.*.telecoms.*", TELECOM),
-  ...elements("contact.*.address", "contacts.*.address", ADDRESS),
+  ...elements("contact.*.telecom.*", "contacts.*.telecoms.*", TELECOM_KEYS),
+  ...elements("contact.*.address", "contacts.*.address", ADDRESS_KEYS),
   "contact.*.address.line.*": "contacts.*.address.line",
   "contact.*.address.line": "contacts.*.address.line",
 };

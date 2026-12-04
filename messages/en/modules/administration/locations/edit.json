@@ -1,0 +1,14 @@
+{
+  "edit": {
+    "meta": {
+      "title": "Edit location | DrGodly HMS"
+    },
+    "title": "Edit location",
+    "intro": "Change the details of this location. Empty sections are removed from the record.",
+    "submit": "Save changes",
+    "submitting": "Saving…",
+    "cancel": "Cancel",
+    "saved": "Location saved",
+    "savedDetail": "{name} was updated."
+  }
+}

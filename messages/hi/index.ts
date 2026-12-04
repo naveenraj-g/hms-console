@@ -13,6 +13,10 @@ import table from "./table.json";
 import errors from "./errors.json";
 import nav from "./nav.json";
 import formDemo from "./formDemo.json";
+import administrationLocationsList from "./modules/administration/locations/list.json";
+import administrationLocationsForm from "./modules/administration/locations/form.json";
+import administrationLocationsCreate from "./modules/administration/locations/create.json";
+import administrationLocationsEdit from "./modules/administration/locations/edit.json";
 import administrationOrganizationsList from "./modules/administration/organizations/list.json";
 import administrationOrganizationsForm from "./modules/administration/organizations/form.json";
 import administrationOrganizationsCreate from "./modules/administration/organizations/create.json";
@@ -61,6 +65,12 @@ const messages = {
   ...formDemo,
   // Administration module: one folder per resource under modules/administration, one file per page or concern.
   administration: {
+    locations: {
+      ...administrationLocationsList,
+      ...administrationLocationsForm,
+      ...administrationLocationsCreate,
+      ...administrationLocationsEdit,
+    },
     organizations: {
       ...administrationOrganizationsList,
       ...administrationOrganizationsForm,

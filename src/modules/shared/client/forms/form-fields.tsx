@@ -9,7 +9,7 @@ import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { ConceptPicker } from "@/modules/shared/client/terminology/concept-picker";
 import { useFieldConcepts } from "@/modules/shared/client/terminology/use-field-concepts";
-import type { CodeableConcept } from "@/modules/shared/entities/fhir";
+import type { CodeableConcept, Coding } from "@/modules/shared/entities/fhir";
 import { useErrorText } from "./use-error-text";
 
 interface BaseProps<T extends FieldValues> {
@@ -251,6 +251,32 @@ export function FormConcept<T extends FieldValues>({ resource, field: element, p
                   ? { coding: [{ system: concept.system, code: concept.code, display: concept.display }], text: value.text }
                   : { coding: [], text: "" },
               )
+            }
+          />
+        );
+      }}
+    </FormField>
+  );
+}
+
+/** A single FHIR Coding (system, code, display) chosen from its value set, for elements typed `Coding` such as `Location.operationalStatus`. */
+export function FormCoding<T extends FieldValues>({ resource, field: element, placeholder, disabled, ...rest }: TerminologyProps<T>) {
+  return (
+    <FormField {...rest}>
+      {({ id, invalid, describedBy, field }) => {
+        const value = (field.value as Coding | undefined) ?? { system: "", code: "", display: "" };
+        return (
+          <ConceptPicker
+            resource={resource}
+            field={element}
+            id={id}
+            invalid={invalid}
+            describedBy={describedBy}
+            placeholder={placeholder}
+            disabled={disabled}
+            selected={value.code ? { code: value.code, display: value.display || value.code } : undefined}
+            onPick={(concept) =>
+              (field.onChange as (next: Coding) => void)(concept ? { system: concept.system, code: concept.code, display: concept.display } : { system: "", code: "", display: "" })
             }
           />
         );

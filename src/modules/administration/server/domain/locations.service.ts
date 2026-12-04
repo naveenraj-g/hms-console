@@ -1,0 +1,36 @@
+import type { Actor } from "@/modules/shared/entities/auth/actor";
+import type { Location, TLocationForm } from "../../entities/location";
+import type { Page } from "./organizations.service";
+
+export type LocationSortField = "name" | "lastUpdated";
+
+export interface ListLocationsQuery {
+  /** Matches anywhere in the name. */
+  search: string;
+  /** Statuses to include; empty means all. */
+  statuses: string[];
+  /** 1-based. */
+  page: number;
+  pageSize: number;
+  sort?: { field: LocationSortField; desc: boolean };
+}
+
+/** What a user can set on a location: the same model the form edits. */
+export type LocationCommand = TLocationForm;
+
+/** A location as offered in a picker. */
+export interface LocationOption {
+  /** FHIR reference, "Location/123". */
+  reference: string;
+  name: string;
+}
+
+/** What the application needs from Location data (the "port"); the tenant comes from the actor's token. */
+export interface LocationsService {
+  list(actor: Actor, query: ListLocationsQuery): Promise<Page<Location>>;
+  get(actor: Actor, id: string): Promise<Location>;
+  create(actor: Actor, command: LocationCommand): Promise<Location>;
+  /** Replaces what the form edits; elements left empty are removed from the record. */
+  update(actor: Actor, id: string, command: LocationCommand): Promise<Location>;
+  delete(actor: Actor, id: string): Promise<void>;
+}

@@ -1,0 +1,79 @@
+{
+  "form": {
+    "tabs": {
+      "basic": "Basic",
+      "names": "Other names",
+      "identifiers": "Identifiers",
+      "telecom": "Contact details",
+      "address": "Address and position",
+      "hours": "Opening hours",
+      "endpoints": "Endpoints",
+      "needsAttention": "needs attention",
+      "label": "Location details"
+    },
+    "basic": {
+      "name": "Name",
+      "status": "Status",
+      "mode": "Mode",
+      "modeHelp": "A specific place, or a kind of place such as \"any ward\".",
+      "physicalType": "Kind of place",
+      "physicalTypeHelp": "Building, ward, room, bed, ...",
+      "operationalStatus": "Current state",
+      "operationalStatusHelp": "For example occupied or being cleaned.",
+      "description": "Description",
+      "managingOrganization": "Managed by",
+      "managingOrganizationHelp": "The organization responsible for this location.",
+      "partOf": "Inside",
+      "partOfHelp": "The location this one is part of, such as the building a ward is in.",
+      "types": "Used for",
+      "typesHelp": "What the place is used for (the services it delivers).",
+      "addType": "Add use",
+      "type": "Used for"
+    },
+    "names": {
+      "help": "Names the location is also known by.",
+      "add": "Add name",
+      "name": "Name"
+    },
+    "identifiers": {
+      "help": "Codes and ids for this location, each with the system that issued it.",
+      "add": "Add identifier"
+    },
+    "telecom": {
+      "help": "Phone numbers, email addresses and other ways to reach the location.",
+      "add": "Add contact detail"
+    },
+    "address": {
+      "help": "Where the location is.",
+      "position": "Position",
+      "positionHelp": "GPS coordinates. Latitude and longitude go together.",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "altitude": "Altitude (metres)"
+    },
+    "hours": {
+      "help": "When the location is open. Add one row per group of days.",
+      "add": "Add opening hours",
+      "days": "Days",
+      "allDay": "Open all day",
+      "opening": "Opens",
+      "closing": "Closes",
+      "exceptions": "Exceptions",
+      "exceptionsHelp": "Holidays or other times the usual hours do not apply.",
+      "day": {
+        "mon": "Mon",
+        "tue": "Tue",
+        "wed": "Wed",
+        "thu": "Thu",
+        "fri": "Fri",
+        "sat": "Sat",
+        "sun": "Sun"
+      }
+    },
+    "endpoints": {
+      "help": "Systems this location can be reached at electronically. Choose from the endpoints on record.",
+      "add": "Add endpoint",
+      "endpoint": "Endpoint"
+    }
+  }
+}
