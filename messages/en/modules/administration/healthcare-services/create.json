@@ -1,0 +1,14 @@
+{
+  "create": {
+    "meta": {
+      "title": "New service | DrGodly HMS"
+    },
+    "title": "New healthcare service",
+    "intro": "Add a service people can be booked into. Only the name is required.",
+    "submit": "Create service",
+    "submitting": "Creating…",
+    "cancel": "Cancel",
+    "saved": "Service created",
+    "savedDetail": "{name} was added."
+  }
+}

@@ -2,15 +2,13 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { Controller, useFieldArray, type UseFormReturn } from "react-hook-form";
+import { useFieldArray, type UseFormReturn } from "react-hook-form";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { AddressFields, ContactPointFields, IdentifierFields, ReferenceField, RowList } from "@/modules/shared/client/fhir";
-import { FormCode, FormCoding, FormConcept, FormInput, FormSwitch, FormTextarea, useErrorTab, useErrorText } from "@/modules/shared/client/forms";
+import { AddressFields, ContactPointFields, DaysOfWeekField, IdentifierFields, ReferenceField, RowList } from "@/modules/shared/client/fhir";
+import { FormCode, FormCoding, FormConcept, FormInput, FormSwitch, FormTextarea, useErrorTab } from "@/modules/shared/client/forms";
 import { emptyCodeableConcept, emptyContactPoint, emptyIdentifier, emptyReference } from "@/modules/shared/entities/fhir";
-import { DAYS_OF_WEEK, emptyHours, type DayOfWeek, type TLocationForm } from "../../../entities/location";
+import { emptyHours, type TLocationForm } from "../../../entities/location";
 
 const RESOURCE = "Location";
 
@@ -154,7 +152,7 @@ function HoursFields({ form, index }: { form: UseFormReturn<TLocationForm>; inde
 
   return (
     <div className="space-y-4">
-      <DaysField form={form} name={`hours.${index}.daysOfWeek`} label={t("days")} />
+      <DaysOfWeekField control={control} name={`hours.${index}.daysOfWeek`} label={t("days")} />
       <FormSwitch control={control} name={`hours.${index}.allDay`} label={t("allDay")} />
       {allDay ? null : (
         <div className="grid gap-4 sm:grid-cols-2">
@@ -163,46 +161,5 @@ function HoursFields({ form, index }: { form: UseFormReturn<TLocationForm>; inde
         </div>
       )}
     </div>
-  );
-}
-
-/** The seven weekdays as toggle buttons (pressed = the location is open that day). */
-function DaysField({ form, name, label }: { form: UseFormReturn<TLocationForm>; name: `hours.${number}.daysOfWeek`; label: string }) {
-  const t = useTranslations("administration.locations.form.hours.day");
-  const text = useErrorText();
-
-  return (
-    <Controller
-      control={form.control}
-      name={name}
-      render={({ field, fieldState }) => {
-        const selected = field.value as DayOfWeek[];
-        const message = text.field(fieldState.error?.message);
-        return (
-          <Field data-invalid={fieldState.invalid || undefined}>
-            <FieldLabel id={`field-${name.replace(/\./g, "-")}`}>{label}</FieldLabel>
-            <div role="group" aria-labelledby={`field-${name.replace(/\./g, "-")}`} className="flex flex-wrap gap-1">
-              {DAYS_OF_WEEK.map((day) => {
-                const pressed = selected.includes(day);
-                return (
-                  <Button
-                    key={day}
-                    type="button"
-                    size="sm"
-                    variant={pressed ? "default" : "outline"}
-                    aria-pressed={pressed}
-                    onClick={() => field.onChange(pressed ? selected.filter((d) => d !== day) : [...selected, day])}
-                  >
-                    {t(day)}
-                  </Button>
-                );
-              })}
-            </div>
-            {message ? <FieldError errors={[{ message }]} /> : null}
-            <FieldDescription className="sr-only">{label}</FieldDescription>
-          </Field>
-        );
-      }}
-    />
   );
 }

@@ -59,16 +59,7 @@
       "opening": "Opens",
       "closing": "Closes",
       "exceptions": "Exceptions",
-      "exceptionsHelp": "Holidays or other times the usual hours do not apply.",
-      "day": {
-        "mon": "Mon",
-        "tue": "Tue",
-        "wed": "Wed",
-        "thu": "Thu",
-        "fri": "Fri",
-        "sat": "Sat",
-        "sun": "Sun"
-      }
+      "exceptionsHelp": "Holidays or other times the usual hours do not apply."
     },
     "endpoints": {
       "help": "Systems this location can be reached at electronically. Choose from the endpoints on record.",

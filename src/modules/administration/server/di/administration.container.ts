@@ -2,6 +2,13 @@ import "server-only";
 
 import { createContainer } from "@evyweb/ioctopus";
 import { graphQLClient, type GraphQLClient } from "@/modules/shared/server/graphql";
+import { createHealthcareServiceUseCase, type CreateHealthcareService } from "../application/healthcare-services/create-healthcare-service.usecase";
+import { deleteHealthcareServiceUseCase, type DeleteHealthcareService } from "../application/healthcare-services/delete-healthcare-service.usecase";
+import { getHealthcareServiceUseCase, type GetHealthcareService } from "../application/healthcare-services/get-healthcare-service.usecase";
+import { listHealthcareServicesUseCase, type ListHealthcareServices } from "../application/healthcare-services/list-healthcare-services.usecase";
+import { updateHealthcareServiceUseCase, type UpdateHealthcareService } from "../application/healthcare-services/update-healthcare-service.usecase";
+import type { HealthcareServicesService } from "../domain/healthcare-services.service";
+import { HealthcareServicesGraphqlService } from "../infrastructure/healthcare-services/healthcare-services.graphql.service";
 import { createLocationUseCase, type CreateLocation } from "../application/locations/create-location.usecase";
 import { deleteLocationUseCase, type DeleteLocation } from "../application/locations/delete-location.usecase";
 import { getLocationUseCase, type GetLocation } from "../application/locations/get-location.usecase";
@@ -44,6 +51,12 @@ interface AdministrationRegistry {
   UpdateLocation: UpdateLocation;
   DeleteLocation: DeleteLocation;
   SearchLocationOptions: SearchLocationOptions;
+  HealthcareServicesService: HealthcareServicesService;
+  ListHealthcareServices: ListHealthcareServices;
+  GetHealthcareService: GetHealthcareService;
+  CreateHealthcareService: CreateHealthcareService;
+  UpdateHealthcareService: UpdateHealthcareService;
+  DeleteHealthcareService: DeleteHealthcareService;
 }
 
 const container = createContainer<AdministrationRegistry>();
@@ -69,6 +82,14 @@ container.bind("CreateLocation").toHigherOrderFunction(createLocationUseCase, ["
 container.bind("UpdateLocation").toHigherOrderFunction(updateLocationUseCase, ["LocationsService"]);
 container.bind("DeleteLocation").toHigherOrderFunction(deleteLocationUseCase, ["LocationsService"]);
 container.bind("SearchLocationOptions").toHigherOrderFunction(searchLocationOptionsUseCase, ["LocationsService"]);
+
+// Healthcare services
+container.bind("HealthcareServicesService").toClass(HealthcareServicesGraphqlService, ["GraphQLClient"]);
+container.bind("ListHealthcareServices").toHigherOrderFunction(listHealthcareServicesUseCase, ["HealthcareServicesService"]);
+container.bind("GetHealthcareService").toHigherOrderFunction(getHealthcareServiceUseCase, ["HealthcareServicesService"]);
+container.bind("CreateHealthcareService").toHigherOrderFunction(createHealthcareServiceUseCase, ["HealthcareServicesService"]);
+container.bind("UpdateHealthcareService").toHigherOrderFunction(updateHealthcareServiceUseCase, ["HealthcareServicesService"]);
+container.bind("DeleteHealthcareService").toHigherOrderFunction(deleteHealthcareServiceUseCase, ["HealthcareServicesService"]);
 
 /**
  * Resolve a dependency of this module: `administration("ListOrganizations")`. The signature is the typed

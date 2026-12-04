@@ -13,6 +13,10 @@ import table from "./table.json";
 import errors from "./errors.json";
 import nav from "./nav.json";
 import formDemo from "./formDemo.json";
+import administrationHealthcareServicesList from "./modules/administration/healthcare-services/list.json";
+import administrationHealthcareServicesForm from "./modules/administration/healthcare-services/form.json";
+import administrationHealthcareServicesCreate from "./modules/administration/healthcare-services/create.json";
+import administrationHealthcareServicesEdit from "./modules/administration/healthcare-services/edit.json";
 import administrationLocationsList from "./modules/administration/locations/list.json";
 import administrationLocationsForm from "./modules/administration/locations/form.json";
 import administrationLocationsCreate from "./modules/administration/locations/create.json";
@@ -70,6 +74,12 @@ const messages = {
       ...administrationLocationsForm,
       ...administrationLocationsCreate,
       ...administrationLocationsEdit,
+    },
+    healthcareServices: {
+      ...administrationHealthcareServicesList,
+      ...administrationHealthcareServicesForm,
+      ...administrationHealthcareServicesCreate,
+      ...administrationHealthcareServicesEdit,
     },
     organizations: {
       ...administrationOrganizationsList,

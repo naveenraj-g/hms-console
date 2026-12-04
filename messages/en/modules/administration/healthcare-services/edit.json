@@ -1,0 +1,14 @@
+{
+  "edit": {
+    "meta": {
+      "title": "Edit service | DrGodly HMS"
+    },
+    "title": "Edit healthcare service",
+    "intro": "Change the details of this service. Empty sections are removed from the record.",
+    "submit": "Save changes",
+    "submitting": "Saving…",
+    "cancel": "Cancel",
+    "saved": "Service saved",
+    "savedDetail": "{name} was updated."
+  }
+}

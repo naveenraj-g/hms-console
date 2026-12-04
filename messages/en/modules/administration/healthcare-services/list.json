@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "title": "Healthcare services | DrGodly HMS"
+  },
+  "title": "Healthcare services",
+  "intro": "The services a hospital or clinic offers, such as an outpatient clinic or a blood test, and where and when they are available. They are stored on the FHIR server.",
+  "new": "New service",
+  "searchPlaceholder": "Search by name",
+  "columns": {
+    "name": "Name",
+    "category": "Category",
+    "specialty": "Specialty",
+    "providedBy": "Provided by",
+    "appointment": "Appointment",
+    "status": "Status",
+    "updated": "Updated",
+    "actions": "Actions"
+  },
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "appointment": {
+    "required": "Required",
+    "walkIn": "Walk-in"
+  },
+  "actions": {
+    "label": "Actions",
+    "edit": "Edit {name}",
+    "delete": "Delete {name}"
+  },
+  "delete": {
+    "title": "Delete this service?",
+    "description": "{name} will be removed from the FHIR server. This cannot be undone.",
+    "confirm": "Delete",
+    "deleting": "Deleting…",
+    "cancel": "Cancel",
+    "done": "Service deleted",
+    "doneDetail": "{name} was removed."
+  }
+}

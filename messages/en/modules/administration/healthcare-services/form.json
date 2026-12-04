@@ -1,0 +1,116 @@
+{
+  "form": {
+    "tabs": {
+      "basic": "Basic",
+      "classification": "Classification",
+      "access": "Access",
+      "locations": "Where",
+      "identifiers": "Identifiers",
+      "telecom": "Contact details",
+      "availability": "Availability",
+      "endpoints": "Endpoints",
+      "needsAttention": "needs attention",
+      "label": "Healthcare service details"
+    },
+    "basic": {
+      "name": "Name",
+      "active": "Active",
+      "activeHelp": "Turn off for a service that is no longer offered.",
+      "appointmentRequired": "Appointment required",
+      "appointmentRequiredHelp": "Turn off if people can walk in.",
+      "providedBy": "Provided by",
+      "providedByHelp": "The organization that runs this service.",
+      "comment": "Short description",
+      "commentHelp": "A line shown with the service when people search for it.",
+      "extraDetails": "More details",
+      "extraDetailsHelp": "Anything else people should know. Markdown is supported."
+    },
+    "categories": {
+      "title": "Category",
+      "help": "The broad kind of service, such as counselling or diagnostics.",
+      "add": "Add category"
+    },
+    "types": {
+      "title": "Service type",
+      "help": "The specific services delivered.",
+      "add": "Add service type"
+    },
+    "specialties": {
+      "title": "Specialty",
+      "help": "Medical specialties handled by this service.",
+      "add": "Add specialty"
+    },
+    "programs": {
+      "title": "Programme",
+      "help": "Programmes this service is part of.",
+      "add": "Add programme"
+    },
+    "characteristics": {
+      "title": "Characteristic",
+      "help": "Features of the service, such as wheelchair access.",
+      "add": "Add characteristic"
+    },
+    "communications": {
+      "title": "Languages",
+      "help": "Languages the service is offered in.",
+      "add": "Add language"
+    },
+    "referralMethods": {
+      "title": "Referral methods",
+      "help": "How the service accepts referrals. Leave empty if no referral is needed.",
+      "add": "Add referral method"
+    },
+    "serviceProvisionCodes": {
+      "title": "Conditions of service",
+      "help": "Conditions under which the service is offered, such as free or chargeable.",
+      "add": "Add condition"
+    },
+    "eligibility": {
+      "title": "Eligibility",
+      "help": "Requirements a person must meet to use the service.",
+      "add": "Add requirement",
+      "code": "Requirement",
+      "comment": "Details"
+    },
+    "locations": {
+      "title": "Provided at",
+      "help": "The locations where the service is delivered.",
+      "add": "Add location"
+    },
+    "coverageAreas": {
+      "title": "Available to people in",
+      "help": "The areas whose residents can use the service (not where it is delivered).",
+      "add": "Add area"
+    },
+    "identifiers": {
+      "help": "Codes and ids for this service, each with the system that issued it.",
+      "add": "Add identifier"
+    },
+    "telecom": {
+      "help": "Phone numbers, email addresses and other ways to reach the service.",
+      "add": "Add contact detail"
+    },
+    "availability": {
+      "title": "Available times",
+      "help": "When the service runs. Add one row per group of days.",
+      "add": "Add available time",
+      "days": "Days",
+      "allDay": "Available all day",
+      "start": "From",
+      "end": "Until",
+      "exceptions": "Exceptions",
+      "exceptionsHelp": "Public holidays or other times the usual hours do not apply."
+    },
+    "notAvailable": {
+      "title": "Not available",
+      "help": "Dates when the service is closed, with the reason shown to people.",
+      "add": "Add closure",
+      "reason": "Reason"
+    },
+    "endpoints": {
+      "title": "Endpoints",
+      "help": "Systems this service can be reached at electronically. Choose from the endpoints on record.",
+      "add": "Add endpoint"
+    }
+  }
+}
