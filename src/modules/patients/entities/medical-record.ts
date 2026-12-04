@@ -25,29 +25,6 @@ export const MEDICAL_RECORD_RULES: FileRules = {
   maxFiles: 20,
 };
 
-/**
- * The kinds of document the front office picks from, as LOINC document-type codes (the display is LOINC's own
- * English name, stored with the code). A short list on purpose: FHIR's own "Document Type" value set is the whole
- * of LOINC's document ontology, which is not loaded on the FHIR server and is far more than a front desk needs.
- * `key` is the message key of the name shown to the user; anything else is typed in the free-text box next to it.
- */
-export const MEDICAL_RECORD_TYPE_SYSTEM = "http://loinc.org";
-export const MEDICAL_RECORD_TYPES = [
-  { key: "consultation", code: "11488-4", display: "Consultation note" },
-  { key: "referral", code: "57133-1", display: "Referral note" },
-  { key: "discharge", code: "18842-5", display: "Discharge summary" },
-  { key: "imaging", code: "18748-4", display: "Diagnostic imaging study" },
-  { key: "laboratory", code: "11502-2", display: "Laboratory report" },
-  { key: "pathology", code: "11526-1", display: "Pathology study" },
-  { key: "history", code: "34117-2", display: "History and physical note" },
-  { key: "progress", code: "11506-3", display: "Progress note" },
-  { key: "operative", code: "11504-8", display: "Surgical operation note" },
-  { key: "episode", code: "34133-9", display: "Summary of episode note" },
-  { key: "immunization", code: "11369-6", display: "History of immunization note" },
-  { key: "prescription", code: "57833-6", display: "Prescription for medication" },
-  { key: "letter", code: "51852-2", display: "Letter" },
-] as const;
-
 /** FileNest file ids are plain tokens; anything with a slash, colon or space is not one (an old record may hold a real URL). */
 export const FILE_ID_PATTERN = /^[A-Za-z0-9_-]{6,80}$/;
 export const isFileId = (value: string) => FILE_ID_PATTERN.test(value);

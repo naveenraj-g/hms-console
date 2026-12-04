@@ -15,7 +15,7 @@
     "details": "About these files",
     "detailsHelp": "Applies to every file you add now. You can leave anything empty.",
     "type": "Type of document",
-    "typeHelp": "For example discharge summary or lab report.",
+    "typeHelp": "Search the document types, for example discharge summary or laboratory report.",
     "recordDate": "Date of the document",
     "recordDateHelp": "When the original document was made, if you know.",
     "description": "Notes",
@@ -29,24 +29,6 @@
     "partial": "Some records were not saved",
     "partialDetail": "{saved} saved, {failed} could not be saved. Try again to save the rest.",
     "notSaved": "These files are uploaded but could not be saved as records. Press the button to try again.",
-    "notConfigured": "File storage is not set up. Ask an administrator to set the FileNest settings.",
-    "typePlaceholder": "Choose a type…",
-    "typeText": "Or describe the type in your own words (optional)",
-    "typeTextLabel": "Type, in your own words",
-    "types": {
-      "consultation": "Consultation note",
-      "referral": "Referral note",
-      "discharge": "Discharge summary",
-      "imaging": "Scan or imaging report",
-      "laboratory": "Laboratory report",
-      "pathology": "Pathology report",
-      "history": "History and physical note",
-      "progress": "Progress note",
-      "operative": "Operation note",
-      "episode": "Summary of an illness or stay",
-      "immunization": "Immunization record",
-      "prescription": "Prescription",
-      "letter": "Letter"
-    }
+    "notConfigured": "File storage is not set up. Ask an administrator to set the FileNest settings."
   }
 }

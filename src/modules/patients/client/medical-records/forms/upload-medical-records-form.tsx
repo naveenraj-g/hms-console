@@ -4,22 +4,16 @@ import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useAction } from "next-safe-action/hooks";
 import { useTranslations } from "next-intl";
-import { Controller, useForm, type Control } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
-import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { toast } from "@/components/ui/toast";
 import { Link, useRouter } from "@/i18n/navigation";
 import { FileDropzone, FileUploadProvider, useFileUploads } from "@/modules/shared/client/filenest";
 import { FormConcept, FormDateTime, FormServerError, FormTextarea, useErrorText } from "@/modules/shared/client/forms";
-import { useFieldConcepts } from "@/modules/shared/client/terminology/use-field-concepts";
 import type { ActionError } from "@/modules/shared/entities";
 import { configureZodMessages } from "@/modules/shared/entities/validation/zod-config";
 import {
   MEDICAL_RECORD_RULES,
-  MEDICAL_RECORD_TYPES,
-  MEDICAL_RECORD_TYPE_SYSTEM,
   MedicalRecordDetailsSchema,
   emptyMedicalRecordDetails,
   type MedicalRecordResult,
@@ -125,7 +119,7 @@ function UploadForm({ patient, uploadAction, doneHref }: { patient: MedicalRecor
       <section className="space-y-4">
         <h2 className="text-sm font-semibold">{t("details")}</h2>
         <p className="text-sm text-muted-foreground">{t("detailsHelp")}</p>
-        <RecordTypeField control={form.control} />
+        <FormConcept control={form.control} name="type" label={t("type")} description={t("typeHelp")} resource="DocumentReference" field="type" />
         <div className="grid gap-4 sm:grid-cols-2">
           <FormDateTime control={form.control} name="recordDate" mode="date" label={t("recordDate")} description={t("recordDateHelp")} />
         </div>
@@ -156,63 +150,5 @@ function UploadForm({ patient, uploadAction, doneHref }: { patient: MedicalRecor
         ) : null}
       </div>
     </form>
-  );
-}
-
-/**
- * The kind of document, as a FHIR CodeableConcept: codes and/or the user's own words, independent of each other.
- * It uses the terminology search over the "Document Type" value set (LOINC document types). That value set is only
- * filled once LOINC is loaded on the FHIR server; until then the search has nothing to offer, so a short list of
- * common kinds (stored as LOINC codes) is shown instead. When the terminology has codes, the search takes over by itself.
- */
-function RecordTypeField({ control }: { control: Control<TMedicalRecordDetails> }) {
-  const t = useTranslations("patients.medicalRecords.upload");
-  const probe = useFieldConcepts("DocumentReference", "type", "");
-  // Until the first answer arrives the short list is shown, so the field is never empty.
-  const terminologyHasCodes = (probe.data?.pages[0]?.total ?? 0) > 0;
-
-  if (terminologyHasCodes) {
-    return <FormConcept control={control} name="type" label={t("type")} description={t("typeHelp")} resource="DocumentReference" field="type" />;
-  }
-  return <ShortListTypeField control={control} />;
-}
-
-/** The fallback: a short list of common kinds plus free text. The two are independent; the text is never filled in from the choice. */
-function ShortListTypeField({ control }: { control: Control<TMedicalRecordDetails> }) {
-  const t = useTranslations("patients.medicalRecords.upload");
-  const text = useErrorText();
-
-  return (
-    <Controller
-      control={control}
-      name="type"
-      render={({ field, fieldState }) => {
-        const value = field.value;
-        const message = text.field(fieldState.error?.message);
-        return (
-          <Field data-invalid={fieldState.invalid || undefined}>
-            <FieldLabel htmlFor="record-type">{t("type")}</FieldLabel>
-            <NativeSelect
-              id="record-type"
-              value={value.coding[0]?.code ?? ""}
-              onChange={(event) => {
-                const chosen = MEDICAL_RECORD_TYPES.find((kind) => kind.code === event.target.value);
-                field.onChange({ coding: chosen ? [{ system: MEDICAL_RECORD_TYPE_SYSTEM, code: chosen.code, display: chosen.display }] : [], text: value.text });
-              }}
-            >
-              <NativeSelectOption value="">{t("typePlaceholder")}</NativeSelectOption>
-              {MEDICAL_RECORD_TYPES.map((kind) => (
-                <NativeSelectOption key={kind.code} value={kind.code}>
-                  {t(`types.${kind.key}`)}
-                </NativeSelectOption>
-              ))}
-            </NativeSelect>
-            <Input value={value.text} maxLength={300} placeholder={t("typeText")} aria-label={t("typeTextLabel")} onChange={(event) => field.onChange({ ...value, text: event.target.value })} />
-            <FieldDescription>{t("typeHelp")}</FieldDescription>
-            {message ? <FieldError errors={[{ message }]} /> : null}
-          </Field>
-        );
-      }}
-    />
   );
 }
