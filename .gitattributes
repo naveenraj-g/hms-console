@@ -1,0 +1,13 @@
+# Keep line endings the same on every machine: LF in the repository and in the working copy.
+# Without this, Git on Windows warns "LF will be replaced by CRLF" for every file we touch.
+* text=auto eol=lf
+
+# Files that are never text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.woff binary
+*.woff2 binary
