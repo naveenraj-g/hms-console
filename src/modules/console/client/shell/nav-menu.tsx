@@ -158,9 +158,9 @@ export function NavMenu({ apps }: { apps: readonly NavApp[] }) {
             <SidebarMenu>
               {group.items.map((item) =>
                 item.items ? (
-                  <NavBranch key={item.id} item={item} activeId={active?.item.id} />
+                  <NavBranch key={item.id} item={item} activeId={active?.item?.id} />
                 ) : (
-                  <NavLeaf key={item.id} item={item} active={item.id === active?.item.id} />
+                  <NavLeaf key={item.id} item={item} active={item.id === active?.item?.id} />
                 ),
               )}
             </SidebarMenu>

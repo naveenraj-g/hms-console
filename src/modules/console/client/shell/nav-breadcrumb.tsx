@@ -23,7 +23,7 @@ export function NavBreadcrumb({ apps }: { apps: readonly NavApp[] }) {
   // Group label is skipped when empty; the last crumb is the current page.
   const crumbs = [
     { key: "app", label: active.app.name, href: undefined },
-    ...(active.group.label ? [{ key: "group", label: active.group.label, href: undefined }] : []),
+    ...(active.group?.label ? [{ key: "group", label: active.group.label, href: undefined }] : []),
     ...active.trail.map((item) => ({ key: item.id, label: item.label, href: item.href })),
   ];
 

@@ -57,11 +57,19 @@ export const CONSOLE_NAV: readonly LocalNavGroup[] = [
 ];
 
 /**
+ * Top-level URL segments that already mean something else, so an IAM app cannot use them as its
+ * slug (its module would live at /<slug>). "console" is the console's own app.
+ */
+export const RESERVED_APP_SLUGS: readonly string[] = ["about", "api", "auth", "console", "fhir", "modules"];
+
+/**
  * Turns an IAM app into a menu. `toPath` returns the app path for a link, or null when this app
  * does not serve it (IAM links can belong to other apps); such entries, and groups left empty by
  * that, are dropped. Nodes IAM marks invisible are dropped too (they only carry permission keys).
  */
 export function navAppFromIam(app: IamApp, toPath: (href: string | null) => string | null): NavApp | null {
+  if (RESERVED_APP_SLUGS.includes(app.slug)) return null;
+
   function toItem(node: IamMenuNode): NavItem | null {
     if (!node.isVisible) return null;
     const children = node.children.flatMap((child) => toItem(child) ?? []);
@@ -103,28 +111,36 @@ function* walk(items: readonly NavItem[], trail: readonly NavItem[] = []): Gener
 
 export interface ActiveNav {
   app: NavApp;
-  group: NavGroup;
-  /** From the top item down to the active one (for breadcrumbs). */
+  /** Absent when the page belongs to the app but is in none of its menus (a hidden route). */
+  group?: NavGroup;
+  item?: NavItem;
+  /** From the top item down to the active one (for breadcrumbs). Empty without `item`. */
   trail: readonly NavItem[];
-  item: NavItem;
 }
 
 /**
- * Which entry the current path belongs to: the one with the longest matching href, so
- * "/console/settings/appearance" selects Appearance and not the Dashboard at "/console".
- * `pathname` has no locale prefix.
+ * Which app and menu entry the current path belongs to. `pathname` has no locale prefix.
+ *
+ * 1. The first URL segment is the app slug ("/pharmacy/orders" is in the "pharmacy" app), so even
+ *    a page that is in no menu (a hidden route) still shows the right module.
+ * 2. Inside that app, the entry with the longest matching href wins, so
+ *    "/console/settings/appearance" selects Appearance and not the Dashboard at "/console".
+ * 3. If no app has that slug, the longest matching href across all apps decides.
  */
 export function findActiveNav(apps: readonly NavApp[], pathname: string): ActiveNav | null {
+  const slug = pathname.split("/")[1];
+  const bySlug = apps.find((app) => app.slug === slug);
+
   let best: ActiveNav | null = null;
-  for (const app of apps) {
+  for (const app of bySlug ? [bySlug] : apps) {
     for (const group of app.groups) {
       for (const { item, trail } of walk(group.items)) {
         if (!item.href || !isWithin(pathname, item.href)) continue;
-        if (!best || item.href.length > (best.item.href?.length ?? 0)) best = { app, group, trail, item };
+        if (!best || item.href.length > (best.item?.href?.length ?? 0)) best = { app, group, trail, item };
       }
     }
   }
-  return best;
+  return best ?? (bySlug ? { app: bySlug, trail: [] } : null);
 }
 
 /** First page of a module (in menu order), used as the entry point when the user opens it. */
