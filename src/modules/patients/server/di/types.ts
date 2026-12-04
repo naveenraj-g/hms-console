@@ -9,6 +9,11 @@ import type {
   DeletePatient,
   SearchPatientOptions,
   ViewPatient,
+  ListMyPatients,
+  CreateMyPatient,
+  GetPatientUserLink,
+  LinkPatientUser,
+  UnlinkPatientUser,
 } from "../application/patients";
 import type { PatientsService } from "../domain/patients.service";
 import type {
@@ -45,6 +50,11 @@ export interface PatientsRegistry {
   DeletePatient: DeletePatient;
   ViewPatient: ViewPatient;
   SearchPatientOptions: SearchPatientOptions;
+  ListMyPatients: ListMyPatients;
+  CreateMyPatient: CreateMyPatient;
+  GetPatientUserLink: GetPatientUserLink;
+  LinkPatientUser: LinkPatientUser;
+  UnlinkPatientUser: UnlinkPatientUser;
   // Coverages
   CoveragesService: CoveragesService;
   ListCoverages: ListCoverages;

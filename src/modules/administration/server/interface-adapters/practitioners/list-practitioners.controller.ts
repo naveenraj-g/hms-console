@@ -21,3 +21,11 @@ export async function listPractitionersController(query: TableQuery): Promise<Pr
   const page = await listPage((q) => list(actor, q), toListQuery<PractitionerSortField>(query, practitionersQueryConfig));
   return { rows: page.items.map(toPractitionerRow), rowCount: page.total };
 }
+
+/** Entry point for a page: one page of the practitioners linked to the calling user (the "my records" list). */
+export async function listMyPractitionersController(query: TableQuery): Promise<PractitionersPage> {
+  const actor = await getActor();
+  const list = administration("ListMyPractitioners");
+  const page = await listPage((q) => list(actor, q), toListQuery<PractitionerSortField>(query, practitionersQueryConfig));
+  return { rows: page.items.map(toPractitionerRow), rowCount: page.total };
+}

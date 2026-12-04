@@ -7,6 +7,11 @@ import {
   deletePatientUseCase,
   viewPatientUseCase,
   searchPatientOptionsUseCase,
+  listMyPatientsUseCase,
+  createMyPatientUseCase,
+  getPatientUserLinkUseCase,
+  linkPatientUserUseCase,
+  unlinkPatientUserUseCase,
 } from "../../../application/patients";
 import { PatientsGraphqlService } from "../../../infrastructure/patients";
 import type { PatientsRegistry } from "../../types";
@@ -20,5 +25,10 @@ export function registerPatientsModule(container: TypedContainer<PatientsRegistr
   container.bind("UpdatePatient").toHigherOrderFunction(updatePatientUseCase, ["PatientsService"]);
   container.bind("DeletePatient").toHigherOrderFunction(deletePatientUseCase, ["PatientsService"]);
   container.bind("SearchPatientOptions").toHigherOrderFunction(searchPatientOptionsUseCase, ["PatientsService"]);
+  container.bind("ListMyPatients").toHigherOrderFunction(listMyPatientsUseCase, ["PatientsService"]);
+  container.bind("CreateMyPatient").toHigherOrderFunction(createMyPatientUseCase, ["PatientsService"]);
+  container.bind("GetPatientUserLink").toHigherOrderFunction(getPatientUserLinkUseCase, ["PatientsService"]);
+  container.bind("LinkPatientUser").toHigherOrderFunction(linkPatientUserUseCase, ["PatientsService"]);
+  container.bind("UnlinkPatientUser").toHigherOrderFunction(unlinkPatientUserUseCase, ["PatientsService"]);
   container.bind("ViewPatient").toHigherOrderFunction(viewPatientUseCase, ["PatientsService"]);
 }

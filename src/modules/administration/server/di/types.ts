@@ -45,6 +45,10 @@ import type {
   DeletePractitioner,
   SearchPractitionerOptions,
   ViewPractitioner,
+  ListMyPractitioners,
+  GetPractitionerUserLink,
+  LinkPractitionerUser,
+  UnlinkPractitionerUser,
 } from "../application/practitioners";
 import type { PractitionersService } from "../domain/practitioners.service";
 import type {
@@ -100,6 +104,10 @@ export interface AdministrationRegistry {
   SearchEndpointOptions: SearchEndpointOptions;
   // Practitioners
   PractitionersService: PractitionersService;
+  ListMyPractitioners: ListMyPractitioners;
+  GetPractitionerUserLink: GetPractitionerUserLink;
+  LinkPractitionerUser: LinkPractitionerUser;
+  UnlinkPractitionerUser: UnlinkPractitionerUser;
   ListPractitioners: ListPractitioners;
   GetPractitioner: GetPractitioner;
   CreatePractitioner: CreatePractitioner;

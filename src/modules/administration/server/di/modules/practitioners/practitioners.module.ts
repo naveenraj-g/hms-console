@@ -7,6 +7,10 @@ import {
   deletePractitionerUseCase,
   viewPractitionerUseCase,
   searchPractitionerOptionsUseCase,
+  listMyPractitionersUseCase,
+  getPractitionerUserLinkUseCase,
+  linkPractitionerUserUseCase,
+  unlinkPractitionerUserUseCase,
 } from "../../../application/practitioners";
 import { PractitionersGraphqlService } from "../../../infrastructure/practitioners";
 import type { AdministrationRegistry } from "../../types";
@@ -20,5 +24,9 @@ export function registerPractitionersModule(container: TypedContainer<Administra
   container.bind("UpdatePractitioner").toHigherOrderFunction(updatePractitionerUseCase, ["PractitionersService"]);
   container.bind("DeletePractitioner").toHigherOrderFunction(deletePractitionerUseCase, ["PractitionersService"]);
   container.bind("SearchPractitionerOptions").toHigherOrderFunction(searchPractitionerOptionsUseCase, ["PractitionersService"]);
+  container.bind("ListMyPractitioners").toHigherOrderFunction(listMyPractitionersUseCase, ["PractitionersService"]);
+  container.bind("GetPractitionerUserLink").toHigherOrderFunction(getPractitionerUserLinkUseCase, ["PractitionersService"]);
+  container.bind("LinkPractitionerUser").toHigherOrderFunction(linkPractitionerUserUseCase, ["PractitionersService"]);
+  container.bind("UnlinkPractitionerUser").toHigherOrderFunction(unlinkPractitionerUserUseCase, ["PractitionersService"]);
   container.bind("ViewPractitioner").toHigherOrderFunction(viewPractitionerUseCase, ["PractitionersService"]);
 }

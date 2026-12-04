@@ -4,9 +4,11 @@ import type { ListQuery, Page } from "@/modules/shared/server/fhir/resource-serv
 import { toFhirJson } from "@/modules/shared/server/fhir/fhir-json";
 import type { ResourceView } from "@/modules/shared/server/fhir/resource-service";
 import type { GraphQLClient } from "@/modules/shared/server/graphql";
+import type { UserLink } from "@/modules/shared/entities/fhir";
 import type { Practitioner, TPractitionerForm } from "../../../entities/practitioner";
 import type { PractitionersService, PractitionerSortField } from "../../domain/practitioners.service";
-import { createPractitioner, deletePractitioner, getPractitioner, searchPractitioners, updatePractitioner } from "./practitioner.documents";
+import { linkFrom } from "@/modules/shared/server/fhir/user-link";
+import { createPractitioner, deletePractitioner, getPractitioner, practitionerUserLink, searchMyPractitioners, searchPractitioners, updatePractitioner } from "./practitioner.documents";
 import { FIELD_MAP, searchParams, sortParam, toPractitioner, toFhirInput, toFhirPatch } from "./practitioner.mapper";
 
 /** Practitioners from the FHIR gateway over GraphQL: knows the documents and the FHIR mapping, nothing about pages or forms. */
@@ -15,17 +17,25 @@ export class PractitionersGraphqlService implements PractitionersService {
 
   async list(actor: Actor, query: ListQuery<PractitionerSortField>): Promise<Page<Practitioner>> {
     const params = searchParams(query);
-    const data = await this.gateway.execute(
-      searchPractitioners({
-        params: params.length > 0 ? params : undefined,
-        count: query.pageSize,
-        offset: (query.page - 1) * query.pageSize,
-        sort: sortParam(query.sort),
-      }),
-      actor,
-    );
+    const data = await this.gateway.execute(searchPractitioners(this.searchVariables(query, params)), actor);
     const result = data.searchFhirPractitioners;
     return { items: result.practitioners.map(toPractitioner), total: result.total ?? result.practitioners.length };
+  }
+
+  async listMine(actor: Actor, query: ListQuery<PractitionerSortField>): Promise<Page<Practitioner>> {
+    const params = searchParams(query);
+    const data = await this.gateway.execute(searchMyPractitioners(this.searchVariables(query, params)), actor);
+    const result = data.searchMyFhirPractitioners;
+    return { items: result.practitioners.map(toPractitioner), total: result.total ?? result.practitioners.length };
+  }
+
+  private searchVariables(query: ListQuery<PractitionerSortField>, params: ReturnType<typeof searchParams>) {
+    return {
+      params: params.length > 0 ? params : undefined,
+      count: query.pageSize,
+      offset: (query.page - 1) * query.pageSize,
+      sort: sortParam(query.sort),
+    };
   }
 
   async get(actor: Actor, id: string): Promise<Practitioner> {
@@ -44,6 +54,20 @@ export class PractitionersGraphqlService implements PractitionersService {
   async create(actor: Actor, command: TPractitionerForm): Promise<Practitioner> {
     const data = await this.gateway.execute(createPractitioner(toFhirInput(command)), actor, { fieldMap: FIELD_MAP });
     return toPractitioner(data.createFhirPractitioner);
+  }
+
+  async getUserLink(actor: Actor, id: string): Promise<UserLink> {
+    const data = await this.gateway.execute(practitionerUserLink.get(id), actor);
+    return linkFrom(data, practitionerUserLink.getField);
+  }
+
+  async linkUser(actor: Actor, id: string, userId: string): Promise<UserLink> {
+    const data = await this.gateway.execute(practitionerUserLink.link(id, userId), actor);
+    return linkFrom(data, practitionerUserLink.linkField);
+  }
+
+  async unlinkUser(actor: Actor, id: string): Promise<void> {
+    await this.gateway.execute(practitionerUserLink.unlink(id), actor);
   }
 
   async update(actor: Actor, id: string, command: TPractitionerForm): Promise<Practitioner> {

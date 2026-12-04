@@ -1,6 +1,7 @@
 import "server-only";
 
 import { cache } from "react";
+import type { UserLink } from "@/modules/shared/entities/fhir";
 import type { ResourceView } from "@/modules/shared/server/fhir/resource-service";
 import { getActor } from "@/modules/shared/server/auth/actor";
 import type { Patient, TPatientForm, TPatientUpdate } from "../../../entities/patient";
@@ -40,4 +41,26 @@ export async function searchPatientOptionsController(text: string): Promise<Pati
 /** Entry point for the quick-view drawer: one patient, and its FHIR JSON. */
 export async function viewPatientController(id: string): Promise<ResourceView<Patient>> {
   return patients("ViewPatient")(await getActor(), id);
+}
+
+/** Entry point for self-registration: the patient is created and linked to the calling user. */
+export async function createMyPatientController(form: TPatientForm): Promise<{ id: string; label: string }> {
+  const created = await patients("CreateMyPatient")(await getActor(), form);
+  return { id: created.id, label: patientLabel(created) };
+}
+
+/** Which user is linked to a patient. */
+export async function getPatientUserLinkController(id: string): Promise<UserLink> {
+  return patients("GetPatientUserLink")(await getActor(), id);
+}
+
+/** Links a user to a patient. */
+export async function linkPatientUserController(id: string, userId: string): Promise<UserLink> {
+  return patients("LinkPatientUser")(await getActor(), id, userId);
+}
+
+/** Clears the user link of a patient. */
+export async function unlinkPatientUserController(id: string): Promise<{ id: string }> {
+  await patients("UnlinkPatientUser")(await getActor(), id);
+  return { id };
 }

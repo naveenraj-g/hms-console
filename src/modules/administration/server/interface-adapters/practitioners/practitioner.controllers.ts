@@ -1,5 +1,6 @@
 import "server-only";
 
+import type { UserLink } from "@/modules/shared/entities/fhir";
 import type { ResourceView } from "@/modules/shared/server/fhir/resource-service";
 import { getActor } from "@/modules/shared/server/auth/actor";
 import type { Practitioner, TPractitionerForm, TPractitionerUpdate } from "../../../entities/practitioner";
@@ -38,4 +39,20 @@ export async function searchPractitionerOptionsController(text: string): Promise
 /** Entry point for the quick-view drawer: one practitioner, and its FHIR JSON. */
 export async function viewPractitionerController(id: string): Promise<ResourceView<Practitioner>> {
   return administration("ViewPractitioner")(await getActor(), id);
+}
+
+/** Which user is linked to a practitioner. */
+export async function getPractitionerUserLinkController(id: string): Promise<UserLink> {
+  return administration("GetPractitionerUserLink")(await getActor(), id);
+}
+
+/** Links a user to a practitioner. */
+export async function linkPractitionerUserController(id: string, userId: string): Promise<UserLink> {
+  return administration("LinkPractitionerUser")(await getActor(), id, userId);
+}
+
+/** Clears the user link of a practitioner. */
+export async function unlinkPractitionerUserController(id: string): Promise<{ id: string }> {
+  await administration("UnlinkPractitionerUser")(await getActor(), id);
+  return { id };
 }
