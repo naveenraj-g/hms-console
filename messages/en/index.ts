@@ -13,7 +13,6 @@ import appearance from "./appearance.json";
 import table from "./table.json";
 import errors from "./errors.json";
 import nav from "./nav.json";
-import formDemo from "./formDemo.json";
 import administrationHealthcareServicesList from "./modules/administration/healthcare-services/list.json";
 import administrationHealthcareServicesForm from "./modules/administration/healthcare-services/form.json";
 import administrationHealthcareServicesCreate from "./modules/administration/healthcare-services/create.json";
@@ -84,7 +83,6 @@ const messages = {
   ...table,
   ...errors,
   ...nav,
-  ...formDemo,
   // Patients module (front office): one folder per resource under modules/patients, one file per page or concern.
   patients: {
     patients: {

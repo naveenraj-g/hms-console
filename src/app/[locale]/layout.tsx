@@ -46,7 +46,6 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
     common: { brand: messages.common.brand, brandSuffix: messages.common.brandSuffix, language: messages.common.language },
     errors: messages.errors,
     nav: messages.nav,
-    formDemo: messages.formDemo,
     administration: messages.administration,
     patients: messages.patients,
     fhirForm: messages.fhirForm,

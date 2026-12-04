@@ -11,14 +11,11 @@
     },
     "groups": {
       "overview": "மேலோட்டம்",
-      "settings": "அமைப்புகள்",
-      "examples": "எடுத்துக்காட்டுகள்"
+      "settings": "அமைப்புகள்"
     },
     "items": {
       "dashboard": "டாஷ்போர்டு",
-      "appearance": "தோற்றம்",
-      "dataTable": "தரவு அட்டவணை",
-      "form": "படிவம்"
+      "appearance": "தோற்றம்"
     },
     "user": {
       "menu": "கணக்கு மெனு"

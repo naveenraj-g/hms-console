@@ -46,41 +46,6 @@
     },
     "actions": {
       "open": "Open row actions"
-    },
-    "demo": {
-      "meta": {
-        "title": "Data table example | DrGodly HMS"
-      },
-      "title": "Data table example",
-      "intro": "Sample patient visits (not real data). The first table is server-side: sorting, search, filters and paging go into the address bar and the server returns one page. The second is client-side: all rows are already in the browser.",
-      "serverTitle": "Server-side, state in the URL",
-      "serverText": "Try sorting, searching, filtering and paging, then refresh the page or use the back button.",
-      "clientTitle": "Client-side, all rows in memory",
-      "clientText": "The same columns, with the first 40 rows loaded in the browser.",
-      "searchPlaceholder": "Search name, ID or doctor",
-      "columns": {
-        "mrn": "Patient ID",
-        "name": "Name",
-        "department": "Department",
-        "doctor": "Doctor",
-        "status": "Status",
-        "visit": "Last visit"
-      },
-      "status": {
-        "scheduled": "Scheduled",
-        "inProgress": "In progress",
-        "completed": "Completed",
-        "cancelled": "Cancelled"
-      },
-      "departments": {
-        "cardiology": "Cardiology",
-        "orthopedics": "Orthopaedics",
-        "pediatrics": "Paediatrics",
-        "neurology": "Neurology",
-        "general": "General medicine",
-        "radiology": "Radiology"
-      },
-      "copyId": "Copy patient ID"
     }
   }
 }

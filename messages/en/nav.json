@@ -11,14 +11,11 @@
     },
     "groups": {
       "overview": "Overview",
-      "settings": "Settings",
-      "examples": "Examples"
+      "settings": "Settings"
     },
     "items": {
       "dashboard": "Dashboard",
-      "appearance": "Appearance",
-      "dataTable": "Data table",
-      "form": "Form"
+      "appearance": "Appearance"
     },
     "user": {
       "menu": "Account menu"

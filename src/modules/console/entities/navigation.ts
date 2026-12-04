@@ -38,8 +38,8 @@ export interface LocalNavItem {
   permission?: string;
 }
 
-export type ConsoleGroupId = "overview" | "settings" | "examples";
-export type ConsoleItemId = "dashboard" | "appearance" | "dataTable" | "form";
+export type ConsoleGroupId = "overview" | "settings";
+export type ConsoleItemId = "dashboard" | "appearance";
 
 export interface LocalNavGroup {
   id: ConsoleGroupId;
@@ -53,10 +53,6 @@ export interface LocalNavGroup {
 export const CONSOLE_NAV: readonly LocalNavGroup[] = [
   { id: "overview", items: [{ id: "dashboard", href: "/console", icon: "layout-dashboard" }] },
   { id: "settings", items: [{ id: "appearance", href: "/console/settings/appearance", icon: "palette" }] },
-  { id: "examples", items: [
-    { id: "dataTable", href: "/console/examples/table", icon: "table-2", permission: "patient:read" },
-    { id: "form", href: "/console/examples/form", icon: "square-pen" },
-  ] },
 ];
 
 /**
