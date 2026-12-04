@@ -8,6 +8,7 @@ import { getLocale, getMessages } from "next-intl/server";
 import "../globals.css";
 import { cn } from "@/lib/utils";
 import { Toaster } from "@/components/ui/toast";
+import { QueryProvider } from "@/modules/shared/client/query/query-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { routing } from "@/i18n/routing";
 import { AccentSync } from "@/modules/shared/client/theme/accent-sync";
@@ -46,6 +47,8 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
     errors: messages.errors,
     nav: messages.nav,
     formDemo: messages.formDemo,
+    administration: messages.administration,
+    fhirForm: messages.fhirForm,
     appearance: messages.appearance,
     table: messages.table,
   };
@@ -69,9 +72,11 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
           <NextIntlClientProvider messages={clientMessages}>
             {/* URL search-param state (nuqs) for every client component below. */}
             <NuqsAdapter>
-              <TooltipProvider>
-                <Toaster>{children}</Toaster>
-              </TooltipProvider>
+              <QueryProvider>
+                <TooltipProvider>
+                  <Toaster>{children}</Toaster>
+                </TooltipProvider>
+              </QueryProvider>
             </NuqsAdapter>
           </NextIntlClientProvider>
         </ThemeProvider>
@@ -79,3 +84,4 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
     </html>
   );
 }
+

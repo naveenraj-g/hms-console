@@ -9,13 +9,19 @@ import type { UpstreamFailure } from "./adapters/types";
  *
  * @param failure What the adapter parsed (code, detail, field errors).
  * @param status  HTTP status of the answer.
- * @param context What was being called, e.g. "fhir-gql.Location.create".
+ * @param context What was being called, e.g. "gateway.CreateOrganization".
+ * @param metadata Log-only data kept on the error, e.g. the request id (it becomes the user-facing reference).
  */
-export function appErrorFromFailure(failure: UpstreamFailure, status: number | undefined, context: string): AppError {
+export function appErrorFromFailure(
+  failure: UpstreamFailure,
+  status: number | undefined,
+  context: string,
+  metadata?: Record<string, unknown>,
+): AppError {
   const answered = `${context} answered ${status ?? "no status"}`;
 
   if (failure.code === "UPSTREAM_UNAVAILABLE") {
-    return new UpstreamUnavailableError(`${answered}: ${failure.detail ?? "no detail"}`);
+    return new UpstreamUnavailableError(`${answered}: ${failure.detail ?? "no detail"}`, undefined, metadata);
   }
 
   // Only a reason that came from the upstream may be shown to the user. When there is none (the answer only
@@ -23,6 +29,7 @@ export function appErrorFromFailure(failure: UpstreamFailure, status: number | u
   return new AppError(failure.code, failure.detail ?? answered, {
     expose: failure.detail !== undefined,
     fieldErrors: failure.fieldErrors,
+    metadata,
   });
 }
 

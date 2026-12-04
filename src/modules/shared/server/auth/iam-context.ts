@@ -4,20 +4,33 @@ import { cache } from "react";
 import { headers as requestHeaders } from "next/headers";
 import { parseIamContext, type IamContext } from "@/modules/shared/entities/auth/iam-context";
 import { auth } from "./auth";
+import { decodeJwtClaims, fetchIamJwt } from "./gateway-token";
 
 const USERINFO_TIMEOUT_MS = 5000;
 
 /**
- * Asks IAM what it knows about the user right now: role, redirect URL, applications with their
- * menus, permissions and organisations.
- *
- * Our own session cookie holds only the basic profile, and IAM changes (a new permission, switching
- * role or organisation) would not show up there until the next sign-in. IAM's OIDC userinfo endpoint
- * returns all of it (`customUserInfoClaims` in bezs-iam), so we call it with the access token Better
- * Auth stored for this user. Returns null if IAM cannot be reached or answers with an error; callers
+ * What IAM knows about the user right now: role, redirect URL, applications with their menus,
+ * permissions, organisations and the active organisation. Returns null if IAM cannot be reached; callers
  * must then fall back (default page, no extra menus) and never block the user on this.
+ *
+ * Two sources, same data (IAM builds both with one function):
+ *  1. IAM's `jwt()` token, fetched with the user's IAM session cookie (`fetchIamJwt`). The same token is what
+ *     the FHIR gateway gets, so one call serves both, and it does not depend on the OAuth token refresh.
+ *  2. The OIDC userinfo endpoint with the access token Better Auth stored for this user. Used when the
+ *     cookie route is not available (IAM on another domain, no IAM cookie).
+ * Our own session cookie holds only the basic profile, and IAM changes (a new permission, a role switch)
+ * would not show up there until the next sign-in.
  */
 export async function getIamContext(headers: Headers): Promise<IamContext | null> {
+  try {
+    return parseIamContext(decodeJwtClaims(await fetchIamJwt(headers)));
+  } catch {
+    // Fall through to userinfo.
+  }
+  return getIamContextFromUserinfo(headers);
+}
+
+async function getIamContextFromUserinfo(headers: Headers): Promise<IamContext | null> {
   try {
     const { accessToken } = await auth.api.getAccessToken({
       // No database: the linked account (with its tokens) lives in a cookie (`storeAccountCookie`).

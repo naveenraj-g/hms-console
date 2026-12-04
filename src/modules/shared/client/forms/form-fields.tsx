@@ -2,10 +2,14 @@
 
 import type { ReactNode } from "react";
 import { Controller, type Control, type FieldPath, type FieldValues } from "react-hook-form";
-import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
+import { Field, FieldContent, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
+import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
+import { ConceptPicker } from "@/modules/shared/client/terminology/concept-picker";
+import { useFieldConcepts } from "@/modules/shared/client/terminology/use-field-concepts";
+import type { CodeableConcept } from "@/modules/shared/entities/fhir";
 import { useErrorText } from "./use-error-text";
 
 interface BaseProps<T extends FieldValues> {
@@ -122,6 +126,135 @@ export function FormSelect<T extends FieldValues>({
           {children}
         </NativeSelect>
       )}
+    </FormField>
+  );
+}
+
+/** An on/off switch with its label beside it (a yes/no value such as "Active"). */
+export function FormSwitch<T extends FieldValues>({ control, name, label, description, disabled, className }: Omit<BaseProps<T>, "placeholder">) {
+  const text = useErrorText();
+
+  return (
+    <Controller
+      control={control}
+      name={name}
+      render={({ field, fieldState }) => {
+        const id = `field-${name.replace(/\./g, "-")}`;
+        const message = text.field(fieldState.error?.message);
+        return (
+          <Field orientation="horizontal" data-invalid={fieldState.invalid || undefined} className={className}>
+            <Switch
+              id={id}
+              checked={Boolean(field.value)}
+              onCheckedChange={field.onChange}
+              onBlur={field.onBlur}
+              disabled={disabled}
+              aria-invalid={fieldState.invalid}
+              aria-describedby={message ? `${id}-error` : undefined}
+            />
+            <FieldContent>
+              <FieldLabel htmlFor={id}>{label}</FieldLabel>
+              {description ? <FieldDescription>{description}</FieldDescription> : null}
+              {message ? <FieldError id={`${id}-error`} errors={[{ message }]} /> : null}
+            </FieldContent>
+          </Field>
+        );
+      }}
+    />
+  );
+}
+
+interface TerminologyProps<T extends FieldValues> extends BaseProps<T> {
+  /** FHIR resource type and element path whose value set supplies the codes, e.g. "Organization" + "telecom.use". */
+  resource: string;
+  field: string;
+}
+
+/**
+ * A FHIR `code` element (a plain string such as "home" or "email") chosen from its value set. The stored
+ * value is the code; the shown text is looked up from the same value set.
+ */
+export function FormCode<T extends FieldValues>({ resource, field: element, placeholder, disabled, ...rest }: TerminologyProps<T>) {
+  return (
+    <FormField {...rest}>
+      {({ id, invalid, describedBy, field }) => (
+        <CodeControl
+          id={id}
+          invalid={invalid}
+          describedBy={describedBy}
+          resource={resource}
+          element={element}
+          placeholder={placeholder}
+          disabled={disabled}
+          value={(field.value as string | undefined) ?? ""}
+          onChange={field.onChange as (code: string) => void}
+        />
+      )}
+    </FormField>
+  );
+}
+
+function CodeControl(props: {
+  id: string;
+  invalid: boolean;
+  describedBy?: string;
+  resource: string;
+  element: string;
+  placeholder?: string;
+  disabled?: boolean;
+  value: string;
+  onChange: (code: string) => void;
+}) {
+  // The first page of the (small) value set tells the display text of the stored code. Same key as the picker, so one request.
+  const lookup = useFieldConcepts(props.resource, props.element, "", props.value !== "");
+  const display = lookup.data?.pages.flatMap((page) => page.concepts).find((c) => c.code === props.value)?.display;
+
+  return (
+    <ConceptPicker
+      resource={props.resource}
+      field={props.element}
+      id={props.id}
+      invalid={props.invalid}
+      describedBy={props.describedBy}
+      placeholder={props.placeholder}
+      disabled={props.disabled}
+      selected={props.value ? { code: props.value, display: display ?? props.value } : undefined}
+      onPick={(concept) => props.onChange(concept?.code ?? "")}
+    />
+  );
+}
+
+/**
+ * A FHIR CodeableConcept chosen from its value set. One code is chosen; it is stored as one coding
+ * (system, code, display). Other codings already on the record are kept until another code is picked.
+ */
+export function FormConcept<T extends FieldValues>({ resource, field: element, placeholder, disabled, ...rest }: TerminologyProps<T>) {
+  return (
+    <FormField {...rest}>
+      {({ id, invalid, describedBy, field }) => {
+        const value = (field.value as CodeableConcept | undefined) ?? { coding: [], text: "" };
+        const first = value.coding[0];
+        const shown = first?.code ? { code: first.code, display: first.display || first.code } : value.text ? { code: value.text, display: value.text } : undefined;
+        return (
+          <ConceptPicker
+            resource={resource}
+            field={element}
+            id={id}
+            invalid={invalid}
+            describedBy={describedBy}
+            placeholder={placeholder}
+            disabled={disabled}
+            selected={shown}
+            onPick={(concept) =>
+              (field.onChange as (next: CodeableConcept) => void)(
+                concept
+                  ? { coding: [{ system: concept.system, code: concept.code, display: concept.display }], text: value.text }
+                  : { coding: [], text: "" },
+              )
+            }
+          />
+        );
+      }}
     </FormField>
   );
 }

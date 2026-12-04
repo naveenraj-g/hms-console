@@ -12,6 +12,7 @@ import { NavIcon } from "./nav-icon";
 /** Icon per known app slug; others get a generic grid icon. */
 const APP_ICONS: Record<string, string> = {
   console: "layout-dashboard",
+  administration: "settings-2",
   telemedicine: "stethoscope",
   pharmacy: "pill",
   laboratory: "flask-conical",

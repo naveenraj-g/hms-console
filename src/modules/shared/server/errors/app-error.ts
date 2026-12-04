@@ -82,8 +82,8 @@ export class UpstreamRejectedError extends AppError {
 }
 
 export class UpstreamUnavailableError extends AppError {
-  constructor(message: string, cause?: unknown) {
-    super("UPSTREAM_UNAVAILABLE", message, { cause });
+  constructor(message: string, cause?: unknown, metadata?: Record<string, unknown>) {
+    super("UPSTREAM_UNAVAILABLE", message, { cause, metadata });
   }
 }
 

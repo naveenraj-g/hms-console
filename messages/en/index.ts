@@ -14,6 +14,11 @@ import table from "./table.json";
 import errors from "./errors.json";
 import nav from "./nav.json";
 import formDemo from "./formDemo.json";
+import administrationOrganizationsList from "./modules/administration/organizations/list.json";
+import administrationOrganizationsForm from "./modules/administration/organizations/form.json";
+import administrationOrganizationsCreate from "./modules/administration/organizations/create.json";
+import administrationOrganizationsEdit from "./modules/administration/organizations/edit.json";
+import fhirForm from "./shared/fhirForm.json";
 import categories from "./categories.json";
 import m_asset_management from "./modules/asset-management.json";
 import m_blood_bank from "./modules/blood-bank.json";
@@ -55,6 +60,16 @@ const messages = {
   ...errors,
   ...nav,
   ...formDemo,
+  // Administration module: one folder per resource under modules/administration, one file per page or concern.
+  administration: {
+    organizations: {
+      ...administrationOrganizationsList,
+      ...administrationOrganizationsForm,
+      ...administrationOrganizationsCreate,
+      ...administrationOrganizationsEdit,
+    },
+  },
+  ...fhirForm,
   ...categories,
   modules: {
     ...m_asset_management.modules,

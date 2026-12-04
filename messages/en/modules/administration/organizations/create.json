@@ -1,0 +1,14 @@
+{
+  "create": {
+    "meta": {
+      "title": "New organization | DrGodly HMS"
+    },
+    "title": "New organization",
+    "intro": "Add a hospital, department or clinic. Only the name is required.",
+    "submit": "Create organization",
+    "submitting": "Creating…",
+    "cancel": "Cancel",
+    "saved": "Organization created",
+    "savedDetail": "{name} was added."
+  }
+}

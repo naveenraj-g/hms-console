@@ -136,7 +136,7 @@ export function failureFromIssues(issues: readonly FhirIssue[], { fieldMap }: Fi
 }
 
 /** Pydantic v2 validation errors from the fhir-gql gateway (FastAPI 422): `[{ loc, msg, type }]`. */
-function failureFromPydantic(detail: unknown[], { fieldMap }: FieldMapOptions): UpstreamFailure {
+export function failureFromPydantic(detail: unknown[], { fieldMap }: FieldMapOptions = {}): UpstreamFailure {
   const fieldErrors: Record<string, string[]> = {};
   const general: string[] = [];
 

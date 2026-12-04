@@ -49,7 +49,9 @@
       "maxItems": "Add at most {max} items.",
       "email": "Enter a valid email address.",
       "invalidFormat": "This value is not in the expected format.",
-      "invalidOption": "Choose one of the available options."
+      "invalidOption": "Choose one of the available options.",
+      "periodOrder": "The end must not be before the start.",
+      "addressEmpty": "Fill in at least one part of the address."
     },
     "form": {
       "reference": "Reference {reference}"

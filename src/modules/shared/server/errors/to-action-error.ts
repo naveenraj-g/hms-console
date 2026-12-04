@@ -21,7 +21,10 @@ import { AppError } from "./app-error";
  * client before this runs, so they never become toasts.
  */
 export function toActionError(error: unknown, context: { action?: string } = {}): ActionError {
-  const reference = randomUUID().slice(0, 8);
+  // When the failing call carried a request id (the FHIR gateway round trip), that id IS the reference: it
+  // is in this log AND in the gateway's and the FHIR server's logs.
+  const requestId = error instanceof AppError && typeof error.metadata?.requestId === "string" ? error.metadata.requestId : undefined;
+  const reference = (requestId ?? randomUUID()).slice(0, 8);
 
   if (error instanceof AppError) {
     logger[error.status >= 500 ? "error" : "warn"](`action failed: ${error.code}`, {

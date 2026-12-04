@@ -1,0 +1,67 @@
+{
+  "fhirForm": {
+    "terminology": {
+      "placeholder": "Select…",
+      "search": "Search…",
+      "empty": "No matching codes",
+      "loading": "Loading…",
+      "error": "Could not load the list. Try again.",
+      "clear": "Clear",
+      "more": "Show more",
+      "selected": "{count} selected"
+    },
+    "rows": {
+      "add": "Add",
+      "remove": "Remove",
+      "empty": "Nothing added yet."
+    },
+    "period": {
+      "start": "From",
+      "end": "Until",
+      "hint": "Year, month or full date (2026, 2026-12, 2026-12-31)"
+    },
+    "identifier": {
+      "use": "Use",
+      "type": "Type",
+      "system": "System (namespace)",
+      "systemHint": "The web address or urn that makes the value unique",
+      "value": "Value"
+    },
+    "telecom": {
+      "system": "Kind",
+      "value": "Value",
+      "use": "Use",
+      "rank": "Preference",
+      "rankHint": "1 is tried first"
+    },
+    "address": {
+      "use": "Use",
+      "type": "Type",
+      "text": "Full address as text",
+      "line": "Street lines",
+      "lineHint": "One line per row",
+      "city": "City",
+      "district": "District",
+      "state": "State",
+      "postalCode": "Postal code",
+      "country": "Country"
+    },
+    "name": {
+      "use": "Use",
+      "text": "Full name as text",
+      "family": "Family name",
+      "given": "Given names",
+      "givenHint": "Separate with spaces",
+      "prefix": "Title",
+      "suffix": "Suffix"
+    },
+    "reference": {
+      "select": "Search…",
+      "none": "None",
+      "clear": "Remove link",
+      "searching": "Searching…",
+      "empty": "No results",
+      "error": "Could not load the list. Try again."
+    }
+  }
+}

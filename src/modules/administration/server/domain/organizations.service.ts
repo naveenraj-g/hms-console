@@ -1,0 +1,39 @@
+import type { Actor } from "@/modules/shared/entities/auth/actor";
+import type { Organization, TOrganizationForm } from "../../entities/organization";
+
+/** A page of results and how many there are in total, across all pages. */
+export interface Page<T> {
+  items: T[];
+  total: number;
+}
+
+export type OrganizationSortField = "name" | "lastUpdated";
+
+export interface ListOrganizationsQuery {
+  /** Matches anywhere in the name. */
+  search: string;
+  /** Undefined means both. */
+  active?: boolean;
+  /** 1-based. */
+  page: number;
+  pageSize: number;
+  sort?: { field: OrganizationSortField; desc: boolean };
+}
+
+/** What a user can set on an organization: the same model the form edits. */
+export type OrganizationCommand = TOrganizationForm;
+
+/**
+ * What the application needs from the Organization data (the "port"). The implementation lives in
+ * infrastructure (today: the FHIR gateway over GraphQL), and tests use a fake. There is no organisation
+ * id anywhere: the tenant comes from the actor's token, on the gateway.
+ */
+export interface OrganizationsService {
+  list(actor: Actor, query: ListOrganizationsQuery): Promise<Page<Organization>>;
+  /** One organization by id. Throws NOT_FOUND when it does not exist (or belongs to another tenant). */
+  get(actor: Actor, id: string): Promise<Organization>;
+  create(actor: Actor, command: OrganizationCommand): Promise<Organization>;
+  /** Replaces what the form edits; elements left empty are removed from the record. */
+  update(actor: Actor, id: string, command: OrganizationCommand): Promise<Organization>;
+  delete(actor: Actor, id: string): Promise<void>;
+}

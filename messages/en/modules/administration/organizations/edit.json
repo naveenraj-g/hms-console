@@ -1,0 +1,14 @@
+{
+  "edit": {
+    "meta": {
+      "title": "Edit organization | DrGodly HMS"
+    },
+    "title": "Edit organization",
+    "intro": "Change the details of this organization. Empty sections are removed from the record.",
+    "submit": "Save changes",
+    "submitting": "Saving…",
+    "cancel": "Cancel",
+    "saved": "Organization saved",
+    "savedDetail": "{name} was updated."
+  }
+}

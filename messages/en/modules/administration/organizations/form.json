@@ -1,0 +1,57 @@
+{
+  "form": {
+    "tabs": {
+      "basic": "Basic",
+      "names": "Other names",
+      "identifiers": "Identifiers",
+      "telecom": "Contact details",
+      "addresses": "Addresses",
+      "contacts": "Contact people",
+      "needsAttention": "needs attention",
+      "label": "Organization details",
+      "endpoints": "Endpoints"
+    },
+    "basic": {
+      "name": "Name",
+      "active": "Active",
+      "activeHelp": "Inactive organizations stay on record but are not offered for new work.",
+      "types": "Type",
+      "typesHelp": "What kind of organization this is (hospital, department, clinic, ...).",
+      "addType": "Add type",
+      "type": "Type",
+      "partOf": "Part of",
+      "partOfHelp": "The organization this one belongs to, such as the hospital a department is part of."
+    },
+    "names": {
+      "help": "Names the organization is also known by (short names, former names).",
+      "add": "Add name",
+      "name": "Name"
+    },
+    "identifiers": {
+      "help": "Registration numbers, licences and other ids, each with the system that issued it.",
+      "add": "Add identifier"
+    },
+    "telecom": {
+      "help": "Phone numbers, email addresses, websites and other ways to reach the organization.",
+      "add": "Add contact detail"
+    },
+    "addresses": {
+      "help": "Where the organization is located or receives post.",
+      "add": "Add address"
+    },
+    "contacts": {
+      "help": "People or offices to contact at the organization, such as billing or administration.",
+      "add": "Add contact person",
+      "purpose": "Purpose",
+      "name": "Name",
+      "telecom": "Contact details",
+      "addTelecom": "Add contact detail",
+      "address": "Address"
+    },
+    "endpoints": {
+      "help": "Systems this organization can be reached at electronically (for example a FHIR or messaging address). Choose from the endpoints on record.",
+      "add": "Add endpoint",
+      "endpoint": "Endpoint"
+    }
+  }
+}

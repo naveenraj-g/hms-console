@@ -1,0 +1,100 @@
+import type { Actor } from "@/modules/shared/entities/auth/actor";
+import { NotFoundError } from "@/modules/shared/server/errors";
+import type { GraphQLClient } from "@/modules/shared/server/graphql";
+import type { Organization } from "../../../entities/organization";
+import type { ListOrganizationsQuery, OrganizationCommand, OrganizationsService, Page } from "../../domain/organizations.service";
+import {
+  createOrganization,
+  deleteOrganization,
+  getOrganization,
+  searchOrganizations,
+  updateOrganization,
+} from "./organization.documents";
+import { toFhirInput, toFhirPatch, toFhirSort, toOrganization } from "./organization.mapper";
+
+/** `from.k` -> `to.k` for each key, so a FHIR datatype's elements land on the form row's inputs. */
+const elements = (from: string, to: string, keys: string[]) => Object.fromEntries(keys.map((key) => [`${from}.${key}`, `${to}.${key}`]));
+const PERIOD = ["period.start", "period.end"];
+const TELECOM = ["system", "value", "use", "rank", ...PERIOD];
+const ADDRESS = ["use", "type", "text", "city", "district", "state", "postalCode", "country", ...PERIOD];
+
+/**
+ * Where FHIR errors that name an element (`expression`) go on the form. Keys are FHIR paths without the
+ * resource type; list indexes are `*` (and are carried into the form path in order). Anything not listed
+ * is shown above the form instead, so a message never lands on a field that is not on screen.
+ */
+const FIELD_MAP: Record<string, string> = {
+  name: "name",
+  active: "active",
+  "alias.*": "aliases.*.value",
+  "type.*": "types.*",
+  "type.*.text": "types.*",
+  "type.*.coding.*": "types.*",
+  "type.*.coding.*.code": "types.*",
+  "type.*.coding.*.system": "types.*",
+  "endpoint.*": "endpoints.*.reference",
+  "endpoint.*.reference": "endpoints.*.reference",
+  partOf: "partOf.reference",
+  "partOf.reference": "partOf.reference",
+  ...elements("identifier.*", "identifiers.*", ["use", "system", "value", ...PERIOD]),
+  "identifier.*.type": "identifiers.*.type",
+  "identifier.*.type.coding.*.code": "identifiers.*.type",
+  ...elements("telecom.*", "telecoms.*", TELECOM),
+  ...elements("address.*", "addresses.*", ADDRESS),
+  "address.*.line.*": "addresses.*.line",
+  "address.*.line": "addresses.*.line",
+  "contact.*.purpose": "contacts.*.purpose",
+  "contact.*.purpose.coding.*.code": "contacts.*.purpose",
+  ...elements("contact.*.name", "contacts.*.name", ["use", "text", "family", "given", "prefix", "suffix"]),
+  "contact.*.name.given.*": "contacts.*.name.given",
+  "contact.*.name.prefix.*": "contacts.*.name.prefix",
+  "contact.*.name.suffix.*": "contacts.*.name.suffix",
+  ...elements("contact.*.telecom.*", "contacts.*.telecoms.*", TELECOM),
+  ...elements("contact.*.address", "contacts.*.address", ADDRESS),
+  "contact.*.address.line.*": "contacts.*.address.line",
+  "contact.*.address.line": "contacts.*.address.line",
+};
+
+/**
+ * Organizations from the FHIR gateway over GraphQL. A service, not a repository: it calls another
+ * system. It knows the GraphQL documents and the FHIR mapping, nothing about pages or forms.
+ */
+export class OrganizationsGraphqlService implements OrganizationsService {
+  constructor(private readonly gateway: GraphQLClient) {}
+
+  async list(actor: Actor, query: ListOrganizationsQuery): Promise<Page<Organization>> {
+    const data = await this.gateway.execute(
+      searchOrganizations({
+        // Matches anywhere in the name ("contains"), not only the start.
+        params: query.search ? [{ name: "name:contains", value: query.search }] : undefined,
+        active: query.active,
+        count: query.pageSize,
+        offset: (query.page - 1) * query.pageSize,
+        sort: toFhirSort(query.sort),
+      }),
+      actor,
+    );
+    const result = data.searchFhirOrganizations;
+    return { items: result.organizations.map(toOrganization), total: result.total ?? result.organizations.length };
+  }
+
+  async get(actor: Actor, id: string): Promise<Organization> {
+    const data = await this.gateway.execute(getOrganization(id), actor);
+    if (!data.getFhirOrganization) throw new NotFoundError();
+    return toOrganization(data.getFhirOrganization);
+  }
+
+  async create(actor: Actor, command: OrganizationCommand): Promise<Organization> {
+    const data = await this.gateway.execute(createOrganization(toFhirInput(command)), actor, { fieldMap: FIELD_MAP });
+    return toOrganization(data.createFhirOrganization);
+  }
+
+  async update(actor: Actor, id: string, command: OrganizationCommand): Promise<Organization> {
+    const data = await this.gateway.execute(updateOrganization(id, toFhirPatch(command)), actor, { fieldMap: FIELD_MAP });
+    return toOrganization(data.updateFhirOrganization);
+  }
+
+  async delete(actor: Actor, id: string): Promise<void> {
+    await this.gateway.execute(deleteOrganization(id), actor);
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "title": "Organizations | DrGodly HMS"
+  },
+  "title": "Organizations",
+  "intro": "Hospitals, departments and clinics. They are stored on the FHIR server and are used by every module.",
+  "new": "New organization",
+  "searchPlaceholder": "Search by name",
+  "columns": {
+    "name": "Name",
+    "phone": "Phone",
+    "email": "Email",
+    "city": "City",
+    "status": "Status",
+    "updated": "Updated",
+    "actions": "Actions"
+  },
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "actions": {
+    "label": "Actions",
+    "edit": "Edit {name}",
+    "delete": "Delete {name}"
+  },
+  "delete": {
+    "title": "Delete this organization?",
+    "description": "{name} will be removed from the FHIR server. This cannot be undone.",
+    "confirm": "Delete",
+    "deleting": "Deleting…",
+    "cancel": "Cancel",
+    "done": "Organization deleted",
+    "doneDetail": "{name} was removed."
+  }
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import { useTranslations } from "next-intl";
 import { Separator } from "@/components/ui/separator";
 import { SidebarTrigger } from "@/components/ui/sidebar";
@@ -16,7 +17,10 @@ export function ConsoleTopbar({ children, launcher }: { children?: React.ReactNo
       <Separator orientation="vertical" className="me-2 data-vertical:h-4 data-vertical:self-auto" />
       <div className="flex min-w-0 flex-1 items-center">{children}</div>
       <div className="flex items-center gap-2">
-        <LocaleSwitcher />
+        {/* Reads the URL (usePathname), which is only known per request on routes with a dynamic segment ([id]). */}
+        <Suspense fallback={<div className="h-8 w-14" aria-hidden="true" />}>
+          <LocaleSwitcher />
+        </Suspense>
         <ThemeMenu />
         {launcher}
       </div>

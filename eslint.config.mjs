@@ -28,16 +28,20 @@ const eslintConfig = defineConfig([
   ...nextTs,
 
   // marketing
-  restrict(["src/modules/marketing/**/*.{ts,tsx}"], [feature("console")]),
-  restrict(["src/modules/marketing/client/**/*.{ts,tsx}"], [feature("console"), server]),
+  restrict(["src/modules/marketing/**/*.{ts,tsx}"], [feature("console"), feature("administration")]),
+  restrict(["src/modules/marketing/client/**/*.{ts,tsx}"], [feature("console"), feature("administration"), server]),
 
   // console
-  restrict(["src/modules/console/**/*.{ts,tsx}"], [feature("marketing")]),
-  restrict(["src/modules/console/client/**/*.{ts,tsx}"], [feature("marketing"), server]),
+  restrict(["src/modules/console/**/*.{ts,tsx}"], [feature("marketing"), feature("administration")]),
+  restrict(["src/modules/console/client/**/*.{ts,tsx}"], [feature("marketing"), feature("administration"), server]),
+
+  // administration (hospital master data)
+  restrict(["src/modules/administration/**/*.{ts,tsx}"], [feature("marketing"), feature("console")]),
+  restrict(["src/modules/administration/client/**/*.{ts,tsx}"], [feature("marketing"), feature("console"), server]),
 
   // shared (depends on no feature module)
-  restrict(["src/modules/shared/**/*.{ts,tsx}"], [feature("marketing"), feature("console")]),
-  restrict(["src/modules/shared/client/**/*.{ts,tsx}"], [feature("marketing"), feature("console"), server]),
+  restrict(["src/modules/shared/**/*.{ts,tsx}"], [feature("marketing"), feature("console"), feature("administration")]),
+  restrict(["src/modules/shared/client/**/*.{ts,tsx}"], [feature("marketing"), feature("console"), feature("administration"), server]),
 
   // Override default ignores of eslint-config-next.
   globalIgnores([
