@@ -1,0 +1,18 @@
+{
+  "tree": {
+    "views": {
+      "label": "View",
+      "table": "Table",
+      "tree": "Hierarchy"
+    },
+    "title": "Organizations by hierarchy",
+    "description": "Each organization sits inside the one above it. Open a branch to see what is inside.",
+    "label": "Organization hierarchy",
+    "addChild": "Add organization inside",
+    "inactive": "Inactive",
+    "empty": {
+      "title": "No organizations yet",
+      "description": "Add the top-level organization to start the hierarchy."
+    }
+  }
+}

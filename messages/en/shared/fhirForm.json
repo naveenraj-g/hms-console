@@ -142,6 +142,21 @@
       "submitting": "Creating…",
       "cancel": "Cancel",
       "created": "Created"
+    },
+    "hierarchy": {
+      "loading": "Loading…",
+      "retry": "Try again",
+      "showMore": "Show {count, plural, one {# more} other {# more}}",
+      "expand": "Open {name}",
+      "collapse": "Close {name}",
+      "expandAll": "Open all",
+      "collapseAll": "Close all",
+      "expandingAll": "Opening…",
+      "inside": "{count, plural, one {# inside} other {# inside}}"
+    },
+    "dependencies": {
+      "close": "Close",
+      "andMore": "and {count} more"
     }
   }
 }

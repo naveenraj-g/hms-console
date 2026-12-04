@@ -1,10 +1,13 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { EntityRowActions } from "@/modules/shared/client/forms";
 import type { Organization, OrganizationRow } from "../../../entities/organization";
 import { OrganizationDetails } from "./organization-details";
 import type { deleteOrganizationAction } from "../../../server/actions/organizations";
+
+type Kind = "child" | "service" | "location" | "role";
 
 export interface OrganizationRowPermissions {
   canUpdate: boolean;
@@ -17,8 +20,11 @@ export function OrganizationRowActions({
   canUpdate,
   canDelete,
   deleteAction,
-}: { row: OrganizationRow; deleteAction: typeof deleteOrganizationAction } & OrganizationRowPermissions) {
+  extraItems,
+  onDeleted,
+}: { row: Pick<OrganizationRow, "id" | "name">; deleteAction: typeof deleteOrganizationAction; extraItems?: ReactNode; onDeleted?: () => void } & OrganizationRowPermissions) {
   const t = useTranslations("administration.organizations");
+  const d = useTranslations(`administration.organizations.dependencies`);
   const name = row.name;
 
   return (
@@ -28,6 +34,14 @@ export function OrganizationRowActions({
       editHref={canUpdate ? `/administration/organizations/${row.id}` : undefined}
       canDelete={canDelete}
       action={deleteAction}
+      dependencies={{
+        endpoint: `/api/administration/organizations/${row.id}/dependencies`,
+        title: d("titleDelete", { name }),
+        description: d("descriptionDelete"),
+        kindLabel: (kind, total) => d(`kinds.${kind as Kind}`, { count: total }),
+      }}
+      extraItems={extraItems}
+      onDeleted={onDeleted}
       quickView={{
         endpoint: `/api/administration/organizations/${row.id}`,
         reference: `Organization/${row.id}`,

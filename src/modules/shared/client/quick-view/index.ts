@@ -1,3 +1,4 @@
+export { FhirJsonBlock } from "./fhir-json-block";
 export { QuickViewDrawer } from "./quick-view-drawer";
 export { ResizableSheet } from "./resizable-sheet";
 export {

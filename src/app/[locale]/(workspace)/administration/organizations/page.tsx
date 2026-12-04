@@ -4,6 +4,9 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { ListTreeIcon, TableIcon } from "lucide-react";
+import { OrganizationsHierarchy } from "@/modules/administration/client/organizations/tree/organizations-hierarchy";
+import { ViewToggle } from "@/modules/shared/client/hierarchy";
 import { organizationsQueryConfig } from "@/modules/administration/entities/organization";
 import { listOrganizationsController } from "@/modules/administration/server/interface-adapters/organizations";
 import { OrganizationsTable } from "@/modules/administration/client/organizations/tables/organizations-table";
@@ -32,9 +35,14 @@ export default async function OrganizationsPage({ searchParams }: Props) {
           <h1 className="text-2xl font-semibold">{t("title")}</h1>
           <p className="max-w-2xl text-sm text-muted-foreground">{t("intro")}</p>
         </div>
-        <Suspense>
-          <NewOrganizationLink label={t("new")} />
-        </Suspense>
+        <div className="flex flex-wrap items-center gap-3">
+          <Suspense>
+            <OrganizationsViewToggle searchParams={searchParams} />
+          </Suspense>
+          <Suspense>
+            <NewOrganizationLink label={t("new")} />
+          </Suspense>
+        </div>
       </header>
 
       {/* Reading the request (session, IAM, search params) is request-time work: it streams inside Suspense. */}
@@ -42,6 +50,22 @@ export default async function OrganizationsPage({ searchParams }: Props) {
         <OrganizationsList searchParams={searchParams} />
       </Suspense>
     </div>
+  );
+}
+
+/** The table is the default; `?view=tree` shows the hierarchy. The choice is in the address, so it can be shared. */
+async function OrganizationsViewToggle({ searchParams }: { searchParams: Props["searchParams"] }) {
+  const t = await getTranslations("administration.organizations.tree.views");
+  const current = (await searchParams).view === "tree" ? "tree" : "table";
+  return (
+    <ViewToggle
+      label={t("label")}
+      current={current}
+      options={[
+        { id: "table", label: t("table"), href: "/administration/organizations", icon: <TableIcon aria-hidden="true" /> },
+        { id: "tree", label: t("tree"), href: "/administration/organizations?view=tree", icon: <ListTreeIcon aria-hidden="true" /> },
+      ]}
+    />
   );
 }
 
@@ -60,8 +84,20 @@ async function OrganizationsList({ searchParams }: { searchParams: Props["search
   // Page access is its menu permission; the data itself is checked by the gateway from the user's token.
   const { iam } = await requirePermission("administration-organizations:read");
 
+  const params = await searchParams;
+  if (params.view === "tree") {
+    return (
+      <OrganizationsHierarchy
+        canCreate={iam.permissions.includes("organization:create")}
+        canUpdate={iam.permissions.includes("organization:update")}
+        canDelete={iam.permissions.includes("organization:delete")}
+        deleteAction={deleteOrganizationAction}
+      />
+    );
+  }
+
   // 1. Validate the URL (untrusted), 2. fetch ONE page, 3. render it.
-  const query = parseTableQuery(await searchParams, organizationsQueryConfig);
+  const query = parseTableQuery(params, organizationsQueryConfig);
   const result = await loadForPage(() => listOrganizationsController(query));
   if (result.error) return <FormServerError error={result.error} />;
 

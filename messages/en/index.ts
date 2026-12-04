@@ -41,6 +41,10 @@ import administrationOrganizationsList from "./modules/administration/organizati
 import administrationOrganizationsForm from "./modules/administration/organizations/form.json";
 import administrationOrganizationsCreate from "./modules/administration/organizations/create.json";
 import administrationOrganizationsEdit from "./modules/administration/organizations/edit.json";
+import administrationOrganizationsTree from "./modules/administration/organizations/tree.json";
+import administrationLocationsTree from "./modules/administration/locations/tree.json";
+import administrationOrganizationsDependencies from "./modules/administration/organizations/dependencies.json";
+import administrationLocationsDependencies from "./modules/administration/locations/dependencies.json";
 import fhirForm from "./shared/fhirForm.json";
 import files from "./shared/files.json";
 import categories from "./categories.json";
@@ -117,6 +121,8 @@ const messages = {
       ...administrationLocationsForm,
       ...administrationLocationsCreate,
       ...administrationLocationsEdit,
+      ...administrationLocationsTree,
+      ...administrationLocationsDependencies,
     },
     healthcareServices: {
       ...administrationHealthcareServicesList,
@@ -129,6 +135,8 @@ const messages = {
       ...administrationOrganizationsForm,
       ...administrationOrganizationsCreate,
       ...administrationOrganizationsEdit,
+      ...administrationOrganizationsTree,
+      ...administrationOrganizationsDependencies,
     },
   },
   ...fhirForm,

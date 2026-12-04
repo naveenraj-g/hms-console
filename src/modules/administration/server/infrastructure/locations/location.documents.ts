@@ -24,7 +24,7 @@ const LIST_FIELDS = `
   address { ${ADDRESS} }
 `;
 
-const FIELDS = `
+export const FIELDS = `
   id
   meta { lastUpdated }
   status
@@ -132,4 +132,115 @@ export const deleteLocation = (id: string): GraphQLOperation<z.infer<typeof Dele
   query: `mutation DeleteLocation($id: String!) { deleteFhirLocation(id: $id) }`,
   variables: { id },
   schema: DeleteDataSchema,
+});
+
+/** What the tree needs of a location: its name, state, kind, bed status and parent. */
+const TREE_FIELDS = `
+  id
+  status
+  name
+  physicalType { text coding { system code display } }
+  operationalStatus { code }
+  partOf { reference }
+`;
+export const LocationTreeRecordSchema = z.object({
+  id: z.string(),
+  status: z.string().nullish(),
+  name: z.string().nullish(),
+  physicalType: z.object({ text: z.string().nullish(), coding: z.array(z.object({ system: z.string().nullish(), code: z.string().nullish(), display: z.string().nullish() })).nullish() }).nullish(),
+  operationalStatus: z.object({ code: z.string().nullish() }).nullish(),
+  partOf: z.object({ reference: z.string().nullish() }).nullish(),
+});
+export type LocationTreeRecord = z.infer<typeof LocationTreeRecordSchema>;
+
+const ChildrenDataSchema = z.object({
+  searchFhirLocations: z.object({ total: z.number().nullish(), locations: z.array(LocationTreeRecordSchema) }),
+});
+
+/** The locations directly inside `parent` ("Location/12"), or the roots (no parent) when null, by name. */
+export const searchLocationChildren = (variables: { parent: string | null; count: number; offset: number }): GraphQLOperation<z.infer<typeof ChildrenDataSchema>> => ({
+  name: "SearchLocationChildren",
+  query: `query SearchLocationChildren($params: [FhirSearchParamInput!], $count: Int!, $offset: Int!) {
+    searchFhirLocations(params: $params, count: $count, offset: $offset, sort: "name", total: ACCURATE) {
+      total
+      locations { ${TREE_FIELDS} }
+    }
+  }`,
+  variables: {
+    params: [variables.parent ? { name: "partof", value: variables.parent } : { name: "partof:missing", value: "true" }],
+    count: variables.count,
+    offset: variables.offset,
+  },
+  schema: ChildrenDataSchema,
+});
+
+const ChainDataSchema = z.object({
+  searchFhirLocations: z.object({
+    locations: z.array(LocationTreeRecordSchema),
+    includedLocations: z.array(LocationTreeRecordSchema).nullish(),
+  }),
+});
+
+/** The location and, through `_include:iterate=Location:partof`, its whole chain of parents in one read. */
+export const searchLocationChain = (id: string): GraphQLOperation<z.infer<typeof ChainDataSchema>> => ({
+  name: "SearchLocationChain",
+  query: `query SearchLocationChain($params: [FhirSearchParamInput!]) {
+    searchFhirLocations(params: $params, count: 1) {
+      locations { ${TREE_FIELDS} }
+      includedLocations { ${TREE_FIELDS} }
+    }
+  }`,
+  variables: { params: [{ name: "_id", value: id }, { name: "_include:iterate", value: "Location:partof" }] },
+  schema: ChainDataSchema,
+});
+
+const DescendantsDataSchema = z.object({
+  searchFhirLocations: z.object({ total: z.number().nullish(), locations: z.array(z.object({ id: z.string() })) }),
+});
+
+/** The ids of everything inside a location, at any depth (`partof:below`), one page. */
+export const searchLocationDescendants = (variables: { id: string; count: number; offset: number }): GraphQLOperation<z.infer<typeof DescendantsDataSchema>> => ({
+  name: "SearchLocationDescendants",
+  query: `query SearchLocationDescendants($params: [FhirSearchParamInput!], $count: Int!, $offset: Int!) {
+    searchFhirLocations(params: $params, count: $count, offset: $offset, total: ACCURATE) {
+      total
+      locations { id }
+    }
+  }`,
+  variables: { params: [{ name: "partof:below", value: `Location/${variables.id}` }], count: variables.count, offset: variables.offset },
+  schema: DescendantsDataSchema,
+});
+
+const ContextDataSchema = z.object({
+  record: LocationNodeSchema.nullable(),
+  chain: z.object({ locations: z.array(LocationTreeRecordSchema), includedLocations: z.array(LocationTreeRecordSchema).nullish() }),
+  children: z.object({ total: z.number().nullish(), locations: z.array(LocationTreeRecordSchema) }),
+});
+
+/**
+ * One request for everything the location screen shows: the full record, its chain of parents and the first page of
+ * what is directly inside it. GraphQL lets the three reads travel together (aliased), so opening a location is one
+ * round trip, not three.
+ */
+export const locationContext = (variables: { id: string; count: number; offset: number }): GraphQLOperation<z.infer<typeof ContextDataSchema>> => ({
+  name: "LocationContext",
+  query: `query LocationContext($id: String!, $chain: [FhirSearchParamInput!], $inside: [FhirSearchParamInput!], $count: Int!, $offset: Int!) {
+    record: getFhirLocation(id: $id) { ${FIELDS} }
+    chain: searchFhirLocations(params: $chain, count: 1) {
+      locations { ${TREE_FIELDS} }
+      includedLocations { ${TREE_FIELDS} }
+    }
+    children: searchFhirLocations(params: $inside, count: $count, offset: $offset, sort: "name", total: ACCURATE) {
+      total
+      locations { ${TREE_FIELDS} }
+    }
+  }`,
+  variables: {
+    id: variables.id,
+    chain: [{ name: "_id", value: variables.id }, { name: "_include:iterate", value: "Location:partof" }],
+    inside: [{ name: "partof", value: `Location/${variables.id}` }],
+    count: variables.count,
+    offset: variables.offset,
+  },
+  schema: ContextDataSchema,
 });

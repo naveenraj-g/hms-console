@@ -31,6 +31,7 @@
       "FORBIDDEN": "You do not have permission to do this.",
       "NOT_FOUND": "We could not find what you asked for.",
       "CONFLICT": "This clashes with existing data. It may already exist, or someone else may have changed it.",
+      "HAS_DEPENDENCIES": "Other records still depend on this one. Deal with those first.",
       "RATE_LIMITED": "Too many attempts. Wait a moment and try again.",
       "UPSTREAM_REJECTED": "The records server did not accept this data.",
       "UPSTREAM_UNAVAILABLE": "The records server is not responding. Try again in a moment.",
@@ -54,7 +55,12 @@
       "addressEmpty": "Fill in at least one part of the address.",
       "invalidJson": "This text is not valid JSON.",
       "notAResource": "Paste one FHIR resource: a single JSON object, not a list or a Bundle.",
-      "wrongResourceType": "The resourceType must be \"{expected}\"."
+      "wrongResourceType": "The resourceType must be \"{expected}\".",
+      "partOfCycle": "A record cannot be placed inside itself or inside something it contains.",
+      "partOfNotFound": "The chosen parent does not exist.",
+      "partOfInactive": "An active record cannot be placed inside one that is not active.",
+      "partOfCannotContain": "Nothing can be placed inside a bed.",
+      "partOfTypeNotAllowed": "This kind of place cannot be placed inside the chosen parent."
     },
     "form": {
       "reference": "Reference {reference}"

@@ -7,6 +7,9 @@ import {
   updateOrganizationUseCase,
   deleteOrganizationUseCase,
   viewOrganizationUseCase,
+  listOrganizationChildrenUseCase,
+  getOrganizationDependenciesUseCase,
+  searchOrganizationParentsUseCase,
 } from "../../../application/organizations";
 import { OrganizationsGraphqlService } from "../../../infrastructure/organizations";
 import type { AdministrationRegistry } from "../../types";
@@ -20,5 +23,8 @@ export function registerOrganizationsModule(container: TypedContainer<Administra
   container.bind("CreateOrganizationFromJson").toHigherOrderFunction(createOrganizationFromJsonUseCase, ["OrganizationsService"]);
   container.bind("UpdateOrganization").toHigherOrderFunction(updateOrganizationUseCase, ["OrganizationsService"]);
   container.bind("DeleteOrganization").toHigherOrderFunction(deleteOrganizationUseCase, ["OrganizationsService"]);
+  container.bind("GetOrganizationDependencies").toHigherOrderFunction(getOrganizationDependenciesUseCase, ["OrganizationsService"]);
+  container.bind("ListOrganizationChildren").toHigherOrderFunction(listOrganizationChildrenUseCase, ["OrganizationsService"]);
+  container.bind("SearchOrganizationParents").toHigherOrderFunction(searchOrganizationParentsUseCase, ["OrganizationsService"]);
   container.bind("ViewOrganization").toHigherOrderFunction(viewOrganizationUseCase, ["OrganizationsService"]);
 }

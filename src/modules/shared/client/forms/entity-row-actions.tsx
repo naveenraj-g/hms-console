@@ -19,7 +19,9 @@ import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { toast } from "@/components/ui/toast";
 import { Link, useRouter } from "@/i18n/navigation";
+import { DependencyDialog, fetchDependencies, type DependencyGuard } from "@/modules/shared/client/hierarchy";
 import { QuickViewDrawer } from "@/modules/shared/client/quick-view";
+import type { DependencyReport } from "@/modules/shared/entities/hierarchy";
 import type { ActionError } from "@/modules/shared/entities";
 import { useErrorText } from "./use-error-text";
 
@@ -67,6 +69,9 @@ export function EntityRowActions<
   action,
   labels,
   quickView,
+  extraItems,
+  onDeleted,
+  dependencies,
 }: {
   id: string;
   name: string;
@@ -75,18 +80,42 @@ export function EntityRowActions<
   action: SingleInputActionFn<ServerError, Schema, ShapedErrors, Data>;
   labels: EntityRowActionLabels;
   quickView?: EntityQuickView<TEntity>;
+  /** More menu items (for example "Add inside"), shown after Edit. */
+  extraItems?: ReactNode;
+  /** Runs after a delete, instead of refreshing the page: for a list that does not come from the page (a tree). */
+  onDeleted?: () => void;
+  /** When given, Delete first asks what still depends on the record and, if anything does, explains instead of asking to confirm. */
+  dependencies?: DependencyGuard;
 }) {
   const t = useTranslations("fhirForm.rowActions");
   const text = useErrorText();
   const router = useRouter();
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [viewOpen, setViewOpen] = useState(false);
+  const [checking, setChecking] = useState(false);
+  const [blockers, setBlockers] = useState<DependencyReport | null>(null);
+
+  /** Delete asks first what depends on the record; the server checks again when the delete runs, so a failed check is not fatal. */
+  async function startDelete() {
+    if (!dependencies) return setConfirmOpen(true);
+    setChecking(true);
+    try {
+      const report = await fetchDependencies(dependencies.endpoint, "delete");
+      if (report.groups.length > 0) setBlockers(report);
+      else setConfirmOpen(true);
+    } catch {
+      setConfirmOpen(true);
+    } finally {
+      setChecking(false);
+    }
+  }
 
   const { execute, isPending } = useAction(action, {
     onSuccess: () => {
       setConfirmOpen(false);
       toast.add({ type: "success", title: labels.done, description: labels.doneDetail });
-      router.refresh();
+      if (onDeleted) onDeleted();
+      else router.refresh();
     },
     onError: ({ error }) => {
       setConfirmOpen(false);
@@ -95,7 +124,7 @@ export function EntityRowActions<
     },
   });
 
-  if (!quickView && !editHref && !canDelete) return null;
+  if (!quickView && !editHref && !canDelete && !extraItems) return null;
 
   return (
     <div className="flex justify-end">
@@ -114,10 +143,11 @@ export function EntityRowActions<
               <PencilIcon /> {t("edit")}
             </DropdownMenuItem>
           ) : null}
+          {extraItems}
           {canDelete ? (
             <>
-              {quickView || editHref ? <DropdownMenuSeparator /> : null}
-              <DropdownMenuItem variant="destructive" onClick={() => setConfirmOpen(true)}>
+              {quickView || editHref || extraItems ? <DropdownMenuSeparator /> : null}
+              <DropdownMenuItem variant="destructive" disabled={checking} onClick={() => void startDelete()}>
                 <Trash2Icon /> {t("delete")}
               </DropdownMenuItem>
             </>
@@ -127,6 +157,7 @@ export function EntityRowActions<
 
       {/* The drawer and the dialog live outside the menu, which unmounts its items when it closes. */}
       {quickView ? <QuickViewDrawer open={viewOpen} onOpenChange={setViewOpen} endpoint={quickView.endpoint} title={name} reference={quickView.reference} render={quickView.render} /> : null}
+      {dependencies ? <DependencyDialog open={blockers !== null} onOpenChange={(open) => !open && setBlockers(null)} guard={dependencies} report={blockers} /> : null}
       {canDelete ? (
         <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
           <AlertDialogContent>

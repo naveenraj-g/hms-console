@@ -1,0 +1,34 @@
+{
+  "tree": {
+    "views": {
+      "label": "View",
+      "tree": "Containment tree",
+      "table": "Table"
+    },
+    "title": "Physical containment",
+    "description": "Site, building, level, wing, ward, room and bed, each inside the one above it.",
+    "label": "Location hierarchy",
+    "addChild": "Add location inside",
+    "empty": {
+      "title": "No locations yet",
+      "description": "Add a site to start the hierarchy."
+    },
+    "detail": {
+      "none": "Select a location to see where it is and what is inside it.",
+      "path": "Where it is",
+      "inside": "Inside this location",
+      "insideNone": "Nothing inside yet.",
+      "edit": "Edit",
+      "fhir": "FHIR R4 Location JSON",
+      "details": "Details"
+    },
+    "operational": {
+      "U": "Ready",
+      "O": "Occupied",
+      "H": "Housekeeping",
+      "I": "Isolated",
+      "C": "Closed",
+      "K": "Contaminated"
+    }
+  }
+}

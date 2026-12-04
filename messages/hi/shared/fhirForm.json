@@ -142,6 +142,21 @@
       "submitting": "बनाया जा रहा है…",
       "cancel": "रद्द करें",
       "created": "बना दिया गया"
+    },
+    "hierarchy": {
+      "loading": "लोड हो रहा है…",
+      "retry": "फिर कोशिश करें",
+      "showMore": "{count, plural, one {# और दिखाएँ} other {# और दिखाएँ}}",
+      "expand": "{name} खोलें",
+      "collapse": "{name} बंद करें",
+      "expandAll": "सब खोलें",
+      "collapseAll": "सब बंद करें",
+      "expandingAll": "खोला जा रहा है…",
+      "inside": "{count, plural, one {# भीतर} other {# भीतर}}"
+    },
+    "dependencies": {
+      "close": "बंद करें",
+      "andMore": "और {count} अन्य"
     }
   }
 }

@@ -12,6 +12,7 @@ import {
   emptyHumanName,
   emptyReference,
 } from "@/modules/shared/entities/fhir";
+import type { HierarchyNodeBase } from "@/modules/shared/entities/hierarchy";
 import type { TableQueryConfig } from "@/modules/shared/entities/table/search-params";
 
 /**
@@ -103,4 +104,11 @@ export interface OrganizationRow {
   email: string;
   city: string;
   lastUpdated: string;
+}
+
+/** A node of the organization tree (`partOf`): a short summary, the full record is read when opened. */
+export interface OrganizationTreeNode extends HierarchyNodeBase {
+  active: boolean;
+  /** Kind of organization, e.g. "Hospital Department" (the first type's text or name; empty when none). */
+  type: string;
 }

@@ -1,0 +1,14 @@
+{
+  "dependencies": {
+    "titleDelete": "{name} cannot be deleted yet",
+    "titleDeactivate": "{name} cannot be turned off yet",
+    "descriptionDelete": "These records still point at it. Move or remove them first.",
+    "descriptionDeactivate": "These records are still active and depend on it. Move them or turn them off first.",
+    "kinds": {
+      "child": "Organizations inside it ({count})",
+      "service": "Healthcare services it provides ({count})",
+      "location": "Locations it manages ({count})",
+      "role": "Practitioner roles under it ({count})"
+    }
+  }
+}

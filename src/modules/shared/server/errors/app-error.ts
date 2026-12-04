@@ -68,6 +68,14 @@ export class ConflictError extends AppError {
   }
 }
 
+/** Other records still depend on this one (child records, services, an occupied bed): the user is told to deal with those first. */
+export class DependenciesError extends AppError {
+  constructor(message = "Other records still depend on this one") {
+    // The sentence is the translated code; the list of what depends on it comes from the dependency check.
+    super("HAS_DEPENDENCIES", message, { expose: false });
+  }
+}
+
 export class RateLimitedError extends AppError {
   constructor(message = "Too many requests") {
     super("RATE_LIMITED", message);

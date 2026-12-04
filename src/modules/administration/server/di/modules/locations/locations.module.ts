@@ -8,6 +8,9 @@ import {
   deleteLocationUseCase,
   viewLocationUseCase,
   searchLocationOptionsUseCase,
+  listLocationChildrenUseCase,
+  getLocationDependenciesUseCase,
+  getLocationContextUseCase,
 } from "../../../application/locations";
 import { LocationsGraphqlService } from "../../../infrastructure/locations";
 import type { AdministrationRegistry } from "../../types";
@@ -22,5 +25,8 @@ export function registerLocationsModule(container: TypedContainer<Administration
   container.bind("UpdateLocation").toHigherOrderFunction(updateLocationUseCase, ["LocationsService"]);
   container.bind("DeleteLocation").toHigherOrderFunction(deleteLocationUseCase, ["LocationsService"]);
   container.bind("SearchLocationOptions").toHigherOrderFunction(searchLocationOptionsUseCase, ["LocationsService"]);
+  container.bind("GetLocationDependencies").toHigherOrderFunction(getLocationDependenciesUseCase, ["LocationsService"]);
+  container.bind("ListLocationChildren").toHigherOrderFunction(listLocationChildrenUseCase, ["LocationsService"]);
+  container.bind("GetLocationContext").toHigherOrderFunction(getLocationContextUseCase, ["LocationsService"]);
   container.bind("ViewLocation").toHigherOrderFunction(viewLocationUseCase, ["LocationsService"]);
 }

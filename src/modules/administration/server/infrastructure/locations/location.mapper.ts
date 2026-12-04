@@ -12,9 +12,10 @@ import {
   referenceFromFhir,
   referenceToFhir,
 } from "@/modules/shared/server/fhir/mappers";
-import { DAYS_OF_WEEK, LOCATION_STATUSES, type DayOfWeek, type Location, type TLocationForm } from "../../../entities/location";
+import { idFromReference } from "@/modules/shared/server/fhir/hierarchy";
+import { DAYS_OF_WEEK, LOCATION_STATUSES, PHYSICAL_TYPE_SYSTEM, type DayOfWeek, type Location, type LocationTreeNode, type TLocationForm } from "../../../entities/location";
 import type { ListLocationsQuery } from "../../domain/locations.service";
-import type { LocationNode } from "./location.documents";
+import type { LocationNode, LocationTreeRecord } from "./location.documents";
 
 /** FHIR R4 Location <-> our Location. All FHIR knowledge for this resource is here. */
 
@@ -109,4 +110,19 @@ export function toFhirSort(sort: ListLocationsQuery["sort"]): string | undefined
   if (!sort) return undefined;
   const element = sort.field === "lastUpdated" ? "_lastUpdated" : "name";
   return sort.desc ? `-${element}` : element;
+}
+
+/** A tree node from a short location record. The child count is filled in separately, in one request for the page. */
+export function toLocationTreeNode(record: LocationTreeRecord): LocationTreeNode {
+  const coding = record.physicalType?.coding?.find((item) => item.system === PHYSICAL_TYPE_SYSTEM) ?? record.physicalType?.coding?.[0];
+  return {
+    id: record.id,
+    name: record.name ?? record.id,
+    status: record.status ?? "",
+    physicalTypeCode: coding?.code ?? "",
+    physicalType: record.physicalType?.text ?? coding?.display ?? coding?.code ?? "",
+    operationalStatus: record.operationalStatus?.code ?? "",
+    partOfId: idFromReference(record.partOf?.reference, "Location"),
+    childCount: 0,
+  };
 }

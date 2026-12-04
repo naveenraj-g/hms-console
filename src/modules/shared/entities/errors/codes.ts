@@ -15,6 +15,8 @@ export const ERROR_CODES = [
   "NOT_FOUND",
   /** The change clashes with existing data (duplicate, edited by someone else). */
   "CONFLICT",
+  /** Other records still depend on this one, so it cannot be switched off or removed yet (the screens list them). */
+  "HAS_DEPENDENCIES",
   "RATE_LIMITED",
   /** An upstream system (FHIR server) refused the data (its 400 or 422). */
   "UPSTREAM_REJECTED",
@@ -40,6 +42,7 @@ export const STATUS_BY_CODE: Readonly<Record<ErrorCode, number>> = {
   FORBIDDEN: 403,
   NOT_FOUND: 404,
   CONFLICT: 409,
+  HAS_DEPENDENCIES: 409,
   RATE_LIMITED: 429,
   UPSTREAM_REJECTED: 422,
   UPSTREAM_UNAVAILABLE: 503,

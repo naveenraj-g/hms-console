@@ -20,8 +20,8 @@ interface ReferenceOption {
   name: string;
 }
 
-async function search(endpoint: string, q: string, signal: AbortSignal): Promise<ReferenceOption[]> {
-  const response = await fetch(`${endpoint}?${new URLSearchParams({ q })}`, { signal });
+async function search(endpoint: string, q: string, params: Record<string, string>, signal: AbortSignal): Promise<ReferenceOption[]> {
+  const response = await fetch(`${endpoint}?${new URLSearchParams({ q, ...params })}`, { signal });
   if (!response.ok) throw (await response.json().catch(() => ({ code: "NETWORK" }))) as ActionError;
   return ((await response.json()) as { items: ReferenceOption[] }).items;
 }
@@ -38,6 +38,7 @@ export function ReferenceField<T extends FieldValues>({
   description,
   endpoint,
   excludeReference,
+  params,
 }: {
   control: Control<T>;
   name: string;
@@ -46,6 +47,8 @@ export function ReferenceField<T extends FieldValues>({
   endpoint: string;
   /** A reference that must not be offered (a record cannot be its own parent). */
   excludeReference?: string;
+  /** More query parameters for the endpoint (for example the record being edited, so it and what is inside it are left out). */
+  params?: Record<string, string>;
 }) {
   const t = useTranslations("fhirForm.reference");
   const text = useErrorText();
@@ -60,7 +63,7 @@ export function ReferenceField<T extends FieldValues>({
     return () => clearTimeout(timer);
   }, [typed]);
 
-  const results = useQuery({ queryKey: referenceKeys.search(endpoint, q), queryFn: ({ signal }) => search(endpoint, q, signal), enabled: open });
+  const results = useQuery({ queryKey: referenceKeys.search(endpoint, q, params), queryFn: ({ signal }) => search(endpoint, q, params ?? {}, signal), enabled: open });
   const options = (results.data ?? []).filter((option) => option.reference !== excludeReference);
 
   const id = `field-${`${name}.reference`.replace(/\./g, "-")}`;

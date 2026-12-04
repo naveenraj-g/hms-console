@@ -143,3 +143,81 @@ export const deleteOrganization = (id: string): GraphQLOperation<z.infer<typeof 
   variables: { id },
   schema: DeleteDataSchema,
 });
+
+/** What the tree needs of an organization: its name, state, kind and parent. */
+const TREE_FIELDS = `
+  id
+  active
+  name
+  partOf { reference }
+  type { text coding { display } }
+`;
+export const OrganizationTreeRecordSchema = z.object({
+  id: z.string(),
+  active: z.boolean().nullish(),
+  name: z.string().nullish(),
+  partOf: z.object({ reference: z.string().nullish() }).nullish(),
+  type: z.array(z.object({ text: z.string().nullish(), coding: z.array(z.object({ display: z.string().nullish() })).nullish() })).nullish(),
+});
+export type OrganizationTreeRecord = z.infer<typeof OrganizationTreeRecordSchema>;
+
+const ChildrenDataSchema = z.object({
+  searchFhirOrganizations: z.object({ total: z.number().nullish(), organizations: z.array(OrganizationTreeRecordSchema) }),
+});
+
+/**
+ * The organizations directly inside `parent` ("Organization/12"), or the roots (those with no parent) when it is
+ * null, by name. `partof:missing=true` is the FHIR way to ask for "has no partOf".
+ */
+export const searchOrganizationChildren = (variables: { parent: string | null; count: number; offset: number }): GraphQLOperation<z.infer<typeof ChildrenDataSchema>> => ({
+  name: "SearchOrganizationChildren",
+  query: `query SearchOrganizationChildren($params: [FhirSearchParamInput!], $count: Int!, $offset: Int!) {
+    searchFhirOrganizations(params: $params, count: $count, offset: $offset, sort: "name", total: ACCURATE) {
+      total
+      organizations { ${TREE_FIELDS} }
+    }
+  }`,
+  variables: {
+    params: [variables.parent ? { name: "partof", value: variables.parent } : { name: "partof:missing", value: "true" }],
+    count: variables.count,
+    offset: variables.offset,
+  },
+  schema: ChildrenDataSchema,
+});
+
+const ChainDataSchema = z.object({
+  searchFhirOrganizations: z.object({
+    organizations: z.array(OrganizationTreeRecordSchema),
+    includedOrganizations: z.array(OrganizationTreeRecordSchema).nullish(),
+  }),
+});
+
+/** The organization and, through `_include:iterate=Organization:partof`, its whole chain of parents in one read. */
+export const searchOrganizationChain = (id: string): GraphQLOperation<z.infer<typeof ChainDataSchema>> => ({
+  name: "SearchOrganizationChain",
+  query: `query SearchOrganizationChain($params: [FhirSearchParamInput!]) {
+    searchFhirOrganizations(params: $params, count: 1) {
+      organizations { ${TREE_FIELDS} }
+      includedOrganizations { ${TREE_FIELDS} }
+    }
+  }`,
+  variables: { params: [{ name: "_id", value: id }, { name: "_include:iterate", value: "Organization:partof" }] },
+  schema: ChainDataSchema,
+});
+
+const DescendantsDataSchema = z.object({
+  searchFhirOrganizations: z.object({ total: z.number().nullish(), organizations: z.array(z.object({ id: z.string() })) }),
+});
+
+/** The ids of everything inside an organization, at any depth (`partof:below`), one page. */
+export const searchOrganizationDescendants = (variables: { id: string; count: number; offset: number }): GraphQLOperation<z.infer<typeof DescendantsDataSchema>> => ({
+  name: "SearchOrganizationDescendants",
+  query: `query SearchOrganizationDescendants($params: [FhirSearchParamInput!], $count: Int!, $offset: Int!) {
+    searchFhirOrganizations(params: $params, count: $count, offset: $offset, total: ACCURATE) {
+      total
+      organizations { id }
+    }
+  }`,
+  variables: { params: [{ name: "partof:below", value: `Organization/${variables.id}` }], count: variables.count, offset: variables.offset },
+  schema: DescendantsDataSchema,
+});

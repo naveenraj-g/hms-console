@@ -6,10 +6,16 @@ export const terminologyKeys = {
 
 export const referenceKeys = {
   all: ["reference"] as const,
-  search: (endpoint: string, q: string) => ["reference", endpoint, q] as const,
+  search: (endpoint: string, q: string, params?: Record<string, string>) => ["reference", endpoint, q, params ?? {}] as const,
 };
 
 export const quickViewKeys = {
   all: ["quick-view"] as const,
   record: (endpoint: string) => ["quick-view", endpoint] as const,
+};
+
+export const hierarchyKeys = {
+  all: ["hierarchy"] as const,
+  /** One record with its place in the tree (`.../<id>/context`). */
+  context: (endpoint: string, id: string) => ["hierarchy", "context", endpoint, id] as const,
 };

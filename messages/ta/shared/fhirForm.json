@@ -142,6 +142,21 @@
       "submitting": "உருவாக்கப்படுகிறது…",
       "cancel": "ரத்து செய்",
       "created": "உருவாக்கப்பட்டது"
+    },
+    "hierarchy": {
+      "loading": "ஏற்றப்படுகிறது…",
+      "retry": "மீண்டும் முயற்சிக்கவும்",
+      "showMore": "{count, plural, one {மேலும் #} other {மேலும் #}} காட்டு",
+      "expand": "{name} ஐத் திற",
+      "collapse": "{name} ஐ மூடு",
+      "expandAll": "அனைத்தையும் திற",
+      "collapseAll": "அனைத்தையும் மூடு",
+      "expandingAll": "திறக்கப்படுகிறது…",
+      "inside": "{count, plural, one {உள்ளே #} other {உள்ளே #}}"
+    },
+    "dependencies": {
+      "close": "மூடு",
+      "andMore": "மேலும் {count}"
     }
   }
 }

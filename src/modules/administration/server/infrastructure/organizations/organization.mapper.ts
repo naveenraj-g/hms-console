@@ -16,9 +16,10 @@ import {
 } from "@/modules/shared/server/fhir/mappers";
 import { compact } from "@/modules/shared/entities/fhir";
 import { emptyAddress } from "@/modules/shared/entities/fhir";
-import { type Organization, type TOrganizationForm } from "../../../entities/organization";
+import { type Organization, type OrganizationTreeNode, type TOrganizationForm } from "../../../entities/organization";
+import { idFromReference } from "@/modules/shared/server/fhir/hierarchy";
 import type { ListOrganizationsQuery } from "../../domain/organizations.service";
-import type { OrganizationNode } from "./organization.documents";
+import type { OrganizationNode, OrganizationTreeRecord } from "./organization.documents";
 
 /**
  * FHIR R4 Organization <-> our Organization. All FHIR knowledge for this resource is here: element
@@ -100,4 +101,17 @@ export function toFhirSort(sort: ListOrganizationsQuery["sort"]): string | undef
   if (!sort) return undefined;
   const element = sort.field === "lastUpdated" ? "_lastUpdated" : "name";
   return sort.desc ? `-${element}` : element;
+}
+
+/** A tree node from a short organization record. The child count is filled in separately, in one request for the page. */
+export function toOrganizationTreeNode(record: OrganizationTreeRecord): OrganizationTreeNode {
+  const type = record.type?.[0];
+  return {
+    id: record.id,
+    name: record.name ?? record.id,
+    active: record.active ?? true,
+    type: type?.text ?? type?.coding?.[0]?.display ?? "",
+    partOfId: idFromReference(record.partOf?.reference, "Organization"),
+    childCount: 0,
+  };
 }

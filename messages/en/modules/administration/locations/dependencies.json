@@ -1,0 +1,14 @@
+{
+  "dependencies": {
+    "titleDelete": "{name} cannot be deleted yet",
+    "titleDeactivate": "{name} cannot be switched off yet",
+    "descriptionDelete": "These records still depend on it. Move or remove them first.",
+    "descriptionDeactivate": "These records are still active and depend on it. Move them or switch them off first.",
+    "kinds": {
+      "occupiedBed": "Occupied bed",
+      "child": "Locations inside it ({count})",
+      "service": "Healthcare services delivered here ({count})",
+      "schedule": "Schedules for this place ({count})"
+    }
+  }
+}

@@ -7,6 +7,9 @@ import type {
   UpdateOrganization,
   DeleteOrganization,
   ViewOrganization,
+  ListOrganizationChildren,
+  GetOrganizationDependencies,
+  SearchOrganizationParents,
 } from "../application/organizations";
 import type { OrganizationsService } from "../domain/organizations.service";
 import type {
@@ -18,6 +21,9 @@ import type {
   DeleteLocation,
   SearchLocationOptions,
   ViewLocation,
+  ListLocationChildren,
+  GetLocationDependencies,
+  GetLocationContext,
 } from "../application/locations";
 import type { LocationsService } from "../domain/locations.service";
 import type {
@@ -83,6 +89,9 @@ export interface AdministrationRegistry {
   UpdateOrganization: UpdateOrganization;
   DeleteOrganization: DeleteOrganization;
   ViewOrganization: ViewOrganization;
+  ListOrganizationChildren: ListOrganizationChildren;
+  GetOrganizationDependencies: GetOrganizationDependencies;
+  SearchOrganizationParents: SearchOrganizationParents;
   // Locations
   LocationsService: LocationsService;
   ListLocations: ListLocations;
@@ -93,6 +102,9 @@ export interface AdministrationRegistry {
   DeleteLocation: DeleteLocation;
   ViewLocation: ViewLocation;
   SearchLocationOptions: SearchLocationOptions;
+  ListLocationChildren: ListLocationChildren;
+  GetLocationDependencies: GetLocationDependencies;
+  GetLocationContext: GetLocationContext;
   // HealthcareServices
   HealthcareServicesService: HealthcareServicesService;
   ListHealthcareServices: ListHealthcareServices;

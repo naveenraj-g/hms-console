@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { useFieldArray, type UseFormReturn } from "react-hook-form";
+import { useFieldArray, useWatch, type UseFormReturn } from "react-hook-form";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AddressFields, ContactPointFields, DaysOfWeekField, IdentifierFields, ReferenceField, RowList } from "@/modules/shared/client/fhir";
 import { FormCode, FormCoding, FormConcept, FormInput, FormSwitch, FormTextarea, useErrorTab } from "@/modules/shared/client/forms";
 import { emptyCodeableConcept, emptyContactPoint, emptyIdentifier, emptyReference } from "@/modules/shared/entities/fhir";
-import { emptyHours, type TLocationForm } from "../../../entities/location";
+import { emptyHours, physicalTypeCodeOf, type TLocationForm } from "../../../entities/location";
 
 const RESOURCE = "Location";
 
@@ -35,6 +35,9 @@ export function LocationFormFields({ form, selfReference, serverError }: { form:
   const t = useTranslations("administration.locations.form");
   const { control, formState } = form;
   const [tab, setTab] = useState<TabId>("basic");
+  // The parent list follows the kind of place: a room is offered wards and levels, never a bed (see ALLOWED_PARENT_PHYSICAL_TYPES).
+  const childType = physicalTypeCodeOf(useWatch({ control, name: "physicalType" }));
+  const parentParams = { ...(selfReference ? { exclude: selfReference.replace("Location/", "") } : {}), ...(childType ? { childType } : {}) };
 
   const types = useFieldArray({ control, name: "types" });
   const aliases = useFieldArray({ control, name: "aliases" });
@@ -81,7 +84,7 @@ export function LocationFormFields({ form, selfReference, serverError }: { form:
         </div>
         <FormTextarea control={control} name="description" label={t("basic.description")} />
         <ReferenceField control={control} name="managingOrganization" label={t("basic.managingOrganization")} description={t("basic.managingOrganizationHelp")} endpoint="/api/administration/organizations/search" />
-        <ReferenceField control={control} name="partOf" label={t("basic.partOf")} description={t("basic.partOfHelp")} endpoint="/api/administration/locations/search" excludeReference={selfReference} />
+        <ReferenceField control={control} name="partOf" label={t("basic.partOf")} description={t("basic.partOfHelp")} endpoint="/api/administration/locations/search" excludeReference={selfReference} params={parentParams} />
         <div className="space-y-2">
           <h3 className="text-sm font-medium">{t("basic.types")}</h3>
           <p className="text-sm text-muted-foreground">{t("basic.typesHelp")}</p>

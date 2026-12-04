@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { toast } from "@/components/ui/toast";
 import { useRouter } from "@/i18n/navigation";
 import { FormActions, FormServerError, useActionForm } from "@/modules/shared/client/forms";
-import { OrganizationFormSchema, emptyOrganizationForm } from "../../../entities/organization";
+import { OrganizationFormSchema, emptyOrganizationForm, type TOrganizationForm } from "../../../entities/organization";
 import type { createOrganizationAction } from "../../../server/actions/organizations";
 import { OrganizationFormFields } from "./organization-form-fields";
 
@@ -14,11 +14,11 @@ import { OrganizationFormFields } from "./organization-form-fields";
  * Errors: a mistake in a field shows on that field (checked in the browser first, then again on the server);
  * anything else, including the FHIR server's own refusal, shows above the form with a reference number.
  */
-export function CreateOrganizationForm({ action }: { action: typeof createOrganizationAction }) {
+export function CreateOrganizationForm({ action, initial }: { action: typeof createOrganizationAction; initial?: Partial<TOrganizationForm> }) {
   const t = useTranslations("administration.organizations.create");
   const router = useRouter();
   // Created once: a new object on every render would look like changed defaults to the form library.
-  const [defaults] = useState(emptyOrganizationForm);
+  const [defaults] = useState(() => ({ ...emptyOrganizationForm(), ...initial }));
 
   const { form, handleSubmitWithAction, serverError, isPending } = useActionForm(action, OrganizationFormSchema, {
     defaultValues: defaults,

@@ -4,16 +4,23 @@ import { ADDRESS_KEYS, IDENTIFIER_KEYS, TELECOM_KEYS, elements } from "@/modules
 import { toFhirJson } from "@/modules/shared/server/fhir/fhir-json";
 import type { ResourceView } from "@/modules/shared/server/fhir/resource-service";
 import type { GraphQLClient } from "@/modules/shared/server/graphql";
-import type { Organization } from "../../../entities/organization";
+import { HIERARCHY_PAGE_SIZE, type HierarchyPage } from "@/modules/shared/entities/hierarchy";
+import type { DependencyMode, DependencyReport } from "@/modules/shared/entities/hierarchy";
+import { findDependencies, type DependencyProbe } from "@/modules/shared/server/fhir/dependencies";
+import { DESCENDANT_PAGE, MAX_DESCENDANTS, idFromReference, nextOffset, orderAncestors, withChildCounts } from "@/modules/shared/server/fhir/hierarchy";
+import type { Organization, OrganizationTreeNode } from "../../../entities/organization";
 import type { ListOrganizationsQuery, OrganizationCommand, OrganizationsService, Page } from "../../domain/organizations.service";
 import {
   createOrganization,
   deleteOrganization,
   getOrganization,
+  searchOrganizationChain,
+  searchOrganizationChildren,
+  searchOrganizationDescendants,
   searchOrganizations,
   updateOrganization,
 } from "./organization.documents";
-import { toFhirInput, toFhirPatch, toFhirSort, toOrganization } from "./organization.mapper";
+import { toFhirInput, toFhirPatch, toFhirSort, toOrganization, toOrganizationTreeNode } from "./organization.mapper";
 
 /**
  * Where FHIR errors that name an element (`expression`) go on the form. Keys are FHIR paths without the
@@ -106,5 +113,60 @@ export class OrganizationsGraphqlService implements OrganizationsService {
 
   async delete(actor: Actor, id: string): Promise<void> {
     await this.gateway.execute(deleteOrganization(id), actor);
+  }
+
+  async listChildren(actor: Actor, parentId: string | null, offset: number): Promise<HierarchyPage<OrganizationTreeNode>> {
+    const data = await this.gateway.execute(
+      searchOrganizationChildren({ parent: parentId ? `Organization/${parentId}` : null, count: HIERARCHY_PAGE_SIZE, offset }),
+      actor,
+    );
+    const result = data.searchFhirOrganizations;
+    const nodes = await withChildCounts(this.gateway, actor, { searchField: "searchFhirOrganizations", type: "Organization" }, result.organizations.map(toOrganizationTreeNode));
+    const total = result.total ?? offset + nodes.length;
+    return { nodes, total, nextOffset: nextOffset(offset, nodes.length, total) };
+  }
+
+  async ancestorIds(actor: Actor, id: string): Promise<string[]> {
+    const data = await this.gateway.execute(searchOrganizationChain(id), actor);
+    const result = data.searchFhirOrganizations;
+    const self = result.organizations[0];
+    if (!self) throw new NotFoundError();
+    const parentId = idFromReference(self.partOf?.reference, "Organization");
+    return orderAncestors(parentId, (result.includedOrganizations ?? []).map(toOrganizationTreeNode)).map((node) => node.id);
+  }
+
+  async descendantIds(actor: Actor, id: string): Promise<{ ids: string[]; truncated: boolean }> {
+    const ids: string[] = [];
+    let offset = 0;
+    for (;;) {
+      const data = await this.gateway.execute(searchOrganizationDescendants({ id, count: DESCENDANT_PAGE, offset }), actor);
+      const result = data.searchFhirOrganizations;
+      ids.push(...result.organizations.map((organization) => organization.id));
+      offset += result.organizations.length;
+      const total = result.total ?? offset;
+      if (result.organizations.length === 0 || offset >= total) return { ids, truncated: false };
+      if (ids.length >= MAX_DESCENDANTS) return { ids, truncated: true };
+    }
+  }
+
+  async dependencies(actor: Actor, id: string, mode: DependencyMode): Promise<DependencyReport> {
+    const ref = `Organization/${id}`;
+    // Turning an organization off only matters for what is still active; deleting it, for everything that points at it.
+    const active = mode === "deactivate";
+    const named = (path: string) => (node: { id: string; name?: string | null }) => ({ id: node.id, name: node.name ?? node.id, href: `${path}/${node.id}` });
+    const probes: DependencyProbe[] = [
+      { kind: "child", searchField: "searchFhirOrganizations", listField: "organizations", selection: "id name", params: [{ name: "partof", value: ref }, ...(active ? [{ name: "active", value: "true" }] : [])], toItem: named("/administration/organizations") },
+      { kind: "service", searchField: "searchFhirHealthcareServices", listField: "healthcareServices", selection: "id name", params: [{ name: "organization", value: ref }, ...(active ? [{ name: "active", value: "true" }] : [])], toItem: named("/administration/healthcare-services") },
+      { kind: "location", searchField: "searchFhirLocations", listField: "locations", selection: "id name", params: [{ name: "organization", value: ref }, ...(active ? [{ name: "status", value: "active" }] : [])], toItem: named("/administration/locations") },
+      {
+        kind: "role",
+        searchField: "searchFhirPractitionerRoles",
+        listField: "practitionerRoles",
+        selection: "id practitioner { display }",
+        params: [{ name: "organization", value: ref }, ...(active ? [{ name: "active", value: "true" }] : [])],
+        toItem: (node) => ({ id: node.id, name: node.practitioner?.display ?? node.id, href: `/administration/practitioner-roles/${node.id}` }),
+      },
+    ];
+    return { groups: await findDependencies(this.gateway, actor, probes) };
   }
 }

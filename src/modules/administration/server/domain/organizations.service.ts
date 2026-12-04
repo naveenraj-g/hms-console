@@ -1,6 +1,7 @@
 import type { ResourceView } from "@/modules/shared/server/fhir/resource-service";
 import type { Actor } from "@/modules/shared/entities/auth/actor";
-import type { Organization, TOrganizationForm } from "../../entities/organization";
+import type { DependencyCheckable, HierarchyTree } from "@/modules/shared/server/fhir/hierarchy";
+import type { Organization, OrganizationTreeNode, TOrganizationForm } from "../../entities/organization";
 
 /** A page of results and how many there are in total, across all pages. */
 export interface Page<T> {
@@ -29,7 +30,7 @@ export type OrganizationCommand = TOrganizationForm;
  * infrastructure (today: the FHIR gateway over GraphQL), and tests use a fake. There is no organisation
  * id anywhere: the tenant comes from the actor's token, on the gateway.
  */
-export interface OrganizationsService {
+export interface OrganizationsService extends HierarchyTree<OrganizationTreeNode>, DependencyCheckable {
   list(actor: Actor, query: ListOrganizationsQuery): Promise<Page<Organization>>;
   /** One organization by id. Throws NOT_FOUND when it does not exist (or belongs to another tenant). */
   get(actor: Actor, id: string): Promise<Organization>;

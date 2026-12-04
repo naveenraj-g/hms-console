@@ -1,6 +1,7 @@
 import type { ResourceView } from "@/modules/shared/server/fhir/resource-service";
 import type { Actor } from "@/modules/shared/entities/auth/actor";
-import type { Location, TLocationForm } from "../../entities/location";
+import type { DependencyCheckable, HierarchyContextual, HierarchyTree } from "@/modules/shared/server/fhir/hierarchy";
+import type { Location, LocationTreeNode, TLocationForm } from "../../entities/location";
 import type { Page } from "./organizations.service";
 
 export type LocationSortField = "name" | "lastUpdated";
@@ -24,10 +25,12 @@ export interface LocationOption {
   /** FHIR reference, "Location/123". */
   reference: string;
   name: string;
+  /** Code of the kind of place (`wa`, `ro`...), empty when none: the picker needs it to apply the containment rules. */
+  physicalTypeCode: string;
 }
 
 /** What the application needs from Location data (the "port"); the tenant comes from the actor's token. */
-export interface LocationsService {
+export interface LocationsService extends HierarchyTree<LocationTreeNode>, HierarchyContextual<LocationTreeNode, Location>, DependencyCheckable {
   list(actor: Actor, query: ListLocationsQuery): Promise<Page<Location>>;
   get(actor: Actor, id: string): Promise<Location>;
   /** One record for the quick-view drawer: the entity and its FHIR JSON, from one read. */

@@ -4,7 +4,11 @@ import { getTranslations } from "next-intl/server";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CreateLocationForm } from "@/modules/administration/client/locations/forms/create-location-form";
 import { createLocationAction, createLocationFromJsonAction } from "@/modules/administration/server/actions/locations";
+import { unstable_rethrow } from "next/navigation";
 import { FhirCreateTabs } from "@/modules/shared/client/fhir";
+import { getLocationController } from "@/modules/administration/server/interface-adapters/locations";
+import { PHYSICAL_TYPE_DISPLAY, PHYSICAL_TYPE_SYSTEM, physicalTypeCodeOf, suggestChildPhysicalType } from "@/modules/administration/entities/location";
+import { emptyCodeableConcept, emptyReference } from "@/modules/shared/entities/fhir";
 import { requirePermission } from "@/modules/shared/server/auth/require-permission";
 
 const EXAMPLE = `{
@@ -18,7 +22,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("meta.title") };
 }
 
-export default async function NewLocationPage() {
+type Props = PageProps<"/[locale]/administration/locations/new">;
+
+export default async function NewLocationPage({ searchParams }: Props) {
   const t = await getTranslations("administration.locations.create");
 
   return (
@@ -28,18 +34,40 @@ export default async function NewLocationPage() {
         <p className="max-w-2xl text-sm text-muted-foreground">{t("intro")}</p>
       </header>
       <Suspense fallback={<Skeleton className="h-96 w-full" />}>
-        <Form />
+        <Form searchParams={searchParams} />
       </Suspense>
     </div>
   );
 }
 
-async function Form() {
+/**
+ * "Add inside" opens this page with `?partOf=<id>`: the parent is read here (the id is untrusted), chosen in the form,
+ * and the kind of place that usually goes inside it (a room in a ward) is suggested.
+ */
+async function startFromUrl(searchParams: Props["searchParams"]) {
+  const id = (await searchParams).partOf;
+  if (typeof id !== "string" || !/^[A-Za-z0-9\-.]{1,64}$/.test(id)) return undefined;
+  try {
+    const parent = await getLocationController(id);
+    if (parent.status !== "active") return undefined;
+    const code = suggestChildPhysicalType(physicalTypeCodeOf(parent.physicalType));
+    return {
+      partOf: { ...emptyReference(), reference: `Location/${parent.id}`, display: parent.name },
+      physicalType: { ...emptyCodeableConcept(), coding: [{ system: PHYSICAL_TYPE_SYSTEM, code, display: PHYSICAL_TYPE_DISPLAY[code] ?? code }] },
+    };
+  } catch (error) {
+    unstable_rethrow(error);
+    return undefined;
+  }
+}
+
+async function Form({ searchParams }: { searchParams: Props["searchParams"] }) {
   // Creating needs the FHIR permission itself; the menu permission only opens the list.
   await requirePermission("location:create");
+  const initial = await startFromUrl(searchParams);
   return (
     <FhirCreateTabs
-      form={<CreateLocationForm action={createLocationAction} />}
+      form={<CreateLocationForm action={createLocationAction} initial={initial} />}
       jsonAction={createLocationFromJsonAction}
       example={EXAMPLE}
       successHref="/administration/locations"

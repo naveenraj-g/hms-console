@@ -10,6 +10,7 @@ import {
   emptyCodeableConcept,
   emptyReference,
 } from "@/modules/shared/entities/fhir";
+import type { HierarchyNodeBase } from "@/modules/shared/entities/hierarchy";
 import type { TableQueryConfig } from "@/modules/shared/entities/table/search-params";
 
 /** The days of the week as FHIR codes (a closed list in FHIR R4, so it is fixed here rather than searched). */
@@ -135,4 +136,84 @@ export interface LocationRow {
   phone: string;
   status: string;
   lastUpdated: string;
+}
+
+/** A node of the location tree (`partOf`): a short summary, the full record is read when it is selected. */
+export interface LocationTreeNode extends HierarchyNodeBase {
+  /** FHIR location-status: active, suspended or inactive. */
+  status: string;
+  /** Code of the kind of place (`si`, `wa`, `bd`...), empty when none. */
+  physicalTypeCode: string;
+  /** Name of the kind of place, e.g. "Ward". */
+  physicalType: string;
+  /** Code of the bed's operational status (v2-0116: `U`, `O`, ...), empty when none. */
+  operationalStatus: string;
+}
+
+/** The code system of `Location.physicalType` (FHIR `location-physical-type`). */
+export const PHYSICAL_TYPE_SYSTEM = "http://terminology.hl7.org/CodeSystem/location-physical-type";
+
+/**
+ * Which kinds of place may contain which, by `Location.physicalType` code: a policy of this application (FHIR
+ * leaves it open), keyed by the child's type and listing the types it may sit inside. Site > Building > Level >
+ * Wing > Ward or Area > Room > Bed, where a hospital may skip a level (a clinic with no wings); nothing goes
+ * inside a Bed and a Site has no parent. A kind that is not listed (a vehicle, a road...) is not restricted.
+ */
+export const ALLOWED_PARENT_PHYSICAL_TYPES: Readonly<Record<string, readonly string[]>> = {
+  si: [],
+  bu: ["si"],
+  lvl: ["bu", "si"],
+  wi: ["lvl", "bu", "si"],
+  wa: ["wi", "lvl", "bu", "si"],
+  area: ["wa", "wi", "lvl", "bu", "si"],
+  ro: ["wa", "wi", "lvl", "bu", "area", "si"],
+  bd: ["ro", "wa", "area"],
+};
+
+/** The code of a location's kind of place: the one from the physical-type system, else the first code. */
+export function physicalTypeCodeOf(concept: { coding: readonly { system: string; code: string }[] }): string {
+  return (concept.coding.find((coding) => coding.system === PHYSICAL_TYPE_SYSTEM) ?? concept.coding[0])?.code ?? "";
+}
+
+/** The FHIR display of the physical types the policy knows, used when a type is suggested (the terminology search is not asked). */
+export const PHYSICAL_TYPE_DISPLAY: Readonly<Record<string, string>> = {
+  si: "Site",
+  bu: "Building",
+  lvl: "Level",
+  wi: "Wing",
+  wa: "Ward",
+  area: "Area",
+  ro: "Room",
+  bd: "Bed",
+};
+
+/** Nothing can be inside a bed. */
+export const canContainLocations = (physicalTypeCode: string) => physicalTypeCode !== "bd";
+
+/** Whether a place of kind `childCode` may sit inside one of kind `parentCode`; true when either kind is not covered by the policy. */
+export function isAllowedParentType(childCode: string, parentCode: string): boolean {
+  const allowed = ALLOWED_PARENT_PHYSICAL_TYPES[childCode];
+  if (!allowed || !parentCode) return true;
+  return allowed.includes(parentCode);
+}
+
+/** The kind of place to suggest for a new location inside a parent of kind `parentCode` (a site when there is no parent). */
+export function suggestChildPhysicalType(parentCode?: string): string {
+  switch (parentCode) {
+    case "si":
+      return "bu";
+    case "bu":
+      return "lvl";
+    case "lvl":
+      return "wi";
+    case "wi":
+      return "wa";
+    case "wa":
+    case "area":
+      return "ro";
+    case "ro":
+      return "bd";
+    default:
+      return "si";
+  }
 }

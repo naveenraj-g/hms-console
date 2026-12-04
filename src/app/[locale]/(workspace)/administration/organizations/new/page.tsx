@@ -4,7 +4,10 @@ import { getTranslations } from "next-intl/server";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CreateOrganizationForm } from "@/modules/administration/client/organizations/forms/create-organization-form";
 import { createOrganizationAction, createOrganizationFromJsonAction } from "@/modules/administration/server/actions/organizations";
+import { unstable_rethrow } from "next/navigation";
 import { FhirCreateTabs } from "@/modules/shared/client/fhir";
+import { getOrganizationController } from "@/modules/administration/server/interface-adapters/organizations";
+import { emptyReference } from "@/modules/shared/entities/fhir";
 import { requirePermission } from "@/modules/shared/server/auth/require-permission";
 
 const EXAMPLE = `{
@@ -18,7 +21,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("meta.title") };
 }
 
-export default async function NewOrganizationPage() {
+type Props = PageProps<"/[locale]/administration/organizations/new">;
+
+export default async function NewOrganizationPage({ searchParams }: Props) {
   const t = await getTranslations("administration.organizations.create");
 
   return (
@@ -28,18 +33,32 @@ export default async function NewOrganizationPage() {
         <p className="max-w-2xl text-sm text-muted-foreground">{t("intro")}</p>
       </header>
       <Suspense fallback={<Skeleton className="h-96 w-full" />}>
-        <Form />
+        <Form searchParams={searchParams} />
       </Suspense>
     </div>
   );
 }
 
-async function Form() {
+/** "Add inside" opens this page with `?partOf=<id>`: the parent is read here (the id is untrusted) and chosen in the form. */
+async function parentFromUrl(searchParams: Props["searchParams"]) {
+  const id = (await searchParams).partOf;
+  if (typeof id !== "string" || !/^[A-Za-z0-9\-.]{1,64}$/.test(id)) return undefined;
+  try {
+    const parent = await getOrganizationController(id);
+    return parent.active ? { ...emptyReference(), reference: `Organization/${parent.id}`, display: parent.name } : undefined;
+  } catch (error) {
+    unstable_rethrow(error);
+    return undefined;
+  }
+}
+
+async function Form({ searchParams }: { searchParams: Props["searchParams"] }) {
   // Creating needs the FHIR permission itself; the menu permission only opens the list.
   await requirePermission("organization:create");
+  const partOf = await parentFromUrl(searchParams);
   return (
     <FhirCreateTabs
-      form={<CreateOrganizationForm action={createOrganizationAction} />}
+      form={<CreateOrganizationForm action={createOrganizationAction} initial={partOf ? { partOf } : undefined} />}
       jsonAction={createOrganizationFromJsonAction}
       example={EXAMPLE}
       successHref="/administration/organizations"

@@ -86,7 +86,7 @@ export function OrganizationFormFields({
       <TabsContent value="basic" keepMounted className="space-y-6 pt-4">
         <FormInput control={control} name="name" label={t("basic.name")} />
         <FormSwitch control={control} name="active" label={t("basic.active")} description={t("basic.activeHelp")} />
-        <ReferenceField control={control} name="partOf" label={t("basic.partOf")} description={t("basic.partOfHelp")} endpoint="/api/administration/organizations/search" excludeReference={selfReference} />
+        <ReferenceField control={control} name="partOf" label={t("basic.partOf")} description={t("basic.partOfHelp")} endpoint="/api/administration/organizations/search" excludeReference={selfReference} params={selfReference ? { exclude: selfReference.replace("Organization/", "") } : undefined} />
         <div className="space-y-2">
           <h3 className="text-sm font-medium">{t("basic.types")}</h3>
           <p className="text-sm text-muted-foreground">{t("basic.typesHelp")}</p>

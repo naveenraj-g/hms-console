@@ -1,20 +1,27 @@
 import type { Actor } from "@/modules/shared/entities/auth/actor";
-import { ValidationError } from "@/modules/shared/server/errors";
+import { assertNoDependencies } from "@/modules/shared/server/fhir/dependencies";
 import type { Organization } from "../../../entities/organization";
 import type { OrganizationCommand, OrganizationsService } from "../../domain/organizations.service";
 import { normaliseOrganization } from "./normalise-organization";
+import { assertOrganizationPlacement } from "./organization-placement";
 
 /**
  * Updates an organization with everything the form holds; elements left empty are removed from the record.
- * An organization cannot be its own parent (the FHIR server also refuses longer loops, such as A in B in A).
+ * When the parent changes, the placement rules apply (no loops, the parent exists and is active); an unchanged
+ * parent is not checked again, so an old record can still be edited after its parent was deactivated. Turning it
+ * off is refused while active records still depend on it (`assertNoDependencies`).
  */
 export const updateOrganizationUseCase =
   (service: OrganizationsService) =>
-  (actor: Actor, id: string, command: OrganizationCommand): Promise<Organization> => {
-    if (command.partOf.reference === `Organization/${id}`) {
-      throw new ValidationError("An organization cannot be part of itself", { "partOf.reference": ["validation.invalidOption"] });
+  async (actor: Actor, id: string, command: OrganizationCommand): Promise<Organization> => {
+    const normalised = normaliseOrganization(command);
+    const existing = await service.get(actor, id);
+    if (normalised.partOf.reference !== existing.partOf.reference) {
+      await assertOrganizationPlacement(service, actor, { id, parentReference: normalised.partOf.reference, active: normalised.active });
     }
-    return service.update(actor, id, normaliseOrganization(command));
+    // Turning an organization off while others still depend on it would leave them pointing at something inactive.
+    if (existing.active && !normalised.active) await assertNoDependencies(service, actor, id, "deactivate");
+    return service.update(actor, id, normalised);
   };
 
 export type UpdateOrganization = ReturnType<typeof updateOrganizationUseCase>;
