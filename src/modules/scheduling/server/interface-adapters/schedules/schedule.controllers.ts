@@ -27,3 +27,9 @@ export async function deleteScheduleController(id: string): Promise<{ id: string
 export async function getScheduleController(id: string): Promise<Schedule> {
   return scheduling("GetSchedule")(await getActor(), id);
 }
+
+/** Entry point for the "create from FHIR JSON" action: the pasted text in, `{ id }` out. */
+export async function createScheduleFromJsonController(json: string): Promise<{ id: string }> {
+  const created = await scheduling("CreateScheduleFromJson")(await getActor(), json);
+  return { id: created.id };
+}

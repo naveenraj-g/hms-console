@@ -5,6 +5,7 @@ import type {
   ListPatients,
   GetPatient,
   CreatePatient,
+  CreatePatientFromJson,
   UpdatePatient,
   DeletePatient,
   SearchPatientOptions,
@@ -20,6 +21,7 @@ import type {
   ListCoverages,
   GetCoverage,
   CreateCoverage,
+  CreateCoverageFromJson,
   UpdateCoverage,
   DeleteCoverage,
 } from "../application/coverages";
@@ -46,6 +48,7 @@ export interface PatientsRegistry {
   ListPatients: ListPatients;
   GetPatient: GetPatient;
   CreatePatient: CreatePatient;
+  CreatePatientFromJson: CreatePatientFromJson;
   UpdatePatient: UpdatePatient;
   DeletePatient: DeletePatient;
   ViewPatient: ViewPatient;
@@ -60,6 +63,7 @@ export interface PatientsRegistry {
   ListCoverages: ListCoverages;
   GetCoverage: GetCoverage;
   CreateCoverage: CreateCoverage;
+  CreateCoverageFromJson: CreateCoverageFromJson;
   UpdateCoverage: UpdateCoverage;
   DeleteCoverage: DeleteCoverage;
   // DocumentReferences

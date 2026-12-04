@@ -38,3 +38,9 @@ export async function searchLocationOptionsController(text: string): Promise<Loc
 export async function viewLocationController(id: string): Promise<ResourceView<Location>> {
   return administration("ViewLocation")(await getActor(), id);
 }
+
+/** Entry point for the "create from FHIR JSON" action: the pasted text in, `{ id }` out. */
+export async function createLocationFromJsonController(json: string): Promise<{ id: string }> {
+  const created = await administration("CreateLocationFromJson")(await getActor(), json);
+  return { id: created.id };
+}

@@ -3,6 +3,7 @@ import {
   listPractitionersUseCase,
   getPractitionerUseCase,
   createPractitionerUseCase,
+  createPractitionerFromJsonUseCase,
   updatePractitionerUseCase,
   deletePractitionerUseCase,
   viewPractitionerUseCase,
@@ -21,6 +22,7 @@ export function registerPractitionersModule(container: TypedContainer<Administra
   container.bind("ListPractitioners").toHigherOrderFunction(listPractitionersUseCase, ["PractitionersService"]);
   container.bind("GetPractitioner").toHigherOrderFunction(getPractitionerUseCase, ["PractitionersService"]);
   container.bind("CreatePractitioner").toHigherOrderFunction(createPractitionerUseCase, ["PractitionersService"]);
+  container.bind("CreatePractitionerFromJson").toHigherOrderFunction(createPractitionerFromJsonUseCase, ["PractitionersService"]);
   container.bind("UpdatePractitioner").toHigherOrderFunction(updatePractitionerUseCase, ["PractitionersService"]);
   container.bind("DeletePractitioner").toHigherOrderFunction(deletePractitionerUseCase, ["PractitionersService"]);
   container.bind("SearchPractitionerOptions").toHigherOrderFunction(searchPractitionerOptionsUseCase, ["PractitionersService"]);

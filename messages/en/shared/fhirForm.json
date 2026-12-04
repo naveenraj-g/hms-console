@@ -129,6 +129,19 @@
       "quickView": "Quick view",
       "edit": "Edit",
       "delete": "Delete"
+    },
+    "json": {
+      "label": "FHIR R4 resource",
+      "help": "Paste one FHIR R4 resource as JSON. Its id and meta are ignored: the server assigns them.",
+      "format": "Format JSON",
+      "issuesTitle": "The server refused these elements",
+      "tabsLabel": "How to add it",
+      "tabForm": "Form",
+      "tabJson": "FHIR JSON",
+      "submit": "Create from JSON",
+      "submitting": "Creating…",
+      "cancel": "Cancel",
+      "created": "Created"
     }
   }
 }

@@ -3,6 +3,7 @@ import {
   listHealthcareServicesUseCase,
   getHealthcareServiceUseCase,
   createHealthcareServiceUseCase,
+  createHealthcareServiceFromJsonUseCase,
   updateHealthcareServiceUseCase,
   deleteHealthcareServiceUseCase,
   viewHealthcareServiceUseCase,
@@ -17,6 +18,7 @@ export function registerHealthcareServicesModule(container: TypedContainer<Admin
   container.bind("ListHealthcareServices").toHigherOrderFunction(listHealthcareServicesUseCase, ["HealthcareServicesService"]);
   container.bind("GetHealthcareService").toHigherOrderFunction(getHealthcareServiceUseCase, ["HealthcareServicesService"]);
   container.bind("CreateHealthcareService").toHigherOrderFunction(createHealthcareServiceUseCase, ["HealthcareServicesService"]);
+  container.bind("CreateHealthcareServiceFromJson").toHigherOrderFunction(createHealthcareServiceFromJsonUseCase, ["HealthcareServicesService"]);
   container.bind("UpdateHealthcareService").toHigherOrderFunction(updateHealthcareServiceUseCase, ["HealthcareServicesService"]);
   container.bind("DeleteHealthcareService").toHigherOrderFunction(deleteHealthcareServiceUseCase, ["HealthcareServicesService"]);
   container.bind("SearchHealthcareServiceOptions").toHigherOrderFunction(searchHealthcareServiceOptionsUseCase, ["HealthcareServicesService"]);

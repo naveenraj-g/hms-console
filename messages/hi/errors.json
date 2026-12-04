@@ -51,7 +51,10 @@
       "invalidFormat": "यह मान अपेक्षित रूप में नहीं है।",
       "invalidOption": "उपलब्ध विकल्पों में से चुनें।",
       "periodOrder": "समाप्ति, आरंभ से पहले नहीं हो सकती।",
-      "addressEmpty": "पते का कम से कम एक भाग भरें।"
+      "addressEmpty": "पते का कम से कम एक भाग भरें।",
+      "invalidJson": "यह पाठ मान्य JSON नहीं है।",
+      "notAResource": "एक FHIR संसाधन चिपकाएँ: एक अकेला JSON ऑब्जेक्ट, सूची या Bundle नहीं।",
+      "wrongResourceType": "resourceType \"{expected}\" होना चाहिए।"
     },
     "form": {
       "reference": "संदर्भ {reference}"

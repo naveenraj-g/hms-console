@@ -93,6 +93,12 @@ export class OrganizationsGraphqlService implements OrganizationsService {
     return toOrganization(data.createFhirOrganization);
   }
 
+  async createFromFhir(actor: Actor, resource: Record<string, unknown>): Promise<Organization> {
+    // No field map: the FHIR server's errors keep their element paths (there is no form to put them on).
+    const data = await this.gateway.execute(createOrganization(resource), actor);
+    return toOrganization(data.createFhirOrganization);
+  }
+
   async update(actor: Actor, id: string, command: OrganizationCommand): Promise<Organization> {
     const data = await this.gateway.execute(updateOrganization(id, toFhirPatch(command)), actor, { fieldMap: FIELD_MAP });
     return toOrganization(data.updateFhirOrganization);

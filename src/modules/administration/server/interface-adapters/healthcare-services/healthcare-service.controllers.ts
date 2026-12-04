@@ -38,3 +38,9 @@ export async function searchHealthcareServiceOptionsController(text: string): Pr
 export async function viewHealthcareServiceController(id: string): Promise<ResourceView<HealthcareService>> {
   return administration("ViewHealthcareService")(await getActor(), id);
 }
+
+/** Entry point for the "create from FHIR JSON" action: the pasted text in, `{ id }` out. */
+export async function createHealthcareServiceFromJsonController(json: string): Promise<{ id: string }> {
+  const created = await administration("CreateHealthcareServiceFromJson")(await getActor(), json);
+  return { id: created.id };
+}

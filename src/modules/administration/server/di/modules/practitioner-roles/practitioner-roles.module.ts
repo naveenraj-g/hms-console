@@ -3,6 +3,7 @@ import {
   listPractitionerRolesUseCase,
   getPractitionerRoleUseCase,
   createPractitionerRoleUseCase,
+  createPractitionerRoleFromJsonUseCase,
   updatePractitionerRoleUseCase,
   deletePractitionerRoleUseCase,
   viewPractitionerRoleUseCase,
@@ -16,6 +17,7 @@ export function registerPractitionerRolesModule(container: TypedContainer<Admini
   container.bind("ListPractitionerRoles").toHigherOrderFunction(listPractitionerRolesUseCase, ["PractitionerRolesService"]);
   container.bind("GetPractitionerRole").toHigherOrderFunction(getPractitionerRoleUseCase, ["PractitionerRolesService"]);
   container.bind("CreatePractitionerRole").toHigherOrderFunction(createPractitionerRoleUseCase, ["PractitionerRolesService"]);
+  container.bind("CreatePractitionerRoleFromJson").toHigherOrderFunction(createPractitionerRoleFromJsonUseCase, ["PractitionerRolesService"]);
   container.bind("UpdatePractitionerRole").toHigherOrderFunction(updatePractitionerRoleUseCase, ["PractitionerRolesService"]);
   container.bind("DeletePractitionerRole").toHigherOrderFunction(deletePractitionerRoleUseCase, ["PractitionerRolesService"]);
   container.bind("ViewPractitionerRole").toHigherOrderFunction(viewPractitionerRoleUseCase, ["PractitionerRolesService"]);

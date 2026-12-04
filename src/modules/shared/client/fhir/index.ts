@@ -4,3 +4,5 @@ export { AddressFields, ContactPointFields, HumanNameFields, IdentifierFields, P
 export { DaysOfWeekField } from "./days-of-week-field";
 export { AvailabilityFields, ConceptListField, ReferenceListField } from "./list-fields";
 export { path } from "./paths";
+export { FhirJsonCreateForm } from "./fhir-json-create-form";
+export { FhirCreateTabs } from "./fhir-create-tabs";

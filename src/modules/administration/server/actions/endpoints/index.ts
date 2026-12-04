@@ -2,3 +2,4 @@
 export * from "./create-endpoint.action";
 export * from "./update-endpoint.action";
 export * from "./delete-endpoint.action";
+export * from "./create-endpoint-from-json.action";

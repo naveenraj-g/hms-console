@@ -3,6 +3,7 @@ import type {
   ListOrganizations,
   GetOrganization,
   CreateOrganization,
+  CreateOrganizationFromJson,
   UpdateOrganization,
   DeleteOrganization,
   ViewOrganization,
@@ -12,6 +13,7 @@ import type {
   ListLocations,
   GetLocation,
   CreateLocation,
+  CreateLocationFromJson,
   UpdateLocation,
   DeleteLocation,
   SearchLocationOptions,
@@ -22,6 +24,7 @@ import type {
   ListHealthcareServices,
   GetHealthcareService,
   CreateHealthcareService,
+  CreateHealthcareServiceFromJson,
   UpdateHealthcareService,
   DeleteHealthcareService,
   SearchHealthcareServiceOptions,
@@ -32,6 +35,7 @@ import type {
   ListEndpoints,
   GetEndpoint,
   CreateEndpoint,
+  CreateEndpointFromJson,
   UpdateEndpoint,
   DeleteEndpoint,
   SearchEndpointOptions,
@@ -41,6 +45,7 @@ import type {
   ListPractitioners,
   GetPractitioner,
   CreatePractitioner,
+  CreatePractitionerFromJson,
   UpdatePractitioner,
   DeletePractitioner,
   SearchPractitionerOptions,
@@ -55,6 +60,7 @@ import type {
   ListPractitionerRoles,
   GetPractitionerRole,
   CreatePractitionerRole,
+  CreatePractitionerRoleFromJson,
   UpdatePractitionerRole,
   DeletePractitionerRole,
   ViewPractitionerRole,
@@ -73,6 +79,7 @@ export interface AdministrationRegistry {
   ListOrganizations: ListOrganizations;
   GetOrganization: GetOrganization;
   CreateOrganization: CreateOrganization;
+  CreateOrganizationFromJson: CreateOrganizationFromJson;
   UpdateOrganization: UpdateOrganization;
   DeleteOrganization: DeleteOrganization;
   ViewOrganization: ViewOrganization;
@@ -81,6 +88,7 @@ export interface AdministrationRegistry {
   ListLocations: ListLocations;
   GetLocation: GetLocation;
   CreateLocation: CreateLocation;
+  CreateLocationFromJson: CreateLocationFromJson;
   UpdateLocation: UpdateLocation;
   DeleteLocation: DeleteLocation;
   ViewLocation: ViewLocation;
@@ -90,6 +98,7 @@ export interface AdministrationRegistry {
   ListHealthcareServices: ListHealthcareServices;
   GetHealthcareService: GetHealthcareService;
   CreateHealthcareService: CreateHealthcareService;
+  CreateHealthcareServiceFromJson: CreateHealthcareServiceFromJson;
   UpdateHealthcareService: UpdateHealthcareService;
   DeleteHealthcareService: DeleteHealthcareService;
   ViewHealthcareService: ViewHealthcareService;
@@ -99,6 +108,7 @@ export interface AdministrationRegistry {
   ListEndpoints: ListEndpoints;
   GetEndpoint: GetEndpoint;
   CreateEndpoint: CreateEndpoint;
+  CreateEndpointFromJson: CreateEndpointFromJson;
   UpdateEndpoint: UpdateEndpoint;
   DeleteEndpoint: DeleteEndpoint;
   SearchEndpointOptions: SearchEndpointOptions;
@@ -111,6 +121,7 @@ export interface AdministrationRegistry {
   ListPractitioners: ListPractitioners;
   GetPractitioner: GetPractitioner;
   CreatePractitioner: CreatePractitioner;
+  CreatePractitionerFromJson: CreatePractitionerFromJson;
   UpdatePractitioner: UpdatePractitioner;
   DeletePractitioner: DeletePractitioner;
   ViewPractitioner: ViewPractitioner;
@@ -120,6 +131,7 @@ export interface AdministrationRegistry {
   ListPractitionerRoles: ListPractitionerRoles;
   GetPractitionerRole: GetPractitionerRole;
   CreatePractitionerRole: CreatePractitionerRole;
+  CreatePractitionerRoleFromJson: CreatePractitionerRoleFromJson;
   UpdatePractitionerRole: UpdatePractitionerRole;
   DeletePractitionerRole: DeletePractitionerRole;
   ViewPractitionerRole: ViewPractitionerRole;

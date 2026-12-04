@@ -1,4 +1,5 @@
 /** Use cases of this resource: import from here, not from the individual files. */
+export * from "./create-location-from-json.usecase";
 export * from "./create-location.usecase";
 export * from "./delete-location.usecase";
 export * from "./get-location.usecase";

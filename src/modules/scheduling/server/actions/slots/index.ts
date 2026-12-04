@@ -2,3 +2,4 @@
 export * from "./create-slot.action";
 export * from "./update-slot.action";
 export * from "./delete-slot.action";
+export * from "./create-slot-from-json.action";

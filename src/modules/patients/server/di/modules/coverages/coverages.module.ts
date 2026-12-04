@@ -3,6 +3,7 @@ import {
   listCoveragesUseCase,
   getCoverageUseCase,
   createCoverageUseCase,
+  createCoverageFromJsonUseCase,
   updateCoverageUseCase,
   deleteCoverageUseCase,
 } from "../../../application/coverages";
@@ -15,6 +16,7 @@ export function registerCoveragesModule(container: TypedContainer<PatientsRegist
   container.bind("ListCoverages").toHigherOrderFunction(listCoveragesUseCase, ["CoveragesService"]);
   container.bind("GetCoverage").toHigherOrderFunction(getCoverageUseCase, ["CoveragesService"]);
   container.bind("CreateCoverage").toHigherOrderFunction(createCoverageUseCase, ["CoveragesService"]);
+  container.bind("CreateCoverageFromJson").toHigherOrderFunction(createCoverageFromJsonUseCase, ["CoveragesService"]);
   container.bind("UpdateCoverage").toHigherOrderFunction(updateCoverageUseCase, ["CoveragesService"]);
   container.bind("DeleteCoverage").toHigherOrderFunction(deleteCoverageUseCase, ["CoveragesService"]);
 }

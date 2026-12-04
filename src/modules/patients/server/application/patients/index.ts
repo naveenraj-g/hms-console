@@ -1,5 +1,6 @@
 /** Use cases of this resource: import from here, not from the individual files. */
 export * from "./create-my-patient.usecase";
+export * from "./create-patient-from-json.usecase";
 export * from "./create-patient.usecase";
 export * from "./delete-patient.usecase";
 export * from "./get-patient-user-link.usecase";

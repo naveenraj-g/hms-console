@@ -3,6 +3,7 @@ import {
   listSlotsUseCase,
   getSlotUseCase,
   createSlotUseCase,
+  createSlotFromJsonUseCase,
   updateSlotUseCase,
   deleteSlotUseCase,
 } from "../../../application/slots";
@@ -15,6 +16,7 @@ export function registerSlotsModule(container: TypedContainer<SchedulingRegistry
   container.bind("ListSlots").toHigherOrderFunction(listSlotsUseCase, ["SlotsService"]);
   container.bind("GetSlot").toHigherOrderFunction(getSlotUseCase, ["SlotsService"]);
   container.bind("CreateSlot").toHigherOrderFunction(createSlotUseCase, ["SlotsService"]);
+  container.bind("CreateSlotFromJson").toHigherOrderFunction(createSlotFromJsonUseCase, ["SlotsService"]);
   container.bind("UpdateSlot").toHigherOrderFunction(updateSlotUseCase, ["SlotsService"]);
   container.bind("DeleteSlot").toHigherOrderFunction(deleteSlotUseCase, ["SlotsService"]);
 }

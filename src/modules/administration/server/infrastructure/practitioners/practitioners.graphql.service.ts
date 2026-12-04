@@ -70,6 +70,12 @@ export class PractitionersGraphqlService implements PractitionersService {
     await this.gateway.execute(practitionerUserLink.unlink(id), actor);
   }
 
+  async createFromFhir(actor: Actor, resource: Record<string, unknown>): Promise<Practitioner> {
+    // No field map: the FHIR server's errors keep their element paths (there is no form to put them on).
+    const data = await this.gateway.execute(createPractitioner(resource), actor);
+    return toPractitioner(data.createFhirPractitioner);
+  }
+
   async update(actor: Actor, id: string, command: TPractitionerForm): Promise<Practitioner> {
     const data = await this.gateway.execute(updatePractitioner(id, toFhirPatch(command)), actor, { fieldMap: FIELD_MAP });
     return toPractitioner(data.updateFhirPractitioner);

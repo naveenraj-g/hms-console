@@ -56,3 +56,9 @@ export async function unlinkPractitionerUserController(id: string): Promise<{ id
   await administration("UnlinkPractitionerUser")(await getActor(), id);
   return { id };
 }
+
+/** Entry point for the "create from FHIR JSON" action: the pasted text in, `{ id }` out. */
+export async function createPractitionerFromJsonController(json: string): Promise<{ id: string }> {
+  const created = await administration("CreatePractitionerFromJson")(await getActor(), json);
+  return { id: created.id };
+}

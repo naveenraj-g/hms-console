@@ -3,8 +3,15 @@ import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CreateHealthcareServiceForm } from "@/modules/administration/client/healthcare-services/forms/create-healthcare-service-form";
-import { createHealthcareServiceAction } from "@/modules/administration/server/actions/healthcare-services";
+import { createHealthcareServiceAction, createHealthcareServiceFromJsonAction } from "@/modules/administration/server/actions/healthcare-services";
+import { FhirCreateTabs } from "@/modules/shared/client/fhir";
 import { requirePermission } from "@/modules/shared/server/auth/require-permission";
+
+const EXAMPLE = `{
+  "resourceType": "HealthcareService",
+  "name": "Cardiology outpatient",
+  "active": true
+}`;
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("administration.healthcareServices.create");
@@ -30,5 +37,13 @@ export default async function NewHealthcareServicePage() {
 async function Form() {
   // Creating needs the FHIR permission itself; the menu permission only opens the list.
   await requirePermission("healthcare_service:create");
-  return <CreateHealthcareServiceForm action={createHealthcareServiceAction} />;
+  return (
+    <FhirCreateTabs
+      form={<CreateHealthcareServiceForm action={createHealthcareServiceAction} />}
+      jsonAction={createHealthcareServiceFromJsonAction}
+      example={EXAMPLE}
+      successHref="/administration/healthcare-services"
+      cancelHref="/administration/healthcare-services"
+    />
+  );
 }

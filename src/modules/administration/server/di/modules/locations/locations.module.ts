@@ -3,6 +3,7 @@ import {
   listLocationsUseCase,
   getLocationUseCase,
   createLocationUseCase,
+  createLocationFromJsonUseCase,
   updateLocationUseCase,
   deleteLocationUseCase,
   viewLocationUseCase,
@@ -17,6 +18,7 @@ export function registerLocationsModule(container: TypedContainer<Administration
   container.bind("ListLocations").toHigherOrderFunction(listLocationsUseCase, ["LocationsService"]);
   container.bind("GetLocation").toHigherOrderFunction(getLocationUseCase, ["LocationsService"]);
   container.bind("CreateLocation").toHigherOrderFunction(createLocationUseCase, ["LocationsService"]);
+  container.bind("CreateLocationFromJson").toHigherOrderFunction(createLocationFromJsonUseCase, ["LocationsService"]);
   container.bind("UpdateLocation").toHigherOrderFunction(updateLocationUseCase, ["LocationsService"]);
   container.bind("DeleteLocation").toHigherOrderFunction(deleteLocationUseCase, ["LocationsService"]);
   container.bind("SearchLocationOptions").toHigherOrderFunction(searchLocationOptionsUseCase, ["LocationsService"]);

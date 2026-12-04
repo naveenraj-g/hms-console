@@ -4,3 +4,4 @@ export * from "./update-practitioner.action";
 export * from "./delete-practitioner.action";
 export * from "./link-practitioner-user.action";
 export * from "./unlink-practitioner-user.action";
+export * from "./create-practitioner-from-json.action";

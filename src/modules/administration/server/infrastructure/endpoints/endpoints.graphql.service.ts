@@ -37,6 +37,12 @@ export class EndpointsGraphqlService implements EndpointsService {
     return toEndpoint(data.createFhirEndpoint);
   }
 
+  async createFromFhir(actor: Actor, resource: Record<string, unknown>): Promise<Endpoint> {
+    // No field map: the FHIR server's errors keep their element paths (there is no form to put them on).
+    const data = await this.gateway.execute(createEndpoint(resource), actor);
+    return toEndpoint(data.createFhirEndpoint);
+  }
+
   async update(actor: Actor, id: string, command: TEndpointForm): Promise<Endpoint> {
     const data = await this.gateway.execute(updateEndpoint(id, toFhirPatch(command)), actor, { fieldMap: FIELD_MAP });
     return toEndpoint(data.updateFhirEndpoint);

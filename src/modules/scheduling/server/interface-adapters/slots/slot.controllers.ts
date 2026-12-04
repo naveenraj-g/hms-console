@@ -27,3 +27,9 @@ export async function deleteSlotController(id: string): Promise<{ id: string }> 
 export async function getSlotController(id: string): Promise<Slot> {
   return scheduling("GetSlot")(await getActor(), id);
 }
+
+/** Entry point for the "create from FHIR JSON" action: the pasted text in, `{ id }` out. */
+export async function createSlotFromJsonController(json: string): Promise<{ id: string }> {
+  const created = await scheduling("CreateSlotFromJson")(await getActor(), json);
+  return { id: created.id };
+}

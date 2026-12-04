@@ -3,8 +3,16 @@ import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CreatePractitionerRoleForm } from "@/modules/administration/client/practitioner-roles/forms/create-practitioner-role-form";
-import { createPractitionerRoleAction } from "@/modules/administration/server/actions/practitioner-roles";
+import { createPractitionerRoleAction, createPractitionerRoleFromJsonAction } from "@/modules/administration/server/actions/practitioner-roles";
+import { FhirCreateTabs } from "@/modules/shared/client/fhir";
 import { requirePermission } from "@/modules/shared/server/auth/require-permission";
+
+const EXAMPLE = `{
+  "resourceType": "PractitionerRole",
+  "active": true,
+  "practitioner": { "reference": "Practitioner/1" },
+  "organization": { "reference": "Organization/1" }
+}`;
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("administration.practitionerRoles.create");
@@ -30,5 +38,13 @@ export default async function NewPractitionerRolePage() {
 async function Form() {
   // Creating needs the FHIR permission itself; the menu permission only opens the list.
   await requirePermission("practitioner_role:create");
-  return <CreatePractitionerRoleForm action={createPractitionerRoleAction} />;
+  return (
+    <FhirCreateTabs
+      form={<CreatePractitionerRoleForm action={createPractitionerRoleAction} />}
+      jsonAction={createPractitionerRoleFromJsonAction}
+      example={EXAMPLE}
+      successHref="/administration/practitioner-roles"
+      cancelHref="/administration/practitioner-roles"
+    />
+  );
 }

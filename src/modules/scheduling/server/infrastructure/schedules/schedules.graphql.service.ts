@@ -37,6 +37,12 @@ export class SchedulesGraphqlService implements SchedulesService {
     return toSchedule(data.createFhirSchedule);
   }
 
+  async createFromFhir(actor: Actor, resource: Record<string, unknown>): Promise<Schedule> {
+    // No field map: the FHIR server's errors keep their element paths (there is no form to put them on).
+    const data = await this.gateway.execute(createSchedule(resource), actor);
+    return toSchedule(data.createFhirSchedule);
+  }
+
   async update(actor: Actor, id: string, command: TScheduleForm): Promise<Schedule> {
     const data = await this.gateway.execute(updateSchedule(id, toFhirPatch(command)), actor, { fieldMap: FIELD_MAP });
     return toSchedule(data.updateFhirSchedule);

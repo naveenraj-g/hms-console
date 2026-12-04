@@ -3,6 +3,7 @@ import {
   listSchedulesUseCase,
   getScheduleUseCase,
   createScheduleUseCase,
+  createScheduleFromJsonUseCase,
   updateScheduleUseCase,
   deleteScheduleUseCase,
 } from "../../../application/schedules";
@@ -15,6 +16,7 @@ export function registerSchedulesModule(container: TypedContainer<SchedulingRegi
   container.bind("ListSchedules").toHigherOrderFunction(listSchedulesUseCase, ["SchedulesService"]);
   container.bind("GetSchedule").toHigherOrderFunction(getScheduleUseCase, ["SchedulesService"]);
   container.bind("CreateSchedule").toHigherOrderFunction(createScheduleUseCase, ["SchedulesService"]);
+  container.bind("CreateScheduleFromJson").toHigherOrderFunction(createScheduleFromJsonUseCase, ["SchedulesService"]);
   container.bind("UpdateSchedule").toHigherOrderFunction(updateScheduleUseCase, ["SchedulesService"]);
   container.bind("DeleteSchedule").toHigherOrderFunction(deleteScheduleUseCase, ["SchedulesService"]);
 }

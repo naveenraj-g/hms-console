@@ -27,3 +27,9 @@ export async function deleteCoverageController(id: string): Promise<{ id: string
 export async function getCoverageController(id: string): Promise<Coverage> {
   return patients("GetCoverage")(await getActor(), id);
 }
+
+/** Entry point for the "create from FHIR JSON" action: the pasted text in, `{ id }` out. */
+export async function createCoverageFromJsonController(json: string): Promise<{ id: string }> {
+  const created = await patients("CreateCoverageFromJson")(await getActor(), json);
+  return { id: created.id };
+}

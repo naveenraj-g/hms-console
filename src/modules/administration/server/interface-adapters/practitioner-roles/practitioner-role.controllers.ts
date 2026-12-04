@@ -33,3 +33,9 @@ export async function getPractitionerRoleController(id: string): Promise<Practit
 export async function viewPractitionerRoleController(id: string): Promise<ResourceView<PractitionerRole>> {
   return administration("ViewPractitionerRole")(await getActor(), id);
 }
+
+/** Entry point for the "create from FHIR JSON" action: the pasted text in, `{ id }` out. */
+export async function createPractitionerRoleFromJsonController(json: string): Promise<{ id: string }> {
+  const created = await administration("CreatePractitionerRoleFromJson")(await getActor(), json);
+  return { id: created.id };
+}

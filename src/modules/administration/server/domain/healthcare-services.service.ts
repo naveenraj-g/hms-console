@@ -26,6 +26,8 @@ export interface HealthcareServicesService {
   /** One record for the quick-view drawer: the entity and its FHIR JSON, from one read. */
   view(actor: Actor, id: string): Promise<ResourceView<HealthcareService>>;
   create(actor: Actor, command: HealthcareServiceCommand): Promise<HealthcareService>;
+  /** Creates a record from a FHIR R4 resource as it is (already checked to be a HealthcareService, without `id` and `meta`). */
+  createFromFhir(actor: Actor, resource: Record<string, unknown>): Promise<HealthcareService>;
   /** Replaces what the form edits; elements left empty are removed from the record. */
   update(actor: Actor, id: string, command: HealthcareServiceCommand): Promise<HealthcareService>;
   delete(actor: Actor, id: string): Promise<void>;

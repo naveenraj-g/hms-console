@@ -33,3 +33,9 @@ export async function getEndpointController(id: string): Promise<Endpoint> {
 export async function searchEndpointOptionsController(text: string): Promise<EndpointOption[]> {
   return administration("SearchEndpointOptions")(await getActor(), text);
 }
+
+/** Entry point for the "create from FHIR JSON" action: the pasted text in, `{ id }` out. */
+export async function createEndpointFromJsonController(json: string): Promise<{ id: string }> {
+  const created = await administration("CreateEndpointFromJson")(await getActor(), json);
+  return { id: created.id };
+}

@@ -36,6 +36,8 @@ export interface OrganizationsService {
   /** One record for the quick-view drawer: the entity and its FHIR JSON, from one read. */
   view(actor: Actor, id: string): Promise<ResourceView<Organization>>;
   create(actor: Actor, command: OrganizationCommand): Promise<Organization>;
+  /** Creates an organization from a FHIR R4 resource as it is (already checked to be an Organization, without `id` and `meta`). */
+  createFromFhir(actor: Actor, resource: Record<string, unknown>): Promise<Organization>;
   /** Replaces what the form edits; elements left empty are removed from the record. */
   update(actor: Actor, id: string, command: OrganizationCommand): Promise<Organization>;
   delete(actor: Actor, id: string): Promise<void>;

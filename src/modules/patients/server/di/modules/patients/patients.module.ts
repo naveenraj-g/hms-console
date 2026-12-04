@@ -3,6 +3,7 @@ import {
   listPatientsUseCase,
   getPatientUseCase,
   createPatientUseCase,
+  createPatientFromJsonUseCase,
   updatePatientUseCase,
   deletePatientUseCase,
   viewPatientUseCase,
@@ -22,6 +23,7 @@ export function registerPatientsModule(container: TypedContainer<PatientsRegistr
   container.bind("ListPatients").toHigherOrderFunction(listPatientsUseCase, ["PatientsService"]);
   container.bind("GetPatient").toHigherOrderFunction(getPatientUseCase, ["PatientsService"]);
   container.bind("CreatePatient").toHigherOrderFunction(createPatientUseCase, ["PatientsService"]);
+  container.bind("CreatePatientFromJson").toHigherOrderFunction(createPatientFromJsonUseCase, ["PatientsService"]);
   container.bind("UpdatePatient").toHigherOrderFunction(updatePatientUseCase, ["PatientsService"]);
   container.bind("DeletePatient").toHigherOrderFunction(deletePatientUseCase, ["PatientsService"]);
   container.bind("SearchPatientOptions").toHigherOrderFunction(searchPatientOptionsUseCase, ["PatientsService"]);

@@ -51,7 +51,10 @@
       "invalidFormat": "This value is not in the expected format.",
       "invalidOption": "Choose one of the available options.",
       "periodOrder": "The end must not be before the start.",
-      "addressEmpty": "Fill in at least one part of the address."
+      "addressEmpty": "Fill in at least one part of the address.",
+      "invalidJson": "This text is not valid JSON.",
+      "notAResource": "Paste one FHIR resource: a single JSON object, not a list or a Bundle.",
+      "wrongResourceType": "The resourceType must be \"{expected}\"."
     },
     "form": {
       "reference": "Reference {reference}"

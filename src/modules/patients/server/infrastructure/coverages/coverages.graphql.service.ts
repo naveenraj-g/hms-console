@@ -37,6 +37,12 @@ export class CoveragesGraphqlService implements CoveragesService {
     return toCoverage(data.createFhirCoverage);
   }
 
+  async createFromFhir(actor: Actor, resource: Record<string, unknown>): Promise<Coverage> {
+    // No field map: the FHIR server's errors keep their element paths (there is no form to put them on).
+    const data = await this.gateway.execute(createCoverage(resource), actor);
+    return toCoverage(data.createFhirCoverage);
+  }
+
   async update(actor: Actor, id: string, command: TCoverageForm): Promise<Coverage> {
     const data = await this.gateway.execute(updateCoverage(id, toFhirPatch(command)), actor, { fieldMap: FIELD_MAP });
     return toCoverage(data.updateFhirCoverage);

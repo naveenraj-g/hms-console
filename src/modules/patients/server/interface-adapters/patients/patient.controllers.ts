@@ -64,3 +64,9 @@ export async function unlinkPatientUserController(id: string): Promise<{ id: str
   await patients("UnlinkPatientUser")(await getActor(), id);
   return { id };
 }
+
+/** Entry point for the "create from FHIR JSON" action: the pasted text in, `{ id }` out. */
+export async function createPatientFromJsonController(json: string): Promise<{ id: string }> {
+  const created = await patients("CreatePatientFromJson")(await getActor(), json);
+  return { id: created.id };
+}

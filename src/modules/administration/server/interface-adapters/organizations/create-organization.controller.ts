@@ -10,3 +10,10 @@ export async function createOrganizationController(form: TOrganizationForm): Pro
   const created = await administration("CreateOrganization")(actor, form);
   return { id: created.id, name: created.name };
 }
+
+/** Entry point for the "create from FHIR JSON" action: the pasted text in, `{ id, name }` out. */
+export async function createOrganizationFromJsonController(json: string): Promise<{ id: string; name: string }> {
+  const actor = await getActor();
+  const created = await administration("CreateOrganizationFromJson")(actor, json);
+  return { id: created.id, name: created.name };
+}

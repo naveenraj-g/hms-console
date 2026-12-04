@@ -37,6 +37,12 @@ export class SlotsGraphqlService implements SlotsService {
     return toSlot(data.createFhirSlot);
   }
 
+  async createFromFhir(actor: Actor, resource: Record<string, unknown>): Promise<Slot> {
+    // No field map: the FHIR server's errors keep their element paths (there is no form to put them on).
+    const data = await this.gateway.execute(createSlot(resource), actor);
+    return toSlot(data.createFhirSlot);
+  }
+
   async update(actor: Actor, id: string, command: TSlotForm): Promise<Slot> {
     const data = await this.gateway.execute(updateSlot(id, toFhirPatch(command)), actor, { fieldMap: FIELD_MAP });
     return toSlot(data.updateFhirSlot);

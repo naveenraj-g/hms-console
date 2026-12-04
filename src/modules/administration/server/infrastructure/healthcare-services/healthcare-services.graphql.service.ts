@@ -116,6 +116,12 @@ export class HealthcareServicesGraphqlService implements HealthcareServicesServi
     return toHealthcareService(data.createFhirHealthcareService);
   }
 
+  async createFromFhir(actor: Actor, resource: Record<string, unknown>): Promise<HealthcareService> {
+    // No field map: the FHIR server's errors keep their element paths (there is no form to put them on).
+    const data = await this.gateway.execute(createHealthcareService(resource), actor);
+    return toHealthcareService(data.createFhirHealthcareService);
+  }
+
   async update(actor: Actor, id: string, command: HealthcareServiceCommand): Promise<HealthcareService> {
     const data = await this.gateway.execute(updateHealthcareService(id, toFhirPatch(command)), actor, { fieldMap: FIELD_MAP });
     return toHealthcareService(data.updateFhirHealthcareService);

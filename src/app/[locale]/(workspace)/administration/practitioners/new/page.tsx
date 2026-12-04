@@ -3,8 +3,15 @@ import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CreatePractitionerForm } from "@/modules/administration/client/practitioners/forms/create-practitioner-form";
-import { createPractitionerAction } from "@/modules/administration/server/actions/practitioners";
+import { createPractitionerAction, createPractitionerFromJsonAction } from "@/modules/administration/server/actions/practitioners";
+import { FhirCreateTabs } from "@/modules/shared/client/fhir";
 import { requirePermission } from "@/modules/shared/server/auth/require-permission";
+
+const EXAMPLE = `{
+  "resourceType": "Practitioner",
+  "active": true,
+  "name": [{ "family": "Rao", "given": ["Anil"] }]
+}`;
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("administration.practitioners.create");
@@ -30,5 +37,13 @@ export default async function NewPractitionerPage() {
 async function Form() {
   // Creating needs the FHIR permission itself; the menu permission only opens the list.
   await requirePermission("practitioner:create");
-  return <CreatePractitionerForm action={createPractitionerAction} />;
+  return (
+    <FhirCreateTabs
+      form={<CreatePractitionerForm action={createPractitionerAction} />}
+      jsonAction={createPractitionerFromJsonAction}
+      example={EXAMPLE}
+      successHref="/administration/practitioners"
+      cancelHref="/administration/practitioners"
+    />
+  );
 }

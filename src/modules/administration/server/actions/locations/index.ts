@@ -2,3 +2,4 @@
 export * from "./create-location.action";
 export * from "./update-location.action";
 export * from "./delete-location.action";
+export * from "./create-location-from-json.action";

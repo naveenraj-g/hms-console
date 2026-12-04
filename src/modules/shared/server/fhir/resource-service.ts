@@ -106,3 +106,13 @@ export interface ResourceView<Entity> {
 export interface ViewableResource<Entity> {
   view(actor: Actor, id: string): Promise<ResourceView<Entity>>;
 }
+
+/**
+ * A service that can also create a record from a FHIR R4 resource as it is (the "create from pasted FHIR JSON"
+ * screens). The resource is already checked to be of the right type and to have no `id` or `meta`; the FHIR server
+ * still validates the content. Left off a resource whose creation has to go through checks of its own
+ * (a DocumentReference must point at a file this app verified, so it is created by the upload only).
+ */
+export interface FhirJsonCreatable<Entity> {
+  createFromFhir(actor: Actor, resource: Record<string, unknown>): Promise<Entity>;
+}

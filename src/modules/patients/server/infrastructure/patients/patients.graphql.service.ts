@@ -75,6 +75,12 @@ export class PatientsGraphqlService implements PatientsService {
     await this.gateway.execute(patientUserLink.unlink(id), actor);
   }
 
+  async createFromFhir(actor: Actor, resource: Record<string, unknown>): Promise<Patient> {
+    // No field map: the FHIR server's errors keep their element paths (there is no form to put them on).
+    const data = await this.gateway.execute(createPatient(resource), actor);
+    return toPatient(data.createFhirPatient);
+  }
+
   async update(actor: Actor, id: string, command: TPatientForm): Promise<Patient> {
     const data = await this.gateway.execute(updatePatient(id, toFhirPatch(command)), actor, { fieldMap: FIELD_MAP });
     return toPatient(data.updateFhirPatient);

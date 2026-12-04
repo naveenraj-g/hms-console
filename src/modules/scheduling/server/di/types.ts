@@ -3,11 +3,12 @@ import type {
   ListSchedules,
   GetSchedule,
   CreateSchedule,
+  CreateScheduleFromJson,
   UpdateSchedule,
   DeleteSchedule,
 } from "../application/schedules";
 import type { SchedulesService } from "../domain/schedules.service";
-import type { ListSlots, GetSlot, CreateSlot, UpdateSlot, DeleteSlot } from "../application/slots";
+import type { ListSlots, GetSlot, CreateSlot, CreateSlotFromJson, UpdateSlot, DeleteSlot } from "../application/slots";
 import type { SlotsService } from "../domain/slots.service";
 
 /**
@@ -22,6 +23,7 @@ export interface SchedulingRegistry {
   ListSchedules: ListSchedules;
   GetSchedule: GetSchedule;
   CreateSchedule: CreateSchedule;
+  CreateScheduleFromJson: CreateScheduleFromJson;
   UpdateSchedule: UpdateSchedule;
   DeleteSchedule: DeleteSchedule;
   // Slots
@@ -29,6 +31,7 @@ export interface SchedulingRegistry {
   ListSlots: ListSlots;
   GetSlot: GetSlot;
   CreateSlot: CreateSlot;
+  CreateSlotFromJson: CreateSlotFromJson;
   UpdateSlot: UpdateSlot;
   DeleteSlot: DeleteSlot;
 }

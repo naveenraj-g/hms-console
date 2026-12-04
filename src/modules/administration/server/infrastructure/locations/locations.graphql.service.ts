@@ -86,6 +86,12 @@ export class LocationsGraphqlService implements LocationsService {
     return toLocation(data.createFhirLocation);
   }
 
+  async createFromFhir(actor: Actor, resource: Record<string, unknown>): Promise<Location> {
+    // No field map: the FHIR server's errors keep their element paths (there is no form to put them on).
+    const data = await this.gateway.execute(createLocation(resource), actor);
+    return toLocation(data.createFhirLocation);
+  }
+
   async update(actor: Actor, id: string, command: LocationCommand): Promise<Location> {
     const data = await this.gateway.execute(updateLocation(id, toFhirPatch(command)), actor, { fieldMap: FIELD_MAP });
     return toLocation(data.updateFhirLocation);

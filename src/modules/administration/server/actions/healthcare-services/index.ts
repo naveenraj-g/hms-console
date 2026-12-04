@@ -2,3 +2,4 @@
 export * from "./create-healthcare-service.action";
 export * from "./update-healthcare-service.action";
 export * from "./delete-healthcare-service.action";
+export * from "./create-healthcare-service-from-json.action";

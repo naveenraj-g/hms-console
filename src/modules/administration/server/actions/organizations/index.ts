@@ -2,3 +2,4 @@
 export * from "./create-organization.action";
 export * from "./update-organization.action";
 export * from "./delete-organization.action";
+export * from "./create-organization-from-json.action";

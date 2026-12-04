@@ -1,4 +1,5 @@
 /** Use cases of this resource: import from here, not from the individual files. */
+export * from "./create-practitioner-from-json.usecase";
 export * from "./create-practitioner.usecase";
 export * from "./delete-practitioner.usecase";
 export * from "./get-practitioner-user-link.usecase";

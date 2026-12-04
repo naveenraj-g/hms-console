@@ -3,8 +3,17 @@ import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CreatePatientForm } from "@/modules/patients/client/patients/forms/create-patient-form";
-import { createPatientAction } from "@/modules/patients/server/actions/patients";
+import { createPatientAction, createPatientFromJsonAction } from "@/modules/patients/server/actions/patients";
+import { FhirCreateTabs } from "@/modules/shared/client/fhir";
 import { requirePermission } from "@/modules/shared/server/auth/require-permission";
+
+const EXAMPLE = `{
+  "resourceType": "Patient",
+  "active": true,
+  "name": [{ "family": "Verma", "given": ["Asha"] }],
+  "gender": "female",
+  "birthDate": "1990-04-12"
+}`;
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("patients.patients.create");
@@ -30,5 +39,13 @@ export default async function NewPatientPage() {
 async function Form() {
   // Creating needs the FHIR permission itself; the menu permission only opens the list.
   await requirePermission("patient:create");
-  return <CreatePatientForm action={createPatientAction} />;
+  return (
+    <FhirCreateTabs
+      form={<CreatePatientForm action={createPatientAction} />}
+      jsonAction={createPatientFromJsonAction}
+      example={EXAMPLE}
+      successHref="/front-office/patients/{id}"
+      cancelHref="/front-office/patients"
+    />
+  );
 }

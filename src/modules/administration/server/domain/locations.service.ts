@@ -33,6 +33,8 @@ export interface LocationsService {
   /** One record for the quick-view drawer: the entity and its FHIR JSON, from one read. */
   view(actor: Actor, id: string): Promise<ResourceView<Location>>;
   create(actor: Actor, command: LocationCommand): Promise<Location>;
+  /** Creates a record from a FHIR R4 resource as it is (already checked to be a Location, without `id` and `meta`). */
+  createFromFhir(actor: Actor, resource: Record<string, unknown>): Promise<Location>;
   /** Replaces what the form edits; elements left empty are removed from the record. */
   update(actor: Actor, id: string, command: LocationCommand): Promise<Location>;
   delete(actor: Actor, id: string): Promise<void>;

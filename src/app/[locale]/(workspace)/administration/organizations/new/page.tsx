@@ -3,8 +3,15 @@ import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CreateOrganizationForm } from "@/modules/administration/client/organizations/forms/create-organization-form";
-import { createOrganizationAction } from "@/modules/administration/server/actions/organizations";
+import { createOrganizationAction, createOrganizationFromJsonAction } from "@/modules/administration/server/actions/organizations";
+import { FhirCreateTabs } from "@/modules/shared/client/fhir";
 import { requirePermission } from "@/modules/shared/server/auth/require-permission";
+
+const EXAMPLE = `{
+  "resourceType": "Organization",
+  "name": "City General Hospital",
+  "active": true
+}`;
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("administration.organizations.create");
@@ -30,5 +37,13 @@ export default async function NewOrganizationPage() {
 async function Form() {
   // Creating needs the FHIR permission itself; the menu permission only opens the list.
   await requirePermission("organization:create");
-  return <CreateOrganizationForm action={createOrganizationAction} />;
+  return (
+    <FhirCreateTabs
+      form={<CreateOrganizationForm action={createOrganizationAction} />}
+      jsonAction={createOrganizationFromJsonAction}
+      example={EXAMPLE}
+      successHref="/administration/organizations"
+      cancelHref="/administration/organizations"
+    />
+  );
 }
