@@ -19,7 +19,7 @@
     "period": {
       "start": "From",
       "end": "Until",
-      "hint": "Year, month or full date (2026, 2026-12, 2026-12-31)"
+      "hint": "Leave the end empty if it has no end."
     },
     "identifier": {
       "use": "Use",
@@ -89,6 +89,14 @@
       "help": "Dates when it is closed, with the reason shown to people.",
       "add": "Add closure",
       "reason": "Reason"
+    },
+    "datetime": {
+      "pickDate": "Pick a date",
+      "pickDateTime": "Pick a date and time",
+      "time": "Time",
+      "clear": "Clear",
+      "done": "Done",
+      "dateFirst": "Choose a date first"
     }
   }
 }

@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { ConceptPicker } from "@/modules/shared/client/terminology/concept-picker";
 import { useFieldConcepts } from "@/modules/shared/client/terminology/use-field-concepts";
 import type { CodeableConcept, Coding } from "@/modules/shared/entities/fhir";
+import { DateTimePicker } from "./date-time-picker";
 import { useErrorText } from "./use-error-text";
 
 interface BaseProps<T extends FieldValues> {
@@ -82,6 +83,26 @@ export function FormInput<T extends FieldValues>({
           aria-describedby={describedBy}
           // Controlled inputs must never receive undefined.
           value={(field.value as string | undefined) ?? ""}
+        />
+      )}
+    </FormField>
+  );
+}
+
+/** A date or a date and time chosen with a calendar (and a time field), not typed. The value is an ISO string. */
+export function FormDateTime<T extends FieldValues>({ mode = "datetime", placeholder, disabled, ...rest }: BaseProps<T> & { mode?: "date" | "datetime" }) {
+  return (
+    <FormField {...rest}>
+      {({ id, invalid, describedBy, field }) => (
+        <DateTimePicker
+          id={id}
+          mode={mode}
+          value={(field.value as string | undefined) ?? ""}
+          onChange={(value) => (field.onChange as (value: string) => void)(value)}
+          invalid={invalid}
+          describedBy={describedBy}
+          disabled={disabled}
+          placeholder={placeholder}
         />
       )}
     </FormField>

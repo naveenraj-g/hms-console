@@ -90,7 +90,7 @@ export const referenceFromFhir = (node?: ReferenceNode | null): Reference => ({
 
 // -- writing ----------------------------------------------------------------------------------------
 
-export const periodToFhir = (period: Period) => compact({ start: period.start, end: period.end });
+export const periodToFhir = (period: Period) => compact({ start: period.start && dateTimeToFhir(period.start), end: period.end && dateTimeToFhir(period.end) });
 
 export const codeableConceptToFhir = (concept: CodeableConcept) =>
   compact({

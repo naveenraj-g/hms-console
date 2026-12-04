@@ -14,12 +14,6 @@ import { z } from "zod";
 
 const text = (max: number) => z.string().trim().max(max);
 
-/** A FHIR date or partial date: "", 2026, 2026-12, 2026-12-31. */
-const partialDate = z
-  .string()
-  .trim()
-  .regex(/^(\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?)?$/);
-
 /** A system/code/display triple: one code from a code system. */
 export const CodingSchema = z.object({
   system: text(300),
@@ -35,16 +29,29 @@ export const CodeableConceptSchema = z.object({
 });
 export type CodeableConcept = z.infer<typeof CodeableConceptSchema>;
 
+/**
+ * A FHIR date or dateTime as the form holds it: "", a partial date (2026, 2026-12), a date (2026-12-31), or a
+ * date and time with or without its offset (2026-12-31T08:30:00+05:30). The date-time picker produces the last form.
+ */
+const dateOrDateTime = z
+  .string()
+  .trim()
+  .regex(/^(\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01])([T ]([01]\d|2[0-3]):[0-5]\d(:[0-5]\d(\.\d+)?)?(Z|[+-]([01]\d|2[0-3]):[0-5]\d)?)?)?)?)?$/);
+
+/** True when `start` is not after `end`. Real moments are compared when both parse; otherwise the text (partial dates sort correctly as text). */
+function inOrder(start: string, end: string) {
+  const a = Date.parse(start.replace(" ", "T"));
+  const b = Date.parse(end.replace(" ", "T"));
+  return Number.isNaN(a) || Number.isNaN(b) ? start <= end : a <= b;
+}
+
 /** A time range. Either end may be empty (open-ended). */
 export const PeriodSchema = z
-  .object({ start: partialDate, end: partialDate })
-  .refine(
-    (period) => !period.start || !period.end || period.start <= period.end,
-    {
-      path: ["end"],
-      message: "validation.periodOrder",
-    },
-  );
+  .object({ start: dateOrDateTime, end: dateOrDateTime })
+  .refine((period) => !period.start || !period.end || inOrder(period.start, period.end), {
+    path: ["end"],
+    message: "validation.periodOrder",
+  });
 export type Period = z.infer<typeof PeriodSchema>;
 
 /** An identifier in some system: a registration number, a licence, a tax id. */

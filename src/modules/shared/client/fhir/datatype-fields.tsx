@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import type { Control, FieldValues } from "react-hook-form";
-import { FormCode, FormConcept, FormInput, FormTextarea } from "@/modules/shared/client/forms";
+import { FormCode, FormConcept, FormDateTime, FormInput, FormTextarea } from "@/modules/shared/client/forms";
 import { path } from "./paths";
 
 /**
@@ -23,8 +23,8 @@ export function PeriodFields<T extends FieldValues>({ control, base }: Pick<Prop
   const t = useTranslations("fhirForm.period");
   return (
     <div className={GRID}>
-      <FormInput control={control} name={path<T>(base, "start")} label={t("start")} placeholder="2026-01-31" />
-      <FormInput control={control} name={path<T>(base, "end")} label={t("end")} placeholder="2026-12-31" description={t("hint")} />
+      <FormDateTime control={control} name={path<T>(base, "start")} label={t("start")} />
+      <FormDateTime control={control} name={path<T>(base, "end")} label={t("end")} description={t("hint")} />
     </div>
   );
 }

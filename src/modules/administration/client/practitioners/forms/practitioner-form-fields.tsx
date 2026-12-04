@@ -6,7 +6,7 @@ import { useFieldArray, useWatch, type Control, type UseFormReturn } from "react
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AddressFields, ConceptListField, ContactPointFields, HumanNameFields, IdentifierFields, PeriodFields, ReferenceField, RowList } from "@/modules/shared/client/fhir";
-import { FormCode, FormConcept, FormInput, FormSwitch, useErrorTab } from "@/modules/shared/client/forms";
+import { FormCode, FormConcept, FormDateTime, FormSwitch, useErrorTab } from "@/modules/shared/client/forms";
 import { emptyAddress, emptyContactPoint, emptyHumanName, emptyIdentifier } from "@/modules/shared/entities/fhir";
 import { emptyQualification, type TPractitionerForm } from "../../../entities/practitioner";
 
@@ -74,7 +74,7 @@ export function PractitionerFormFields({ form, serverError }: { form: UseFormRet
         <FormSwitch control={control} name="active" label={t("basic.active")} description={t("basic.activeHelp")} />
         <div className="grid gap-4 sm:grid-cols-2">
           <FormCode control={control} name="gender" label={t("basic.gender")} resource={RESOURCE} field="gender" />
-          <FormInput control={control} name="birthDate" label={t("basic.birthDate")} description={t("basic.birthDateHelp")} placeholder="1980-05-17" />
+          <FormDateTime control={control} name="birthDate" mode="date" label={t("basic.birthDate")} />
         </div>
       </TabsContent>
 
