@@ -4,3 +4,4 @@ export * from "./delete-organization.usecase";
 export * from "./get-organization.usecase";
 export * from "./list-organizations.usecase";
 export * from "./update-organization.usecase";
+export * from "./view-organization.usecase";

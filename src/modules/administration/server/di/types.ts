@@ -5,6 +5,7 @@ import type {
   CreateOrganization,
   UpdateOrganization,
   DeleteOrganization,
+  ViewOrganization,
 } from "../application/organizations";
 import type { OrganizationsService } from "../domain/organizations.service";
 import type {
@@ -14,6 +15,7 @@ import type {
   UpdateLocation,
   DeleteLocation,
   SearchLocationOptions,
+  ViewLocation,
 } from "../application/locations";
 import type { LocationsService } from "../domain/locations.service";
 import type {
@@ -23,6 +25,7 @@ import type {
   UpdateHealthcareService,
   DeleteHealthcareService,
   SearchHealthcareServiceOptions,
+  ViewHealthcareService,
 } from "../application/healthcare-services";
 import type { HealthcareServicesService } from "../domain/healthcare-services.service";
 import type {
@@ -41,6 +44,7 @@ import type {
   UpdatePractitioner,
   DeletePractitioner,
   SearchPractitionerOptions,
+  ViewPractitioner,
 } from "../application/practitioners";
 import type { PractitionersService } from "../domain/practitioners.service";
 import type {
@@ -49,6 +53,7 @@ import type {
   CreatePractitionerRole,
   UpdatePractitionerRole,
   DeletePractitionerRole,
+  ViewPractitionerRole,
 } from "../application/practitioner-roles";
 import type { PractitionerRolesService } from "../domain/practitioner-roles.service";
 
@@ -66,6 +71,7 @@ export interface AdministrationRegistry {
   CreateOrganization: CreateOrganization;
   UpdateOrganization: UpdateOrganization;
   DeleteOrganization: DeleteOrganization;
+  ViewOrganization: ViewOrganization;
   // Locations
   LocationsService: LocationsService;
   ListLocations: ListLocations;
@@ -73,6 +79,7 @@ export interface AdministrationRegistry {
   CreateLocation: CreateLocation;
   UpdateLocation: UpdateLocation;
   DeleteLocation: DeleteLocation;
+  ViewLocation: ViewLocation;
   SearchLocationOptions: SearchLocationOptions;
   // HealthcareServices
   HealthcareServicesService: HealthcareServicesService;
@@ -81,6 +88,7 @@ export interface AdministrationRegistry {
   CreateHealthcareService: CreateHealthcareService;
   UpdateHealthcareService: UpdateHealthcareService;
   DeleteHealthcareService: DeleteHealthcareService;
+  ViewHealthcareService: ViewHealthcareService;
   SearchHealthcareServiceOptions: SearchHealthcareServiceOptions;
   // Endpoints
   EndpointsService: EndpointsService;
@@ -97,6 +105,7 @@ export interface AdministrationRegistry {
   CreatePractitioner: CreatePractitioner;
   UpdatePractitioner: UpdatePractitioner;
   DeletePractitioner: DeletePractitioner;
+  ViewPractitioner: ViewPractitioner;
   SearchPractitionerOptions: SearchPractitionerOptions;
   // PractitionerRoles
   PractitionerRolesService: PractitionerRolesService;
@@ -105,4 +114,5 @@ export interface AdministrationRegistry {
   CreatePractitionerRole: CreatePractitionerRole;
   UpdatePractitionerRole: UpdatePractitionerRole;
   DeletePractitionerRole: DeletePractitionerRole;
+  ViewPractitionerRole: ViewPractitionerRole;
 }

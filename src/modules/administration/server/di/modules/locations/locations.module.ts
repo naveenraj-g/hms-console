@@ -5,6 +5,7 @@ import {
   createLocationUseCase,
   updateLocationUseCase,
   deleteLocationUseCase,
+  viewLocationUseCase,
   searchLocationOptionsUseCase,
 } from "../../../application/locations";
 import { LocationsGraphqlService } from "../../../infrastructure/locations";
@@ -19,4 +20,5 @@ export function registerLocationsModule(container: TypedContainer<Administration
   container.bind("UpdateLocation").toHigherOrderFunction(updateLocationUseCase, ["LocationsService"]);
   container.bind("DeleteLocation").toHigherOrderFunction(deleteLocationUseCase, ["LocationsService"]);
   container.bind("SearchLocationOptions").toHigherOrderFunction(searchLocationOptionsUseCase, ["LocationsService"]);
+  container.bind("ViewLocation").toHigherOrderFunction(viewLocationUseCase, ["LocationsService"]);
 }

@@ -2,7 +2,8 @@
 
 import { useTranslations } from "next-intl";
 import { EntityRowActions } from "@/modules/shared/client/forms";
-import type { OrganizationRow } from "../../../entities/organization";
+import type { Organization, OrganizationRow } from "../../../entities/organization";
+import { OrganizationDetails } from "./organization-details";
 import type { deleteOrganizationAction } from "../../../server/actions/organizations";
 
 export interface OrganizationRowPermissions {
@@ -10,7 +11,7 @@ export interface OrganizationRowPermissions {
   canDelete: boolean;
 }
 
-/** Edit and delete of one organization row: the shared row actions with this resource's texts. */
+/** Quick view, edit and delete of one organization row: the shared row actions with this resource's texts. */
 export function OrganizationRowActions({
   row,
   canUpdate,
@@ -23,12 +24,16 @@ export function OrganizationRowActions({
   return (
     <EntityRowActions
       id={row.id}
+      name={name}
       editHref={canUpdate ? `/administration/organizations/${row.id}` : undefined}
       canDelete={canDelete}
       action={deleteAction}
+      quickView={{
+        endpoint: `/api/administration/organizations/${row.id}`,
+        reference: `Organization/${row.id}`,
+        render: (entity: Organization) => <OrganizationDetails organization={entity} />,
+      }}
       labels={{
-        edit: t("actions.edit", { name }),
-        delete: t("actions.delete", { name }),
         title: t("delete.title"),
         description: t("delete.description", { name }),
         confirm: t("delete.confirm"),

@@ -1,5 +1,6 @@
 import "server-only";
 
+import type { ResourceView } from "@/modules/shared/server/fhir/resource-service";
 import { getActor } from "@/modules/shared/server/auth/actor";
 import type { HealthcareService, THealthcareServiceForm, THealthcareServiceUpdate } from "../../../entities/healthcare-service";
 import { administration } from "../../di";
@@ -31,4 +32,9 @@ export async function getHealthcareServiceController(id: string): Promise<Health
 /** Entry point for the "healthcare service" picker (search as you type). */
 export async function searchHealthcareServiceOptionsController(text: string): Promise<HealthcareServiceOption[]> {
   return administration("SearchHealthcareServiceOptions")(await getActor(), text);
+}
+
+/** Entry point for the quick-view drawer: one healthcare service, and its FHIR JSON. */
+export async function viewHealthcareServiceController(id: string): Promise<ResourceView<HealthcareService>> {
+  return administration("ViewHealthcareService")(await getActor(), id);
 }

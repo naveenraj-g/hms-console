@@ -16,6 +16,8 @@ export interface ConceptPickerProps {
   /** Currently selected concept (code + shown text), or undefined. */
   selected?: { code: string; display: string };
   onPick: (concept: TerminologyConcept | undefined) => void;
+  /** Marks an option as already chosen (a tick). Defaults to "same code as `selected`"; a multi-select passes its own test. */
+  isSelected?: (concept: TerminologyConcept) => boolean;
   id?: string;
   invalid?: boolean;
   describedBy?: string;
@@ -62,7 +64,7 @@ function useOnVisible(onVisible: () => void, enabled: boolean, version: number) 
  * once the popover opens. Search runs on the server, so a value set of any size works; the next page loads by itself
  * when the end of the list is scrolled into view, until everything the search found (its `total`) is shown.
  */
-export function ConceptPicker({ resource, field, selected, onPick, id, invalid, describedBy, placeholder, disabled }: ConceptPickerProps) {
+export function ConceptPicker({ resource, field, selected, onPick, isSelected, id, invalid, describedBy, placeholder, disabled }: ConceptPickerProps) {
   const t = useTranslations("fhirForm.terminology");
   const [open, setOpen] = useState(false);
   const [text, setText] = useState("");
@@ -135,7 +137,7 @@ export function ConceptPicker({ resource, field, selected, onPick, id, invalid, 
                     <span className="truncate">{concept.display}</span>
                     <span className="truncate text-xs text-muted-foreground">{concept.code}</span>
                   </div>
-                  {selected?.code === concept.code ? <CheckIcon className="size-4" /> : null}
+                  {(isSelected ? isSelected(concept) : selected?.code === concept.code) ? <CheckIcon className="size-4" /> : null}
                 </CommandItem>
               ))
             )}

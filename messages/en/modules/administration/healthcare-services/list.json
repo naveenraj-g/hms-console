@@ -24,11 +24,6 @@
     "required": "Required",
     "walkIn": "Walk-in"
   },
-  "actions": {
-    "label": "Actions",
-    "edit": "Edit {name}",
-    "delete": "Delete {name}"
-  },
   "delete": {
     "title": "Delete this service?",
     "description": "{name} will be removed from the FHIR server. This cannot be undone.",

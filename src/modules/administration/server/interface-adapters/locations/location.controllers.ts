@@ -1,5 +1,6 @@
 import "server-only";
 
+import type { ResourceView } from "@/modules/shared/server/fhir/resource-service";
 import { getActor } from "@/modules/shared/server/auth/actor";
 import type { Location, TLocationForm, TLocationUpdate } from "../../../entities/location";
 import type { LocationOption } from "../../domain/locations.service";
@@ -31,4 +32,9 @@ export async function getLocationController(id: string): Promise<Location> {
 /** Entry point for the "part of" picker (search as you type). */
 export async function searchLocationOptionsController(text: string): Promise<LocationOption[]> {
   return administration("SearchLocationOptions")(await getActor(), text);
+}
+
+/** Entry point for the quick-view drawer: one location, and its FHIR JSON. */
+export async function viewLocationController(id: string): Promise<ResourceView<Location>> {
+  return administration("ViewLocation")(await getActor(), id);
 }

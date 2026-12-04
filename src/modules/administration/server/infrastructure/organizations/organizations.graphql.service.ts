@@ -1,6 +1,8 @@
 import type { Actor } from "@/modules/shared/entities/auth/actor";
 import { NotFoundError } from "@/modules/shared/server/errors";
 import { ADDRESS_KEYS, IDENTIFIER_KEYS, TELECOM_KEYS, elements } from "@/modules/shared/server/fhir/field-map";
+import { toFhirJson } from "@/modules/shared/server/fhir/fhir-json";
+import type { ResourceView } from "@/modules/shared/server/fhir/resource-service";
 import type { GraphQLClient } from "@/modules/shared/server/graphql";
 import type { Organization } from "../../../entities/organization";
 import type { ListOrganizationsQuery, OrganizationCommand, OrganizationsService, Page } from "../../domain/organizations.service";
@@ -77,6 +79,13 @@ export class OrganizationsGraphqlService implements OrganizationsService {
     const data = await this.gateway.execute(getOrganization(id), actor);
     if (!data.getFhirOrganization) throw new NotFoundError();
     return toOrganization(data.getFhirOrganization);
+  }
+
+  async view(actor: Actor, id: string): Promise<ResourceView<Organization>> {
+    const data = await this.gateway.execute(getOrganization(id), actor);
+    const node = data.getFhirOrganization;
+    if (!node) throw new NotFoundError();
+    return { entity: toOrganization(node), fhir: toFhirJson("Organization", node) };
   }
 
   async create(actor: Actor, command: OrganizationCommand): Promise<Organization> {

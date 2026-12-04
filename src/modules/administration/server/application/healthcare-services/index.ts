@@ -5,3 +5,4 @@ export * from "./get-healthcare-service.usecase";
 export * from "./list-healthcare-services.usecase";
 export * from "./update-healthcare-service.usecase";
 export * from "./search-healthcare-services.usecase";
+export * from "./view-healthcare-service.usecase";

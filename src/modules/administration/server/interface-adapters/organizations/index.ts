@@ -5,3 +5,4 @@ export * from "./get-organization.controller";
 export * from "./list-organizations.controller";
 export * from "./search-organizations.controller";
 export * from "./update-organization.controller";
+export * from "./view-organization.controller";

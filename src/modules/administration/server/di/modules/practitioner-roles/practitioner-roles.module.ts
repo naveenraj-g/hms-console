@@ -5,6 +5,7 @@ import {
   createPractitionerRoleUseCase,
   updatePractitionerRoleUseCase,
   deletePractitionerRoleUseCase,
+  viewPractitionerRoleUseCase,
 } from "../../../application/practitioner-roles";
 import { PractitionerRolesGraphqlService } from "../../../infrastructure/practitioner-roles";
 import type { AdministrationRegistry } from "../../types";
@@ -17,4 +18,5 @@ export function registerPractitionerRolesModule(container: TypedContainer<Admini
   container.bind("CreatePractitionerRole").toHigherOrderFunction(createPractitionerRoleUseCase, ["PractitionerRolesService"]);
   container.bind("UpdatePractitionerRole").toHigherOrderFunction(updatePractitionerRoleUseCase, ["PractitionerRolesService"]);
   container.bind("DeletePractitionerRole").toHigherOrderFunction(deletePractitionerRoleUseCase, ["PractitionerRolesService"]);
+  container.bind("ViewPractitionerRole").toHigherOrderFunction(viewPractitionerRoleUseCase, ["PractitionerRolesService"]);
 }

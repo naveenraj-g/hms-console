@@ -1,3 +1,4 @@
+import type { ResourceView } from "@/modules/shared/server/fhir/resource-service";
 import type { Actor } from "@/modules/shared/entities/auth/actor";
 import type { Location, TLocationForm } from "../../entities/location";
 import type { Page } from "./organizations.service";
@@ -29,6 +30,8 @@ export interface LocationOption {
 export interface LocationsService {
   list(actor: Actor, query: ListLocationsQuery): Promise<Page<Location>>;
   get(actor: Actor, id: string): Promise<Location>;
+  /** One record for the quick-view drawer: the entity and its FHIR JSON, from one read. */
+  view(actor: Actor, id: string): Promise<ResourceView<Location>>;
   create(actor: Actor, command: LocationCommand): Promise<Location>;
   /** Replaces what the form edits; elements left empty are removed from the record. */
   update(actor: Actor, id: string, command: LocationCommand): Promise<Location>;

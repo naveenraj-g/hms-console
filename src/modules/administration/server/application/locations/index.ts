@@ -5,3 +5,4 @@ export * from "./get-location.usecase";
 export * from "./list-locations.usecase";
 export * from "./search-locations.usecase";
 export * from "./update-location.usecase";
+export * from "./view-location.usecase";

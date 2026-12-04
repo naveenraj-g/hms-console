@@ -1,3 +1,4 @@
+import type { ResourceView } from "@/modules/shared/server/fhir/resource-service";
 import type { Actor } from "@/modules/shared/entities/auth/actor";
 import type { Organization, TOrganizationForm } from "../../entities/organization";
 
@@ -32,6 +33,8 @@ export interface OrganizationsService {
   list(actor: Actor, query: ListOrganizationsQuery): Promise<Page<Organization>>;
   /** One organization by id. Throws NOT_FOUND when it does not exist (or belongs to another tenant). */
   get(actor: Actor, id: string): Promise<Organization>;
+  /** One record for the quick-view drawer: the entity and its FHIR JSON, from one read. */
+  view(actor: Actor, id: string): Promise<ResourceView<Organization>>;
   create(actor: Actor, command: OrganizationCommand): Promise<Organization>;
   /** Replaces what the form edits; elements left empty are removed from the record. */
   update(actor: Actor, id: string, command: OrganizationCommand): Promise<Organization>;

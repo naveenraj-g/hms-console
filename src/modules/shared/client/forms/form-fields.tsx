@@ -1,7 +1,10 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { useTranslations } from "next-intl";
+import { XIcon } from "lucide-react";
 import { Controller, type Control, type FieldPath, type FieldValues } from "react-hook-form";
+import { Badge } from "@/components/ui/badge";
 import { Field, FieldContent, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
@@ -246,34 +249,69 @@ function CodeControl(props: {
 }
 
 /**
- * A FHIR CodeableConcept chosen from its value set. One code is chosen; it is stored as one coding
- * (system, code, display). Other codings already on the record are kept until another code is picked.
+ * A FHIR CodeableConcept: any number of codes from the value set (each one a coding with its system, code and
+ * display) and ONE free text of the user's own, independent of the codes (it is never filled in from them).
+ * Both are optional; either can be used alone.
  */
 export function FormConcept<T extends FieldValues>({ resource, field: element, placeholder, disabled, ...rest }: TerminologyProps<T>) {
+  const t = useTranslations("fhirForm.concept");
   return (
     <FormField {...rest}>
       {({ id, invalid, describedBy, field }) => {
         const value = (field.value as CodeableConcept | undefined) ?? { coding: [], text: "" };
-        const first = value.coding[0];
-        const shown = first?.code ? { code: first.code, display: first.display || first.code } : value.text ? { code: value.text, display: value.text } : undefined;
+        const change = (next: CodeableConcept) => (field.onChange as (next: CodeableConcept) => void)(next);
+        const same = (a: { system: string; code: string }, b: { system: string; code: string }) => a.system === b.system && a.code === b.code;
+
         return (
-          <ConceptPicker
-            resource={resource}
-            field={element}
-            id={id}
-            invalid={invalid}
-            describedBy={describedBy}
-            placeholder={placeholder}
-            disabled={disabled}
-            selected={shown}
-            onPick={(concept) =>
-              (field.onChange as (next: CodeableConcept) => void)(
-                concept
-                  ? { coding: [{ system: concept.system, code: concept.code, display: concept.display }], text: value.text }
-                  : { coding: [], text: "" },
-              )
-            }
-          />
+          <div className="space-y-2">
+            {value.coding.length > 0 ? (
+              <ul className="flex flex-wrap gap-1.5">
+                {value.coding.map((coding, index) => {
+                  const name = coding.display || coding.code;
+                  return (
+                    <li key={`${coding.system}|${coding.code}|${index}`}>
+                      <Badge variant="secondary" className="h-6 gap-1.5 ps-2.5 pe-1">
+                        <span className="truncate">{name}</span>
+                        {coding.display && coding.code ? <span className="text-muted-foreground">{coding.code}</span> : null}
+                        {disabled ? null : (
+                          <button
+                            type="button"
+                            aria-label={t("remove", { name })}
+                            className="inline-flex size-4 items-center justify-center rounded-full hover:bg-foreground/10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                            onClick={() => change({ ...value, coding: value.coding.filter((_, i) => i !== index) })}
+                          >
+                            <XIcon className="size-3" />
+                          </button>
+                        )}
+                      </Badge>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : null}
+            <ConceptPicker
+              resource={resource}
+              field={element}
+              id={id}
+              invalid={invalid}
+              describedBy={describedBy}
+              placeholder={placeholder ?? t("add")}
+              disabled={disabled}
+              isSelected={(concept) => value.coding.some((coding) => same(coding, concept))}
+              onPick={(concept) => {
+                if (!concept || value.coding.some((coding) => same(coding, concept))) return;
+                change({ ...value, coding: [...value.coding, { system: concept.system, code: concept.code, display: concept.display }] });
+              }}
+            />
+            <Input
+              value={value.text}
+              disabled={disabled}
+              maxLength={300}
+              placeholder={t("text")}
+              aria-label={t("textLabel")}
+              onChange={(event) => change({ ...value, text: event.target.value })}
+            />
+          </div>
         );
       }}
     </FormField>

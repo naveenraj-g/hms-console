@@ -5,6 +5,7 @@ import {
   createHealthcareServiceUseCase,
   updateHealthcareServiceUseCase,
   deleteHealthcareServiceUseCase,
+  viewHealthcareServiceUseCase,
   searchHealthcareServiceOptionsUseCase,
 } from "../../../application/healthcare-services";
 import { HealthcareServicesGraphqlService } from "../../../infrastructure/healthcare-services";
@@ -19,4 +20,5 @@ export function registerHealthcareServicesModule(container: TypedContainer<Admin
   container.bind("UpdateHealthcareService").toHigherOrderFunction(updateHealthcareServiceUseCase, ["HealthcareServicesService"]);
   container.bind("DeleteHealthcareService").toHigherOrderFunction(deleteHealthcareServiceUseCase, ["HealthcareServicesService"]);
   container.bind("SearchHealthcareServiceOptions").toHigherOrderFunction(searchHealthcareServiceOptionsUseCase, ["HealthcareServicesService"]);
+  container.bind("ViewHealthcareService").toHigherOrderFunction(viewHealthcareServiceUseCase, ["HealthcareServicesService"]);
 }

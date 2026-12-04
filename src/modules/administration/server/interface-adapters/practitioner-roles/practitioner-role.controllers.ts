@@ -1,5 +1,6 @@
 import "server-only";
 
+import type { ResourceView } from "@/modules/shared/server/fhir/resource-service";
 import { getActor } from "@/modules/shared/server/auth/actor";
 import type { PractitionerRole, TPractitionerRoleForm, TPractitionerRoleUpdate } from "../../../entities/practitioner-role";
 import { administration } from "../../di";
@@ -26,4 +27,9 @@ export async function deletePractitionerRoleController(id: string): Promise<{ id
 /** Entry point for the edit page: one practitionerRole, in the shape the form edits. */
 export async function getPractitionerRoleController(id: string): Promise<PractitionerRole> {
   return administration("GetPractitionerRole")(await getActor(), id);
+}
+
+/** Entry point for the quick-view drawer: one practitioner role, and its FHIR JSON. */
+export async function viewPractitionerRoleController(id: string): Promise<ResourceView<PractitionerRole>> {
+  return administration("ViewPractitionerRole")(await getActor(), id);
 }

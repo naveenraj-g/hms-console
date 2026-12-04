@@ -1,6 +1,8 @@
 import type { Actor } from "@/modules/shared/entities/auth/actor";
 import { NotFoundError } from "@/modules/shared/server/errors";
 import { ADDRESS_KEYS, IDENTIFIER_KEYS, TELECOM_KEYS, elements } from "@/modules/shared/server/fhir/field-map";
+import { toFhirJson } from "@/modules/shared/server/fhir/fhir-json";
+import type { ResourceView } from "@/modules/shared/server/fhir/resource-service";
 import type { GraphQLClient } from "@/modules/shared/server/graphql";
 import type { Location } from "../../../entities/location";
 import type { ListLocationsQuery, LocationCommand, LocationsService } from "../../domain/locations.service";
@@ -70,6 +72,13 @@ export class LocationsGraphqlService implements LocationsService {
     const data = await this.gateway.execute(getLocation(id), actor);
     if (!data.getFhirLocation) throw new NotFoundError();
     return toLocation(data.getFhirLocation);
+  }
+
+  async view(actor: Actor, id: string): Promise<ResourceView<Location>> {
+    const data = await this.gateway.execute(getLocation(id), actor);
+    const node = data.getFhirLocation;
+    if (!node) throw new NotFoundError();
+    return { entity: toLocation(node), fhir: toFhirJson("Location", node) };
   }
 
   async create(actor: Actor, command: LocationCommand): Promise<Location> {

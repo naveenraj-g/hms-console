@@ -5,6 +5,7 @@ import {
   createOrganizationUseCase,
   updateOrganizationUseCase,
   deleteOrganizationUseCase,
+  viewOrganizationUseCase,
 } from "../../../application/organizations";
 import { OrganizationsGraphqlService } from "../../../infrastructure/organizations";
 import type { AdministrationRegistry } from "../../types";
@@ -17,4 +18,5 @@ export function registerOrganizationsModule(container: TypedContainer<Administra
   container.bind("CreateOrganization").toHigherOrderFunction(createOrganizationUseCase, ["OrganizationsService"]);
   container.bind("UpdateOrganization").toHigherOrderFunction(updateOrganizationUseCase, ["OrganizationsService"]);
   container.bind("DeleteOrganization").toHigherOrderFunction(deleteOrganizationUseCase, ["OrganizationsService"]);
+  container.bind("ViewOrganization").toHigherOrderFunction(viewOrganizationUseCase, ["OrganizationsService"]);
 }

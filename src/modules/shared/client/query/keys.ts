@@ -8,3 +8,8 @@ export const referenceKeys = {
   all: ["reference"] as const,
   search: (endpoint: string, q: string) => ["reference", endpoint, q] as const,
 };
+
+export const quickViewKeys = {
+  all: ["quick-view"] as const,
+  record: (endpoint: string) => ["quick-view", endpoint] as const,
+};

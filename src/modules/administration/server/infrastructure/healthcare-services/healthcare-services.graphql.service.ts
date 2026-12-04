@@ -1,6 +1,8 @@
 import type { Actor } from "@/modules/shared/entities/auth/actor";
 import { NotFoundError } from "@/modules/shared/server/errors";
 import { IDENTIFIER_KEYS, PERIOD_KEYS, TELECOM_KEYS, elements } from "@/modules/shared/server/fhir/field-map";
+import { toFhirJson } from "@/modules/shared/server/fhir/fhir-json";
+import type { ResourceView } from "@/modules/shared/server/fhir/resource-service";
 import type { GraphQLClient } from "@/modules/shared/server/graphql";
 import type { HealthcareService } from "../../../entities/healthcare-service";
 import type {
@@ -100,6 +102,13 @@ export class HealthcareServicesGraphqlService implements HealthcareServicesServi
     const data = await this.gateway.execute(getHealthcareService(id), actor);
     if (!data.getFhirHealthcareService) throw new NotFoundError();
     return toHealthcareService(data.getFhirHealthcareService);
+  }
+
+  async view(actor: Actor, id: string): Promise<ResourceView<HealthcareService>> {
+    const data = await this.gateway.execute(getHealthcareService(id), actor);
+    const node = data.getFhirHealthcareService;
+    if (!node) throw new NotFoundError();
+    return { entity: toHealthcareService(node), fhir: toFhirJson("HealthcareService", node) };
   }
 
   async create(actor: Actor, command: HealthcareServiceCommand): Promise<HealthcareService> {

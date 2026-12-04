@@ -5,3 +5,4 @@ export * from "./get-practitioner.usecase";
 export * from "./list-practitioners.usecase";
 export * from "./search-practitioners.usecase";
 export * from "./update-practitioner.usecase";
+export * from "./view-practitioner.usecase";

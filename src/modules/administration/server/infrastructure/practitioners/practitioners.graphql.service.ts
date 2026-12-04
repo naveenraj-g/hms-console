@@ -1,6 +1,8 @@
 import type { Actor } from "@/modules/shared/entities/auth/actor";
 import { NotFoundError } from "@/modules/shared/server/errors";
 import type { ListQuery, Page } from "@/modules/shared/server/fhir/resource-service";
+import { toFhirJson } from "@/modules/shared/server/fhir/fhir-json";
+import type { ResourceView } from "@/modules/shared/server/fhir/resource-service";
 import type { GraphQLClient } from "@/modules/shared/server/graphql";
 import type { Practitioner, TPractitionerForm } from "../../../entities/practitioner";
 import type { PractitionersService, PractitionerSortField } from "../../domain/practitioners.service";
@@ -30,6 +32,13 @@ export class PractitionersGraphqlService implements PractitionersService {
     const data = await this.gateway.execute(getPractitioner(id), actor);
     if (!data.getFhirPractitioner) throw new NotFoundError();
     return toPractitioner(data.getFhirPractitioner);
+  }
+
+  async view(actor: Actor, id: string): Promise<ResourceView<Practitioner>> {
+    const data = await this.gateway.execute(getPractitioner(id), actor);
+    const node = data.getFhirPractitioner;
+    if (!node) throw new NotFoundError();
+    return { entity: toPractitioner(node), fhir: toFhirJson("Practitioner", node) };
   }
 
   async create(actor: Actor, command: TPractitionerForm): Promise<Practitioner> {

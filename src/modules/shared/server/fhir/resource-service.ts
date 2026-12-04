@@ -94,3 +94,15 @@ export interface SearchParam {
 
 /** The list page size for a "pick one" search: bounded so a typed letter cannot ask for everything. */
 export const clampLimit = (limit: number, max = 50) => Math.min(Math.max(Math.floor(limit), 1), max);
+
+/** One record for the quick-view drawer: the entity our forms use, and the FHIR JSON of the record as the gateway returned it. */
+export interface ResourceView<Entity> {
+  entity: Entity;
+  /** The FHIR resource (`resourceType`, `id`, `meta` and the elements this app reads), without empty values. */
+  fhir: Record<string, unknown>;
+}
+
+/** A service that can also give a record for the quick-view drawer, from one read of the gateway. */
+export interface ViewableResource<Entity> {
+  view(actor: Actor, id: string): Promise<ResourceView<Entity>>;
+}

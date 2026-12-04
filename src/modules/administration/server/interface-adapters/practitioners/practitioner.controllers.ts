@@ -1,5 +1,6 @@
 import "server-only";
 
+import type { ResourceView } from "@/modules/shared/server/fhir/resource-service";
 import { getActor } from "@/modules/shared/server/auth/actor";
 import type { Practitioner, TPractitionerForm, TPractitionerUpdate } from "../../../entities/practitioner";
 import { administration } from "../../di";
@@ -32,4 +33,9 @@ export async function getPractitionerController(id: string): Promise<Practitione
 /** Entry point for the "practitioner" picker (search as you type). */
 export async function searchPractitionerOptionsController(text: string): Promise<PractitionerOption[]> {
   return administration("SearchPractitionerOptions")(await getActor(), text);
+}
+
+/** Entry point for the quick-view drawer: one practitioner, and its FHIR JSON. */
+export async function viewPractitionerController(id: string): Promise<ResourceView<Practitioner>> {
+  return administration("ViewPractitioner")(await getActor(), id);
 }

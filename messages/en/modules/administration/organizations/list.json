@@ -19,11 +19,6 @@
     "active": "Active",
     "inactive": "Inactive"
   },
-  "actions": {
-    "label": "Actions",
-    "edit": "Edit {name}",
-    "delete": "Delete {name}"
-  },
   "delete": {
     "title": "Delete this organization?",
     "description": "{name} will be removed from the FHIR server. This cannot be undone.",

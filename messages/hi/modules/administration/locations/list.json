@@ -20,11 +20,6 @@
     "suspended": "निलंबित",
     "inactive": "निष्क्रिय"
   },
-  "actions": {
-    "label": "कार्रवाई",
-    "edit": "{name} संपादित करें",
-    "delete": "{name} हटाएँ"
-  },
   "delete": {
     "title": "यह स्थान हटाएँ?",
     "description": "{name} FHIR सर्वर से हटा दिया जाएगा। इसे वापस नहीं किया जा सकता।",

@@ -97,6 +97,38 @@
       "clear": "Clear",
       "done": "Done",
       "dateFirst": "Choose a date first"
+    },
+    "concept": {
+      "add": "Add a code…",
+      "text": "Text (optional, in your own words)",
+      "textLabel": "Free text",
+      "remove": "Remove {name}"
+    },
+    "view": {
+      "notRecorded": "Not recorded",
+      "active": "Active",
+      "inactive": "Inactive",
+      "yes": "Yes",
+      "no": "No",
+      "ongoing": "ongoing",
+      "allDay": "All day"
+    },
+    "quickView": {
+      "details": "Details",
+      "json": "FHIR JSON",
+      "jsonTitle": "FHIR R4 resource",
+      "copy": "Copy",
+      "copied": "Copied",
+      "loading": "Loading…",
+      "error": "Could not load this record.",
+      "retry": "Try again",
+      "resize": "Drag to resize the panel, or use the arrow keys"
+    },
+    "rowActions": {
+      "menu": "Actions for {name}",
+      "quickView": "Quick view",
+      "edit": "Edit",
+      "delete": "Delete"
     }
   }
 }

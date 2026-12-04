@@ -5,6 +5,7 @@ import {
   createPractitionerUseCase,
   updatePractitionerUseCase,
   deletePractitionerUseCase,
+  viewPractitionerUseCase,
   searchPractitionerOptionsUseCase,
 } from "../../../application/practitioners";
 import { PractitionersGraphqlService } from "../../../infrastructure/practitioners";
@@ -19,4 +20,5 @@ export function registerPractitionersModule(container: TypedContainer<Administra
   container.bind("UpdatePractitioner").toHigherOrderFunction(updatePractitionerUseCase, ["PractitionersService"]);
   container.bind("DeletePractitioner").toHigherOrderFunction(deletePractitionerUseCase, ["PractitionersService"]);
   container.bind("SearchPractitionerOptions").toHigherOrderFunction(searchPractitionerOptionsUseCase, ["PractitionersService"]);
+  container.bind("ViewPractitioner").toHigherOrderFunction(viewPractitionerUseCase, ["PractitionersService"]);
 }
