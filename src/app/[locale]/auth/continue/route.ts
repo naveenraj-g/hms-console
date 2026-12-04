@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { headers } from "next/headers";
 import { routing } from "@/i18n/routing";
-import { getIamRoleContext } from "@/modules/shared/server/auth/iam-context";
+import { getIamContext } from "@/modules/shared/server/auth/iam-context";
 import { getSession } from "@/modules/shared/server/auth/get-session";
 import { parseAllowedOrigins, resolvePostLoginTarget } from "@/modules/shared/entities/auth/post-login";
 
@@ -18,7 +18,7 @@ export async function GET(request: NextRequest, context: RouteContext<"/[locale]
   const session = await getSession();
   if (!session) return NextResponse.redirect(new URL(`/${locale}`, request.url), { status: 303, headers: noStore });
 
-  const iam = await getIamRoleContext(await headers());
+  const iam = await getIamContext(await headers());
   const target = resolvePostLoginTarget({
     redirectUrl: iam?.activeRoleRedirectUrl,
     role: iam?.activeRole,

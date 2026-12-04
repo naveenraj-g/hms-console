@@ -11,17 +11,34 @@ import {
 } from "@/modules/console/client/examples/demo-patients-tables";
 import { DataTableSkeleton } from "@/modules/shared/client/table";
 import { parseTableQuery } from "@/modules/shared/entities/table/search-params";
+import { requirePermission } from "@/modules/shared/server/auth/require-permission";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("table.demo.meta");
   return { title: t("title") };
 }
 
-export default async function TableExamplePage({ searchParams }: PageProps<"/[locale]/console/examples/table">) {
+type Props = PageProps<"/[locale]/console/examples/table">;
+
+// The menu entry for this page needs "patient:read", and so does the page itself: hiding a link is not security.
+export default function TableExamplePage(props: Props) {
+  return (
+    <Suspense fallback={<DataTableSkeleton columns={7} rows={10} />}>
+      <GuardedTableExample {...props} />
+    </Suspense>
+  );
+}
+
+async function GuardedTableExample(props: Props) {
+  await requirePermission("patient:read");
+  return <TableExample {...props} />;
+}
+
+async function TableExample({ searchParams }: Props) {
   const t = await getTranslations("table.demo");
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-col gap-10 p-6">
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-10 p-6">
       <header className="flex flex-col gap-2">
         <h1 className="text-2xl font-semibold">{t("title")}</h1>
         <p className="max-w-3xl text-sm text-muted-foreground">{t("intro")}</p>
@@ -49,7 +66,7 @@ export default async function TableExamplePage({ searchParams }: PageProps<"/[lo
         </div>
         <DemoPatientsClientTable rows={getDemoPatients(40)} limit={40} />
       </section>
-    </main>
+    </div>
   );
 }
 

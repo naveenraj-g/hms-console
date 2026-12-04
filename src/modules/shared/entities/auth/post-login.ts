@@ -89,6 +89,22 @@ function withoutLocale(path: string, locales: readonly string[]): string {
 
 const insideArea = (path: string, prefixes: readonly string[]) => prefixes.some((prefix) => startsAt(path, prefix));
 
+/**
+ * A path from IAM (a menu link) that this app really serves, without its locale prefix
+ * ("/hi/console/x" -> "/console/x"), or null. Menus use this so a link meant for another app
+ * (the old DrGodly app uses /bezs/...) never shows up as a dead entry.
+ */
+export function servedAppPath(
+  raw: string | null | undefined,
+  locales: readonly string[],
+  landingPrefixes: readonly string[] = LANDING_PREFIXES,
+): string | null {
+  const safe = safeRedirectTarget(raw, []);
+  if (!safe?.startsWith("/")) return null;
+  const path = withoutLocale(safe, locales);
+  return insideArea(path, landingPrefixes) ? path : null;
+}
+
 /** Final destination: an absolute allowlisted URL, or a path that always carries a locale. */
 export function resolvePostLoginTarget({
   redirectUrl,

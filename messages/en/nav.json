@@ -1,0 +1,34 @@
+{
+  "nav": {
+    "sidebar": {
+      "label": "Console navigation",
+      "toggle": "Toggle sidebar"
+    },
+    "consoleApp": "Console",
+    "modules": {
+      "label": "Modules",
+      "switch": "Switch module"
+    },
+    "groups": {
+      "overview": "Overview",
+      "settings": "Settings",
+      "examples": "Examples"
+    },
+    "items": {
+      "dashboard": "Dashboard",
+      "appearance": "Appearance",
+      "dataTable": "Data table"
+    },
+    "user": {
+      "menu": "Account menu"
+    },
+    "breadcrumb": {
+      "label": "Breadcrumb"
+    },
+    "skipToContent": "Skip to content",
+    "launcher": {
+      "label": "Apps",
+      "empty": "No apps available"
+    }
+  }
+}

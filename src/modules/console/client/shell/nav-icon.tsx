@@ -1,0 +1,49 @@
+import {
+  BriefcaseMedicalIcon,
+  Building2Icon,
+  CalendarClockIcon,
+  CalendarPlusIcon,
+  CircleIcon,
+  FlaskConicalIcon,
+  HospitalIcon,
+  LayoutDashboardIcon,
+  LayoutGridIcon,
+  MapPinIcon,
+  PaletteIcon,
+  PillIcon,
+  Settings2Icon,
+  StethoscopeIcon,
+  Table2Icon,
+  UserCogIcon,
+  UsersIcon,
+  type LucideIcon,
+} from "lucide-react";
+
+/**
+ * Icon names come from IAM as strings ("layout-dashboard"), so only names listed here can be
+ * shown (importing every icon would add them all to the bundle). Add a name when a menu needs it;
+ * an unknown name shows a plain dot instead of breaking the menu.
+ */
+const ICONS: Record<string, LucideIcon> = {
+  "briefcase-medical": BriefcaseMedicalIcon,
+  "building-2": Building2Icon,
+  "calendar-clock": CalendarClockIcon,
+  "calendar-plus": CalendarPlusIcon,
+  "flask-conical": FlaskConicalIcon,
+  hospital: HospitalIcon,
+  "layout-dashboard": LayoutDashboardIcon,
+  "layout-grid": LayoutGridIcon,
+  "map-pin": MapPinIcon,
+  palette: PaletteIcon,
+  pill: PillIcon,
+  "settings-2": Settings2Icon,
+  stethoscope: StethoscopeIcon,
+  "table-2": Table2Icon,
+  "user-cog": UserCogIcon,
+  users: UsersIcon,
+};
+
+export function NavIcon({ name, className }: { name?: string; className?: string }) {
+  const Icon = (name && ICONS[name]) || CircleIcon;
+  return <Icon aria-hidden="true" className={className} />;
+}

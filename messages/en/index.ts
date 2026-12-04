@@ -12,6 +12,7 @@ import auth from "./auth.json";
 import appearance from "./appearance.json";
 import table from "./table.json";
 import errors from "./errors.json";
+import nav from "./nav.json";
 import categories from "./categories.json";
 import m_asset_management from "./modules/asset-management.json";
 import m_blood_bank from "./modules/blood-bank.json";
@@ -51,6 +52,7 @@ const messages = {
   ...appearance,
   ...table,
   ...errors,
+  ...nav,
   ...categories,
   modules: {
     ...m_asset_management.modules,
