@@ -1,0 +1,16 @@
+{
+  "workspace": {
+    "meta": {
+      "overview": "Patient | DrGodly HMS",
+      "records": "Medical records | DrGodly HMS"
+    },
+    "back": "All patients",
+    "born": "Born {date}",
+    "tabs": {
+      "label": "Patient sections",
+      "overview": "Overview",
+      "records": "Medical records",
+      "edit": "Edit"
+    }
+  }
+}

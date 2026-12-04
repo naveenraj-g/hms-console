@@ -64,7 +64,7 @@ export function HealthcareServiceFormFields({ form, serverError }: { form: UseFo
     <Tabs value={tab} onValueChange={(value) => setTab(value as TabId)}>
       <TabsList variant="line" className="h-auto! w-full flex-wrap justify-start" aria-label={t("tabs.label")}>
         {TAB_ORDER.map((id) => (
-          <TabsTrigger key={id} value={id} className="gap-2">
+          <TabsTrigger key={id} value={id} className="h-auto! flex-none gap-2 py-1.5">
             {t(`tabs.${id}`)}
             {counts[id] > 0 ? <Badge variant="secondary">{counts[id]}</Badge> : null}
             {withErrors.has(id) ? (

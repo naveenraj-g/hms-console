@@ -1,0 +1,16 @@
+{
+  "workspace": {
+    "meta": {
+      "overview": "मरीज़ | DrGodly HMS",
+      "records": "मेडिकल रिकॉर्ड | DrGodly HMS"
+    },
+    "back": "सभी मरीज़",
+    "born": "जन्म: {date}",
+    "tabs": {
+      "label": "मरीज़ के अनुभाग",
+      "overview": "सारांश",
+      "records": "मेडिकल रिकॉर्ड",
+      "edit": "संपादित करें"
+    }
+  }
+}

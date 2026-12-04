@@ -1,0 +1,30 @@
+{
+  "details": {
+    "record": "Record",
+    "type": "Type",
+    "statusLabel": "Status",
+    "status": {
+      "current": "Current",
+      "superseded": "Replaced",
+      "entered-in-error": "Entered in error"
+    },
+    "subject": "Patient",
+    "added": "Added",
+    "description": "Notes",
+    "categories": "Categories",
+    "files": "Files",
+    "untitled": "Untitled file",
+    "madeOn": "made",
+    "open": "Open",
+    "download": "Download",
+    "noStoredFile": "This record has no stored file.",
+    "more": "More",
+    "authors": "Authors",
+    "custodian": "Kept by",
+    "authenticator": "Signed by",
+    "masterIdentifier": "Document identifier",
+    "identifiers": "Identifiers",
+    "securityLabels": "Security labels",
+    "context": "Period covered"
+  }
+}

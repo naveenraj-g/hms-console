@@ -1,0 +1,88 @@
+{
+  "form": {
+    "tabs": {
+      "basic": "Basic",
+      "names": "Names",
+      "telecom": "Contact details",
+      "addresses": "Addresses",
+      "identifiers": "Identifiers",
+      "contacts": "Contact people",
+      "languages": "Languages",
+      "care": "Care team",
+      "links": "Linked records",
+      "needsAttention": "needs attention",
+      "label": "Patient details"
+    },
+    "basic": {
+      "active": "Active",
+      "activeHelp": "Turn off when the patient is no longer treated here.",
+      "gender": "Gender",
+      "birthDate": "Date of birth",
+      "maritalStatus": "Marital status",
+      "multipleBirth": "Part of a multiple birth",
+      "multipleBirthHelp": "Twins, triplets and so on.",
+      "notRecorded": "Not recorded",
+      "no": "No",
+      "yes": "Yes",
+      "birthOrder": "Birth order",
+      "birthOrderHelp": "1 for the first born.",
+      "deceased": "Deceased",
+      "deceasedHelp": "Turn on if the patient has died.",
+      "deceasedDateTime": "Date and time of death",
+      "deceasedDateTimeHelp": "Optional."
+    },
+    "names": {
+      "help": "At least one name. Add more for other spellings or a maiden name.",
+      "add": "Add name"
+    },
+    "telecom": {
+      "help": "Phone numbers, email addresses and other ways to reach the patient.",
+      "add": "Add contact detail"
+    },
+    "addresses": {
+      "help": "Home, work or other addresses.",
+      "add": "Add address"
+    },
+    "identifiers": {
+      "help": "Medical record number, insurance number, national id and other ids, each with the system that issued it.",
+      "add": "Add identifier"
+    },
+    "contacts": {
+      "help": "Next of kin, a guardian or anyone else to contact about the patient.",
+      "add": "Add contact person",
+      "relationship": {
+        "title": "Relationship",
+        "help": "How this person is related to the patient.",
+        "add": "Add relationship"
+      },
+      "name": "Name",
+      "telecom": "Contact details",
+      "addTelecom": "Add contact detail",
+      "address": "Address",
+      "gender": "Gender",
+      "organization": "Organization",
+      "period": "Period"
+    },
+    "languages": {
+      "help": "Languages the patient speaks or prefers.",
+      "add": "Add language",
+      "language": "Language",
+      "preferred": "Preferred language"
+    },
+    "care": {
+      "generalPractitioners": {
+        "title": "General practitioners",
+        "help": "The doctors responsible for the patient's general care.",
+        "add": "Add practitioner"
+      },
+      "managingOrganization": "Managing organization",
+      "managingOrganizationHelp": "The organization that holds this patient's record."
+    },
+    "links": {
+      "help": "Other patient records this one is linked to, for example a duplicate that was merged.",
+      "add": "Add link",
+      "other": "Other patient",
+      "type": "How they are linked"
+    }
+  }
+}

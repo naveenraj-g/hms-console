@@ -1,0 +1,52 @@
+{
+  "upload": {
+    "meta": {
+      "title": "Upload medical records | DrGodly HMS"
+    },
+    "title": "Upload medical records",
+    "intro": "Add past medical records for a patient: reports, scans, discharge letters. Each file becomes one record.",
+    "patient": {
+      "label": "Patient",
+      "help": "Search by name and choose the patient these records belong to.",
+      "for": "Records for"
+    },
+    "files": "Files",
+    "noFiles": "Add at least one file.",
+    "details": "About these files",
+    "detailsHelp": "Applies to every file you add now. You can leave anything empty.",
+    "type": "Type of document",
+    "typeHelp": "For example discharge summary or lab report.",
+    "recordDate": "Date of the document",
+    "recordDateHelp": "When the original document was made, if you know.",
+    "description": "Notes",
+    "descriptionHelp": "Anything worth knowing about these files.",
+    "submit": "{count, plural, =0 {Upload and save} one {Upload and save # file} other {Upload and save # files}}",
+    "uploading": "Uploading…",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "saved": "Records saved",
+    "savedDetail": "{count, plural, one {# record was} other {# records were}} added.",
+    "partial": "Some records were not saved",
+    "partialDetail": "{saved} saved, {failed} could not be saved. Try again to save the rest.",
+    "notSaved": "These files are uploaded but could not be saved as records. Press the button to try again.",
+    "notConfigured": "File storage is not set up. Ask an administrator to set the FileNest settings.",
+    "typePlaceholder": "Choose a type…",
+    "typeText": "Or describe the type in your own words (optional)",
+    "typeTextLabel": "Type, in your own words",
+    "types": {
+      "consultation": "Consultation note",
+      "referral": "Referral note",
+      "discharge": "Discharge summary",
+      "imaging": "Scan or imaging report",
+      "laboratory": "Laboratory report",
+      "pathology": "Pathology report",
+      "history": "History and physical note",
+      "progress": "Progress note",
+      "operative": "Operation note",
+      "episode": "Summary of an illness or stay",
+      "immunization": "Immunization record",
+      "prescription": "Prescription",
+      "letter": "Letter"
+    }
+  }
+}

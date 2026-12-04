@@ -1,0 +1,16 @@
+{
+  "workspace": {
+    "meta": {
+      "overview": "நோயாளி | DrGodly HMS",
+      "records": "மருத்துவப் பதிவுகள் | DrGodly HMS"
+    },
+    "back": "அனைத்து நோயாளிகள்",
+    "born": "பிறப்பு: {date}",
+    "tabs": {
+      "label": "நோயாளியின் பிரிவுகள்",
+      "overview": "மேலோட்டம்",
+      "records": "மருத்துவப் பதிவுகள்",
+      "edit": "திருத்து"
+    }
+  }
+}

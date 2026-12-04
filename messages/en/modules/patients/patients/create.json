@@ -1,0 +1,14 @@
+{
+  "create": {
+    "meta": {
+      "title": "New patient | DrGodly HMS"
+    },
+    "title": "New patient",
+    "intro": "Register a patient. A name is required; everything else can be added later.",
+    "submit": "Register patient",
+    "submitting": "Registering…",
+    "cancel": "Cancel",
+    "saved": "Patient registered",
+    "savedDetail": "{name} was added."
+  }
+}

@@ -133,6 +133,14 @@ export const emptyPatientForm = (): TPatientForm => ({
   links: [],
 });
 
+/** A person's name as one line: the full text if given, else prefix, given names, family name and suffix. */
+export const humanNameText = (name: { text: string; prefix: string; given: string; family: string; suffix: string }) =>
+  name.text || [name.prefix, name.given, name.family, name.suffix].filter(Boolean).join(" ").trim();
+
+/** The patient's name for messages and links: the first name that says something, or the id when there is none. */
+export const patientDisplayName = (patient: Pick<TPatientForm, "names"> & { id: string }) =>
+  humanNameText(patient.names.find((name) => humanNameText(name)) ?? { text: "", prefix: "", given: "", family: "", suffix: "" }) || patient.id;
+
 /** What the table shows per row (plain strings, ready to render). */
 export interface PatientRow {
   id: string;

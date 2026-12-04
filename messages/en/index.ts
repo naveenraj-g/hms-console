@@ -26,6 +26,14 @@ import administrationPractitionerRolesList from "./modules/administration/practi
 import administrationPractitionerRolesForm from "./modules/administration/practitioner-roles/form.json";
 import administrationPractitionerRolesCreate from "./modules/administration/practitioner-roles/create.json";
 import administrationPractitionerRolesEdit from "./modules/administration/practitioner-roles/edit.json";
+import patientsPatientsList from "./modules/patients/patients/list.json";
+import patientsPatientsForm from "./modules/patients/patients/form.json";
+import patientsPatientsCreate from "./modules/patients/patients/create.json";
+import patientsPatientsEdit from "./modules/patients/patients/edit.json";
+import patientsPatientsWorkspace from "./modules/patients/patients/workspace.json";
+import patientsMedicalRecordsList from "./modules/patients/medical-records/list.json";
+import patientsMedicalRecordsUpload from "./modules/patients/medical-records/upload.json";
+import patientsMedicalRecordsDetails from "./modules/patients/medical-records/details.json";
 import administrationLocationsList from "./modules/administration/locations/list.json";
 import administrationLocationsForm from "./modules/administration/locations/form.json";
 import administrationLocationsCreate from "./modules/administration/locations/create.json";
@@ -35,6 +43,7 @@ import administrationOrganizationsForm from "./modules/administration/organizati
 import administrationOrganizationsCreate from "./modules/administration/organizations/create.json";
 import administrationOrganizationsEdit from "./modules/administration/organizations/edit.json";
 import fhirForm from "./shared/fhirForm.json";
+import files from "./shared/files.json";
 import categories from "./categories.json";
 import m_asset_management from "./modules/asset-management.json";
 import m_blood_bank from "./modules/blood-bank.json";
@@ -76,6 +85,21 @@ const messages = {
   ...errors,
   ...nav,
   ...formDemo,
+  // Patients module (front office): one folder per resource under modules/patients, one file per page or concern.
+  patients: {
+    patients: {
+      ...patientsPatientsList,
+      ...patientsPatientsForm,
+      ...patientsPatientsCreate,
+      ...patientsPatientsEdit,
+      ...patientsPatientsWorkspace,
+    },
+    medicalRecords: {
+      ...patientsMedicalRecordsList,
+      ...patientsMedicalRecordsUpload,
+      ...patientsMedicalRecordsDetails,
+    },
+  },
   // Administration module: one folder per resource under modules/administration, one file per page or concern.
   administration: {
     practitioners: {
@@ -110,6 +134,7 @@ const messages = {
     },
   },
   ...fhirForm,
+  ...files,
   ...categories,
   modules: {
     ...m_asset_management.modules,

@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "title": "Medical records | DrGodly HMS"
+  },
+  "title": "Medical records",
+  "intro": "Past medical records uploaded for patients: reports, scans and letters. Open a file, or look at a record's details.",
+  "uploadAction": "Upload records",
+  "searchPlaceholder": "Search by description",
+  "onFile": "Records on file",
+  "fileCount": "{count, plural, one {# file} other {# files}}",
+  "columns": {
+    "title": "Record",
+    "type": "Type",
+    "patient": "Patient",
+    "recordDate": "Record date",
+    "added": "Added",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "status": {
+    "current": "Current",
+    "superseded": "Replaced",
+    "entered-in-error": "Entered in error"
+  },
+  "delete": {
+    "title": "Delete this record?",
+    "description": "The record {name} will be removed from the FHIR server. The file itself stays in file storage. This cannot be undone.",
+    "confirm": "Delete",
+    "deleting": "Deleting…",
+    "cancel": "Cancel",
+    "done": "Record deleted",
+    "doneDetail": "{name} was removed."
+  }
+}

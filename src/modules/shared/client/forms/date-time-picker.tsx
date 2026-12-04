@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import { format } from "date-fns";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { enUS, hi, ta } from "react-day-picker/locale";
@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { useMounted } from "../use-mounted";
 
 const CALENDAR_LOCALES = { en: enUS, hi, ta } as const;
 
@@ -65,11 +66,7 @@ export function DateTimePicker({ value, onChange, mode = "datetime", id, invalid
   const format_ = useFormatter();
   const locale = useLocale() as keyof typeof CALENDAR_LOCALES;
   const [open, setOpen] = useState(false);
-  const mounted = useSyncExternalStore(
-    () => () => {},
-    () => true,
-    () => false,
-  );
+  const mounted = useMounted();
 
   const date = parseValue(value);
   const time = date && mode === "datetime" ? format(date, "HH:mm") : "00:00";

@@ -4,3 +4,4 @@ export * from "./delete-document-reference.usecase";
 export * from "./get-document-reference.usecase";
 export * from "./list-document-references.usecase";
 export * from "./update-document-reference.usecase";
+export * from "./view-document-reference.usecase";

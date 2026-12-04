@@ -5,6 +5,7 @@ import {
   createDocumentReferenceUseCase,
   updateDocumentReferenceUseCase,
   deleteDocumentReferenceUseCase,
+  viewDocumentReferenceUseCase,
 } from "../../../application/document-references";
 import { DocumentReferencesGraphqlService } from "../../../infrastructure/document-references";
 import type { PatientsRegistry } from "../../types";
@@ -17,4 +18,5 @@ export function registerDocumentReferencesModule(container: TypedContainer<Patie
   container.bind("CreateDocumentReference").toHigherOrderFunction(createDocumentReferenceUseCase, ["DocumentReferencesService"]);
   container.bind("UpdateDocumentReference").toHigherOrderFunction(updateDocumentReferenceUseCase, ["DocumentReferencesService"]);
   container.bind("DeleteDocumentReference").toHigherOrderFunction(deleteDocumentReferenceUseCase, ["DocumentReferencesService"]);
+  container.bind("ViewDocumentReference").toHigherOrderFunction(viewDocumentReferenceUseCase, ["DocumentReferencesService"]);
 }

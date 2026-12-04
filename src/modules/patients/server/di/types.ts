@@ -1,3 +1,5 @@
+import type { CreateMedicalRecordUploadToken, GetMedicalRecordFileUrl, UploadMedicalRecords } from "../application/medical-records";
+import type { MedicalRecordFilesService } from "../domain/medical-record-files.service";
 import type { GraphQLClient } from "@/modules/shared/server/graphql";
 import type {
   ListPatients,
@@ -6,6 +8,7 @@ import type {
   UpdatePatient,
   DeletePatient,
   SearchPatientOptions,
+  ViewPatient,
 } from "../application/patients";
 import type { PatientsService } from "../domain/patients.service";
 import type {
@@ -22,6 +25,7 @@ import type {
   CreateDocumentReference,
   UpdateDocumentReference,
   DeleteDocumentReference,
+  ViewDocumentReference,
 } from "../application/document-references";
 import type { DocumentReferencesService } from "../domain/document-references.service";
 
@@ -39,6 +43,7 @@ export interface PatientsRegistry {
   CreatePatient: CreatePatient;
   UpdatePatient: UpdatePatient;
   DeletePatient: DeletePatient;
+  ViewPatient: ViewPatient;
   SearchPatientOptions: SearchPatientOptions;
   // Coverages
   CoveragesService: CoveragesService;
@@ -54,4 +59,10 @@ export interface PatientsRegistry {
   CreateDocumentReference: CreateDocumentReference;
   UpdateDocumentReference: UpdateDocumentReference;
   DeleteDocumentReference: DeleteDocumentReference;
+  ViewDocumentReference: ViewDocumentReference;
+  // Medical records
+  MedicalRecordFiles: MedicalRecordFilesService;
+  CreateMedicalRecordUploadToken: CreateMedicalRecordUploadToken;
+  UploadMedicalRecords: UploadMedicalRecords;
+  GetMedicalRecordFileUrl: GetMedicalRecordFileUrl;
 }

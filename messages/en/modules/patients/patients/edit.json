@@ -1,0 +1,14 @@
+{
+  "edit": {
+    "meta": {
+      "title": "Edit patient | DrGodly HMS"
+    },
+    "title": "Edit patient",
+    "intro": "Change the details of this patient. Empty sections are removed from the record.",
+    "submit": "Save changes",
+    "submitting": "Saving…",
+    "cancel": "Cancel",
+    "saved": "Patient saved",
+    "savedDetail": "{name} was updated."
+  }
+}

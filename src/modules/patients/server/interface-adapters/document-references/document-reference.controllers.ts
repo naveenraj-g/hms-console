@@ -1,5 +1,6 @@
 import "server-only";
 
+import type { ResourceView } from "@/modules/shared/server/fhir/resource-service";
 import { getActor } from "@/modules/shared/server/auth/actor";
 import type { DocumentReference, TDocumentReferenceForm, TDocumentReferenceUpdate } from "../../../entities/document-reference";
 import { patients } from "../../di";
@@ -26,4 +27,9 @@ export async function deleteDocumentReferenceController(id: string): Promise<{ i
 /** Entry point for the edit page: one documentReference, in the shape the form edits. */
 export async function getDocumentReferenceController(id: string): Promise<DocumentReference> {
   return patients("GetDocumentReference")(await getActor(), id);
+}
+
+/** Entry point for the quick-view drawer: one document reference, and its FHIR JSON. */
+export async function viewDocumentReferenceController(id: string): Promise<ResourceView<DocumentReference>> {
+  return patients("ViewDocumentReference")(await getActor(), id);
 }

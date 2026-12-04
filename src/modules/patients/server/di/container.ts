@@ -2,7 +2,7 @@ import "server-only";
 
 import { createContainer } from "@evyweb/ioctopus";
 import { graphQLClient } from "@/modules/shared/server/graphql";
-import { registerPatientsModule, registerCoveragesModule, registerDocumentReferencesModule } from "./modules";
+import { registerPatientsModule, registerCoveragesModule, registerDocumentReferencesModule, registerMedicalRecordsModule } from "./modules";
 import type { PatientsRegistry } from "./types";
 
 /**
@@ -17,6 +17,7 @@ container.bind("GraphQLClient").toValue(graphQLClient);
 registerPatientsModule(container);
 registerCoveragesModule(container);
 registerDocumentReferencesModule(container);
+registerMedicalRecordsModule(container);
 
 /**
  * Resolve a dependency of this module: `patients("ListPatients")`. The signature is the typed part (key in,

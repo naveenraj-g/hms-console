@@ -1,0 +1,23 @@
+{
+  "files": {
+    "add": "फ़ाइलें जोड़ें",
+    "limits": "अधिकतम {count} फ़ाइलें, प्रत्येक {size} MB तक",
+    "megabytes": "{value} MB",
+    "kilobytes": "{value} KB",
+    "remove": "{name} हटाएँ",
+    "retry": "{name} फिर से अपलोड करें",
+    "progress": "{name} अपलोड हो रही है",
+    "state": {
+      "staged": "अपलोड के लिए तैयार",
+      "uploading": "अपलोड हो रही है…",
+      "uploaded": "अपलोड हुई",
+      "failed": "अपलोड विफल"
+    },
+    "problems": {
+      "type": "{name}: इस प्रकार की फ़ाइल की अनुमति नहीं है",
+      "size": "{name}: {size} MB से बड़ी है",
+      "duplicate": "{name} पहले से सूची में है",
+      "count": "एक बार में केवल {count} फ़ाइलें जोड़ी जा सकती हैं"
+    }
+  }
+}

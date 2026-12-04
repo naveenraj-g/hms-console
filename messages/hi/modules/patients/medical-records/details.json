@@ -1,0 +1,30 @@
+{
+  "details": {
+    "record": "रिकॉर्ड",
+    "type": "प्रकार",
+    "statusLabel": "स्थिति",
+    "status": {
+      "current": "वर्तमान",
+      "superseded": "बदला गया",
+      "entered-in-error": "गलती से दर्ज"
+    },
+    "subject": "मरीज़",
+    "added": "जोड़ा गया",
+    "description": "टिप्पणियाँ",
+    "categories": "श्रेणियाँ",
+    "files": "फ़ाइलें",
+    "untitled": "बिना शीर्षक की फ़ाइल",
+    "madeOn": "बनी",
+    "open": "खोलें",
+    "download": "डाउनलोड करें",
+    "noStoredFile": "इस रिकॉर्ड की कोई संग्रहीत फ़ाइल नहीं है।",
+    "more": "अधिक",
+    "authors": "लेखक",
+    "custodian": "जिसके पास रखा है",
+    "authenticator": "हस्ताक्षरकर्ता",
+    "masterIdentifier": "दस्तावेज़ पहचान",
+    "identifiers": "पहचान",
+    "securityLabels": "सुरक्षा लेबल",
+    "context": "कवर की गई अवधि"
+  }
+}

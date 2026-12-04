@@ -1,5 +1,7 @@
 import "server-only";
 
+import { cache } from "react";
+import type { ResourceView } from "@/modules/shared/server/fhir/resource-service";
 import { getActor } from "@/modules/shared/server/auth/actor";
 import type { Patient, TPatientForm, TPatientUpdate } from "../../../entities/patient";
 import { patients } from "../../di";
@@ -24,12 +26,18 @@ export async function deletePatientController(id: string): Promise<{ id: string 
   return { id };
 }
 
-/** Entry point for the edit page: one patient, in the shape the form edits. */
-export async function getPatientController(id: string): Promise<Patient> {
-  return patients("GetPatient")(await getActor(), id);
-}
+/**
+ * Entry point for the patient's pages: one patient, in the shape the form edits. Cached for the request, so the
+ * layout (the header) and the page below it read the patient from the gateway once.
+ */
+export const getPatientController = cache(async (id: string): Promise<Patient> => patients("GetPatient")(await getActor(), id));
 
 /** Entry point for the "patient" picker (search as you type). */
 export async function searchPatientOptionsController(text: string): Promise<PatientOption[]> {
   return patients("SearchPatientOptions")(await getActor(), text);
+}
+
+/** Entry point for the quick-view drawer: one patient, and its FHIR JSON. */
+export async function viewPatientController(id: string): Promise<ResourceView<Patient>> {
+  return patients("ViewPatient")(await getActor(), id);
 }

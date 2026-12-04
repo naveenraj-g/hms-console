@@ -1,6 +1,8 @@
 import type { Actor } from "@/modules/shared/entities/auth/actor";
 import { NotFoundError } from "@/modules/shared/server/errors";
 import type { ListQuery, Page } from "@/modules/shared/server/fhir/resource-service";
+import { toFhirJson } from "@/modules/shared/server/fhir/fhir-json";
+import type { ResourceView } from "@/modules/shared/server/fhir/resource-service";
 import type { GraphQLClient } from "@/modules/shared/server/graphql";
 import type { DocumentReference, TDocumentReferenceForm } from "../../../entities/document-reference";
 import type { DocumentReferencesService, DocumentReferenceSortField } from "../../domain/document-references.service";
@@ -30,6 +32,13 @@ export class DocumentReferencesGraphqlService implements DocumentReferencesServi
     const data = await this.gateway.execute(getDocumentReference(id), actor);
     if (!data.getFhirDocumentReference) throw new NotFoundError();
     return toDocumentReference(data.getFhirDocumentReference);
+  }
+
+  async view(actor: Actor, id: string): Promise<ResourceView<DocumentReference>> {
+    const data = await this.gateway.execute(getDocumentReference(id), actor);
+    const node = data.getFhirDocumentReference;
+    if (!node) throw new NotFoundError();
+    return { entity: toDocumentReference(node), fhir: toFhirJson("DocumentReference", node) };
   }
 
   async create(actor: Actor, command: TDocumentReferenceForm): Promise<DocumentReference> {

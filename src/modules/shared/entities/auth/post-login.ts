@@ -13,7 +13,7 @@
  * DrGodly app uses /bezs/...) and would be a 404 here. A path from IAM is only used when it is
  * inside one of these areas. Add an entry when a hospital module gets its own area (e.g. "/pharmacy").
  */
-export const LANDING_PREFIXES: readonly string[] = ["/console", "/administration"];
+export const LANDING_PREFIXES: readonly string[] = ["/console", "/administration", "/front-office"];
 
 /** Used when IAM has no redirect URL for the user's role, or IAM cannot be reached. */
 export const DEFAULT_POST_LOGIN_PATH = "/console";
@@ -22,7 +22,10 @@ export const DEFAULT_POST_LOGIN_PATH = "/console";
  * Landing page per IAM role when IAM itself has no redirect URL for it. Keys are IAM role names
  * (`activeRole`). Anything not listed uses `DEFAULT_POST_LOGIN_PATH`.
  */
-export const FALLBACK_PATH_BY_ROLE: Readonly<Record<string, string>> = {};
+export const FALLBACK_PATH_BY_ROLE: Readonly<Record<string, string>> = {
+  // Front desk staff start at the patients list (their IAM redirect URL, when set, wins).
+  "front-office": "/front-office/patients",
+};
 
 // Control characters, whitespace and backslashes (browsers treat "\" like "/", which enables "/\evil.com").
 const UNSAFE_CHARS = /[\u0000-\u001f\u007f\s\\]/;

@@ -5,3 +5,4 @@ export * from "./get-patient.usecase";
 export * from "./list-patients.usecase";
 export * from "./search-patients.usecase";
 export * from "./update-patient.usecase";
+export * from "./view-patient.usecase";

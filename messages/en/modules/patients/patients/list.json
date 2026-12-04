@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "title": "Patients | DrGodly HMS"
+  },
+  "title": "Patients",
+  "intro": "Register patients and find them by name. Open a patient to see their details and past medical records.",
+  "new": "New patient",
+  "searchPlaceholder": "Search by name",
+  "columns": {
+    "name": "Name",
+    "identifier": "ID",
+    "gender": "Gender",
+    "birthDate": "Date of birth",
+    "phone": "Phone",
+    "status": "Status",
+    "updated": "Updated",
+    "actions": "Actions"
+  },
+  "gender": {
+    "male": "Male",
+    "female": "Female",
+    "other": "Other",
+    "unknown": "Unknown"
+  },
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "deceased": "Deceased"
+  },
+  "delete": {
+    "title": "Delete this patient?",
+    "description": "{name} will be removed from the FHIR server. This cannot be undone.",
+    "confirm": "Delete",
+    "deleting": "Deleting…",
+    "cancel": "Cancel",
+    "done": "Patient deleted",
+    "doneDetail": "{name} was removed."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "details": {
+    "record": "பதிவு",
+    "type": "வகை",
+    "statusLabel": "நிலை",
+    "status": {
+      "current": "தற்போதையது",
+      "superseded": "மாற்றப்பட்டது",
+      "entered-in-error": "தவறுதலாக உள்ளிடப்பட்டது"
+    },
+    "subject": "நோயாளி",
+    "added": "சேர்க்கப்பட்டது",
+    "description": "குறிப்புகள்",
+    "categories": "வகைகள்",
+    "files": "கோப்புகள்",
+    "untitled": "தலைப்பில்லா கோப்பு",
+    "madeOn": "உருவாக்கம்",
+    "open": "திற",
+    "download": "பதிவிறக்கு",
+    "noStoredFile": "இந்தப் பதிவில் சேமிக்கப்பட்ட கோப்பு இல்லை.",
+    "more": "மேலும்",
+    "authors": "ஆசிரியர்கள்",
+    "custodian": "வைத்திருப்பவர்",
+    "authenticator": "கையொப்பமிட்டவர்",
+    "masterIdentifier": "ஆவண அடையாளம்",
+    "identifiers": "அடையாளங்கள்",
+    "securityLabels": "பாதுகாப்பு லேபிள்கள்",
+    "context": "உள்ளடக்கிய காலம்"
+  }
+}

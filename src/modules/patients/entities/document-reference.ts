@@ -148,8 +148,17 @@ export interface DocumentReferenceRow {
   title: string;
   type: string;
   subject: string;
+  /** The patient as a link ("Patient/12"), empty when the record is about something else. */
+  patientId: string;
   author: string;
+  /** When the original document was made (the file's creation date); empty when not recorded. */
+  recordDate: string;
+  /** When the record was added. */
   date: string;
+  /** Type of the first file, e.g. "application/pdf". */
+  contentType: string;
+  /** How many files the record holds. */
+  fileCount: number;
   status: string;
   lastUpdated: string;
 }
