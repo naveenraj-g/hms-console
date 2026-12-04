@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
+import { Inter, Noto_Sans_Devanagari, Noto_Sans_Tamil } from "next/font/google";
 import { NextIntlClientProvider, useTranslations } from "next-intl";
 import "./globals.css";
 import { routing } from "@/i18n/routing";
@@ -9,6 +10,11 @@ import { ErrorView } from "@/modules/shared/client/errors/error-view";
 import en from "../../messages/en/errors.json";
 import hi from "../../messages/hi/errors.json";
 import ta from "../../messages/ta/errors.json";
+
+// Same fonts as the language layout (globals.css needs all three variables or the font rule is dropped).
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+const notoDevanagari = Noto_Sans_Devanagari({ subsets: ["devanagari"], variable: "--font-deva", preload: false });
+const notoTamil = Noto_Sans_Tamil({ subsets: ["tamil"], variable: "--font-tamil", preload: false });
 
 const MESSAGES = { en, hi, ta } as const;
 type Locale = keyof typeof MESSAGES;
@@ -49,7 +55,7 @@ export default function GlobalError({ error, retry }: { error: unknown; retry: (
   }, [error]);
 
   return (
-    <html lang={locale} suppressHydrationWarning className="h-full font-sans antialiased">
+    <html lang={locale} suppressHydrationWarning className={`h-full font-sans antialiased ${inter.variable} ${notoDevanagari.variable} ${notoTamil.variable}`}>
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <NextIntlClientProvider locale={locale} messages={MESSAGES[locale]}>
           <main className="flex flex-1 flex-col">
