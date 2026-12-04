@@ -72,6 +72,23 @@
       "fri": "Fri",
       "sat": "Sat",
       "sun": "Sun"
+    },
+    "availability": {
+      "title": "Available times",
+      "help": "When it is available. Add one row per group of days.",
+      "add": "Add available time",
+      "days": "Days",
+      "allDay": "Available all day",
+      "start": "From",
+      "end": "Until",
+      "exceptions": "Exceptions",
+      "exceptionsHelp": "Public holidays or other times the usual hours do not apply."
+    },
+    "notAvailable": {
+      "title": "Not available",
+      "help": "Dates when it is closed, with the reason shown to people.",
+      "add": "Add closure",
+      "reason": "Reason"
     }
   }
 }

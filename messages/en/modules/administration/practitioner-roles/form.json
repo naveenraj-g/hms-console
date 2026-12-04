@@ -1,0 +1,56 @@
+{
+  "form": {
+    "tabs": {
+      "basic": "Basic",
+      "where": "Where",
+      "telecom": "Contact details",
+      "identifiers": "Identifiers",
+      "availability": "Availability",
+      "needsAttention": "needs attention",
+      "label": "Practitioner role details"
+    },
+    "basic": {
+      "active": "Active",
+      "activeHelp": "Turn off when the practitioner no longer holds this role.",
+      "practitioner": "Practitioner",
+      "practitionerHelp": "Who holds the role.",
+      "organization": "Organization",
+      "organizationHelp": "The organization the practitioner works for in this role.",
+      "period": "Period",
+      "periodHelp": "When the role starts and ends. Leave the end empty if it is ongoing."
+    },
+    "codes": {
+      "title": "Role",
+      "help": "What the practitioner does: doctor, nurse, pharmacist...",
+      "add": "Add role"
+    },
+    "specialties": {
+      "title": "Specialty",
+      "help": "Areas of medicine in this role.",
+      "add": "Add specialty"
+    },
+    "locations": {
+      "title": "Works at",
+      "help": "The locations where the practitioner works in this role.",
+      "add": "Add location"
+    },
+    "healthcareServices": {
+      "title": "Provides services",
+      "help": "The healthcare services the practitioner provides in this role.",
+      "add": "Add service"
+    },
+    "endpoints": {
+      "title": "Endpoints",
+      "help": "Systems this role can be reached at electronically. Choose from the endpoints on record.",
+      "add": "Add endpoint"
+    },
+    "telecom": {
+      "help": "Phone numbers, email addresses and other ways to reach the practitioner in this role.",
+      "add": "Add contact detail"
+    },
+    "identifiers": {
+      "help": "Ids for this role, each with the system that issued it.",
+      "add": "Add identifier"
+    }
+  }
+}

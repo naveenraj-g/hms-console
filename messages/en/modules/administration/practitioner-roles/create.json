@@ -1,0 +1,14 @@
+{
+  "create": {
+    "meta": {
+      "title": "New role | DrGodly HMS"
+    },
+    "title": "New practitioner role",
+    "intro": "Give a practitioner a role at an organization. The practitioner is required.",
+    "submit": "Create role",
+    "submitting": "Creating…",
+    "cancel": "Cancel",
+    "saved": "Role created",
+    "savedDetail": "{name} was added."
+  }
+}

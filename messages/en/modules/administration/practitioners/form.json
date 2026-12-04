@@ -1,0 +1,52 @@
+{
+  "form": {
+    "tabs": {
+      "basic": "Basic",
+      "names": "Names",
+      "telecom": "Contact details",
+      "addresses": "Addresses",
+      "identifiers": "Identifiers",
+      "qualifications": "Qualifications",
+      "languages": "Languages",
+      "needsAttention": "needs attention",
+      "label": "Practitioner details"
+    },
+    "basic": {
+      "active": "Active",
+      "activeHelp": "Turn off when the practitioner no longer works with you.",
+      "gender": "Gender",
+      "birthDate": "Date of birth",
+      "birthDateHelp": "Year, year and month, or the full date."
+    },
+    "names": {
+      "help": "At least one name. Add more for other spellings or a maiden name.",
+      "add": "Add name"
+    },
+    "telecom": {
+      "help": "Phone numbers, email addresses and other ways to reach the practitioner.",
+      "add": "Add contact detail"
+    },
+    "addresses": {
+      "help": "Home, work or other addresses.",
+      "add": "Add address"
+    },
+    "identifiers": {
+      "help": "Registration or licence numbers and other ids, each with the system that issued it.",
+      "add": "Add identifier"
+    },
+    "qualifications": {
+      "help": "Degrees, licences and certifications.",
+      "add": "Add qualification",
+      "code": "Qualification",
+      "issuer": "Issued by",
+      "issuerHelp": "The organization that issued it.",
+      "identifiers": "Identifiers",
+      "addIdentifier": "Add identifier"
+    },
+    "languages": {
+      "title": "Languages",
+      "help": "Languages the practitioner can communicate in.",
+      "add": "Add language"
+    }
+  }
+}

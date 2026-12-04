@@ -1,0 +1,14 @@
+{
+  "create": {
+    "meta": {
+      "title": "New practitioner | DrGodly HMS"
+    },
+    "title": "New practitioner",
+    "intro": "Add a doctor, nurse or other clinician. A name is required.",
+    "submit": "Create practitioner",
+    "submitting": "Creating…",
+    "cancel": "Cancel",
+    "saved": "Practitioner created",
+    "savedDetail": "{name} was added."
+  }
+}

@@ -15,6 +15,8 @@ interface DataTableToolbarProps<TData extends RowData> {
   table: ReactTable<DataTableFeatures, TData>;
   /** Already translated. */
   searchPlaceholder?: string;
+  /** Show the search box (default). Turn it off for a list with nothing to search by text. */
+  search?: boolean;
   /** True while a server round-trip is running. Shows a small spinner. */
   isPending?: boolean;
   /**
@@ -30,6 +32,7 @@ interface DataTableToolbarProps<TData extends RowData> {
 export function DataTableToolbar<TData extends RowData>({
   table,
   searchPlaceholder,
+  search: showSearch = true,
   isPending = false,
   onReset,
   children,
@@ -50,20 +53,22 @@ export function DataTableToolbar<TData extends RowData>({
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <div className="relative w-full sm:w-64">
-        <SearchIcon
-          aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground"
-        />
-        <Input
-          type="search"
-          value={search}
-          placeholder={searchPlaceholder ?? t("search.placeholder")}
-          aria-label={t("search.label")}
-          className="pl-8"
-          onChange={(event) => table.setGlobalFilter(event.target.value)}
-        />
-      </div>
+      {showSearch ? (
+        <div className="relative w-full sm:w-64">
+          <SearchIcon
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground"
+          />
+          <Input
+            type="search"
+            value={search}
+            placeholder={searchPlaceholder ?? t("search.placeholder")}
+            aria-label={t("search.label")}
+            className="pl-8"
+            onChange={(event) => table.setGlobalFilter(event.target.value)}
+          />
+        </div>
+      ) : null}
 
       {filterColumns.map((column) => (
         <DataTableFacetedFilter

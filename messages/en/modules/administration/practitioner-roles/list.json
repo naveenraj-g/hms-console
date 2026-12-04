@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "title": "Practitioner roles | DrGodly HMS"
+  },
+  "title": "Practitioner roles",
+  "intro": "What a practitioner does for an organization and where: their role, specialties, locations and working hours. They are stored on the FHIR server.",
+  "new": "New role",
+  "columns": {
+    "practitioner": "Practitioner",
+    "organization": "Organization",
+    "role": "Role",
+    "specialty": "Specialty",
+    "status": "Status",
+    "updated": "Updated",
+    "actions": "Actions"
+  },
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "actions": {
+    "label": "Actions",
+    "edit": "Edit role of {name}",
+    "delete": "Delete role of {name}"
+  },
+  "delete": {
+    "title": "Delete this role?",
+    "description": "The role of {name} will be removed from the FHIR server. This cannot be undone.",
+    "confirm": "Delete",
+    "deleting": "Deleting…",
+    "cancel": "Cancel",
+    "done": "Role deleted",
+    "doneDetail": "The role of {name} was removed."
+  }
+}

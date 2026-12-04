@@ -1,0 +1,14 @@
+{
+  "edit": {
+    "meta": {
+      "title": "Edit role | DrGodly HMS"
+    },
+    "title": "Edit practitioner role",
+    "intro": "Change the details of this role. Empty sections are removed from the record.",
+    "submit": "Save changes",
+    "submitting": "Saving…",
+    "cancel": "Cancel",
+    "saved": "Role saved",
+    "savedDetail": "{name} was updated."
+  }
+}

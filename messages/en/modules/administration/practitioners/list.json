@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "title": "Practitioners | DrGodly HMS"
+  },
+  "title": "Practitioners",
+  "intro": "Doctors, nurses and other clinicians. What a practitioner does at an organization is set in a practitioner role. They are stored on the FHIR server.",
+  "new": "New practitioner",
+  "searchPlaceholder": "Search by name",
+  "columns": {
+    "name": "Name",
+    "gender": "Gender",
+    "phone": "Phone",
+    "email": "Email",
+    "status": "Status",
+    "updated": "Updated",
+    "actions": "Actions"
+  },
+  "gender": {
+    "male": "Male",
+    "female": "Female",
+    "other": "Other",
+    "unknown": "Unknown"
+  },
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "actions": {
+    "label": "Actions",
+    "edit": "Edit {name}",
+    "delete": "Delete {name}"
+  },
+  "delete": {
+    "title": "Delete this practitioner?",
+    "description": "{name} will be removed from the FHIR server. This cannot be undone.",
+    "confirm": "Delete",
+    "deleting": "Deleting…",
+    "cancel": "Cancel",
+    "done": "Practitioner deleted",
+    "doneDetail": "{name} was removed."
+  }
+}

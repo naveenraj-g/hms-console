@@ -1,0 +1,14 @@
+{
+  "edit": {
+    "meta": {
+      "title": "Edit practitioner | DrGodly HMS"
+    },
+    "title": "Edit practitioner",
+    "intro": "Change the details of this practitioner. Empty sections are removed from the record.",
+    "submit": "Save changes",
+    "submitting": "Saving…",
+    "cancel": "Cancel",
+    "saved": "Practitioner saved",
+    "savedDetail": "{name} was updated."
+  }
+}

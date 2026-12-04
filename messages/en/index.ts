@@ -18,6 +18,14 @@ import administrationHealthcareServicesList from "./modules/administration/healt
 import administrationHealthcareServicesForm from "./modules/administration/healthcare-services/form.json";
 import administrationHealthcareServicesCreate from "./modules/administration/healthcare-services/create.json";
 import administrationHealthcareServicesEdit from "./modules/administration/healthcare-services/edit.json";
+import administrationPractitionersList from "./modules/administration/practitioners/list.json";
+import administrationPractitionersForm from "./modules/administration/practitioners/form.json";
+import administrationPractitionersCreate from "./modules/administration/practitioners/create.json";
+import administrationPractitionersEdit from "./modules/administration/practitioners/edit.json";
+import administrationPractitionerRolesList from "./modules/administration/practitioner-roles/list.json";
+import administrationPractitionerRolesForm from "./modules/administration/practitioner-roles/form.json";
+import administrationPractitionerRolesCreate from "./modules/administration/practitioner-roles/create.json";
+import administrationPractitionerRolesEdit from "./modules/administration/practitioner-roles/edit.json";
 import administrationLocationsList from "./modules/administration/locations/list.json";
 import administrationLocationsForm from "./modules/administration/locations/form.json";
 import administrationLocationsCreate from "./modules/administration/locations/create.json";
@@ -70,6 +78,18 @@ const messages = {
   ...formDemo,
   // Administration module: one folder per resource under modules/administration, one file per page or concern.
   administration: {
+    practitioners: {
+      ...administrationPractitionersList,
+      ...administrationPractitionersForm,
+      ...administrationPractitionersCreate,
+      ...administrationPractitionersEdit,
+    },
+    practitionerRoles: {
+      ...administrationPractitionerRolesList,
+      ...administrationPractitionerRolesForm,
+      ...administrationPractitionerRolesCreate,
+      ...administrationPractitionerRolesEdit,
+    },
     locations: {
       ...administrationLocationsList,
       ...administrationLocationsForm,

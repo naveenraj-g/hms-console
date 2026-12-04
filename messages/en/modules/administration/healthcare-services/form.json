@@ -90,23 +90,6 @@
       "help": "Phone numbers, email addresses and other ways to reach the service.",
       "add": "Add contact detail"
     },
-    "availability": {
-      "title": "Available times",
-      "help": "When the service runs. Add one row per group of days.",
-      "add": "Add available time",
-      "days": "Days",
-      "allDay": "Available all day",
-      "start": "From",
-      "end": "Until",
-      "exceptions": "Exceptions",
-      "exceptionsHelp": "Public holidays or other times the usual hours do not apply."
-    },
-    "notAvailable": {
-      "title": "Not available",
-      "help": "Dates when the service is closed, with the reason shown to people.",
-      "add": "Add closure",
-      "reason": "Reason"
-    },
     "endpoints": {
       "title": "Endpoints",
       "help": "Systems this service can be reached at electronically. Choose from the endpoints on record.",

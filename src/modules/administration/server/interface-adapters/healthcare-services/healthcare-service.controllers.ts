@@ -3,6 +3,7 @@ import "server-only";
 import { getActor } from "@/modules/shared/server/auth/actor";
 import type { HealthcareService, THealthcareServiceForm, THealthcareServiceUpdate } from "../../../entities/healthcare-service";
 import { administration } from "../../di";
+import type { HealthcareServiceOption } from "./healthcare-service.option";
 
 /** Entry point for the create action: validated form in, `{ id, name }` out. */
 export async function createHealthcareServiceController(form: THealthcareServiceForm): Promise<{ id: string; name: string }> {
@@ -25,4 +26,9 @@ export async function deleteHealthcareServiceController(id: string): Promise<{ i
 /** Entry point for the edit page: one service, in the shape the form edits. */
 export async function getHealthcareServiceController(id: string): Promise<HealthcareService> {
   return administration("GetHealthcareService")(await getActor(), id);
+}
+
+/** Entry point for the "healthcare service" picker (search as you type). */
+export async function searchHealthcareServiceOptionsController(text: string): Promise<HealthcareServiceOption[]> {
+  return administration("SearchHealthcareServiceOptions")(await getActor(), text);
 }

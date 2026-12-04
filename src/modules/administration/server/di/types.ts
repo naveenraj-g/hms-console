@@ -22,6 +22,7 @@ import type {
   CreateHealthcareService,
   UpdateHealthcareService,
   DeleteHealthcareService,
+  SearchHealthcareServiceOptions,
 } from "../application/healthcare-services";
 import type { HealthcareServicesService } from "../domain/healthcare-services.service";
 import type {
@@ -80,6 +81,7 @@ export interface AdministrationRegistry {
   CreateHealthcareService: CreateHealthcareService;
   UpdateHealthcareService: UpdateHealthcareService;
   DeleteHealthcareService: DeleteHealthcareService;
+  SearchHealthcareServiceOptions: SearchHealthcareServiceOptions;
   // Endpoints
   EndpointsService: EndpointsService;
   ListEndpoints: ListEndpoints;

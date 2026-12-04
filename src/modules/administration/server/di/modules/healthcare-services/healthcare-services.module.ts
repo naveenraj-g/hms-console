@@ -5,6 +5,7 @@ import {
   createHealthcareServiceUseCase,
   updateHealthcareServiceUseCase,
   deleteHealthcareServiceUseCase,
+  searchHealthcareServiceOptionsUseCase,
 } from "../../../application/healthcare-services";
 import { HealthcareServicesGraphqlService } from "../../../infrastructure/healthcare-services";
 import type { AdministrationRegistry } from "../../types";
@@ -17,4 +18,5 @@ export function registerHealthcareServicesModule(container: TypedContainer<Admin
   container.bind("CreateHealthcareService").toHigherOrderFunction(createHealthcareServiceUseCase, ["HealthcareServicesService"]);
   container.bind("UpdateHealthcareService").toHigherOrderFunction(updateHealthcareServiceUseCase, ["HealthcareServicesService"]);
   container.bind("DeleteHealthcareService").toHigherOrderFunction(deleteHealthcareServiceUseCase, ["HealthcareServicesService"]);
+  container.bind("SearchHealthcareServiceOptions").toHigherOrderFunction(searchHealthcareServiceOptionsUseCase, ["HealthcareServicesService"]);
 }
