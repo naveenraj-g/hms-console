@@ -11,7 +11,8 @@ type ButtonProps = React.ComponentProps<typeof Button>;
 /** Sends the visitor straight to IAM's sign-in (mode="signin") or sign-up (mode="signup") page. */
 export function AuthButton({
   mode = "signin",
-  callbackPath = "/",
+  // After IAM returns the user, /auth/continue sends them to the page for their role.
+  callbackPath = "/auth/continue",
   variant,
   size,
   className,

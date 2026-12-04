@@ -46,7 +46,8 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
   // Client Components only receive the namespaces they use.
   const clientMessages = {
     auth: { buttons: messages.auth.buttons },
-    common: { language: messages.common.language },
+    common: { brand: messages.common.brand, brandSuffix: messages.common.brandSuffix, language: messages.common.language },
+    errors: messages.errors,
     appearance: messages.appearance,
     table: messages.table,
   };

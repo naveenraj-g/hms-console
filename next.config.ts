@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
+  // authInterrupts: forbidden() / unauthorized() with their screens. globalNotFound: 404 page for URLs that match no route.
+  experimental: { authInterrupts: true, globalNotFound: true },
   turbopack: {
     rules: {
       "*.css": {

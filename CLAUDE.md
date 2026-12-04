@@ -10,6 +10,22 @@
 - For anything involving Better Auth (auth config, sessions, plugins, adapters, Next.js integration), first read the doc index at `betterauth-llm.txt` (not auto-loaded), find the relevant page, and fetch that `.md` URL for the details instead of relying on memory.
 - Also use the Better Auth skills: `better-auth-best-practices`, `better-auth-security-best-practices`, `create-auth`, `email-and-password-best-practices`, `organization-best-practices`, `two-factor-authentication-best-practices`.
 
+## After sign-in: role-based landing page
+Sign-in and sign-up send the user to `/{locale}/auth/continue` (`src/app/[locale]/auth/continue/route.ts`, the `AuthButton` default `callbackPath`), which decides where they land. Public pages never need to know about roles.
+
+- IAM keeps a redirect URL per user, organisation and role (`activeRoleRedirectUrl`, plus `activeRole`). Our session cookie only holds the basic profile, so the route asks IAM's userinfo endpoint (`getIamRoleContext` in `src/modules/shared/server/auth/iam-context.ts`, using the stored access token via `getAccessToken({ useAccountCookie: true })`). This is always fresh and adds nothing to the cookie. The old app got the same value by forwarding IAM's own session cookie, which we cannot do.
+- The decision is pure and tested in `src/modules/shared/entities/auth/post-login.ts` (`resolvePostLoginTarget`). The IAM value is untrusted (a database field): it is used only if it is a path inside `LANDING_PREFIXES` (the areas THIS app serves, currently `/console`) or an absolute URL whose origin is in `POST_LOGIN_ALLOWED_ORIGINS` (comma-separated env var). Otherwise: `FALLBACK_PATH_BY_ROLE[role]`, then `/console`. Reason: IAM's URL is shared by every app that signs in through it, so it may point at another app (the old DrGodly app uses `/bezs/...`, a 404 here).
+- When a hospital module gets its own area (for example `/pharmacy`), add it to `LANDING_PREFIXES`. Paths always get the user's locale prefix. A failed IAM call never blocks sign-in; it falls back to `/console`.
+
+## Error, not-found and access screens
+All of them render one shared view, `ErrorView` (`src/modules/shared/client/errors`), so they look and read the same everywhere. Strings are in the `errors` namespace (en, hi, ta), also passed to the client provider.
+
+- `not-found.tsx`, `error.tsx`, `forbidden.tsx`: one set per area, so the area's own navigation stays visible: `src/app/[locale]/(marketing)/` (marketing header), `src/app/[locale]/console/` (console header), and `src/app/[locale]/` itself (brings its own slim `ErrorHeader`). Add a set to every new area that has its own layout. The area files are thin; the logic lives in `RouteError` (client, `retry()`, shows the error digest as a reference) and `ErrorActions`.
+- `unauthorized.tsx` (root only): shown by `unauthorized()` when there is no valid session; offers sign-in. Call `forbidden()` when a signed-in user lacks permission. Both need `experimental.authInterrupts` (on in `next.config.ts`).
+- Unmatched URLs never reach a layout, because the language layout is the root layout: `src/app/global-not-found.tsx` (`experimental.globalNotFound`) renders `StandaloneNotFound`, which brings its own providers and reads the language from the URL. `src/app/global-error.tsx` does the same for a failure in the root layout itself. Both import the message JSON files directly.
+- `notFound()` inside a page is caught by the nearest `not-found.tsx`. Note the proxy sends signed-out visitors from unknown private paths to the home page, so only signed-in users see a 404 there.
+- `console/loading.tsx` is the console's loading skeleton.
+
 ## Project structure (module-first)
 Code is grouped by feature first, then by layer inside each feature, so a feature can be worked on, or later moved into its own app/package, as one folder.
 
