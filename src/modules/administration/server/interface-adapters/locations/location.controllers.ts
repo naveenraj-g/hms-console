@@ -3,7 +3,7 @@ import "server-only";
 import { getActor } from "@/modules/shared/server/auth/actor";
 import type { Location, TLocationForm, TLocationUpdate } from "../../../entities/location";
 import type { LocationOption } from "../../domain/locations.service";
-import { administration } from "../../di/administration.container";
+import { administration } from "../../di";
 
 /** Entry point for the create action: validated form in, `{ id, name }` out. */
 export async function createLocationController(form: TLocationForm): Promise<{ id: string; name: string }> {

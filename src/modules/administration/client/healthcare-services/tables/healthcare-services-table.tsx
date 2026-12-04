@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { DataTable, DataTableToolbar, useServerDataTable } from "@/modules/shared/client/table";
 import { healthcareServicesQueryConfig, type HealthcareServiceRow } from "../../../entities/healthcare-service";
-import type { deleteHealthcareServiceAction } from "../../../server/actions/delete-healthcare-service.action";
+import type { deleteHealthcareServiceAction } from "../../../server/actions/healthcare-services";
 import { useHealthcareServiceColumns } from "./healthcare-service-columns";
 import type { HealthcareServiceRowPermissions } from "./healthcare-service-row-actions";
 

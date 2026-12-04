@@ -5,7 +5,7 @@ import { listPage, toListQuery } from "@/modules/shared/server/fhir/resource-ser
 import type { TableQuery } from "@/modules/shared/entities/table/search-params";
 import { practitionerRolesQueryConfig, type PractitionerRoleRow } from "../../../entities/practitioner-role";
 import type { PractitionerRoleSortField } from "../../domain/practitioner-roles.service";
-import { administration } from "../../di/administration.container";
+import { administration } from "../../di";
 import { toPractitionerRoleRow } from "./practitioner-role.presenter";
 
 export interface PractitionerRolesPage {

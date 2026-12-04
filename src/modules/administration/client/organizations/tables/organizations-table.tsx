@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { DataTable, DataTableToolbar, useServerDataTable } from "@/modules/shared/client/table";
 import { organizationsQueryConfig, type OrganizationRow } from "../../../entities/organization";
-import type { deleteOrganizationAction } from "../../../server/actions/delete-organization.action";
+import type { deleteOrganizationAction } from "../../../server/actions/organizations";
 import { useOrganizationColumns } from "./organization-columns";
 import type { OrganizationRowPermissions } from "./organization-row-actions";
 

@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { EntityRowActions } from "@/modules/shared/client/forms";
 import type { HealthcareServiceRow } from "../../../entities/healthcare-service";
-import type { deleteHealthcareServiceAction } from "../../../server/actions/delete-healthcare-service.action";
+import type { deleteHealthcareServiceAction } from "../../../server/actions/healthcare-services";
 
 export interface HealthcareServiceRowPermissions {
   canUpdate: boolean;

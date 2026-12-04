@@ -6,7 +6,7 @@ import { toast } from "@/components/ui/toast";
 import { useRouter } from "@/i18n/navigation";
 import { FormActions, FormServerError, useActionForm } from "@/modules/shared/client/forms";
 import { HealthcareServiceFormSchema, emptyHealthcareServiceForm } from "../../../entities/healthcare-service";
-import type { createHealthcareServiceAction } from "../../../server/actions/create-healthcare-service.action";
+import type { createHealthcareServiceAction } from "../../../server/actions/healthcare-services";
 import { HealthcareServiceFormFields } from "./healthcare-service-form-fields";
 
 /** Create form. The action comes from the page as a prop, so this client file never imports server code. */

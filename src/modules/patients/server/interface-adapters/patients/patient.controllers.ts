@@ -2,7 +2,7 @@ import "server-only";
 
 import { getActor } from "@/modules/shared/server/auth/actor";
 import type { Patient, TPatientForm, TPatientUpdate } from "../../../entities/patient";
-import { patients } from "../../di/patients.container";
+import { patients } from "../../di";
 import { patientLabel } from "./patient.presenter";
 import type { PatientOption } from "./patient.option";
 

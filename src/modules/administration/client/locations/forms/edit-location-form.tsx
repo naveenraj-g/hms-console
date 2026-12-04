@@ -6,7 +6,7 @@ import { toast } from "@/components/ui/toast";
 import { useRouter } from "@/i18n/navigation";
 import { FormActions, FormServerError, useActionForm } from "@/modules/shared/client/forms";
 import { LocationUpdateSchema, type Location } from "../../../entities/location";
-import type { updateLocationAction } from "../../../server/actions/update-location.action";
+import type { updateLocationAction } from "../../../server/actions/locations";
 import { LocationFormFields } from "./location-form-fields";
 
 /** Edit form: the same fields as create, filled with the stored location. The action comes from the page as a prop. */

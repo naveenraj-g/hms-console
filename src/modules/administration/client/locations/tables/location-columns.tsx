@@ -5,7 +5,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { DataTableColumnHeader, createDataTableColumnHelper, multiSelectFilterFn } from "@/modules/shared/client/table";
 import { LOCATION_STATUSES, type LocationRow } from "../../../entities/location";
-import type { deleteLocationAction } from "../../../server/actions/delete-location.action";
+import type { deleteLocationAction } from "../../../server/actions/locations";
 import { LocationRowActions, type LocationRowPermissions } from "./location-row-actions";
 
 const helper = createDataTableColumnHelper<LocationRow>();

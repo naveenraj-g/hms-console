@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { EntityRowActions } from "@/modules/shared/client/forms";
 import type { OrganizationRow } from "../../../entities/organization";
-import type { deleteOrganizationAction } from "../../../server/actions/delete-organization.action";
+import type { deleteOrganizationAction } from "../../../server/actions/organizations";
 
 export interface OrganizationRowPermissions {
   canUpdate: boolean;

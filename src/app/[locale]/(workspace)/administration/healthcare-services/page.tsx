@@ -5,13 +5,13 @@ import { Link } from "@/i18n/navigation";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { healthcareServicesQueryConfig } from "@/modules/administration/entities/healthcare-service";
-import { listHealthcareServicesController } from "@/modules/administration/server/interface-adapters/healthcare-services/list-healthcare-services.controller";
+import { listHealthcareServicesController } from "@/modules/administration/server/interface-adapters/healthcare-services";
 import { HealthcareServicesTable } from "@/modules/administration/client/healthcare-services/tables/healthcare-services-table";
 import { FormServerError } from "@/modules/shared/client/forms";
 import { DataTableSkeleton } from "@/modules/shared/client/table";
 import { parseTableQuery } from "@/modules/shared/entities/table/search-params";
 import { getRequestIamContext } from "@/modules/shared/server/auth/iam-context";
-import { deleteHealthcareServiceAction } from "@/modules/administration/server/actions/delete-healthcare-service.action";
+import { deleteHealthcareServiceAction } from "@/modules/administration/server/actions/healthcare-services";
 import { requirePermission } from "@/modules/shared/server/auth/require-permission";
 import { loadForPage } from "@/modules/shared/server/errors";
 

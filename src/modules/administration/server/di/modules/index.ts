@@ -1,0 +1,6 @@
+export { registerOrganizationsModule } from "./organizations/organizations.module";
+export { registerLocationsModule } from "./locations/locations.module";
+export { registerHealthcareServicesModule } from "./healthcare-services/healthcare-services.module";
+export { registerEndpointsModule } from "./endpoints/endpoints.module";
+export { registerPractitionersModule } from "./practitioners/practitioners.module";
+export { registerPractitionerRolesModule } from "./practitioner-roles/practitioner-roles.module";

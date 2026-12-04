@@ -1,7 +1,7 @@
 import "server-only";
 
 import { getActor } from "@/modules/shared/server/auth/actor";
-import { administration } from "../../di/administration.container";
+import { administration } from "../../di";
 
 /** Entry point for the delete action. */
 export async function deleteOrganizationController(id: string): Promise<{ id: string }> {

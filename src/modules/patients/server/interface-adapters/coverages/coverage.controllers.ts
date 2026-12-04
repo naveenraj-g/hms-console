@@ -2,7 +2,7 @@ import "server-only";
 
 import { getActor } from "@/modules/shared/server/auth/actor";
 import type { Coverage, TCoverageForm, TCoverageUpdate } from "../../../entities/coverage";
-import { patients } from "../../di/patients.container";
+import { patients } from "../../di";
 import { coverageLabel } from "./coverage.presenter";
 
 /** Entry point for the create action: validated form in, `{ id, label }` out. */

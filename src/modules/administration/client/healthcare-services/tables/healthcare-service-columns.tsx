@@ -5,7 +5,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { DataTableColumnHeader, createDataTableColumnHelper, multiSelectFilterFn } from "@/modules/shared/client/table";
 import { SERVICE_ACTIVE_VALUES, type HealthcareServiceRow } from "../../../entities/healthcare-service";
-import type { deleteHealthcareServiceAction } from "../../../server/actions/delete-healthcare-service.action";
+import type { deleteHealthcareServiceAction } from "../../../server/actions/healthcare-services";
 import { HealthcareServiceRowActions, type HealthcareServiceRowPermissions } from "./healthcare-service-row-actions";
 
 const helper = createDataTableColumnHelper<HealthcareServiceRow>();

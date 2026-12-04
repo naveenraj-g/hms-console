@@ -6,7 +6,7 @@ import { toast } from "@/components/ui/toast";
 import { useRouter } from "@/i18n/navigation";
 import { FormActions, FormServerError, useActionForm } from "@/modules/shared/client/forms";
 import { OrganizationUpdateSchema, type Organization } from "../../../entities/organization";
-import type { updateOrganizationAction } from "../../../server/actions/update-organization.action";
+import type { updateOrganizationAction } from "../../../server/actions/organizations";
 import { OrganizationFormFields } from "./organization-form-fields";
 
 /** Edit form: the same fields as create, filled with the stored organization. The action comes from the page as a prop. */

@@ -5,7 +5,7 @@ import { listPage, toListQuery } from "@/modules/shared/server/fhir/resource-ser
 import type { TableQuery } from "@/modules/shared/entities/table/search-params";
 import { documentReferencesQueryConfig, type DocumentReferenceRow } from "../../../entities/document-reference";
 import type { DocumentReferenceSortField } from "../../domain/document-references.service";
-import { patients } from "../../di/patients.container";
+import { patients } from "../../di";
 import { toDocumentReferenceRow } from "./document-reference.presenter";
 
 export interface DocumentReferencesPage {

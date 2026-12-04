@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { DataTable, DataTableToolbar, useServerDataTable } from "@/modules/shared/client/table";
 import { locationsQueryConfig, type LocationRow } from "../../../entities/location";
-import type { deleteLocationAction } from "../../../server/actions/delete-location.action";
+import type { deleteLocationAction } from "../../../server/actions/locations";
 import { useLocationColumns } from "./location-columns";
 import type { LocationRowPermissions } from "./location-row-actions";
 

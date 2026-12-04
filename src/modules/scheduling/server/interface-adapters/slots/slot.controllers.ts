@@ -2,7 +2,7 @@ import "server-only";
 
 import { getActor } from "@/modules/shared/server/auth/actor";
 import type { Slot, TSlotForm, TSlotUpdate } from "../../../entities/slot";
-import { scheduling } from "../../di/scheduling.container";
+import { scheduling } from "../../di";
 import { slotLabel } from "./slot.presenter";
 
 /** Entry point for the create action: validated form in, `{ id, label }` out. */

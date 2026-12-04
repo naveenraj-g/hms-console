@@ -6,7 +6,7 @@ import { toast } from "@/components/ui/toast";
 import { useRouter } from "@/i18n/navigation";
 import { FormActions, FormServerError, useActionForm } from "@/modules/shared/client/forms";
 import { OrganizationFormSchema, emptyOrganizationForm } from "../../../entities/organization";
-import type { createOrganizationAction } from "../../../server/actions/create-organization.action";
+import type { createOrganizationAction } from "../../../server/actions/organizations";
 import { OrganizationFormFields } from "./organization-form-fields";
 
 /**

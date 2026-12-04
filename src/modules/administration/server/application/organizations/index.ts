@@ -1,0 +1,6 @@
+/** Use cases of this resource: import from here, not from the individual files. */
+export * from "./create-organization.usecase";
+export * from "./delete-organization.usecase";
+export * from "./get-organization.usecase";
+export * from "./list-organizations.usecase";
+export * from "./update-organization.usecase";

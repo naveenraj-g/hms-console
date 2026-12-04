@@ -5,7 +5,7 @@ import type { TableQuery } from "@/modules/shared/entities/table/search-params";
 import { lastPage } from "@/modules/shared/entities/table/search-params";
 import type { OrganizationRow } from "../../../entities/organization";
 import type { ListOrganizationsQuery, OrganizationSortField } from "../../domain/organizations.service";
-import { administration } from "../../di/administration.container";
+import { administration } from "../../di";
 import { toOrganizationRow } from "./organization.presenter";
 
 export interface OrganizationsPage {

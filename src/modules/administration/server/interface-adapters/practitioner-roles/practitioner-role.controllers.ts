@@ -2,7 +2,7 @@ import "server-only";
 
 import { getActor } from "@/modules/shared/server/auth/actor";
 import type { PractitionerRole, TPractitionerRoleForm, TPractitionerRoleUpdate } from "../../../entities/practitioner-role";
-import { administration } from "../../di/administration.container";
+import { administration } from "../../di";
 import { practitionerRoleLabel } from "./practitioner-role.presenter";
 
 /** Entry point for the create action: validated form in, `{ id, label }` out. */

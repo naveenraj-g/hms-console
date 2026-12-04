@@ -5,7 +5,7 @@ import { listPage, toListQuery } from "@/modules/shared/server/fhir/resource-ser
 import type { TableQuery } from "@/modules/shared/entities/table/search-params";
 import { schedulesQueryConfig, type ScheduleRow } from "../../../entities/schedule";
 import type { ScheduleSortField } from "../../domain/schedules.service";
-import { scheduling } from "../../di/scheduling.container";
+import { scheduling } from "../../di";
 import { toScheduleRow } from "./schedule.presenter";
 
 export interface SchedulesPage {

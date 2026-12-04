@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { EntityRowActions } from "@/modules/shared/client/forms";
 import type { LocationRow } from "../../../entities/location";
-import type { deleteLocationAction } from "../../../server/actions/delete-location.action";
+import type { deleteLocationAction } from "../../../server/actions/locations";
 
 export interface LocationRowPermissions {
   canUpdate: boolean;

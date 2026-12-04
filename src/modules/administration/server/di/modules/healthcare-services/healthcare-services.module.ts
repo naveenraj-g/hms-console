@@ -1,0 +1,20 @@
+import type { TypedContainer } from "@evyweb/ioctopus";
+import {
+  listHealthcareServicesUseCase,
+  getHealthcareServiceUseCase,
+  createHealthcareServiceUseCase,
+  updateHealthcareServiceUseCase,
+  deleteHealthcareServiceUseCase,
+} from "../../../application/healthcare-services";
+import { HealthcareServicesGraphqlService } from "../../../infrastructure/healthcare-services";
+import type { AdministrationRegistry } from "../../types";
+
+/** HealthcareServices: the service (built on the gateway client), then each use case with the service it needs. */
+export function registerHealthcareServicesModule(container: TypedContainer<AdministrationRegistry>) {
+  container.bind("HealthcareServicesService").toClass(HealthcareServicesGraphqlService, ["GraphQLClient"]);
+  container.bind("ListHealthcareServices").toHigherOrderFunction(listHealthcareServicesUseCase, ["HealthcareServicesService"]);
+  container.bind("GetHealthcareService").toHigherOrderFunction(getHealthcareServiceUseCase, ["HealthcareServicesService"]);
+  container.bind("CreateHealthcareService").toHigherOrderFunction(createHealthcareServiceUseCase, ["HealthcareServicesService"]);
+  container.bind("UpdateHealthcareService").toHigherOrderFunction(updateHealthcareServiceUseCase, ["HealthcareServicesService"]);
+  container.bind("DeleteHealthcareService").toHigherOrderFunction(deleteHealthcareServiceUseCase, ["HealthcareServicesService"]);
+}

@@ -5,7 +5,7 @@ import { listPage, toListQuery } from "@/modules/shared/server/fhir/resource-ser
 import type { TableQuery } from "@/modules/shared/entities/table/search-params";
 import { slotsQueryConfig, type SlotRow } from "../../../entities/slot";
 import type { SlotSortField } from "../../domain/slots.service";
-import { scheduling } from "../../di/scheduling.container";
+import { scheduling } from "../../di";
 import { toSlotRow } from "./slot.presenter";
 
 export interface SlotsPage {

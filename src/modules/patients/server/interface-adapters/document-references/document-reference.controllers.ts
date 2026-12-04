@@ -2,7 +2,7 @@ import "server-only";
 
 import { getActor } from "@/modules/shared/server/auth/actor";
 import type { DocumentReference, TDocumentReferenceForm, TDocumentReferenceUpdate } from "../../../entities/document-reference";
-import { patients } from "../../di/patients.container";
+import { patients } from "../../di";
 import { documentReferenceLabel } from "./document-reference.presenter";
 
 /** Entry point for the create action: validated form in, `{ id, label }` out. */

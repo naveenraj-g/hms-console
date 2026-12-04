@@ -2,7 +2,7 @@ import "server-only";
 
 import { getActor } from "@/modules/shared/server/auth/actor";
 import type { Schedule, TScheduleForm, TScheduleUpdate } from "../../../entities/schedule";
-import { scheduling } from "../../di/scheduling.container";
+import { scheduling } from "../../di";
 import { scheduleLabel } from "./schedule.presenter";
 
 /** Entry point for the create action: validated form in, `{ id, label }` out. */

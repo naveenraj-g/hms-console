@@ -5,7 +5,7 @@ import { listPage, toListQuery } from "@/modules/shared/server/fhir/resource-ser
 import type { TableQuery } from "@/modules/shared/entities/table/search-params";
 import { coveragesQueryConfig, type CoverageRow } from "../../../entities/coverage";
 import type { CoverageSortField } from "../../domain/coverages.service";
-import { patients } from "../../di/patients.container";
+import { patients } from "../../di";
 import { toCoverageRow } from "./coverage.presenter";
 
 export interface CoveragesPage {

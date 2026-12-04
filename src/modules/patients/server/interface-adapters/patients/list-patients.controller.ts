@@ -5,7 +5,7 @@ import { listPage, toListQuery } from "@/modules/shared/server/fhir/resource-ser
 import type { TableQuery } from "@/modules/shared/entities/table/search-params";
 import { patientsQueryConfig, type PatientRow } from "../../../entities/patient";
 import type { PatientSortField } from "../../domain/patients.service";
-import { patients } from "../../di/patients.container";
+import { patients } from "../../di";
 import { toPatientRow } from "./patient.presenter";
 
 export interface PatientsPage {

@@ -2,7 +2,7 @@ import "server-only";
 
 import { getActor } from "@/modules/shared/server/auth/actor";
 import type { HealthcareService, THealthcareServiceForm, THealthcareServiceUpdate } from "../../../entities/healthcare-service";
-import { administration } from "../../di/administration.container";
+import { administration } from "../../di";
 
 /** Entry point for the create action: validated form in, `{ id, name }` out. */
 export async function createHealthcareServiceController(form: THealthcareServiceForm): Promise<{ id: string; name: string }> {

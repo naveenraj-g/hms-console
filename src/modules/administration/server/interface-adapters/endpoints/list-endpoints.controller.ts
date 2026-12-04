@@ -5,7 +5,7 @@ import { listPage, toListQuery } from "@/modules/shared/server/fhir/resource-ser
 import type { TableQuery } from "@/modules/shared/entities/table/search-params";
 import { endpointsQueryConfig, type EndpointRow } from "../../../entities/endpoint";
 import type { EndpointSortField } from "../../domain/endpoints.service";
-import { administration } from "../../di/administration.container";
+import { administration } from "../../di";
 import { toEndpointRow } from "./endpoint.presenter";
 
 export interface EndpointsPage {

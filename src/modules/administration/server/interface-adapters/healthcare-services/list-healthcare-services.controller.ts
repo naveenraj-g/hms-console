@@ -5,7 +5,7 @@ import type { TableQuery } from "@/modules/shared/entities/table/search-params";
 import { lastPage } from "@/modules/shared/entities/table/search-params";
 import type { HealthcareServiceRow } from "../../../entities/healthcare-service";
 import type { HealthcareServiceSortField, ListHealthcareServicesQuery } from "../../domain/healthcare-services.service";
-import { administration } from "../../di/administration.container";
+import { administration } from "../../di";
 import { toHealthcareServiceRow } from "./healthcare-service.presenter";
 
 export interface HealthcareServicesPage {

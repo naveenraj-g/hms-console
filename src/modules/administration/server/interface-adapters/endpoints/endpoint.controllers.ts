@@ -2,7 +2,7 @@ import "server-only";
 
 import { getActor } from "@/modules/shared/server/auth/actor";
 import type { Endpoint, TEndpointForm, TEndpointUpdate } from "../../../entities/endpoint";
-import { administration } from "../../di/administration.container";
+import { administration } from "../../di";
 import { endpointLabel } from "./endpoint.presenter";
 import type { EndpointOption } from "./endpoint.option";
 

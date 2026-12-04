@@ -5,13 +5,13 @@ import { Link } from "@/i18n/navigation";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { organizationsQueryConfig } from "@/modules/administration/entities/organization";
-import { listOrganizationsController } from "@/modules/administration/server/interface-adapters/organizations/list-organizations.controller";
+import { listOrganizationsController } from "@/modules/administration/server/interface-adapters/organizations";
 import { OrganizationsTable } from "@/modules/administration/client/organizations/tables/organizations-table";
 import { FormServerError } from "@/modules/shared/client/forms";
 import { DataTableSkeleton } from "@/modules/shared/client/table";
 import { parseTableQuery } from "@/modules/shared/entities/table/search-params";
 import { getRequestIamContext } from "@/modules/shared/server/auth/iam-context";
-import { deleteOrganizationAction } from "@/modules/administration/server/actions/delete-organization.action";
+import { deleteOrganizationAction } from "@/modules/administration/server/actions/organizations";
 import { requirePermission } from "@/modules/shared/server/auth/require-permission";
 import { loadForPage } from "@/modules/shared/server/errors";
 

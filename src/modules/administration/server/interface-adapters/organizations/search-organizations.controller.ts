@@ -1,7 +1,7 @@
 import "server-only";
 
 import { getActor } from "@/modules/shared/server/auth/actor";
-import { administration } from "../../di/administration.container";
+import { administration } from "../../di";
 
 export interface OrganizationOption {
   /** FHIR reference, "Organization/123". */

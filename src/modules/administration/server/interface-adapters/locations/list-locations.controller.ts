@@ -5,7 +5,7 @@ import type { TableQuery } from "@/modules/shared/entities/table/search-params";
 import { lastPage } from "@/modules/shared/entities/table/search-params";
 import { LOCATION_STATUSES, type LocationRow } from "../../../entities/location";
 import type { ListLocationsQuery, LocationSortField } from "../../domain/locations.service";
-import { administration } from "../../di/administration.container";
+import { administration } from "../../di";
 import { toLocationRow } from "./location.presenter";
 
 export interface LocationsPage {

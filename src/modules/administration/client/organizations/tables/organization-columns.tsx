@@ -9,7 +9,7 @@ import {
   multiSelectFilterFn,
 } from "@/modules/shared/client/table";
 import type { OrganizationRow } from "../../../entities/organization";
-import type { deleteOrganizationAction } from "../../../server/actions/delete-organization.action";
+import type { deleteOrganizationAction } from "../../../server/actions/organizations";
 import { OrganizationRowActions, type OrganizationRowPermissions } from "./organization-row-actions";
 
 const helper = createDataTableColumnHelper<OrganizationRow>();

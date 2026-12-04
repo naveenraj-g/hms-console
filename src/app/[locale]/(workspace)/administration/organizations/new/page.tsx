@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CreateOrganizationForm } from "@/modules/administration/client/organizations/forms/create-organization-form";
-import { createOrganizationAction } from "@/modules/administration/server/actions/create-organization.action";
+import { createOrganizationAction } from "@/modules/administration/server/actions/organizations";
 import { requirePermission } from "@/modules/shared/server/auth/require-permission";
 
 export async function generateMetadata(): Promise<Metadata> {

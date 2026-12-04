@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { toActionError } from "@/modules/shared/server/errors";
-import { searchOrganizationOptionsController } from "@/modules/administration/server/interface-adapters/organizations/search-organizations.controller";
+import { searchOrganizationOptionsController } from "@/modules/administration/server/interface-adapters/organizations";
 
 /**
  * GET /api/administration/organizations/search?q=ku : the first organizations whose name starts with `q`,

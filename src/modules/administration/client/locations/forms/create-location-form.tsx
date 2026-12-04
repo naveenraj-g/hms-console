@@ -6,7 +6,7 @@ import { toast } from "@/components/ui/toast";
 import { useRouter } from "@/i18n/navigation";
 import { FormActions, FormServerError, useActionForm } from "@/modules/shared/client/forms";
 import { LocationFormSchema, emptyLocationForm } from "../../../entities/location";
-import type { createLocationAction } from "../../../server/actions/create-location.action";
+import type { createLocationAction } from "../../../server/actions/locations";
 import { LocationFormFields } from "./location-form-fields";
 
 /** Create form. The action comes from the page as a prop, so this client file never imports server code. */

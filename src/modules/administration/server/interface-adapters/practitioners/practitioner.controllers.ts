@@ -2,7 +2,7 @@ import "server-only";
 
 import { getActor } from "@/modules/shared/server/auth/actor";
 import type { Practitioner, TPractitionerForm, TPractitionerUpdate } from "../../../entities/practitioner";
-import { administration } from "../../di/administration.container";
+import { administration } from "../../di";
 import { practitionerLabel } from "./practitioner.presenter";
 import type { PractitionerOption } from "./practitioner.option";
 

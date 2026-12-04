@@ -6,7 +6,7 @@ import { toast } from "@/components/ui/toast";
 import { useRouter } from "@/i18n/navigation";
 import { FormActions, FormServerError, useActionForm } from "@/modules/shared/client/forms";
 import { HealthcareServiceUpdateSchema, type HealthcareService } from "../../../entities/healthcare-service";
-import type { updateHealthcareServiceAction } from "../../../server/actions/update-healthcare-service.action";
+import type { updateHealthcareServiceAction } from "../../../server/actions/healthcare-services";
 import { HealthcareServiceFormFields } from "./healthcare-service-form-fields";
 
 /** Edit form: the same fields as create, filled with the stored service. The action comes from the page as a prop. */
