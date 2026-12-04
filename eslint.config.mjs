@@ -23,25 +23,24 @@ const restrict = (files, patterns) => ({
   rules: { "no-restricted-imports": ["error", { patterns }] },
 });
 
+// Every feature module. Add a new one here (its folder is src/modules/<name>).
+const FEATURES = ["marketing", "console", "administration", "patients", "scheduling"];
+const others = (name) => FEATURES.filter((other) => other !== name).map(feature);
+
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
 
-  // marketing
-  restrict(["src/modules/marketing/**/*.{ts,tsx}"], [feature("console"), feature("administration")]),
-  restrict(["src/modules/marketing/client/**/*.{ts,tsx}"], [feature("console"), feature("administration"), server]),
-
-  // console
-  restrict(["src/modules/console/**/*.{ts,tsx}"], [feature("marketing"), feature("administration")]),
-  restrict(["src/modules/console/client/**/*.{ts,tsx}"], [feature("marketing"), feature("administration"), server]),
-
-  // administration (hospital master data)
-  restrict(["src/modules/administration/**/*.{ts,tsx}"], [feature("marketing"), feature("console")]),
-  restrict(["src/modules/administration/client/**/*.{ts,tsx}"], [feature("marketing"), feature("console"), server]),
+  // One block per feature module (and one for shared): each lists every other feature as forbidden, and
+  // its client code additionally forbids server code.
+  ...FEATURES.flatMap((name) => [
+    restrict([`src/modules/${name}/**/*.{ts,tsx}`], others(name)),
+    restrict([`src/modules/${name}/client/**/*.{ts,tsx}`], [...others(name), server]),
+  ]),
 
   // shared (depends on no feature module)
-  restrict(["src/modules/shared/**/*.{ts,tsx}"], [feature("marketing"), feature("console"), feature("administration")]),
-  restrict(["src/modules/shared/client/**/*.{ts,tsx}"], [feature("marketing"), feature("console"), feature("administration"), server]),
+  restrict(["src/modules/shared/**/*.{ts,tsx}"], FEATURES.map(feature)),
+  restrict(["src/modules/shared/client/**/*.{ts,tsx}"], [...FEATURES.map(feature), server]),
 
   // Override default ignores of eslint-config-next.
   globalIgnores([

@@ -7,7 +7,8 @@
       "loading": "लोड हो रहा है…",
       "error": "सूची लोड नहीं हो सकी। फिर कोशिश करें।",
       "clear": "हटाएँ",
-      "more": "और दिखाएँ",
+      "loadingMore": "और लोड हो रहे हैं…",
+      "shown": "{total} में से {shown}",
       "selected": "{count} चुने गए"
     },
     "rows": {

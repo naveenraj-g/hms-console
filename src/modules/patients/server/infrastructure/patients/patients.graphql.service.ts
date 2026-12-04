@@ -1,0 +1,48 @@
+import type { Actor } from "@/modules/shared/entities/auth/actor";
+import { NotFoundError } from "@/modules/shared/server/errors";
+import type { ListQuery, Page } from "@/modules/shared/server/fhir/resource-service";
+import type { GraphQLClient } from "@/modules/shared/server/graphql";
+import type { Patient, TPatientForm } from "../../../entities/patient";
+import type { PatientsService, PatientSortField } from "../../domain/patients.service";
+import { createPatient, deletePatient, getPatient, searchPatients, updatePatient } from "./patient.documents";
+import { FIELD_MAP, searchParams, sortParam, toPatient, toFhirInput, toFhirPatch } from "./patient.mapper";
+
+/** Patients from the FHIR gateway over GraphQL: knows the documents and the FHIR mapping, nothing about pages or forms. */
+export class PatientsGraphqlService implements PatientsService {
+  constructor(private readonly gateway: GraphQLClient) {}
+
+  async list(actor: Actor, query: ListQuery<PatientSortField>): Promise<Page<Patient>> {
+    const params = searchParams(query);
+    const data = await this.gateway.execute(
+      searchPatients({
+        params: params.length > 0 ? params : undefined,
+        count: query.pageSize,
+        offset: (query.page - 1) * query.pageSize,
+        sort: sortParam(query.sort),
+      }),
+      actor,
+    );
+    const result = data.searchFhirPatients;
+    return { items: result.patients.map(toPatient), total: result.total ?? result.patients.length };
+  }
+
+  async get(actor: Actor, id: string): Promise<Patient> {
+    const data = await this.gateway.execute(getPatient(id), actor);
+    if (!data.getFhirPatient) throw new NotFoundError();
+    return toPatient(data.getFhirPatient);
+  }
+
+  async create(actor: Actor, command: TPatientForm): Promise<Patient> {
+    const data = await this.gateway.execute(createPatient(toFhirInput(command)), actor, { fieldMap: FIELD_MAP });
+    return toPatient(data.createFhirPatient);
+  }
+
+  async update(actor: Actor, id: string, command: TPatientForm): Promise<Patient> {
+    const data = await this.gateway.execute(updatePatient(id, toFhirPatch(command)), actor, { fieldMap: FIELD_MAP });
+    return toPatient(data.updateFhirPatient);
+  }
+
+  async delete(actor: Actor, id: string): Promise<void> {
+    await this.gateway.execute(deletePatient(id), actor);
+  }
+}

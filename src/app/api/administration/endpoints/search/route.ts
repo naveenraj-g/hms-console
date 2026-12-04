@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { toActionError } from "@/modules/shared/server/errors";
-import { searchEndpointOptionsController } from "@/modules/administration/server/interface-adapters/organizations/search-endpoints.controller";
+import { searchEndpointOptionsController } from "@/modules/administration/server/interface-adapters/endpoints/endpoint.controllers";
 
 /** GET /api/administration/endpoints/search?q=fhir : endpoints whose name contains `q`, for the organization form's picker. */
 export async function GET(request: NextRequest) {

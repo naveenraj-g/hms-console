@@ -1,0 +1,35 @@
+import "server-only";
+
+import { getActor } from "@/modules/shared/server/auth/actor";
+import type { Practitioner, TPractitionerForm, TPractitionerUpdate } from "../../../entities/practitioner";
+import { administration } from "../../di/administration.container";
+import { practitionerLabel } from "./practitioner.presenter";
+import type { PractitionerOption } from "./practitioner.option";
+
+/** Entry point for the create action: validated form in, `{ id, label }` out. */
+export async function createPractitionerController(form: TPractitionerForm): Promise<{ id: string; label: string }> {
+  const created = await administration("CreatePractitioner")(await getActor(), form);
+  return { id: created.id, label: practitionerLabel(created) };
+}
+
+/** Entry point for the update action: the edited form (with the id) in, `{ id, label }` out. */
+export async function updatePractitionerController({ id, ...form }: TPractitionerUpdate): Promise<{ id: string; label: string }> {
+  const updated = await administration("UpdatePractitioner")(await getActor(), id, form);
+  return { id: updated.id, label: practitionerLabel(updated) };
+}
+
+/** Entry point for the delete action. */
+export async function deletePractitionerController(id: string): Promise<{ id: string }> {
+  await administration("DeletePractitioner")(await getActor(), id);
+  return { id };
+}
+
+/** Entry point for the edit page: one practitioner, in the shape the form edits. */
+export async function getPractitionerController(id: string): Promise<Practitioner> {
+  return administration("GetPractitioner")(await getActor(), id);
+}
+
+/** Entry point for the "practitioner" picker (search as you type). */
+export async function searchPractitionerOptionsController(text: string): Promise<PractitionerOption[]> {
+  return administration("SearchPractitionerOptions")(await getActor(), text);
+}

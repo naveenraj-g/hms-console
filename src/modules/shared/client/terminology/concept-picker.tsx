@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { CheckIcon, ChevronsUpDownIcon, XIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -34,8 +34,33 @@ function useDebounced(value: string, delay = 250) {
 }
 
 /**
+ * Calls `onVisible` whenever the returned element comes into view (and again after `version` changes, so a page
+ * that still leaves the element visible loads the next one). Used to fetch the next page while scrolling.
+ */
+function useOnVisible(onVisible: () => void, enabled: boolean, version: number) {
+  const [node, setNode] = useState<Element | null>(null);
+  const callback = useRef(onVisible);
+  useEffect(() => {
+    callback.current = onVisible;
+  });
+  useEffect(() => {
+    if (!node || !enabled) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) callback.current();
+      },
+      { rootMargin: "64px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [node, enabled, version]);
+  return setNode;
+}
+
+/**
  * A searchable list of the codes a FHIR field allows (see `useFieldConcepts`). The list is fetched only
- * once the popover opens. Search runs on the server, so a value set of any size works; "Show more" loads the next page.
+ * once the popover opens. Search runs on the server, so a value set of any size works; the next page loads by itself
+ * when the end of the list is scrolled into view, until everything the search found (its `total`) is shown.
  */
 export function ConceptPicker({ resource, field, selected, onPick, id, invalid, describedBy, placeholder, disabled }: ConceptPickerProps) {
   const t = useTranslations("fhirForm.terminology");
@@ -44,6 +69,8 @@ export function ConceptPicker({ resource, field, selected, onPick, id, invalid, 
   const query = useDebounced(text);
   const result = useFieldConcepts(resource, field, query, open);
   const concepts = result.data?.pages.flatMap((page) => page.concepts) ?? [];
+  const total = result.data?.pages[0]?.total ?? 0;
+  const loadMoreRef = useOnVisible(() => void result.fetchNextPage(), result.hasNextPage && !result.isFetchingNextPage && !result.isError, concepts.length);
 
   return (
     <Popover
@@ -112,12 +139,14 @@ export function ConceptPicker({ resource, field, selected, onPick, id, invalid, 
                 </CommandItem>
               ))
             )}
+            {/* Scrolling this row into view loads the next page. */}
             {result.hasNextPage ? (
-              <div className="p-1">
-                <Button type="button" variant="ghost" size="sm" className="w-full" disabled={result.isFetchingNextPage} onClick={() => result.fetchNextPage()}>
-                  {result.isFetchingNextPage ? <Spinner /> : null} {t("more")}
-                </Button>
+              <div ref={loadMoreRef} className="flex items-center justify-center gap-2 p-2 text-xs text-muted-foreground" aria-live="polite">
+                <Spinner /> {t("loadingMore")}
               </div>
+            ) : null}
+            {concepts.length > 0 && total > 0 ? (
+              <div className="border-t px-3 py-1.5 text-xs text-muted-foreground">{t("shown", { shown: concepts.length, total })}</div>
             ) : null}
           </CommandList>
         </Command>

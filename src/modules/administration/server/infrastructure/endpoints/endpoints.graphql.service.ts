@@ -1,37 +1,48 @@
-import { z } from "zod";
 import type { Actor } from "@/modules/shared/entities/auth/actor";
-import type { GraphQLClient, GraphQLOperation } from "@/modules/shared/server/graphql";
-import type { EndpointOption, EndpointsService } from "../../domain/endpoints.service";
+import { NotFoundError } from "@/modules/shared/server/errors";
+import type { ListQuery, Page } from "@/modules/shared/server/fhir/resource-service";
+import type { GraphQLClient } from "@/modules/shared/server/graphql";
+import type { Endpoint, TEndpointForm } from "../../../entities/endpoint";
+import type { EndpointsService, EndpointSortField } from "../../domain/endpoints.service";
+import { createEndpoint, deleteEndpoint, getEndpoint, searchEndpoints, updateEndpoint } from "./endpoint.documents";
+import { FIELD_MAP, searchParams, sortParam, toEndpoint, toFhirInput, toFhirPatch } from "./endpoint.mapper";
 
-const DataSchema = z.object({
-  searchFhirEndpoints: z.object({
-    endpoints: z.array(z.object({ id: z.string(), name: z.string().nullish(), address: z.string().nullish() })),
-  }),
-});
-
-const searchEndpoints = (variables: { params?: { name: string; value: string }[]; count: number }): GraphQLOperation<z.infer<typeof DataSchema>> => ({
-  name: "SearchEndpoints",
-  query: `query SearchEndpoints($params: [FhirSearchParamInput!], $count: Int!) {
-    searchFhirEndpoints(params: $params, count: $count, offset: 0, sort: "name") {
-      endpoints { id name address }
-    }
-  }`,
-  variables,
-  schema: DataSchema,
-});
-
-/** Endpoints from the FHIR gateway: a name search for the picker. An endpoint without a name shows its address. */
+/** Endpoints from the FHIR gateway over GraphQL: knows the documents and the FHIR mapping, nothing about pages or forms. */
 export class EndpointsGraphqlService implements EndpointsService {
   constructor(private readonly gateway: GraphQLClient) {}
 
-  async search(actor: Actor, text: string, limit: number): Promise<EndpointOption[]> {
+  async list(actor: Actor, query: ListQuery<EndpointSortField>): Promise<Page<Endpoint>> {
+    const params = searchParams(query);
     const data = await this.gateway.execute(
-      searchEndpoints({ params: text ? [{ name: "name:contains", value: text }] : undefined, count: limit }),
+      searchEndpoints({
+        params: params.length > 0 ? params : undefined,
+        count: query.pageSize,
+        offset: (query.page - 1) * query.pageSize,
+        sort: sortParam(query.sort),
+      }),
       actor,
     );
-    return data.searchFhirEndpoints.endpoints.map((endpoint) => ({
-      reference: `Endpoint/${endpoint.id}`,
-      name: endpoint.name || endpoint.address || endpoint.id,
-    }));
+    const result = data.searchFhirEndpoints;
+    return { items: result.endpoints.map(toEndpoint), total: result.total ?? result.endpoints.length };
+  }
+
+  async get(actor: Actor, id: string): Promise<Endpoint> {
+    const data = await this.gateway.execute(getEndpoint(id), actor);
+    if (!data.getFhirEndpoint) throw new NotFoundError();
+    return toEndpoint(data.getFhirEndpoint);
+  }
+
+  async create(actor: Actor, command: TEndpointForm): Promise<Endpoint> {
+    const data = await this.gateway.execute(createEndpoint(toFhirInput(command)), actor, { fieldMap: FIELD_MAP });
+    return toEndpoint(data.createFhirEndpoint);
+  }
+
+  async update(actor: Actor, id: string, command: TEndpointForm): Promise<Endpoint> {
+    const data = await this.gateway.execute(updateEndpoint(id, toFhirPatch(command)), actor, { fieldMap: FIELD_MAP });
+    return toEndpoint(data.updateFhirEndpoint);
+  }
+
+  async delete(actor: Actor, id: string): Promise<void> {
+    await this.gateway.execute(deleteEndpoint(id), actor);
   }
 }

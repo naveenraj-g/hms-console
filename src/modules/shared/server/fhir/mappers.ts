@@ -148,3 +148,19 @@ export const referenceToFhir = (reference: Reference) =>
 export function listToFhir<T, R>(items: readonly T[], map: (item: T) => R | undefined): R[] {
   return items.map(map).filter((item): item is R => item !== undefined);
 }
+
+/** "08:00:00" -> "08:00" (what a time input holds). */
+export const timeFromFhir = (time?: string | null) => (time ?? "").slice(0, 5);
+/** "08:00" -> "08:00:00" (a FHIR time); empty stays empty. */
+export const timeToFhir = (time: string) => (time ? `${time}:00` : "");
+
+/**
+ * A FHIR dateTime from what a form holds. A date alone is kept as it is; a time without seconds or time zone
+ * ("2026-05-17T08:30", what a datetime-local input gives) is completed, because FHIR requires both once a time is given.
+ */
+export const dateTimeToFhir = (value: string) => {
+  const text = value.trim().replace(" ", "T");
+  if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(text)) return `${text}:00Z`;
+  if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?$/.test(text)) return `${text}Z`;
+  return text;
+};

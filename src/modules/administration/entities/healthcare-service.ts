@@ -39,7 +39,7 @@ export const healthcareServicesQueryConfig = {
 const time = z.string().trim().regex(/^(([01]\d|2[0-3]):[0-5]\d)?$/);
 
 /** When the service is available: some days, all day or between two times. */
-const AvailableTimeSchema = z.object({
+export const AvailableTimeSchema = z.object({
   daysOfWeek: z.array(z.enum(DAYS_OF_WEEK)),
   allDay: z.boolean(),
   startTime: time,
@@ -48,7 +48,7 @@ const AvailableTimeSchema = z.object({
 export type AvailableTime = z.infer<typeof AvailableTimeSchema>;
 
 /** A period when the service is NOT available (a holiday, maintenance), with the reason shown to people. */
-const NotAvailableSchema = z.object({
+export const NotAvailableSchema = z.object({
   description: z.string().trim().max(300),
   during: PeriodSchema,
 });

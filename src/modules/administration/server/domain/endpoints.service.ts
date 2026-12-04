@@ -1,13 +1,7 @@
-import type { Actor } from "@/modules/shared/entities/auth/actor";
+import type { ResourceService } from "@/modules/shared/server/fhir/resource-service";
+import type { Endpoint, TEndpointForm } from "../../entities/endpoint";
 
-/** An Endpoint (an address a system can be reached at) as offered in a picker. */
-export interface EndpointOption {
-  /** FHIR reference, "Endpoint/123". */
-  reference: string;
-  name: string;
-}
+export type EndpointSortField = "name" | "lastUpdated";
 
-/** What the application needs from Endpoint data: only a name search, to link endpoints to organizations. */
-export interface EndpointsService {
-  search(actor: Actor, text: string, limit: number): Promise<EndpointOption[]>;
-}
+/** What the application needs from Endpoint data (the "port"); the tenant comes from the actor's token. */
+export type EndpointsService = ResourceService<Endpoint, TEndpointForm, EndpointSortField>;
