@@ -126,9 +126,17 @@ export function useHierarchy<Node extends HierarchyNodeBase>(endpoint: string): 
     [endpoint],
   );
 
-  // The top level is read once, when the tree appears.
+  const expandedRef = useRef(expanded);
+  useEffect(() => {
+    expandedRef.current = expanded;
+  });
+
+  // The top level is read when the tree appears. With Cache Components a page you leave is hidden, not unmounted, and its
+  // state is kept; this effect runs again when it is shown again. So the branches that are open are read again too: a record
+  // may have been added, edited or deleted while the tree was out of sight. (On the first appearance nothing is open yet.)
   useEffect(() => {
     void loadBranch(null);
+    for (const id of expandedRef.current) void loadBranch(id);
   }, [loadBranch]);
 
   const items = useMemo(() => flatten(branches, expanded), [branches, expanded]);

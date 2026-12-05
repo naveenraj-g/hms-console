@@ -25,6 +25,7 @@ export function HealthcareServicesTable({
       table={table}
       label={t("title")}
       isPending={isPending}
+      grid
       pageSizes={healthcareServicesQueryConfig.pageSizes}
       toolbar={<DataTableToolbar table={table} searchPlaceholder={t("searchPlaceholder")} isPending={isPending} onReset={reset} />}
     />

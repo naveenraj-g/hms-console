@@ -25,6 +25,7 @@ export function LocationsTable({
       table={table}
       label={t("title")}
       isPending={isPending}
+      grid
       pageSizes={locationsQueryConfig.pageSizes}
       toolbar={<DataTableToolbar table={table} searchPlaceholder={t("searchPlaceholder")} isPending={isPending} onReset={reset} />}
     />

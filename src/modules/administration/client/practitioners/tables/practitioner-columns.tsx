@@ -36,7 +36,7 @@ export function usePractitionerColumns(deleteAction: typeof deletePractitionerAc
           cell: (info) => ((GENDERS as readonly string[]).includes(info.getValue()) ? t(`gender.${info.getValue() as (typeof GENDERS)[number]}`) : dash),
           enableSorting: false,
           filterFn: multiSelectFilterFn,
-          meta: { label: t("columns.gender"), filter: { variant: "multiSelect", options: GENDERS.map((value) => ({ value, label: t(`gender.${value}`) })) } },
+          meta: { label: t("columns.gender"), card: "field", filter: { variant: "multiSelect", options: GENDERS.map((value) => ({ value, label: t(`gender.${value}`) })) } },
         }),
         helper.accessor("phone", { header: t("columns.phone"), cell: (info) => info.getValue() || dash, enableSorting: false, meta: { label: t("columns.phone") } }),
         helper.accessor("email", { header: t("columns.email"), cell: (info) => info.getValue() || dash, enableSorting: false, meta: { label: t("columns.email") } }),

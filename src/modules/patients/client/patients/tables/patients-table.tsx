@@ -25,6 +25,7 @@ export function PatientsTable({
       table={table}
       label={t("title")}
       isPending={isPending}
+      grid
       pageSizes={patientsQueryConfig.pageSizes}
       toolbar={<DataTableToolbar table={table} searchPlaceholder={t("searchPlaceholder")} isPending={isPending} onReset={reset} />}
     />

@@ -23,6 +23,12 @@ export interface DataTableColumnMeta {
      */
     display?: "labels" | "count";
   };
+  /**
+   * How the column appears on a card in the grid layout (see `DataTableCard`): "title" is the card's heading (default: the first
+   * column), "badge" shows it with the status badges under the title (default for a column with a filter), "field" is a label
+   * and its value (default for everything else), "hidden" leaves it off the card.
+   */
+  card?: "title" | "badge" | "field" | "hidden";
   /** Extra classes for the cell, e.g. alignment or width. */
   className?: string;
   headerClassName?: string;

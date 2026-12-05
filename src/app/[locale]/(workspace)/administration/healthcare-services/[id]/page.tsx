@@ -6,7 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { EditHealthcareServiceForm } from "@/modules/administration/client/healthcare-services/forms/edit-healthcare-service-form";
 import { updateHealthcareServiceAction } from "@/modules/administration/server/actions/healthcare-services";
 import { getHealthcareServiceController } from "@/modules/administration/server/interface-adapters/healthcare-services";
-import { FormServerError } from "@/modules/shared/client/forms";
+import { FormServerError, FreshOnNavigation } from "@/modules/shared/client/forms";
 import { requirePermission } from "@/modules/shared/server/auth/require-permission";
 import { loadForPage } from "@/modules/shared/server/errors";
 
@@ -42,5 +42,9 @@ async function Form({ params }: { params: Props["params"] }) {
   const result = await loadForPage(() => getHealthcareServiceController(id));
   if (result.error) return <FormServerError error={result.error} />;
 
-  return <EditHealthcareServiceForm action={updateHealthcareServiceAction} service={result.data} />;
+  return (
+    <FreshOnNavigation resetKey={id}>
+      <EditHealthcareServiceForm action={updateHealthcareServiceAction} service={result.data} />
+    </FreshOnNavigation>
+  );
 }

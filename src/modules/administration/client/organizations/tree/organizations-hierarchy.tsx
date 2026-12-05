@@ -56,10 +56,11 @@ export function OrganizationsHierarchy({ canCreate, canUpdate, canDelete, delete
               canUpdate={canUpdate}
               canDelete={canDelete}
               deleteAction={deleteAction}
+              returnView="tree"
               onDeleted={tree.reload}
               extraItems={
                 canCreate && node.active ? (
-                  <DropdownMenuItem render={<Link href={`/administration/organizations/new?partOf=${encodeURIComponent(node.id)}`} />}>
+                  <DropdownMenuItem render={<Link href={`/administration/organizations/new?partOf=${encodeURIComponent(node.id)}&view=tree`} />}>
                     <PlusIcon /> {t("addChild")}
                   </DropdownMenuItem>
                 ) : undefined

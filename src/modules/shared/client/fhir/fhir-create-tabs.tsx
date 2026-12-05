@@ -9,6 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useRouter } from "@/i18n/navigation";
 import type { ActionError } from "@/modules/shared/entities";
 import type { TFhirJsonImport } from "@/modules/shared/entities/fhir";
+import { FreshOnNavigation } from "../forms/fresh-on-navigation";
 import { FhirJsonCreateForm } from "./fhir-json-create-form";
 
 /**
@@ -30,43 +31,48 @@ export function FhirCreateTabs<
   example,
   successHref,
   cancelHref,
+  resetKey,
 }: {
   form: ReactNode;
   jsonAction: SingleInputActionFn<ServerError, Schema, ShapedErrors, Data>;
   example: string;
   successHref: string;
   cancelHref: string;
+  /** What this create page is for (for example the chosen parent): when it changes, both tabs start empty again. */
+  resetKey?: string;
 }) {
   const t = useTranslations("fhirForm.json");
   const router = useRouter();
 
   return (
-    <Tabs defaultValue="form">
-      <TabsList variant="line" className="h-auto! w-full flex-wrap justify-start" aria-label={t("tabsLabel")}>
-        <TabsTrigger value="form" className="h-auto! flex-none gap-2 py-1.5">
-          {t("tabForm")}
-        </TabsTrigger>
-        <TabsTrigger value="json" className="h-auto! flex-none gap-2 py-1.5">
-          {t("tabJson")}
-        </TabsTrigger>
-      </TabsList>
-      <TabsContent value="form" keepMounted className="pt-4">
-        {form}
-      </TabsContent>
-      <TabsContent value="json" keepMounted className="pt-4">
-        <FhirJsonCreateForm
-          action={jsonAction}
-          placeholder={example}
-          submit={t("submit")}
-          submitting={t("submitting")}
-          cancel={t("cancel")}
-          cancelHref={cancelHref}
-          onSuccess={(created) => {
-            toast.add({ type: "success", title: t("created") });
-            router.push(successHref.replace("{id}", encodeURIComponent(created.id)));
-          }}
-        />
-      </TabsContent>
-    </Tabs>
+    <FreshOnNavigation resetKey={resetKey}>
+      <Tabs defaultValue="form">
+        <TabsList variant="line" className="h-auto! w-full flex-wrap justify-start" aria-label={t("tabsLabel")}>
+          <TabsTrigger value="form" className="h-auto! flex-none gap-2 py-1.5">
+            {t("tabForm")}
+          </TabsTrigger>
+          <TabsTrigger value="json" className="h-auto! flex-none gap-2 py-1.5">
+            {t("tabJson")}
+          </TabsTrigger>
+        </TabsList>
+        <TabsContent value="form" keepMounted className="pt-4">
+          {form}
+        </TabsContent>
+        <TabsContent value="json" keepMounted className="pt-4">
+          <FhirJsonCreateForm
+            action={jsonAction}
+            placeholder={example}
+            submit={t("submit")}
+            submitting={t("submitting")}
+            cancel={t("cancel")}
+            cancelHref={cancelHref}
+            onSuccess={(created) => {
+              toast.add({ type: "success", title: t("created") });
+              router.push(successHref.replace("{id}", encodeURIComponent(created.id)));
+            }}
+          />
+        </TabsContent>
+      </Tabs>
+    </FreshOnNavigation>
   );
 }

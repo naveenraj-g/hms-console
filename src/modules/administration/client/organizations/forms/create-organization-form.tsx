@@ -14,7 +14,7 @@ import { OrganizationFormFields } from "./organization-form-fields";
  * Errors: a mistake in a field shows on that field (checked in the browser first, then again on the server);
  * anything else, including the FHIR server's own refusal, shows above the form with a reference number.
  */
-export function CreateOrganizationForm({ action, initial }: { action: typeof createOrganizationAction; initial?: Partial<TOrganizationForm> }) {
+export function CreateOrganizationForm({ action, initial, listHref = "/administration/organizations" }: { action: typeof createOrganizationAction; initial?: Partial<TOrganizationForm>; listHref?: string }) {
   const t = useTranslations("administration.organizations.create");
   const router = useRouter();
   // Created once: a new object on every render would look like changed defaults to the form library.
@@ -24,7 +24,7 @@ export function CreateOrganizationForm({ action, initial }: { action: typeof cre
     defaultValues: defaults,
     onSuccess: (created) => {
       toast.add({ type: "success", title: t("saved"), description: t("savedDetail", { name: created.name }) });
-      router.push("/administration/organizations");
+      router.push(listHref);
     },
   });
 
@@ -32,7 +32,7 @@ export function CreateOrganizationForm({ action, initial }: { action: typeof cre
     <form onSubmit={handleSubmitWithAction} noValidate className="flex flex-col gap-6" aria-busy={isPending}>
       <FormServerError error={serverError} />
       <OrganizationFormFields form={form as never} serverError={serverError} />
-      <FormActions isPending={isPending} submit={t("submit")} submitting={t("submitting")} cancel={t("cancel")} cancelHref="/administration/organizations" />
+      <FormActions isPending={isPending} submit={t("submit")} submitting={t("submitting")} cancel={t("cancel")} cancelHref={listHref} />
     </form>
   );
 }

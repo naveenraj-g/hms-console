@@ -5,3 +5,4 @@ export { FormCode, FormCoding, FormConcept, FormDateTime, FormInput, FormSelect,
 export { FormActions } from "./form-actions";
 export { useErrorTab } from "./use-error-tab";
 export { EntityRowActions, type EntityQuickView, type EntityRowActionLabels } from "./entity-row-actions";
+export { FreshOnNavigation } from "./fresh-on-navigation";

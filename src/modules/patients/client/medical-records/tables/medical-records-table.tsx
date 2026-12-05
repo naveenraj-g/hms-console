@@ -29,6 +29,7 @@ export function MedicalRecordsTable({
       table={table}
       label={t("title")}
       isPending={isPending}
+      grid
       pageSizes={documentReferencesQueryConfig.pageSizes}
       toolbar={<DataTableToolbar table={table} searchPlaceholder={t("searchPlaceholder")} isPending={isPending} onReset={reset} />}
     />

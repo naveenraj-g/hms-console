@@ -6,7 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { EditLocationForm } from "@/modules/administration/client/locations/forms/edit-location-form";
 import { updateLocationAction } from "@/modules/administration/server/actions/locations";
 import { getLocationController } from "@/modules/administration/server/interface-adapters/locations";
-import { FormServerError } from "@/modules/shared/client/forms";
+import { FormServerError, FreshOnNavigation } from "@/modules/shared/client/forms";
 import { requirePermission } from "@/modules/shared/server/auth/require-permission";
 import { loadForPage } from "@/modules/shared/server/errors";
 
@@ -42,5 +42,9 @@ async function Form({ params }: { params: Props["params"] }) {
   const result = await loadForPage(() => getLocationController(id));
   if (result.error) return <FormServerError error={result.error} />;
 
-  return <EditLocationForm action={updateLocationAction} location={result.data} />;
+  return (
+    <FreshOnNavigation resetKey={id}>
+      <EditLocationForm action={updateLocationAction} location={result.data} />
+    </FreshOnNavigation>
+  );
 }

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { DataTableFacetedFilter } from "./data-table-faceted-filter";
+import { DataTableLayoutToggle } from "./data-table-layout-toggle";
 import { DataTableViewOptions } from "./data-table-view-options";
 import type { DataTableFeatures } from "./features";
 
@@ -90,7 +91,10 @@ export function DataTableToolbar<TData extends RowData>({
       {isPending && <Spinner aria-label={t("states.refreshing")} />}
 
       {children}
-      <DataTableViewOptions table={table} />
+      <div className="ml-auto flex items-center gap-2">
+        <DataTableLayoutToggle />
+        <DataTableViewOptions table={table} />
+      </div>
     </div>
   );
 }

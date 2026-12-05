@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("meta.title") };
 }
 
-export default async function EditOrganizationPage({ params }: Props) {
+export default async function EditOrganizationPage({ params, searchParams }: Props) {
   const t = await getTranslations("administration.organizations.edit");
 
   return (
@@ -27,13 +27,13 @@ export default async function EditOrganizationPage({ params }: Props) {
         <p className="max-w-2xl text-sm text-muted-foreground">{t("intro")}</p>
       </header>
       <Suspense fallback={<Skeleton className="h-96 w-full" />}>
-        <Form params={params} />
+        <Form params={params} searchParams={searchParams} />
       </Suspense>
     </div>
   );
 }
 
-async function Form({ params }: { params: Props["params"] }) {
+async function Form({ params, searchParams }: { params: Props["params"]; searchParams: Props["searchParams"] }) {
   const { id } = await params;
   // The id comes from the URL (untrusted): anything that cannot be a FHIR id is simply not found.
   if (!/^[A-Za-z0-9\-.]{1,64}$/.test(id)) notFound();
@@ -42,5 +42,5 @@ async function Form({ params }: { params: Props["params"] }) {
   const result = await loadForPage(() => getOrganizationController(id));
   if (result.error) return <FormServerError error={result.error} />;
 
-  return <EditOrganizationForm action={updateOrganizationAction} organization={result.data} />;
+  return <EditOrganizationForm action={updateOrganizationAction} organization={result.data} listHref={(await searchParams).view === "tree" ? "/administration/organizations?view=tree" : undefined} />;
 }

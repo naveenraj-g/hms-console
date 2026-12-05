@@ -72,6 +72,7 @@ async function Form({ searchParams }: { searchParams: Props["searchParams"] }) {
       example={EXAMPLE}
       successHref="/administration/locations"
       cancelHref="/administration/locations"
+      resetKey={initial?.partOf.reference}
     />
   );
 }

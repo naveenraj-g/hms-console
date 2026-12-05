@@ -21,7 +21,8 @@
       "desc": "Descending",
       "clear": "Clear sort",
       "hide": "Hide column",
-      "sortBy": "Sort by {label}"
+      "sortBy": "Sort by {label}",
+      "menu": "Sort"
     },
     "pagination": {
       "rowsPerPage": "Rows per page",
@@ -46,6 +47,11 @@
     },
     "actions": {
       "open": "Open row actions"
+    },
+    "layout": {
+      "label": "Layout",
+      "table": "Table view",
+      "grid": "Grid view"
     }
   }
 }

@@ -52,17 +52,24 @@ async function parentFromUrl(searchParams: Props["searchParams"]) {
   }
 }
 
+/** The list the user came from: the hierarchy when "Add inside" was used there (the table is the default view). */
+async function listHrefFromUrl(searchParams: Props["searchParams"]) {
+  return (await searchParams).view === "tree" ? "/administration/organizations?view=tree" : "/administration/organizations";
+}
+
 async function Form({ searchParams }: { searchParams: Props["searchParams"] }) {
   // Creating needs the FHIR permission itself; the menu permission only opens the list.
   await requirePermission("organization:create");
   const partOf = await parentFromUrl(searchParams);
+  const listHref = await listHrefFromUrl(searchParams);
   return (
     <FhirCreateTabs
-      form={<CreateOrganizationForm action={createOrganizationAction} initial={partOf ? { partOf } : undefined} />}
+      form={<CreateOrganizationForm action={createOrganizationAction} initial={partOf ? { partOf } : undefined} listHref={listHref} />}
       jsonAction={createOrganizationFromJsonAction}
       example={EXAMPLE}
-      successHref="/administration/organizations"
-      cancelHref="/administration/organizations"
+      successHref={listHref}
+      cancelHref={listHref}
+      resetKey={partOf?.reference}
     />
   );
 }

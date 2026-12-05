@@ -22,7 +22,8 @@ export function OrganizationRowActions({
   deleteAction,
   extraItems,
   onDeleted,
-}: { row: Pick<OrganizationRow, "id" | "name">; deleteAction: typeof deleteOrganizationAction; extraItems?: ReactNode; onDeleted?: () => void } & OrganizationRowPermissions) {
+  returnView,
+}: { row: Pick<OrganizationRow, "id" | "name">; deleteAction: typeof deleteOrganizationAction; extraItems?: ReactNode; onDeleted?: () => void; returnView?: "tree" } & OrganizationRowPermissions) {
   const t = useTranslations("administration.organizations");
   const d = useTranslations(`administration.organizations.dependencies`);
   const name = row.name;
@@ -31,7 +32,8 @@ export function OrganizationRowActions({
     <EntityRowActions
       id={row.id}
       name={name}
-      editHref={canUpdate ? `/administration/organizations/${row.id}` : undefined}
+      // After editing, the user goes back to the view they came from (the hierarchy is not the default view).
+      editHref={canUpdate ? `/administration/organizations/${row.id}${returnView ? `?view=${returnView}` : ""}` : undefined}
       canDelete={canDelete}
       action={deleteAction}
       dependencies={{

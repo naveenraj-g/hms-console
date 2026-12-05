@@ -6,7 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { EditPatientForm } from "@/modules/patients/client/patients/forms/edit-patient-form";
 import { updatePatientAction } from "@/modules/patients/server/actions/patients";
 import { getPatientController } from "@/modules/patients/server/interface-adapters/patients";
-import { FormServerError } from "@/modules/shared/client/forms";
+import { FormServerError, FreshOnNavigation } from "@/modules/shared/client/forms";
 import { requirePermission } from "@/modules/shared/server/auth/require-permission";
 import { loadForPage } from "@/modules/shared/server/errors";
 
@@ -41,5 +41,9 @@ async function Form({ params }: { params: Props["params"] }) {
   const result = await loadForPage(() => getPatientController(id));
   if (result.error) return <FormServerError error={result.error} />;
 
-  return <EditPatientForm action={updatePatientAction} patient={result.data} />;
+  return (
+    <FreshOnNavigation resetKey={id}>
+      <EditPatientForm action={updatePatientAction} patient={result.data} />
+    </FreshOnNavigation>
+  );
 }

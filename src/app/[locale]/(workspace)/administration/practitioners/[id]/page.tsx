@@ -6,7 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { EditPractitionerForm } from "@/modules/administration/client/practitioners/forms/edit-practitioner-form";
 import { updatePractitionerAction } from "@/modules/administration/server/actions/practitioners";
 import { getPractitionerController } from "@/modules/administration/server/interface-adapters/practitioners";
-import { FormServerError } from "@/modules/shared/client/forms";
+import { FormServerError, FreshOnNavigation } from "@/modules/shared/client/forms";
 import { requirePermission } from "@/modules/shared/server/auth/require-permission";
 import { loadForPage } from "@/modules/shared/server/errors";
 
@@ -42,5 +42,9 @@ async function Form({ params }: { params: Props["params"] }) {
   const result = await loadForPage(() => getPractitionerController(id));
   if (result.error) return <FormServerError error={result.error} />;
 
-  return <EditPractitionerForm action={updatePractitionerAction} practitioner={result.data} />;
+  return (
+    <FreshOnNavigation resetKey={id}>
+      <EditPractitionerForm action={updatePractitionerAction} practitioner={result.data} />
+    </FreshOnNavigation>
+  );
 }

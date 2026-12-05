@@ -68,9 +68,12 @@ export function LocationsHierarchy({ canCreate, canUpdate, canDelete, deleteActi
   const tree = useHierarchy<LocationTreeNode>(TREE_ENDPOINT);
   const [selected, setSelected] = useQueryState("selected", parseAsString.withOptions({ history: "replace", shallow: true }));
 
+  // On large screens the two panes fill what is left of the screen under the page title (the page gives its container the
+  // height of the screen below the top bar when it contains `data-fill-height`) and scroll inside themselves, so a long
+  // record never makes the whole page grow and nothing is guessed about how tall the title block is.
   return (
-    <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-      <Card className="lg:col-span-5">
+    <div data-fill-height className="grid grid-cols-1 gap-4 lg:min-h-[28rem] lg:flex-1 lg:grid-cols-12">
+      <Card className="lg:col-span-5 lg:h-full lg:min-h-0">
         <CardHeader>
           <CardTitle>{t("title")}</CardTitle>
           <CardDescription>{t("description")}</CardDescription>
@@ -83,7 +86,7 @@ export function LocationsHierarchy({ canCreate, canUpdate, canDelete, deleteActi
             </Button>
           </CardAction>
         </CardHeader>
-        <CardContent className="max-h-[calc(100dvh-20rem)] min-h-64 overflow-y-auto">
+        <CardContent className="max-h-[60dvh] min-h-64 overflow-y-auto lg:max-h-none lg:min-h-0 lg:flex-1">
           <HierarchyTree
             tree={tree}
             label={t("label")}
@@ -124,7 +127,7 @@ export function LocationsHierarchy({ canCreate, canUpdate, canDelete, deleteActi
         </CardContent>
       </Card>
 
-      <Card className="lg:col-span-7">
+      <Card className="lg:col-span-7 lg:h-full lg:min-h-0">
         {selected ? (
           <LocationDetailPane key={selected} id={selected} tree={tree} canCreate={canCreate} canUpdate={canUpdate} onSelect={(id) => void setSelected(id)} />
         ) : (
@@ -249,7 +252,7 @@ function LocationDetailPane({ id, tree, canCreate, canUpdate, onSelect }: { id: 
         </CardAction>
       </CardHeader>
 
-      <CardContent className="space-y-5">
+      <CardContent className="max-h-[70dvh] min-h-0 space-y-5 overflow-y-auto lg:max-h-none lg:flex-1">
         <section aria-labelledby="inside-heading" className="space-y-2">
           <h3 id="inside-heading" className="text-sm font-medium">
             {t("inside")}

@@ -44,7 +44,7 @@ export function usePatientColumns(deleteAction: typeof deletePatientAction, perm
           cell: (info) => ((GENDERS as readonly string[]).includes(info.getValue()) ? t(`gender.${info.getValue() as (typeof GENDERS)[number]}`) : dash),
           enableSorting: false,
           filterFn: multiSelectFilterFn,
-          meta: { label: t("columns.gender"), filter: { variant: "multiSelect", options: GENDERS.map((value) => ({ value, label: t(`gender.${value}`) })) } },
+          meta: { label: t("columns.gender"), card: "field", filter: { variant: "multiSelect", options: GENDERS.map((value) => ({ value, label: t(`gender.${value}`) })) } },
         }),
         helper.accessor("birthDate", {
           header: ({ column }) => <DataTableColumnHeader column={column} title={t("columns.birthDate")} />,

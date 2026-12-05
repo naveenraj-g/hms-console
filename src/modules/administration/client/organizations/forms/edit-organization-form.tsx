@@ -11,7 +11,7 @@ import type { updateOrganizationAction } from "../../../server/actions/organizat
 import { OrganizationFormFields } from "./organization-form-fields";
 
 /** Edit form: the same fields as create, filled with the stored organization. The action comes from the page as a prop. */
-export function EditOrganizationForm({ action, organization }: { action: typeof updateOrganizationAction; organization: Organization }) {
+export function EditOrganizationForm({ action, organization, listHref = "/administration/organizations" }: { action: typeof updateOrganizationAction; organization: Organization; listHref?: string }) {
   const t = useTranslations("administration.organizations.edit");
   const d = useTranslations("administration.organizations.dependencies");
   const router = useRouter();
@@ -29,7 +29,7 @@ export function EditOrganizationForm({ action, organization }: { action: typeof 
     defaultValues: values,
     onSuccess: (saved) => {
       toast.add({ type: "success", title: t("saved"), description: t("savedDetail", { name: saved.name }) });
-      router.push("/administration/organizations");
+      router.push(listHref);
       router.refresh();
     },
   });
@@ -43,7 +43,7 @@ export function EditOrganizationForm({ action, organization }: { action: typeof 
       noValidate className="flex flex-col gap-6" aria-busy={isPending || guard.checking}>
       <FormServerError error={serverError} />
       <OrganizationFormFields form={form as never} serverError={serverError} selfReference={`Organization/${organization.id}`} />
-      <FormActions isPending={isPending || guard.checking} submit={t("submit")} submitting={t("submitting")} cancel={t("cancel")} cancelHref="/administration/organizations" />
+      <FormActions isPending={isPending || guard.checking} submit={t("submit")} submitting={t("submitting")} cancel={t("cancel")} cancelHref={listHref} />
       {guard.dialog}
     </form>
   );

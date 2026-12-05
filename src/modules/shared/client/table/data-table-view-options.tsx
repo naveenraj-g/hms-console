@@ -3,6 +3,7 @@
 // below are stable but their getters return new values, so opt out or the UI shows stale state.
 "use no memo";
 
+import { useContext } from "react";
 import { Settings2Icon } from "lucide-react";
 import type { ReactTable, RowData } from "@tanstack/react-table";
 import { useTranslations } from "next-intl";
@@ -16,17 +17,21 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import type { DataTableFeatures } from "./features";
+import { TableLayoutContext, useTableLayout } from "./use-table-layout";
 
 /** Menu to show or hide columns. Columns with `enableHiding: false` are not listed. */
 export function DataTableViewOptions<TData extends RowData>({ table }: { table: ReactTable<DataTableFeatures, TData> }) {
   const t = useTranslations("table.view");
   const columns = table.getAllLeafColumns().filter((column) => column.getCanHide());
+  const { enabled, layoutKey } = useContext(TableLayoutContext);
+  const [layout] = useTableLayout(layoutKey);
 
-  if (!columns.length) return null;
+  // The grid draws the same things on every card, so showing or hiding columns means nothing there.
+  if (!columns.length || (enabled && layout === "grid")) return null;
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="outline" size="sm" className="ml-auto" />}>
+      <DropdownMenuTrigger render={<Button variant="outline" size="sm" />}>
         <Settings2Icon data-icon="inline-start" />
         {t("trigger")}
       </DropdownMenuTrigger>

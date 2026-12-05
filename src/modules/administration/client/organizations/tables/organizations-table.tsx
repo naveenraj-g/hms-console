@@ -34,6 +34,7 @@ export function OrganizationsTable({
       table={table}
       label={t("title")}
       isPending={isPending}
+      grid
       pageSizes={organizationsQueryConfig.pageSizes}
       toolbar={<DataTableToolbar table={table} searchPlaceholder={t("searchPlaceholder")} isPending={isPending} onReset={reset} />}
     />

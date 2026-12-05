@@ -25,6 +25,7 @@ export function PractitionerRolesTable({
       table={table}
       label={t("title")}
       isPending={isPending}
+      grid
       pageSizes={practitionerRolesQueryConfig.pageSizes}
       toolbar={<DataTableToolbar table={table} search={false} isPending={isPending} onReset={reset} />}
     />
