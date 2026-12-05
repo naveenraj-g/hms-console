@@ -1,3 +1,8 @@
+# Dependencies whose install scripts are NOT run (false = reviewed and skipped). pnpm 12 fails a clean install (CI, Vercel,
+# Docker) when a dependency has an install script that is neither allowed nor skipped here, so a new one shows up as an
+# error: run `pnpm approve-builds`, then decide.
 allowBuilds:
+  "@parcel/watcher": false
+  "@swc/core": false
   sharp: false
   unrs-resolver: false

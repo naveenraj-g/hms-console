@@ -1,0 +1,22 @@
+# hms-console on a VPS, from the image pushed to GitHub Container Registry (`just vps-release`). No source code needed here:
+# copy this file and a filled-in .env (see .env.example) to the server, then `just vps-up` or:
+#   docker compose -f compose.prod.yml pull && docker compose -f compose.prod.yml up -d
+# Put a reverse proxy with HTTPS (Caddy, nginx, Traefik) in front of port 4001; see docs/DEPLOYMENT.md.
+# If the package is private, log in on the server first: docker login ghcr.io (a token with read:packages).
+services:
+  hms-console:
+    image: ghcr.io/naveenraj-g/hms-console:${TAG:-latest}
+    container_name: hms-console
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      LOG_DIR: /app/logs
+    ports:
+      # Only the local machine; the reverse proxy is what the internet talks to.
+      - "127.0.0.1:4001:4001"
+    volumes:
+      - hms-console-logs:/app/logs
+    # The image already has a HEALTHCHECK on /api/health.
+
+volumes:
+  hms-console-logs:

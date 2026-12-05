@@ -1,0 +1,31 @@
+# Run hms-console on a VPS:  docker compose up -d --build
+# Put a reverse proxy with HTTPS (Caddy, nginx, Traefik) in front of port 4001; see docs/DEPLOYMENT.md.
+services:
+  hms-console:
+    build:
+      context: .
+      args:
+        # Written into the browser code at build time: change them and rebuild (docker compose build).
+        NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:?set NEXT_PUBLIC_APP_URL in .env}
+        NEXT_PUBLIC_BETTER_AUTH_CLIENT_ID: ${NEXT_PUBLIC_BETTER_AUTH_CLIENT_ID:?set NEXT_PUBLIC_BETTER_AUTH_CLIENT_ID in .env}
+        NEXT_PUBLIC_BETTER_AUTH_PROVIDER_ID: ${NEXT_PUBLIC_BETTER_AUTH_PROVIDER_ID:-iam}
+      # Fixed key = stable Server Action ids across deploys (see docs/DEPLOYMENT.md). Read from the environment of `docker compose`.
+      secrets:
+        - actions_key
+    image: hms-console:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      LOG_DIR: /app/logs
+    ports:
+      # Only the local machine; the reverse proxy is what the internet talks to.
+      - "127.0.0.1:4001:4001"
+    volumes:
+      - hms-console-logs:/app/logs
+
+secrets:
+  actions_key:
+    environment: NEXT_SERVER_ACTIONS_ENCRYPTION_KEY
+
+volumes:
+  hms-console-logs:
