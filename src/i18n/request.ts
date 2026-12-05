@@ -16,6 +16,8 @@ export default getRequestConfig(async ({ locale }) => {
 
   return {
     locale,
+    // One time zone for the server and the browser, so formatted dates cannot differ between them.
+    timeZone: "UTC",
     // messages/<locale>/index.ts merges the per-area and per-module JSON files.
     messages: (await import(`../../messages/${locale}`)).default,
   };

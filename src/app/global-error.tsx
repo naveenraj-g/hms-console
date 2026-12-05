@@ -57,7 +57,7 @@ export default function GlobalError({ error, retry }: { error: unknown; retry: (
   return (
     <html lang={locale} suppressHydrationWarning className={`h-full font-sans antialiased ${inter.variable} ${notoDevanagari.variable} ${notoTamil.variable}`}>
       <body className="flex min-h-full flex-col bg-background text-foreground">
-        <NextIntlClientProvider locale={locale} messages={MESSAGES[locale]}>
+        <NextIntlClientProvider locale={locale} messages={MESSAGES[locale]} timeZone="UTC">
           <main className="flex flex-1 flex-col">
             <ErrorView kind="error" reference={digest}>
               <Reload retry={retry} />

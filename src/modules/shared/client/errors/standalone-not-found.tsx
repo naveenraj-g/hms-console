@@ -57,7 +57,7 @@ export function StandaloneNotFound({ fontClassName }: { fontClassName: string })
       <body className="flex min-h-full flex-col">
         <AccentSync />
         <ThemeProvider>
-          <NextIntlClientProvider locale={locale} messages={MESSAGES[locale]}>
+          <NextIntlClientProvider locale={locale} messages={MESSAGES[locale]} timeZone="UTC">
             <TooltipProvider>
               <ErrorHeader />
               <main className="flex flex-1 flex-col">
