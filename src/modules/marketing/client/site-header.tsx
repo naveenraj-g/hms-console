@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { AuthButton } from "@/modules/shared/client/auth/auth-button";
+import { OpenConsoleLink } from "@/modules/shared/client/auth/open-console-link";
 import { LocaleSwitcher } from "@/modules/shared/client/locale/locale-switcher";
 import { ThemeMenu } from "@/modules/shared/client/theme/theme-menu";
 
@@ -35,9 +36,7 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
           <LocaleSwitcher />
           <ThemeMenu />
           {signedIn ? (
-            <Link href="/console" className={cn(buttonVariants({ size: "default" }))}>
-              {t("actions.openConsole")}
-            </Link>
+            <OpenConsoleLink className={cn(buttonVariants({ size: "default" }))}>{t("actions.openConsole")}</OpenConsoleLink>
           ) : (
             <>
               <AuthButton mode="signin" variant="ghost" />

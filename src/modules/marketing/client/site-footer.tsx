@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { AuthButton } from "@/modules/shared/client/auth/auth-button";
+import { OpenConsoleLink } from "@/modules/shared/client/auth/open-console-link";
 
 export function SiteFooter() {
   const t = useTranslations("common");
@@ -26,7 +27,7 @@ export function SiteFooter() {
           <p className="font-medium">{t("footer.staff")}</p>
           <ul className="space-y-2 text-(--dg-muted)">
             <li><AuthButton mode="signin" variant="link" className="h-auto p-0 font-normal text-(--dg-muted) hover:text-(--dg-ink)" /></li>
-            <li><Link href="/console" className="hover:text-(--dg-ink)">{t("footer.console")}</Link></li>
+            <li><OpenConsoleLink className="hover:text-(--dg-ink)">{t("footer.console")}</OpenConsoleLink></li>
           </ul>
         </nav>
       </div>

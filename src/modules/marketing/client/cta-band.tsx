@@ -1,8 +1,8 @@
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { AuthButton } from "@/modules/shared/client/auth/auth-button";
+import { OpenConsoleLink } from "@/modules/shared/client/auth/open-console-link";
 
 export function CtaBand({ signedIn }: { signedIn: boolean }) {
   const t = useTranslations();
@@ -19,12 +19,9 @@ export function CtaBand({ signedIn }: { signedIn: boolean }) {
           </p>
         </div>
         {signedIn ? (
-          <Link
-            href="/console"
-            className={cn(buttonVariants({ size: "lg", variant: "secondary" }), "shrink-0")}
-          >
+          <OpenConsoleLink className={cn(buttonVariants({ size: "lg", variant: "secondary" }), "shrink-0")}>
             {t("common.actions.openConsole")}
-          </Link>
+          </OpenConsoleLink>
         ) : (
           <div className="flex shrink-0 flex-wrap gap-3">
             <AuthButton mode="signup" size="lg" variant="secondary" />
