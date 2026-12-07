@@ -1,3 +1,4 @@
+import { ClinicHeader } from "@/modules/marketing/client/clinic/clinic-header";
 import { CtaBand } from "@/modules/marketing/client/cta-band";
 import { SiteHeader } from "@/modules/marketing/client/site-header";
 import { getSession } from "@/modules/shared/server/auth/get-session";
@@ -11,4 +12,9 @@ export async function HeaderWithSession() {
 export async function CtaWithSession() {
   const session = await getSession();
   return <CtaBand signedIn={!!session} />;
+}
+
+export async function ClinicHeaderWithSession() {
+  const session = await getSession();
+  return <ClinicHeader signedIn={!!session} />;
 }

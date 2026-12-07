@@ -1,7 +1,6 @@
-import type { Metadata } from "next";
+/** The DrGodly HMS product home page. Kept as the alternative to the clinic page: see `entities/landing.ts`. */
 import { Suspense } from "react";
 import { useTranslations } from "next-intl";
-import { getTranslations } from "next-intl/server";
 import { Hero } from "@/modules/marketing/client/hero";
 import { PatientJourney } from "@/modules/marketing/client/patient-journey";
 import { ModuleDirectory } from "@/modules/marketing/client/module-directory";
@@ -11,12 +10,7 @@ import { FaqSection } from "@/modules/marketing/client/faq-section";
 import { CtaBand } from "@/modules/marketing/client/cta-band";
 import { CtaWithSession } from "@/modules/marketing/server/session-slots";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("home.meta");
-  return { title: t("title"), description: t("description") };
-}
-
-export default function HomePage() {
+export function ProductLanding() {
   const t = useTranslations("home.directory");
 
   return (

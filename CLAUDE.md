@@ -119,6 +119,9 @@ src/i18n/  src/proxy.ts  messages/
 - The `marketing` module only *describes* hospital modules (catalogue, FHIR resources, copy). A hospital module that is actually built (for example pharmacy) gets its own folder, `src/modules/pharmacy`, and its catalogue entry links to it.
 - Putting something in `shared` is a decision to share it: use it from at least two features, or it is app-wide infrastructure (auth, theme, locale switcher, FHIR client).
 
+## Home page (two landing pages, one switch)
+`/` lives in `src/app/[locale]/(home)/` (its own layout, because header and footer belong to the chosen page; `about`, `fhir`, `modules` stay in `(marketing)/`). `ACTIVE_LANDING` in `marketing/entities/landing.ts` picks the page: `"clinic"` (current: Kumaran Gastro and Liver Care Center, `marketing/client/clinic/`, facts in `entities/clinic.ts`, texts in `messages/<locale>/clinic.json`) or `"product"` (the DrGodly HMS page, `marketing/server/product-landing.tsx`, texts in `home.json`). Keep both. The clinic's hours board computes "open now" in `Asia/Kolkata` in the browser only (`useSyncExternalStore`, no clock read while prerendering); change the hours in `entities/clinic.ts` AND `hours.range` in the messages.
+
 ## Internationalization (next-intl)
 Setup: `next-intl` with locale-based routing, `localePrefix: "always"` (every URL carries its locale, e.g. `/en/about`; `/` redirects to the user's locale). Locales live in `src/i18n/routing.ts`. The locale comes from `next/root-params` (Next 16.3+), not `setRequestLocale`.
 

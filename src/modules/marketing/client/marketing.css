@@ -60,3 +60,8 @@
 .dg details.dg-menu > summary::-webkit-details-marker {
   display: none;
 }
+
+/* Headings of the clinic home page; Devanagari and Tamil fall back to their Noto fonts. */
+.dg .clinic-display {
+  font-family: var(--font-clinic), var(--font-deva), var(--font-tamil), system-ui, sans-serif;
+}

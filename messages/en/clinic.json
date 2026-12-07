@@ -1,0 +1,90 @@
+{
+  "clinic": {
+    "meta": {
+      "title": "Kumaran Gastro and Liver Care Center, Erode",
+      "description": "Gastroenterology and liver care clinic in Teachers Colony, Erode. Open Monday to Saturday, 9 AM to 8 PM. Call +91 424 355 0477."
+    },
+    "header": {
+      "console": "Open console"
+    },
+    "actions": {
+      "call": "Call",
+      "directions": "Get directions"
+    },
+    "hero": {
+      "title": "Care for your stomach and liver, in Erode.",
+      "text": "Kumaran Gastro and Liver Care Center is a gastroenterology and liver clinic in Teachers Colony, with tests and a pharmacy on site.",
+      "appointment": "Please call to book an appointment before you visit."
+    },
+    "hours": {
+      "title": "Opening hours",
+      "openNow": "Open now",
+      "closedNow": "Closed now",
+      "range": "9:00 AM – 8:00 PM",
+      "closed": "Closed",
+      "today": "today",
+      "note": "Regular hours. Please call to confirm on public holidays.",
+      "days": {
+        "mon": "Monday",
+        "tue": "Tuesday",
+        "wed": "Wednesday",
+        "thu": "Thursday",
+        "fri": "Friday",
+        "sat": "Saturday",
+        "sun": "Sunday"
+      }
+    },
+    "treatments": {
+      "title": "What we treat",
+      "items": {
+        "gastritis": "Gastritis",
+        "nausea": "Nausea",
+        "pancreaticStones": "Pancreatic stones",
+        "rectalBleeding": "Rectal bleeding",
+        "oesophagealStent": "Oesophageal stent placement",
+        "palliative": "Palliative cancer care"
+      }
+    },
+    "tests": {
+      "title": "Tests and procedures",
+      "proceduresTitle": "Procedures",
+      "bloodTitle": "Blood tests",
+      "procedures": {
+        "endoscopy": {
+          "name": "Endoscopy (OGD)",
+          "text": "A thin camera is used to look at the food pipe, stomach and the first part of the small intestine."
+        },
+        "fibroscan": {
+          "name": "FibroScan",
+          "text": "A painless scan that measures how stiff the liver is."
+        }
+      },
+      "blood": {
+        "liverFunction": "Liver function tests",
+        "bilirubin": "Bilirubin",
+        "amylase": "Amylase",
+        "alkalinePhosphatase": "Alkaline phosphatase",
+        "alphaFetoprotein": "Alpha-fetoprotein",
+        "bleedingTime": "Bleeding time"
+      }
+    },
+    "visit": {
+      "title": "Your visit",
+      "items": {
+        "pharmacy": "Pharmacy on site",
+        "testing": "Tests done at the centre",
+        "entrance": "Wheelchair-accessible entrance",
+        "restroom": "Wheelchair-accessible restroom",
+        "parking": "Parking",
+        "payments": "Pay by debit card, Google Pay or tap-to-pay on your phone"
+      }
+    },
+    "find": {
+      "title": "Find us"
+    },
+    "footer": {
+      "staff": "Staff sign-in"
+    },
+    "emergency": "Heavy bleeding, black stools or severe stomach pain can be an emergency. Go to the nearest emergency department or call 108."
+  }
+}

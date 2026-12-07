@@ -4,6 +4,7 @@
  */
 import common from "./common.json";
 import home from "./home.json";
+import clinic from "./clinic.json";
 import about from "./about.json";
 import fhir from "./fhir.json";
 import modulesPage from "./modulesPage.json";
@@ -78,6 +79,7 @@ import m_ward_bed_management from "./modules/ward-bed-management.json";
 const messages = {
   ...common,
   ...home,
+  ...clinic,
   ...about,
   ...fhir,
   ...modulesPage,
