@@ -10,7 +10,7 @@ import type { DataTableFeatures } from "./features";
 import { DataTableGrid, type DataTableGridOptions } from "./data-table-grid";
 import { DataTableGridSort } from "./data-table-grid-sort";
 import { DataTablePagination } from "./data-table-pagination";
-import { TableLayoutContext, useTableLayout } from "./use-table-layout";
+import { TableLayoutContext, useTableLayout, type TableLayout } from "./use-table-layout";
 
 interface DataTableProps<TData extends RowData> {
   table: ReactTable<DataTableFeatures, TData>;
@@ -27,9 +27,11 @@ interface DataTableProps<TData extends RowData> {
   pageSizes?: readonly number[];
   /**
    * Offers a grid of cards as a second layout (a toggle in the toolbar; the choice is `?layout=grid` in the address). `true`
-   * builds each card from the columns; pass `{ renderCard }` for a card of the table's own. The table stays the default.
+   * builds each card from the columns; pass `{ renderCard }` for a card of the table's own.
    */
   grid?: boolean | DataTableGridOptions<TData>;
+  /** The layout shown first. The table, unless a list reads better as cards. */
+  defaultLayout?: TableLayout;
   /** The query parameter that holds the layout, for a page with more than one table (default `layout`). */
   layoutKey?: string;
   className?: string;
@@ -49,16 +51,17 @@ export function DataTable<TData extends RowData>({
   pageSizes,
   grid,
   layoutKey = "layout",
+  defaultLayout = "table",
   className,
 }: DataTableProps<TData>) {
-  const [layout] = useTableLayout(layoutKey);
+  const [layout] = useTableLayout(layoutKey, defaultLayout);
   const showGrid = Boolean(grid) && layout === "grid";
   const selectedCount = Object.keys(table.state.rowSelection).length;
 
   return (
     <div className={cn("flex w-full flex-col gap-3", className)}>
       {/* The toolbar's layout toggle and view menu read this, so the table does not have to tell its toolbar. */}
-      <TableLayoutContext value={{ enabled: Boolean(grid), layoutKey }}>{toolbar}</TableLayoutContext>
+      <TableLayoutContext value={{ enabled: Boolean(grid), layoutKey, defaultLayout }}>{toolbar}</TableLayoutContext>
 
       {showGrid ? (
         <>

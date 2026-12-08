@@ -35,5 +35,15 @@
     "cancel": "रद्द करें",
     "done": "मरीज़ हटाया गया",
     "doneDetail": "{name} हटा दिया गया।"
+  },
+  "lookup": {
+    "records": {
+      "open": "रिकॉर्ड देखें",
+      "openLabel": "{name} के रिकॉर्ड देखें"
+    },
+    "appointments": {
+      "open": "अपॉइंटमेंट देखें",
+      "openLabel": "{name} के अपॉइंटमेंट देखें"
+    }
   }
 }

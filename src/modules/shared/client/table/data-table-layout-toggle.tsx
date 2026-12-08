@@ -12,8 +12,8 @@ import { TableLayoutContext, useTableLayout } from "./use-table-layout";
  */
 export function DataTableLayoutToggle() {
   const t = useTranslations("table.layout");
-  const { enabled, layoutKey } = useContext(TableLayoutContext);
-  const [layout, setLayout] = useTableLayout(layoutKey);
+  const { enabled, layoutKey, defaultLayout } = useContext(TableLayoutContext);
+  const [layout, setLayout] = useTableLayout(layoutKey, defaultLayout);
 
   if (!enabled) return null;
 

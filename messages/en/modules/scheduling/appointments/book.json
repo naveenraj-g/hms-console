@@ -1,0 +1,81 @@
+{
+  "book": {
+    "meta": {
+      "title": "Book appointment | DrGodly HMS"
+    },
+    "title": "Book appointment",
+    "intro": "Choose a doctor, then a day and time.",
+    "cancel": "Back to appointments",
+    "day": "Day",
+    "anyDay": "Any day",
+    "today": "Today",
+    "doctorCount": "{count, plural, one {# doctor} other {# doctors}}",
+    "search": "Search by doctor or specialty",
+    "category": "Category",
+    "allCategories": "All categories",
+    "specialty": "Specialty",
+    "allSpecialties": "All specialties",
+    "time": "Time of day",
+    "anyTime": "Any time",
+    "gender": "Doctor's gender",
+    "anyGender": "Any gender",
+    "female": "Female",
+    "male": "Male",
+    "language": "Language",
+    "anyLanguage": "Any language",
+    "clear": "Clear filters",
+    "period": {
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "evening": "Evening"
+    },
+    "view": {
+      "label": "View",
+      "cards": "Card view",
+      "list": "List view"
+    },
+    "results": "{count, plural, one {# doctor available} other {# doctors available}}",
+    "noResults": "No doctor matches these filters",
+    "noResultsHelp": "Try another day or time, or clear the filters.",
+    "since": "Practising since {year}",
+    "freeTimes": "{count, plural, =0 {Fully booked} one {# free time} other {# free times}}",
+    "dayLine": "{count, plural, =0 {No free times} one {# free time} other {# free times}} on {date}",
+    "visit": {
+      "ROUTINE": "Consultation",
+      "FOLLOWUP": "Follow-up",
+      "CHECKUP": "Health check"
+    },
+    "panel": {
+      "title": "Your selection",
+      "empty": "Select a doctor",
+      "emptyHelp": "Their free days and times appear here.",
+      "date": "Date",
+      "time": "Time",
+      "noTimes": "No free times. Choose another date.",
+      "taken": "Already booked",
+      "visitType": "Visit type",
+      "reason": "Reason for visit",
+      "reasonPlaceholder": "Optional, for example stomach pain",
+      "button": "Book appointment",
+      "hint": "Choose a time to continue."
+    },
+    "confirm": {
+      "title": "Confirm appointment",
+      "description": "Check the details with the patient before booking.",
+      "patient": "Patient",
+      "doctor": "Doctor",
+      "specialty": "Specialty",
+      "date": "Date",
+      "time": "Time",
+      "place": "Place",
+      "visit": "Visit type",
+      "reason": "Reason",
+      "noReason": "Not given",
+      "minutes": "{count} min",
+      "back": "Go back",
+      "confirm": "Confirm booking"
+    },
+    "booked": "Appointment booked",
+    "bookedDetail": "{doctor}, {when}"
+  }
+}

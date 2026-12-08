@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
-import { RecordPatientsTable } from "@/modules/patients/client/medical-records/tables/record-patients-table";
+import { PatientLookupTable } from "@/modules/patients/client/patients/tables/patient-lookup-table";
 import { patientsQueryConfig } from "@/modules/patients/entities/patient";
+import { medicalRecordPaths } from "@/modules/patients/entities/paths";
 import { listPatientsController } from "@/modules/patients/server/interface-adapters/patients";
 import { FormServerError } from "@/modules/shared/client/forms";
 import { DataTableSkeleton } from "@/modules/shared/client/table";
@@ -42,5 +43,5 @@ async function PatientsList({ searchParams }: { searchParams: Props["searchParam
   const result = await loadForPage(() => listPatientsController(query));
   if (result.error) return <FormServerError error={result.error} />;
 
-  return <RecordPatientsTable rows={result.data.rows} rowCount={result.data.rowCount} />;
+  return <PatientLookupTable rows={result.data.rows} rowCount={result.data.rowCount} basePath={medicalRecordPaths.list} purpose="records" />;
 }

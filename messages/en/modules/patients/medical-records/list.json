@@ -30,7 +30,5 @@
     "done": "Record deleted",
     "doneDetail": "{name} was removed."
   },
-  "back": "All patients",
-  "openRecords": "View records",
-  "openRecordsLabel": "View the records of {name}"
+  "back": "All patients"
 }

@@ -48,6 +48,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
     nav: messages.nav,
     administration: messages.administration,
     patients: messages.patients,
+    scheduling: messages.scheduling,
     fhirForm: messages.fhirForm,
     files: messages.files,
     appearance: messages.appearance,

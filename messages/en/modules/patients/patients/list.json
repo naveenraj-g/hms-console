@@ -35,5 +35,15 @@
     "cancel": "Cancel",
     "done": "Patient deleted",
     "doneDetail": "{name} was removed."
+  },
+  "lookup": {
+    "records": {
+      "open": "View records",
+      "openLabel": "View the records of {name}"
+    },
+    "appointments": {
+      "open": "View appointments",
+      "openLabel": "View the appointments of {name}"
+    }
   }
 }

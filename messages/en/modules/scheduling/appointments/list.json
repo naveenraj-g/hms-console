@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "title": "Appointments | DrGodly HMS"
+  },
+  "title": "Appointments",
+  "intro": "Find a patient to see their appointments or book a new one.",
+  "back": "All patients",
+  "book": "Book appointment",
+  "none": "No appointments yet. Use Book appointment to add one.",
+  "status": {
+    "booked": "Booked",
+    "fulfilled": "Completed",
+    "cancelled": "Cancelled",
+    "upcoming": "Upcoming"
+  },
+  "close": "Close",
+  "actions": {
+    "menu": "Actions for the appointment with {doctor}",
+    "reschedule": "Reschedule",
+    "edit": "Edit details",
+    "cancel": "Cancel appointment"
+  },
+  "reschedule": {
+    "title": "Reschedule appointment",
+    "description": "Now: {appointment}. Choose a new time.",
+    "save": "Save new time",
+    "done": "Appointment rescheduled",
+    "otherDoctor": "To see another doctor, cancel this appointment and book a new one."
+  },
+  "edit": {
+    "title": "Edit details",
+    "save": "Save changes",
+    "done": "Changes saved"
+  },
+  "cancel": {
+    "title": "Cancel this appointment?",
+    "description": "{appointment}. The time becomes free for other patients.",
+    "reason": "Reason for cancelling",
+    "reasons": {
+      "pat": "Cancelled by the patient",
+      "prov": "Cancelled by the doctor or hospital",
+      "oth-err": "Booked by mistake",
+      "other": "Other reason"
+    },
+    "keep": "Keep appointment",
+    "confirm": "Cancel appointment",
+    "done": "Appointment cancelled"
+  },
+  "searchPlaceholder": "Search by doctor, place or reason",
+  "columns": {
+    "when": "Date and time",
+    "doctor": "Doctor",
+    "specialty": "Specialty",
+    "visitType": "Visit type",
+    "place": "Place",
+    "reason": "Reason",
+    "status": "Status",
+    "actions": "Actions"
+  }
+}

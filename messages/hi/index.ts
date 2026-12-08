@@ -33,6 +33,8 @@ import patientsPatientsWorkspace from "./modules/patients/patients/workspace.jso
 import patientsMedicalRecordsList from "./modules/patients/medical-records/list.json";
 import patientsMedicalRecordsUpload from "./modules/patients/medical-records/upload.json";
 import patientsMedicalRecordsDetails from "./modules/patients/medical-records/details.json";
+import schedulingAppointmentsList from "./modules/scheduling/appointments/list.json";
+import schedulingAppointmentsBook from "./modules/scheduling/appointments/book.json";
 import administrationLocationsList from "./modules/administration/locations/list.json";
 import administrationLocationsForm from "./modules/administration/locations/form.json";
 import administrationLocationsCreate from "./modules/administration/locations/create.json";
@@ -88,6 +90,13 @@ const messages = {
   ...table,
   ...errors,
   ...nav,
+  // Scheduling module (front office): appointment booking.
+  scheduling: {
+    appointments: {
+      list: schedulingAppointmentsList,
+      ...schedulingAppointmentsBook,
+    },
+  },
   // Patients module (front office): one folder per resource under modules/patients, one file per page or concern.
   patients: {
     patients: {

@@ -4,13 +4,9 @@ import { ArrowLeftIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Link } from "@/i18n/navigation";
-import { PatientIdentity } from "@/modules/patients/client/patients/patient-identity";
-import { patientDisplayName } from "@/modules/patients/entities/patient";
 import { isPatientId, medicalRecordPaths } from "@/modules/patients/entities/paths";
-import { getPatientController } from "@/modules/patients/server/interface-adapters/patients";
-import { FormServerError } from "@/modules/shared/client/forms";
+import { PatientSummary } from "@/modules/patients/server/patient-summary";
 import { requirePermission } from "@/modules/shared/server/auth/require-permission";
-import { loadForPage } from "@/modules/shared/server/errors";
 
 type Props = LayoutProps<"/[locale]/front-office/medical-records/[patientId]">;
 
@@ -39,19 +35,5 @@ async function Identity({ params }: { params: Props["params"] }) {
   if (!isPatientId(patientId)) notFound();
 
   await requirePermission("front-office-medical-records:read");
-  const result = await loadForPage(() => getPatientController(patientId));
-  if (result.error) return <FormServerError error={result.error} />;
-
-  const patient = result.data;
-  return (
-    <PatientIdentity
-      name={patientDisplayName(patient)}
-      identifier={patient.identifiers.find((item) => item.value)?.value ?? ""}
-      gender={patient.gender}
-      birthDate={patient.birthDate}
-      phone={patient.telecoms.find((point) => point.system === "phone")?.value ?? ""}
-      active={patient.active}
-      deceased={patient.deceased}
-    />
-  );
+  return <PatientSummary id={patientId} />;
 }

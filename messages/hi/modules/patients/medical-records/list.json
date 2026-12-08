@@ -30,7 +30,5 @@
     "done": "रिकॉर्ड हटाया गया",
     "doneDetail": "{name} हटा दिया गया।"
   },
-  "back": "सभी मरीज़",
-  "openRecords": "रिकॉर्ड देखें",
-  "openRecordsLabel": "{name} के रिकॉर्ड देखें"
+  "back": "सभी मरीज़"
 }

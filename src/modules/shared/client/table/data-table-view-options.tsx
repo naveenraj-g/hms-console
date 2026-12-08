@@ -23,8 +23,8 @@ import { TableLayoutContext, useTableLayout } from "./use-table-layout";
 export function DataTableViewOptions<TData extends RowData>({ table }: { table: ReactTable<DataTableFeatures, TData> }) {
   const t = useTranslations("table.view");
   const columns = table.getAllLeafColumns().filter((column) => column.getCanHide());
-  const { enabled, layoutKey } = useContext(TableLayoutContext);
-  const [layout] = useTableLayout(layoutKey);
+  const { enabled, layoutKey, defaultLayout } = useContext(TableLayoutContext);
+  const [layout] = useTableLayout(layoutKey, defaultLayout);
 
   // The grid draws the same things on every card, so showing or hiding columns means nothing there.
   if (!columns.length || (enabled && layout === "grid")) return null;
