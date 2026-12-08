@@ -37,13 +37,18 @@
     "doneDetail": "{name} was removed."
   },
   "lookup": {
+    "view": "View",
     "records": {
       "open": "View records",
-      "openLabel": "View the records of {name}"
+      "openLabel": "View the records of {name}",
+      "add": "Upload record",
+      "addLabel": "Upload a record for {name}"
     },
     "appointments": {
       "open": "View appointments",
-      "openLabel": "View the appointments of {name}"
+      "openLabel": "View the appointments of {name}",
+      "add": "Book appointment",
+      "addLabel": "Book an appointment for {name}"
     }
   }
 }

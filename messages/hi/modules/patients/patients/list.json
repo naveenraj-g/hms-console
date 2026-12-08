@@ -37,13 +37,18 @@
     "doneDetail": "{name} हटा दिया गया।"
   },
   "lookup": {
+    "view": "देखें",
     "records": {
       "open": "रिकॉर्ड देखें",
-      "openLabel": "{name} के रिकॉर्ड देखें"
+      "openLabel": "{name} के रिकॉर्ड देखें",
+      "add": "रिकॉर्ड अपलोड करें",
+      "addLabel": "{name} का रिकॉर्ड अपलोड करें"
     },
     "appointments": {
       "open": "अपॉइंटमेंट देखें",
-      "openLabel": "{name} के अपॉइंटमेंट देखें"
+      "openLabel": "{name} के अपॉइंटमेंट देखें",
+      "add": "अपॉइंटमेंट बुक करें",
+      "addLabel": "{name} के लिए अपॉइंटमेंट बुक करें"
     }
   }
 }

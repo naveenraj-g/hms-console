@@ -23,7 +23,7 @@ export default async function AppointmentsPage({ searchParams }: Props) {
   const t = await getTranslations("scheduling.appointments.list");
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 p-6">
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 p-6">
       <header className="flex flex-col gap-1">
         <h1 className="text-2xl font-semibold">{t("title")}</h1>
         <p className="max-w-2xl text-sm text-muted-foreground">{t("intro")}</p>
@@ -43,5 +43,5 @@ async function PatientsList({ searchParams }: { searchParams: Props["searchParam
   const result = await loadForPage(() => listPatientsController(query));
   if (result.error) return <FormServerError error={result.error} />;
 
-  return <PatientLookupTable rows={result.data.rows} rowCount={result.data.rowCount} basePath={appointmentPaths.list} purpose="appointments" />;
+  return <PatientLookupTable rows={result.data.rows} rowCount={result.data.rowCount} basePath={appointmentPaths.list} purpose="appointments" canAdd />;
 }

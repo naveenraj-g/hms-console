@@ -20,9 +20,9 @@ const dash = <span className="text-muted-foreground">-</span>;
 /**
  * The patient columns of every patient list; each list says where a name leads and what its last column holds. Both
  * functions must keep their identity between renders. Columns need translated labels, so they are built in a hook
- * and memoised (TanStack Table needs a stable array).
+ * and memoised (TanStack Table needs a stable array). `actionsInCard` is where the actions sit in the grid layout.
  */
-export function usePatientColumns(nameHref: (id: string) => string, renderActions: (row: PatientRow) => ReactNode) {
+export function usePatientColumns(nameHref: (id: string) => string, renderActions: (row: PatientRow) => ReactNode, actionsInCard?: "footer") {
   const t = useTranslations("patients.patients");
 
   return useMemo(
@@ -77,9 +77,9 @@ export function usePatientColumns(nameHref: (id: string) => string, renderAction
           header: () => <span className="sr-only">{t("columns.actions")}</span>,
           cell: (info) => renderActions(info.row.original),
           enableSorting: false,
-          meta: { label: t("columns.actions") },
+          meta: { label: t("columns.actions"), card: actionsInCard },
         }),
       ]),
-    [t, nameHref, renderActions],
+    [t, nameHref, renderActions, actionsInCard],
   );
 }
