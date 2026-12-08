@@ -4,11 +4,9 @@ import { useMemo } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { FileTextIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Link } from "@/i18n/navigation";
 import { useMounted } from "@/modules/shared/client/use-mounted";
 import { DataTableColumnHeader, createDataTableColumnHelper, multiSelectFilterFn } from "@/modules/shared/client/table";
 import { DOCUMENT_STATUSES, type DocumentReferenceRow } from "../../../entities/document-reference";
-import { patientPaths } from "../../../entities/paths";
 import type { deleteDocumentReferenceAction } from "../../../server/actions/document-references";
 import { MedicalRecordRowActions, type MedicalRecordRowPermissions } from "./medical-record-row-actions";
 
@@ -34,8 +32,8 @@ function When({ value, withTime }: { value: string; withTime?: boolean }) {
   return <time dateTime={value}>{format.dateTime(date, withTime ? { dateStyle: "medium", timeStyle: "short", timeZone } : { dateStyle: "medium", timeZone })}</time>;
 }
 
-/** Columns need translated labels, so they are built in a hook and memoised. `showPatient` is off on a patient's own page. */
-export function useMedicalRecordColumns(deleteAction: typeof deleteDocumentReferenceAction, permissions: MedicalRecordRowPermissions, showPatient: boolean) {
+/** Columns need translated labels, so they are built in a hook and memoised. */
+export function useMedicalRecordColumns(deleteAction: typeof deleteDocumentReferenceAction, permissions: MedicalRecordRowPermissions) {
   const t = useTranslations("patients.medicalRecords");
   const { canDelete } = permissions;
 
@@ -65,23 +63,6 @@ export function useMedicalRecordColumns(deleteAction: typeof deleteDocumentRefer
           meta: { label: t("columns.title") },
         }),
         helper.accessor("type", { header: t("columns.type"), cell: (info) => info.getValue() || dash, enableSorting: false, meta: { label: t("columns.type") } }),
-        ...(showPatient
-          ? [
-              helper.accessor("subject", {
-                header: t("columns.patient"),
-                cell: (info) =>
-                  info.row.original.patientId ? (
-                    <Link href={patientPaths.records(info.row.original.patientId)} className="underline-offset-4 hover:underline">
-                      {info.getValue()}
-                    </Link>
-                  ) : (
-                    info.getValue() || dash
-                  ),
-                enableSorting: false,
-                meta: { label: t("columns.patient") },
-              }),
-            ]
-          : []),
         helper.accessor("recordDate", { header: t("columns.recordDate"), cell: (info) => <When value={info.getValue()} />, enableSorting: false, meta: { label: t("columns.recordDate") } }),
         helper.accessor("date", {
           header: ({ column }) => <DataTableColumnHeader column={column} title={t("columns.added")} />,
@@ -106,6 +87,6 @@ export function useMedicalRecordColumns(deleteAction: typeof deleteDocumentRefer
           meta: { label: t("columns.actions") },
         }),
       ]),
-    [t, deleteAction, canDelete, showPatient],
+    [t, deleteAction, canDelete],
   );
 }

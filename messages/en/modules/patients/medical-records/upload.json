@@ -5,11 +5,6 @@
     },
     "title": "Upload medical records",
     "intro": "Add past medical records for a patient: reports, scans, discharge letters. Each file becomes one record.",
-    "patient": {
-      "label": "Patient",
-      "help": "Search by name and choose the patient these records belong to.",
-      "for": "Records for"
-    },
     "files": "Files",
     "noFiles": "Add at least one file.",
     "details": "About these files",

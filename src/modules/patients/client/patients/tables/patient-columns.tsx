@@ -1,14 +1,11 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, type ReactNode } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "@/i18n/navigation";
 import { DataTableColumnHeader, createDataTableColumnHelper, multiSelectFilterFn } from "@/modules/shared/client/table";
-import { patientPaths } from "../../../entities/paths";
 import { ACTIVE_FILTER_VALUES, GENDERS, type PatientRow } from "../../../entities/patient";
-import type { deletePatientAction } from "../../../server/actions/patients";
-import { PatientRowActions, type PatientRowPermissions } from "./patient-row-actions";
 
 const helper = createDataTableColumnHelper<PatientRow>();
 
@@ -20,19 +17,21 @@ function UpdatedAt({ iso }: { iso: string }) {
 
 const dash = <span className="text-muted-foreground">-</span>;
 
-/** Columns need translated labels, so they are built in a hook and memoised (TanStack Table needs a stable array). */
-export function usePatientColumns(deleteAction: typeof deletePatientAction, permissions: PatientRowPermissions) {
+/**
+ * The patient columns of every patient list; each list says where a name leads and what its last column holds. Both
+ * functions must keep their identity between renders. Columns need translated labels, so they are built in a hook
+ * and memoised (TanStack Table needs a stable array).
+ */
+export function usePatientColumns(nameHref: (id: string) => string, renderActions: (row: PatientRow) => ReactNode) {
   const t = useTranslations("patients.patients");
-  const { canUpdate, canDelete } = permissions;
 
   return useMemo(
     () =>
       helper.columns([
         helper.accessor("name", {
           header: ({ column }) => <DataTableColumnHeader column={column} title={t("columns.name")} />,
-          // The name opens the patient's page, where the records are.
           cell: (info) => (
-            <Link href={patientPaths.view(info.row.original.id)} className="font-medium underline-offset-4 hover:underline">
+            <Link href={nameHref(info.row.original.id)} className="font-medium underline-offset-4 hover:underline">
               {info.getValue()}
             </Link>
           ),
@@ -76,11 +75,11 @@ export function usePatientColumns(deleteAction: typeof deletePatientAction, perm
         helper.display({
           id: "actions",
           header: () => <span className="sr-only">{t("columns.actions")}</span>,
-          cell: (info) => <PatientRowActions row={info.row.original} canUpdate={canUpdate} canDelete={canDelete} deleteAction={deleteAction} />,
+          cell: (info) => renderActions(info.row.original),
           enableSorting: false,
           meta: { label: t("columns.actions") },
         }),
       ]),
-    [t, deleteAction, canUpdate, canDelete],
+    [t, nameHref, renderActions],
   );
 }

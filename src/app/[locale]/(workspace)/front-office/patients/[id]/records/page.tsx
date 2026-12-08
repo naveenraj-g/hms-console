@@ -98,7 +98,6 @@ async function Records({ params, searchParams }: { params: Props["params"]; sear
       rowCount={result.data.rowCount}
       deleteAction={deleteDocumentReferenceAction}
       canDelete={iam.permissions.includes("document_reference:delete")}
-      showPatient={false}
     />
   );
 }

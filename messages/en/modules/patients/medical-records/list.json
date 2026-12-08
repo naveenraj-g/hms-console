@@ -3,7 +3,7 @@
     "title": "Medical records | DrGodly HMS"
   },
   "title": "Medical records",
-  "intro": "Past medical records uploaded for patients: reports, scans and letters. Open a file, or look at a record's details.",
+  "intro": "Find a patient to see their medical records or add new ones.",
   "uploadAction": "Upload records",
   "searchPlaceholder": "Search by description",
   "onFile": "Records on file",
@@ -11,7 +11,6 @@
   "columns": {
     "title": "Record",
     "type": "Type",
-    "patient": "Patient",
     "recordDate": "Record date",
     "added": "Added",
     "status": "Status",
@@ -30,5 +29,8 @@
     "cancel": "Cancel",
     "done": "Record deleted",
     "doneDetail": "{name} was removed."
-  }
+  },
+  "back": "All patients",
+  "openRecords": "View records",
+  "openRecordsLabel": "View the records of {name}"
 }

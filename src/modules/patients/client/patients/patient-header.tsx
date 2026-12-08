@@ -2,39 +2,23 @@
 
 import { useTranslations } from "next-intl";
 import { ArrowLeftIcon } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { patientPaths } from "../../entities/paths";
-import { GENDERS } from "../../entities/patient";
+import { PatientIdentity, type PatientIdentityProps } from "./patient-identity";
 
 /** Who the patient is, and the tabs of the patient's pages (the current one is marked). */
 export function PatientHeader({
   id,
-  name,
-  identifier,
-  gender,
-  birthDate,
-  phone,
-  active,
-  deceased,
   canViewRecords,
   canEdit,
-}: {
+  ...identity
+}: PatientIdentityProps & {
   id: string;
-  name: string;
-  identifier: string;
-  gender: string;
-  birthDate: string;
-  phone: string;
-  active: boolean;
-  deceased: boolean;
   canViewRecords: boolean;
   canEdit: boolean;
 }) {
   const t = useTranslations("patients.patients.workspace");
-  const tg = useTranslations("patients.patients.gender");
-  const tc = useTranslations("patients.patients");
   const pathname = usePathname();
 
   const tabs = [
@@ -42,12 +26,6 @@ export function PatientHeader({
     { href: patientPaths.records(id), label: t("tabs.records"), show: canViewRecords },
     { href: patientPaths.edit(id), label: t("tabs.edit"), show: canEdit },
   ].filter((tab) => tab.show);
-  const facts = [
-    identifier,
-    (GENDERS as readonly string[]).includes(gender) ? tg(gender as (typeof GENDERS)[number]) : "",
-    birthDate ? t("born", { date: birthDate }) : "",
-    phone,
-  ].filter(Boolean);
 
   return (
     <header className="flex flex-col gap-4">
@@ -55,12 +33,7 @@ export function PatientHeader({
         <ArrowLeftIcon className="size-4" aria-hidden="true" />
         {t("back")}
       </Link>
-      <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-semibold">{name}</h1>
-        <Badge variant={active ? "default" : "secondary"}>{active ? tc("status.active") : tc("status.inactive")}</Badge>
-        {deceased ? <Badge variant="outline">{tc("status.deceased")}</Badge> : null}
-      </div>
-      {facts.length > 0 ? <p className="text-sm text-muted-foreground">{facts.join(" · ")}</p> : null}
+      <PatientIdentity {...identity} />
       <nav aria-label={t("tabs.label")} className="flex gap-1 border-b">
         {tabs.map((tab) => {
           const current = tab.href === patientPaths.view(id) ? pathname === tab.href : pathname.startsWith(tab.href);

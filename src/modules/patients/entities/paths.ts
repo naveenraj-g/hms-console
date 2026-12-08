@@ -13,7 +13,11 @@ export const patientPaths = {
 } as const;
 
 export const medicalRecordPaths = {
+  /** The patients, to choose whose records to look at. */
   list: `${BASE}/medical-records`,
-  /** `patient` is a link such as "Patient/12"; without it the page first asks which patient. */
-  upload: (patient?: string) => (patient ? `${BASE}/medical-records/upload?patient=${encodeURIComponent(patient)}` : `${BASE}/medical-records/upload`),
+  patient: (id: string) => `${BASE}/medical-records/${id}`,
+  upload: (id: string) => `${BASE}/medical-records/${id}/upload`,
 } as const;
+
+/** An id taken from the address is untrusted: this is the shape a FHIR id can have. */
+export const isPatientId = (id: string) => /^[A-Za-z0-9\-.]{1,64}$/.test(id);

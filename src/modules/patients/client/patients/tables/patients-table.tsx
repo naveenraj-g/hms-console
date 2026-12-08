@@ -1,11 +1,13 @@
 "use client";
 
+import { useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { DataTable, DataTableToolbar, useServerDataTable } from "@/modules/shared/client/table";
 import { patientsQueryConfig, type PatientRow } from "../../../entities/patient";
+import { patientPaths } from "../../../entities/paths";
 import type { deletePatientAction } from "../../../server/actions/patients";
 import { usePatientColumns } from "./patient-columns";
-import type { PatientRowPermissions } from "./patient-row-actions";
+import { PatientRowActions, type PatientRowPermissions } from "./patient-row-actions";
 
 const getRowId = (row: PatientRow) => row.id;
 
@@ -14,10 +16,15 @@ export function PatientsTable({
   rows,
   rowCount,
   deleteAction,
-  ...permissions
+  canUpdate,
+  canDelete,
 }: { rows: PatientRow[]; rowCount: number; deleteAction: typeof deletePatientAction } & PatientRowPermissions) {
   const t = useTranslations("patients.patients");
-  const columns = usePatientColumns(deleteAction, permissions);
+  const renderActions = useCallback(
+    (row: PatientRow) => <PatientRowActions row={row} canUpdate={canUpdate} canDelete={canDelete} deleteAction={deleteAction} />,
+    [canUpdate, canDelete, deleteAction],
+  );
+  const columns = usePatientColumns(patientPaths.view, renderActions);
   const { table, isPending, reset } = useServerDataTable({ columns, data: rows, rowCount, config: patientsQueryConfig, getRowId });
 
   return (
