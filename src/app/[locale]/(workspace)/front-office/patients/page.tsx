@@ -72,6 +72,7 @@ async function PatientsList({ searchParams }: { searchParams: Props["searchParam
       deleteAction={deletePatientAction}
       canUpdate={iam.permissions.includes("patient:update")}
       canDelete={iam.permissions.includes("patient:delete")}
+      canBook={iam.permissions.includes("front-office-appointments:read")}
     />
   );
 }

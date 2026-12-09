@@ -2,6 +2,8 @@
 
 import { CalendarClockIcon, ClockIcon, MapPinIcon, MoreHorizontalIcon, PencilIcon, XCircleIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import { appointmentPaths } from "../../entities/paths";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -61,7 +63,16 @@ export function AppointmentWhen({ item }: { item: AppointmentItem }) {
   );
 }
 
-export function AppointmentCard({ item, onChange }: { item: AppointmentItem; onChange: (change: Change) => void }) {
+/** The patient's name, linking to that patient's own appointments. */
+export function AppointmentPatient({ item }: { item: AppointmentItem }) {
+  return (
+    <Link href={appointmentPaths.patient(item.patientId)} className="font-medium hover:underline">
+      {item.patient}
+    </Link>
+  );
+}
+
+export function AppointmentCard({ item, onChange, withPatient = false }: { item: AppointmentItem; onChange: (change: Change) => void; withPatient?: boolean }) {
   const t = useTranslations("scheduling.appointments.book");
   const format = useClinicFormat();
   const date = item.start.slice(0, 10);
@@ -74,7 +85,12 @@ export function AppointmentCard({ item, onChange }: { item: AppointmentItem; onC
         <span className="text-xs">{format.weekday(date)}</span>
       </time>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <p className="font-semibold">{item.doctor}</p>
+        {withPatient ? (
+          <p className="font-semibold">
+            <AppointmentPatient item={item} />
+          </p>
+        ) : null}
+        <p className={withPatient ? "text-sm" : "font-semibold"}>{item.doctor}</p>
         <p className="text-sm text-muted-foreground">
           {item.specialty} · {t(`visit.${item.visitType}`)}
         </p>

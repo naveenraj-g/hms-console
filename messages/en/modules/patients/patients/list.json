@@ -14,7 +14,8 @@
     "phone": "Phone",
     "status": "Status",
     "updated": "Updated",
-    "actions": "Actions"
+    "actions": "Actions",
+    "age": "Age"
   },
   "gender": {
     "male": "Male",

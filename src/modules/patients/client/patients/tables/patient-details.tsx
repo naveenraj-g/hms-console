@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import {
   ViewActive,
@@ -20,9 +21,39 @@ import {
   ViewWhen,
   ViewYesNo,
 } from "@/modules/shared/client/quick-view";
-import { GENDERS, type Patient } from "../../../entities/patient";
+import { GENDERS, ageInYears, humanNameText, patientDisplayName, type Patient } from "../../../entities/patient";
 
-/** The read-only view of a patient: the same sections as the form's tabs. Used by the quick view and the patient's overview page. */
+/**
+ * The short read-only view of a patient: only what the registration form captures (name, father's name, gender, age,
+ * contact number, address). Used by the quick view.
+ */
+export function PatientBasics({ patient }: { patient: Patient }) {
+  const t = useTranslations("patients.patients.registration");
+  const tg = useTranslations("patients.patients.gender");
+  // Read once when the drawer opens, so the age does not change under the reader.
+  const [now] = useState(() => new Date());
+  const age = ageInYears(patient.birthDate, now);
+  const father = patient.contacts.find((contact) => contact.relationships.some((item) => item.text === "Father" || item.coding.some((coding) => coding.code === "FTH")));
+
+  return (
+    <ViewSection title={t("person")}>
+      <ViewGrid>
+        <ViewField label={t("name")}>{patientDisplayName(patient)}</ViewField>
+        <ViewField label={t("fatherName")}>{father ? humanNameText(father.name) : null}</ViewField>
+        <ViewField label={t("gender")}>{(GENDERS as readonly string[]).includes(patient.gender) ? tg(patient.gender as (typeof GENDERS)[number]) : null}</ViewField>
+        <ViewField label={t("age")}>{age === null ? null : String(age)}</ViewField>
+        <ViewField label={t("phone")} wide>
+          <ViewContactPoints values={patient.telecoms} />
+        </ViewField>
+        <ViewField label={t("address")} wide>
+          <ViewAddresses values={patient.addresses} />
+        </ViewField>
+      </ViewGrid>
+    </ViewSection>
+  );
+}
+
+/** The read-only view of a patient: the same sections as the form's tabs. Used by the patient's overview page. */
 export function PatientDetails({ patient }: { patient: Patient }) {
   const t = useTranslations("patients.patients.form");
   const tg = useTranslations("patients.patients.gender");

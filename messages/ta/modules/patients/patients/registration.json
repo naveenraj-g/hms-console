@@ -1,0 +1,20 @@
+{
+  "registration": {
+    "person": "நோயாளி",
+    "name": "பெயர்",
+    "namePlaceholder": "முழுப் பெயர்",
+    "fatherName": "தந்தை பெயர்",
+    "gender": "பாலினம்",
+    "contact": "தொடர்பு",
+    "phoneCode": "குறியீடு",
+    "phone": "தொடர்பு எண்",
+    "phonePlaceholder": "10 இலக்க மொபைல் எண்",
+    "address": "முகவரி",
+    "addressLine": "முகவரி",
+    "city": "நகரம் அல்லது கிராமம்",
+    "state": "மாநிலம்",
+    "postalCode": "அஞ்சல் குறியீடு",
+    "age": "வயது",
+    "agePlaceholder": "ஆண்டுகள்"
+  }
+}

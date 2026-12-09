@@ -18,11 +18,12 @@ export function PatientsTable({
   deleteAction,
   canUpdate,
   canDelete,
+  canBook,
 }: { rows: PatientRow[]; rowCount: number; deleteAction: typeof deletePatientAction } & PatientRowPermissions) {
   const t = useTranslations("patients.patients");
   const renderActions = useCallback(
-    (row: PatientRow) => <PatientRowActions row={row} canUpdate={canUpdate} canDelete={canDelete} deleteAction={deleteAction} />,
-    [canUpdate, canDelete, deleteAction],
+    (row: PatientRow) => <PatientRowActions row={row} canUpdate={canUpdate} canDelete={canDelete} canBook={canBook} deleteAction={deleteAction} />,
+    [canUpdate, canDelete, canBook, deleteAction],
   );
   const columns = usePatientColumns(patientPaths.view, renderActions);
   const { table, isPending, reset } = useServerDataTable({ columns, data: rows, rowCount, config: patientsQueryConfig, getRowId });

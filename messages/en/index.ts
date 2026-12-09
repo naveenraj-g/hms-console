@@ -29,6 +29,7 @@ import administrationPractitionerRolesEdit from "./modules/administration/practi
 import patientsPatientsList from "./modules/patients/patients/list.json";
 import patientsPatientsForm from "./modules/patients/patients/form.json";
 import patientsPatientsCreate from "./modules/patients/patients/create.json";
+import patientsPatientsRegistration from "./modules/patients/patients/registration.json";
 import patientsPatientsEdit from "./modules/patients/patients/edit.json";
 import patientsPatientsWorkspace from "./modules/patients/patients/workspace.json";
 import patientsMedicalRecordsList from "./modules/patients/medical-records/list.json";
@@ -117,6 +118,7 @@ const messages = {
       ...patientsPatientsList,
       ...patientsPatientsForm,
       ...patientsPatientsCreate,
+      ...patientsPatientsRegistration,
       ...patientsPatientsEdit,
       ...patientsPatientsWorkspace,
     },

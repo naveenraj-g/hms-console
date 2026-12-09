@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PatientHeader } from "@/modules/patients/client/patients/patient-header";
-import { patientDisplayName } from "@/modules/patients/entities/patient";
+import { ageInYears, patientDisplayName } from "@/modules/patients/entities/patient";
 import { getPatientController } from "@/modules/patients/server/interface-adapters/patients";
 import { FormServerError } from "@/modules/shared/client/forms";
 import { getRequestIamContext } from "@/modules/shared/server/auth/iam-context";
@@ -44,6 +44,7 @@ async function Header({ params }: { params: Props["params"] }) {
       identifier={patient.identifiers.find((item) => item.value)?.value ?? ""}
       gender={patient.gender}
       birthDate={patient.birthDate}
+      age={String(ageInYears(patient.birthDate, new Date()) ?? "")}
       phone={patient.telecoms.find((point) => point.system === "phone")?.value ?? ""}
       active={patient.active}
       deceased={patient.deceased}

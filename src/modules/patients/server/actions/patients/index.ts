@@ -6,3 +6,4 @@ export * from "./create-my-patient.action";
 export * from "./link-patient-user.action";
 export * from "./unlink-patient-user.action";
 export * from "./create-patient-from-json.action";
+export * from "./create-patient-registration.action";

@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Skeleton } from "@/components/ui/skeleton";
-import { EditPatientForm } from "@/modules/patients/client/patients/forms/edit-patient-form";
+import { EditPatientForm } from "@/modules/patients/client/patients/forms/fhir/edit-patient-form";
 import { updatePatientAction } from "@/modules/patients/server/actions/patients";
 import { getPatientController } from "@/modules/patients/server/interface-adapters/patients";
 import { FormServerError, FreshOnNavigation } from "@/modules/shared/client/forms";

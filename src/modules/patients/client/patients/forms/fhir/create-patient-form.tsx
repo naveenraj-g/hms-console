@@ -5,9 +5,9 @@ import { useTranslations } from "next-intl";
 import { toast } from "@/components/ui/toast";
 import { useRouter } from "@/i18n/navigation";
 import { FormActions, FormServerError, useActionForm } from "@/modules/shared/client/forms";
-import { patientPaths } from "../../../entities/paths";
-import { PatientFormSchema, emptyPatientForm } from "../../../entities/patient";
-import type { createPatientAction } from "../../../server/actions/patients";
+import { patientPaths } from "../../../../entities/paths";
+import { PatientFormSchema, emptyPatientForm } from "../../../../entities/patient";
+import type { createPatientAction } from "../../../../server/actions/patients";
 import { PatientFormFields } from "./patient-form-fields";
 
 /** Create form. After saving, the front office lands on the new patient's page, where records can be added. */

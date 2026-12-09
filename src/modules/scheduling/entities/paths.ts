@@ -2,8 +2,10 @@
 const BASE = "/front-office/appointments";
 
 export const appointmentPaths = {
-  /** The patients, to choose whose appointments to look at. */
+  /** Every appointment. */
   list: BASE,
+  /** Choose the patient to book for, then the booking screen. */
+  choose: `${BASE}/new`,
   patient: (id: string) => `${BASE}/${id}`,
   book: (id: string) => `${BASE}/${id}/book`,
 } as const;

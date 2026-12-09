@@ -1,0 +1,20 @@
+{
+  "registration": {
+    "person": "Patient",
+    "name": "Name",
+    "namePlaceholder": "Full name",
+    "fatherName": "Father's name",
+    "gender": "Gender",
+    "contact": "Contact",
+    "phoneCode": "Code",
+    "phone": "Contact number",
+    "phonePlaceholder": "10-digit mobile number",
+    "address": "Address",
+    "addressLine": "Address",
+    "city": "City or village",
+    "state": "State",
+    "postalCode": "PIN code",
+    "age": "Age",
+    "agePlaceholder": "Years"
+  }
+}

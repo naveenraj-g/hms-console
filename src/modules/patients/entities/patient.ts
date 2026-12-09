@@ -13,6 +13,7 @@ import {
   emptyPeriod,
   emptyReference,
 } from "@/modules/shared/entities/fhir";
+import { CLINIC_TIME_ZONE } from "@/modules/shared/entities/clinic-time";
 import type { TableQueryConfig } from "@/modules/shared/entities/table/search-params";
 
 /**
@@ -141,12 +142,28 @@ export const humanNameText = (name: { text: string; prefix: string; given: strin
 export const patientDisplayName = (patient: Pick<TPatientForm, "names"> & { id: string }) =>
   humanNameText(patient.names.find((name) => humanNameText(name)) ?? { text: "", prefix: "", given: "", family: "", suffix: "" }) || patient.id;
 
+/**
+ * The patient's age in whole years at `now` (clinic time), worked out from a FHIR birth date, which may be only a year
+ * ("1966": the year alone is known, so the age is the difference of years) or a year and month. Null when there is none.
+ */
+export function ageInYears(birthDate: string, now: Date): number | null {
+  const match = /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/.exec(birthDate);
+  if (!match) return null;
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: CLINIC_TIME_ZONE, year: "numeric", month: "numeric", day: "numeric" }).formatToParts(now);
+  const at = (type: string) => Number(parts.find((part) => part.type === type)?.value);
+  let age = at("year") - Number(match[1]);
+  if (match[2] && (at("month") < Number(match[2]) || (match[3] && at("month") === Number(match[2]) && at("day") < Number(match[3])))) age -= 1;
+  return age >= 0 ? age : null;
+}
+
 /** What the table shows per row (plain strings, ready to render). */
 export interface PatientRow {
   id: string;
   name: string;
   gender: string;
   birthDate: string;
+  /** Age in years worked out from the birth date at the time the page was made, or "". */
+  age: string;
   /** The first identifier, e.g. the medical record number. */
   identifier: string;
   phone: string;

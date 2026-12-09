@@ -191,6 +191,7 @@ export function toAppointmentView(appointment: Appointment) {
     start: appointment.start,
     minutes: appointment.minutesDuration,
     patientId: actor(appointment, "Patient")?.reference.split("/")[1] ?? "",
+    patient: actor(appointment, "Patient")?.display ?? "",
     doctor: actor(appointment, "Practitioner")?.display ?? "",
     location: actor(appointment, "Location")?.display ?? "",
     specialty: appointment.specialty?.[0]?.text ?? "",

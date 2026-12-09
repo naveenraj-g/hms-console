@@ -11,6 +11,7 @@
       "overview": "Overview",
       "records": "Medical records",
       "edit": "Edit"
-    }
+    },
+    "age": "Age {age, plural, one {# year} other {# years}}"
   }
 }

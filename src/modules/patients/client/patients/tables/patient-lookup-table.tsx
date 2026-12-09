@@ -29,23 +29,38 @@ export function PatientLookupTable({
   basePath,
   purpose,
   canAdd,
+  choose = false,
 }: {
   rows: PatientRow[];
   rowCount: number;
   basePath: string;
   purpose: keyof typeof ADD;
   canAdd: boolean;
+  /** Choosing a patient to add something for: the name and the one action both open the add page. */
+  choose?: boolean;
 }) {
   const t = useTranslations("patients.patients");
-  const nameHref = useCallback((id: string) => `${basePath}/${id}`, [basePath]);
+  const nameHref = useCallback((id: string) => `${basePath}/${id}${choose ? `/${ADD[purpose].segment}` : ""}`, [basePath, choose, purpose]);
   const renderActions = useCallback(
     (row: PatientRow) => {
       const { segment, icon: AddIcon } = ADD[purpose];
+      if (choose) {
+        return (
+          <Link
+            href={nameHref(row.id)}
+            aria-label={t(`lookup.${purpose}.addLabel`, { name: row.name })}
+            className={cn(buttonVariants({ variant: "outline", size: "sm" }), "ms-auto whitespace-nowrap")}
+          >
+            <AddIcon className="size-4" aria-hidden="true" />
+            {t(`lookup.${purpose}.add`)}
+          </Link>
+        );
+      }
       return (
         <div className="flex items-center justify-end gap-1">
           {canAdd ? (
             <Link
-              href={`${nameHref(row.id)}/${segment}`}
+              href={`${basePath}/${row.id}/${segment}`}
               aria-label={t(`lookup.${purpose}.addLabel`, { name: row.name })}
               title={t(`lookup.${purpose}.add`)}
               className={cn(buttonVariants({ variant: "outline", size: "sm" }), "whitespace-nowrap")}
@@ -54,7 +69,11 @@ export function PatientLookupTable({
               <span className="hidden @min-[72rem]/lookup:inline">{t(`lookup.${purpose}.add`)}</span>
             </Link>
           ) : null}
-          <Link href={nameHref(row.id)} aria-label={t(`lookup.${purpose}.openLabel`, { name: row.name })} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "whitespace-nowrap")}>
+          <Link
+            href={nameHref(row.id)}
+            aria-label={t(`lookup.${purpose}.openLabel`, { name: row.name })}
+            className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "whitespace-nowrap")}
+          >
             <span className="@min-[72rem]/lookup:hidden">{t("lookup.view")}</span>
             <span className="hidden @min-[72rem]/lookup:inline">{t(`lookup.${purpose}.open`)}</span>
             <ChevronRightIcon className="size-4" aria-hidden="true" />
@@ -62,7 +81,7 @@ export function PatientLookupTable({
         </div>
       );
     },
-    [t, nameHref, purpose, canAdd],
+    [t, nameHref, basePath, purpose, canAdd, choose],
   );
   const columns = usePatientColumns(nameHref, renderActions, "footer");
   const { table, isPending, reset } = useServerDataTable({ columns, data: rows, rowCount, config: patientsQueryConfig, getRowId });

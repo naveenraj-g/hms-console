@@ -3,8 +3,8 @@
     "title": "Appointments | DrGodly HMS"
   },
   "title": "Appointments",
-  "intro": "Find a patient to see their appointments or book a new one.",
-  "back": "All patients",
+  "intro": "Every appointment, soonest first. Use Book appointment to add one for a patient.",
+  "back": "All appointments",
   "book": "Book appointment",
   "none": "No appointments yet. Use Book appointment to add one.",
   "status": {
@@ -46,8 +46,9 @@
     "confirm": "Cancel appointment",
     "done": "Appointment cancelled"
   },
-  "searchPlaceholder": "Search by doctor, place or reason",
+  "searchPlaceholder": "Search by patient, doctor, place or reason",
   "columns": {
+    "patient": "Patient",
     "when": "Date and time",
     "doctor": "Doctor",
     "specialty": "Specialty",
@@ -56,5 +57,9 @@
     "reason": "Reason",
     "status": "Status",
     "actions": "Actions"
+  },
+  "choose": {
+    "title": "Choose a patient",
+    "intro": "Pick the patient to book an appointment for."
   }
 }

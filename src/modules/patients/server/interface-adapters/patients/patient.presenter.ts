@@ -1,5 +1,5 @@
 import type { HumanName } from "@/modules/shared/entities/fhir";
-import type { Patient, PatientRow } from "../../../entities/patient";
+import { ageInYears, type Patient, type PatientRow } from "../../../entities/patient";
 
 /** A person's name as one line: the full text if given, else prefix, given names and family name. */
 const humanNameLabel = (name?: HumanName) => (name ? name.text || [name.prefix, name.given, name.family].filter(Boolean).join(" ").trim() : "");
@@ -15,6 +15,7 @@ export function toPatientRow(patient: Patient): PatientRow {
     name: patientLabel(patient),
     gender: patient.gender,
     birthDate: patient.birthDate,
+    age: String(ageInYears(patient.birthDate, new Date()) ?? ""),
     identifier: identifier?.value ?? "",
     phone: patient.telecoms.find((point) => point.system === "phone")?.value ?? "",
     active: patient.active,

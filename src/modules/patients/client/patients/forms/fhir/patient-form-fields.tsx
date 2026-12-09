@@ -9,7 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AddressFields, ConceptListField, ContactPointFields, HumanNameFields, IdentifierFields, PeriodFields, ReferenceField, ReferenceListField, RowList } from "@/modules/shared/client/fhir";
 import { FormCode, FormConcept, FormDateTime, FormInput, FormSelect, FormSwitch, useErrorTab } from "@/modules/shared/client/forms";
 import { emptyContactPoint, emptyHumanName, emptyAddress, emptyIdentifier } from "@/modules/shared/entities/fhir";
-import { emptyPatientCommunication, emptyPatientContact, emptyPatientLink, type TPatientForm } from "../../../entities/patient";
+import { emptyPatientCommunication, emptyPatientContact, emptyPatientLink, type TPatientForm } from "../../../../entities/patient";
 
 const RESOURCE = "Patient";
 

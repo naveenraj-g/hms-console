@@ -1,7 +1,7 @@
 import "server-only";
 
 import { PatientIdentity } from "../client/patients/patient-identity";
-import { patientDisplayName } from "../entities/patient";
+import { ageInYears, patientDisplayName } from "../entities/patient";
 import { FormServerError } from "@/modules/shared/client/forms";
 import { loadForPage } from "@/modules/shared/server/errors";
 import { getPatientController } from "./interface-adapters/patients";
@@ -19,6 +19,7 @@ export async function PatientSummary({ id, compact }: { id: string; compact?: bo
       identifier={patient.identifiers.find((item) => item.value)?.value ?? ""}
       gender={patient.gender}
       birthDate={patient.birthDate}
+      age={String(ageInYears(patient.birthDate, new Date()) ?? "")}
       phone={patient.telecoms.find((point) => point.system === "phone")?.value ?? ""}
       active={patient.active}
       deceased={patient.deceased}

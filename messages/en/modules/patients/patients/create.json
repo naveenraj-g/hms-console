@@ -4,11 +4,14 @@
       "title": "New patient | DrGodly HMS"
     },
     "title": "New patient",
-    "intro": "Register a patient. A name is required; everything else can be added later.",
+    "intro": "Register a patient with the basics.",
     "submit": "Register patient",
     "submitting": "Registering…",
     "cancel": "Cancel",
     "saved": "Patient registered",
-    "savedDetail": "{name} was added."
+    "savedDetail": "{name} was added.",
+    "detailedTitle": "New patient (detailed)",
+    "detailedIntro": "Every field of a FHIR R4 Patient, or paste a FHIR resource as JSON.",
+    "backToRegistration": "Back to registration"
   }
 }

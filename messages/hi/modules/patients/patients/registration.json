@@ -1,0 +1,20 @@
+{
+  "registration": {
+    "person": "मरीज़",
+    "name": "नाम",
+    "namePlaceholder": "पूरा नाम",
+    "fatherName": "पिता का नाम",
+    "gender": "लिंग",
+    "contact": "संपर्क",
+    "phoneCode": "कोड",
+    "phone": "संपर्क नंबर",
+    "phonePlaceholder": "10 अंकों का मोबाइल नंबर",
+    "address": "पता",
+    "addressLine": "पता",
+    "city": "शहर या गाँव",
+    "state": "राज्य",
+    "postalCode": "पिन कोड",
+    "age": "आयु",
+    "agePlaceholder": "वर्ष"
+  }
+}

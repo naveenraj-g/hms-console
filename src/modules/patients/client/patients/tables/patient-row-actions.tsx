@@ -1,23 +1,29 @@
 "use client";
 
+import { CalendarPlusIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { buttonVariants } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
 import { EntityRowActions } from "@/modules/shared/client/forms";
 import { patientPaths } from "../../../entities/paths";
 import type { Patient, PatientRow } from "../../../entities/patient";
 import type { deletePatientAction } from "../../../server/actions/patients";
-import { PatientDetails } from "./patient-details";
+import { PatientBasics } from "./patient-details";
 
 export interface PatientRowPermissions {
   canUpdate: boolean;
   canDelete: boolean;
+  /** The user may open the appointments area (its menu permission). */
+  canBook: boolean;
 }
 
 /** Quick view, edit and delete of one patient row: the shared row actions with this resource's texts. */
-export function PatientRowActions({ row, canUpdate, canDelete, deleteAction }: { row: PatientRow; deleteAction: typeof deletePatientAction } & PatientRowPermissions) {
+export function PatientRowActions({ row, canUpdate, canDelete, canBook, deleteAction }: { row: PatientRow; deleteAction: typeof deletePatientAction } & PatientRowPermissions) {
   const t = useTranslations("patients.patients");
   const name = row.name;
 
-  return (
+  const menu = (
     <EntityRowActions
       id={row.id}
       name={name}
@@ -27,7 +33,7 @@ export function PatientRowActions({ row, canUpdate, canDelete, deleteAction }: {
       quickView={{
         endpoint: `/api/patients/patients/${row.id}`,
         reference: `Patient/${row.id}`,
-        render: (entity: Patient) => <PatientDetails patient={entity} />,
+        render: (entity: Patient) => <PatientBasics patient={entity} />,
       }}
       labels={{
         title: t("delete.title"),
@@ -39,5 +45,22 @@ export function PatientRowActions({ row, canUpdate, canDelete, deleteAction }: {
         doneDetail: t("delete.doneDetail", { name }),
       }}
     />
+  );
+
+  if (!canBook) return menu;
+  // Booking is the common next step, so it sits beside the menu rather than inside it.
+  return (
+    <div className="flex items-center justify-end gap-1">
+      <Link
+        href={patientPaths.bookAppointment(row.id)}
+        aria-label={t("lookup.appointments.addLabel", { name })}
+        title={t("lookup.appointments.add")}
+        className={cn(buttonVariants({ variant: "outline", size: "sm" }), "whitespace-nowrap")}
+      >
+        <CalendarPlusIcon className="size-4" aria-hidden="true" />
+        <span className="max-lg:sr-only">{t("lookup.appointments.add")}</span>
+      </Link>
+      {menu}
+    </div>
   );
 }

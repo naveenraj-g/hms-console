@@ -7,9 +7,13 @@ const BASE = "/front-office";
 export const patientPaths = {
   list: `${BASE}/patients`,
   create: `${BASE}/patients/new`,
+  /** The complete FHIR form and the pasted FHIR JSON. */
+  createDetailed: `${BASE}/patients/new/fhir`,
   view: (id: string) => `${BASE}/patients/${id}`,
   edit: (id: string) => `${BASE}/patients/${id}/edit`,
   records: (id: string) => `${BASE}/patients/${id}/records`,
+  /** The booking screen of the appointments area, opened with this patient already chosen. */
+  bookAppointment: (id: string) => `${BASE}/appointments/${id}/book`,
 } as const;
 
 export const medicalRecordPaths = {

@@ -9,6 +9,8 @@ export interface PatientIdentityProps {
   identifier: string;
   gender: string;
   birthDate: string;
+  /** Age in years, worked out on the server ("" when the birth date is not known). */
+  age: string;
   phone: string;
   active: boolean;
   deceased: boolean;
@@ -18,12 +20,14 @@ export interface PatientIdentityProps {
  * Who the patient is: the same on every page about one patient, so nothing is added to the wrong person.
  * `compact` puts it all on one line (wrapping on a narrow screen) for screens that need the height.
  */
-export function PatientIdentity({ name, identifier, gender, birthDate, phone, active, deceased, compact }: PatientIdentityProps & { compact?: boolean }) {
+export function PatientIdentity({ name, identifier, gender, birthDate, age, phone, active, deceased, compact }: PatientIdentityProps & { compact?: boolean }) {
   const t = useTranslations("patients.patients");
   const facts = [
     identifier,
     (GENDERS as readonly string[]).includes(gender) ? t(`gender.${gender as (typeof GENDERS)[number]}`) : "",
-    birthDate ? t("workspace.born", { date: birthDate }) : "",
+    age ? t("workspace.age", { age: Number(age) }) : "",
+    // A year alone is what an age was turned into: only a real date is worth showing as a birth date.
+    birthDate.length > 4 ? t("workspace.born", { date: birthDate }) : "",
     phone,
   ].filter(Boolean);
 

@@ -5,9 +5,9 @@ import { useTranslations } from "next-intl";
 import { toast } from "@/components/ui/toast";
 import { useRouter } from "@/i18n/navigation";
 import { FormActions, FormServerError, useActionForm } from "@/modules/shared/client/forms";
-import { patientPaths } from "../../../entities/paths";
-import { PatientUpdateSchema, type Patient } from "../../../entities/patient";
-import type { updatePatientAction } from "../../../server/actions/patients";
+import { patientPaths } from "../../../../entities/paths";
+import { PatientUpdateSchema, type Patient } from "../../../../entities/patient";
+import type { updatePatientAction } from "../../../../server/actions/patients";
 import { PatientFormFields } from "./patient-form-fields";
 
 /** Edit form: the same fields as create, filled with the stored patient. The action comes from the page as a prop. */

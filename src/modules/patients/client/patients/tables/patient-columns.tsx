@@ -45,11 +45,7 @@ export function usePatientColumns(nameHref: (id: string) => string, renderAction
           filterFn: multiSelectFilterFn,
           meta: { label: t("columns.gender"), card: "field", filter: { variant: "multiSelect", options: GENDERS.map((value) => ({ value, label: t(`gender.${value}`) })) } },
         }),
-        helper.accessor("birthDate", {
-          header: ({ column }) => <DataTableColumnHeader column={column} title={t("columns.birthDate")} />,
-          cell: (info) => info.getValue() || dash,
-          meta: { label: t("columns.birthDate") },
-        }),
+        helper.accessor("age", { header: t("columns.age"), cell: (info) => info.getValue() || dash, enableSorting: false, meta: { label: t("columns.age") } }),
         helper.accessor("phone", { header: t("columns.phone"), cell: (info) => info.getValue() || dash, enableSorting: false, meta: { label: t("columns.phone") } }),
         helper.accessor("active", {
           header: t("columns.status"),
