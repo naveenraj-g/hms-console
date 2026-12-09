@@ -1,0 +1,45 @@
+{
+  "board": {
+    "meta": {
+      "title": "Admissions"
+    },
+    "title": "Admissions",
+    "intro": "See every bed by ward, and admit a patient as an inpatient.",
+    "admit": "Admit patient",
+    "beds": "Bed board",
+    "inpatients": "Admitted patients",
+    "wardType": "Ward type",
+    "allWards": "All wards",
+    "freeCount": "{count} free",
+    "freeOf": "{free} of {total} free",
+    "day": "Day {day}",
+    "bed": "Bed {bed}",
+    "close": "Close",
+    "searchPlaceholder": "Search patient, doctor, bed or reason",
+    "state": {
+      "free": "Free",
+      "occupied": "Occupied",
+      "cleaning": "Being cleaned",
+      "closed": "Out of service"
+    },
+    "kind": {
+      "general": "General",
+      "semiPrivate": "Semi-private",
+      "private": "Private",
+      "icu": "ICU"
+    },
+    "gender": {
+      "male": "Men",
+      "female": "Women"
+    },
+    "columns": {
+      "patient": "Patient",
+      "bed": "Bed",
+      "ward": "Ward",
+      "doctor": "Doctor",
+      "since": "Admitted",
+      "type": "Type",
+      "reason": "Reason"
+    }
+  }
+}

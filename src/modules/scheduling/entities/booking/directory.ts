@@ -1,9 +1,11 @@
+import { CLINIC_TIME_ZONE } from "@/modules/shared/entities/clinic-time";
 import type { Appointment, AppointmentStatus, CodeableConcept } from "./fhir";
+
+export { CLINIC_TIME_ZONE };
 
 /** What the booking screens work with: flat, ready to draw, made from the FHIR resources. */
 
-/** The hospital's clock: every date and time on these screens is read in it. */
-export const CLINIC_TIME_ZONE = "Asia/Kolkata";
+/** The clinic time zone's offset, for writing FHIR instants. */
 const CLINIC_OFFSET = "+05:30";
 
 /** FHIR instant for a clinic date ("2026-12-09") and time ("09:30"). */

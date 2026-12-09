@@ -34,6 +34,12 @@ import patientsPatientsWorkspace from "./modules/patients/patients/workspace.jso
 import patientsMedicalRecordsList from "./modules/patients/medical-records/list.json";
 import patientsMedicalRecordsUpload from "./modules/patients/medical-records/upload.json";
 import patientsMedicalRecordsDetails from "./modules/patients/medical-records/details.json";
+import practitionerWorklist from "./modules/practitioner/worklist.json";
+import practitionerChart from "./modules/practitioner/chart.json";
+import laboratoryWorklist from "./modules/laboratory/worklist.json";
+import laboratoryBench from "./modules/laboratory/bench.json";
+import admissionsBoard from "./modules/admissions/board.json";
+import admissionsAdmit from "./modules/admissions/admit.json";
 import schedulingAppointmentsList from "./modules/scheduling/appointments/list.json";
 import schedulingAppointmentsBook from "./modules/scheduling/appointments/book.json";
 import administrationLocationsList from "./modules/administration/locations/list.json";
@@ -50,6 +56,7 @@ import administrationOrganizationsDependencies from "./modules/administration/or
 import administrationLocationsDependencies from "./modules/administration/locations/dependencies.json";
 import fhirForm from "./shared/fhirForm.json";
 import files from "./shared/files.json";
+import diagnostics from "./shared/diagnostics.json";
 import categories from "./categories.json";
 import m_asset_management from "./modules/asset-management.json";
 import m_blood_bank from "./modules/blood-bank.json";
@@ -91,6 +98,12 @@ const messages = {
   ...table,
   ...errors,
   ...nav,
+  // The doctor's module.
+  practitioner: { ...practitionerWorklist, ...practitionerChart },
+  // Pathology and radiology.
+  laboratory: { ...laboratoryWorklist, ...laboratoryBench },
+  // Inpatient admissions (front office).
+  admissions: { ...admissionsBoard, ...admissionsAdmit },
   // Scheduling module (front office): appointment booking.
   scheduling: {
     appointments: {
@@ -151,6 +164,7 @@ const messages = {
     },
   },
   ...fhirForm,
+  ...diagnostics,
   ...files,
   ...categories,
   modules: {

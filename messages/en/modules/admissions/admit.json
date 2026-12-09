@@ -1,0 +1,70 @@
+{
+  "admit": {
+    "meta": {
+      "title": "Admit patient"
+    },
+    "title": "Admit patient",
+    "intro": "Choose the patient, a free bed and the doctor in charge.",
+    "cancel": "Cancel",
+    "steps": {
+      "patient": "Patient",
+      "bed": "Ward and bed",
+      "details": "Admission details"
+    },
+    "searchPatient": "Search patient by name",
+    "noPatient": "No patient found. Register the patient first.",
+    "searchError": "Could not search patients. Try again.",
+    "patientError": "Could not read this patient's record.",
+    "loading": "Loading…",
+    "changePatient": "Change",
+    "doctor": "Attending doctor",
+    "chooseDoctor": "Choose a doctor",
+    "admissionType": "Admission type",
+    "admitSource": "Coming from",
+    "diet": "Diet",
+    "reason": "Reason for admission",
+    "reasonPlaceholder": "Symptoms or diagnosis",
+    "type": {
+      "EL": "Planned",
+      "UR": "Urgent",
+      "EM": "Emergency"
+    },
+    "source": {
+      "outp": "Outpatient department",
+      "emd": "Emergency department",
+      "gp": "Referral from a doctor",
+      "hosp-trans": "Transfer from another hospital",
+      "other": "Other"
+    },
+    "diets": {
+      "none": "No preference",
+      "regular": "Regular",
+      "soft": "Soft",
+      "liquid": "Liquid",
+      "diabetic": "Diabetic",
+      "nil": "Nothing by mouth"
+    },
+    "summary": {
+      "title": "Admission summary",
+      "patient": "Patient",
+      "ward": "Ward",
+      "bed": "Bed",
+      "doctor": "Doctor",
+      "type": "Type",
+      "when": "Admission time",
+      "notChosen": "Not chosen"
+    },
+    "admit": "Admit patient",
+    "hint": "Choose a patient, a bed and a doctor.",
+    "deceased": "This patient is recorded as deceased and cannot be admitted.",
+    "alreadyAdmitted": "This patient is already admitted, in bed {bed}.",
+    "genderMismatch": "The patient's gender does not match this ward.",
+    "confirm": {
+      "title": "Confirm admission",
+      "description": "Check the details with the patient or attendant.",
+      "back": "Go back"
+    },
+    "admitted": "Patient admitted",
+    "admittedDetail": "{patient} is in bed {bed}."
+  }
+}

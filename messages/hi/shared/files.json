@@ -1,7 +1,7 @@
 {
   "files": {
     "add": "फ़ाइलें जोड़ें",
-    "limits": "अधिकतम {count} फ़ाइलें, प्रत्येक {size} MB तक",
+    "limits": "{count, plural, one {अधिकतम # फ़ाइल, प्रत्येक {size} MB तक} other {अधिकतम # फ़ाइलें, प्रत्येक {size} MB तक}}",
     "megabytes": "{value} MB",
     "kilobytes": "{value} KB",
     "remove": "{name} हटाएँ",

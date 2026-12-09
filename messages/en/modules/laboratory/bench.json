@@ -1,0 +1,150 @@
+{
+  "bench": {
+    "back": "Back to the list",
+    "nothing": "No tests for this patient.",
+    "source": {
+      "outpatient": "Outpatient",
+      "inpatient": "Inpatient"
+    },
+    "collected": "Sample {number} collected",
+    "specimen": {
+      "edta": "Blood, EDTA tube",
+      "serum": "Blood, serum tube",
+      "fluoride": "Blood, fluoride tube",
+      "stool": "Stool container",
+      "other": "Sample"
+    },
+    "stage": {
+      "toAccept": "Step 1: accept",
+      "toCollect": "Step 2: sample",
+      "collected": "Step 3: results",
+      "toScan": "Step 2: scan",
+      "scanned": "Step 3: findings",
+      "resulted": "Ready for report"
+    },
+    "rejected": "The last sample was rejected. Enter the new sample below.",
+    "change": "Change",
+    "choose": "Choose",
+    "result": "Result",
+    "saveResults": "Save results",
+    "releasedReports": "Released reports",
+    "viewReport": "View",
+    "released": "Report released",
+    "report": {
+      "title": "Report",
+      "nothing": "Save a test's results to put it in a report.",
+      "nothingRadiology": "Save a scan's findings to put it in a report.",
+      "conclusionHint": "What the doctor should know",
+      "release": "Release report",
+      "pending": "{count, plural, one {# test still in progress} other {# tests still in progress}}",
+      "confirmTitle": "Release this report?",
+      "confirmDescription": "The doctor will see it, and these tests can no longer be changed.",
+      "back": "Go back",
+      "file": "Report file (optional)",
+      "fileUnavailable": "File storage is not set up, so a file cannot be attached.",
+      "reportedBy": "Reported by",
+      "reportedByHint": "Name of the person reporting",
+      "preliminary": "Preliminary report",
+      "preliminaryHint": "Results are shared early. Finalise it later.",
+      "confirmPreliminary": "The doctor will see it marked as preliminary. You can finalise it later from the Reports list."
+    },
+    "cancel": "Cancel",
+    "remark": "Remark (optional)",
+    "remarkHint": "Anything the doctor should know about this test",
+    "amendedToast": "Report amended",
+    "sample": {
+      "title": "Sample: {type}",
+      "number": "Sample number",
+      "collectedAt": "Collected at",
+      "collector": "Collected by",
+      "volume": "Volume (mL, optional)",
+      "note": "Note (optional)",
+      "noteHint": "For example haemolysed, difficult draw",
+      "save": "Mark collected",
+      "collectedBy": "by {name}, {when}",
+      "alsoFor": "Same sample is used for"
+    },
+    "scan": {
+      "title": "Scan details",
+      "modality": "Machine",
+      "modalities": {
+        "US": "Ultrasound",
+        "CT": "CT",
+        "MR": "MRI",
+        "DX": "X-ray",
+        "OT": "Other"
+      },
+      "bodyPart": "Body part",
+      "startedAt": "Scan done at",
+      "technologist": "Done by",
+      "number": "Study number",
+      "series": "Series",
+      "images": "Images",
+      "note": "Note (optional)",
+      "noteHint": "For example contrast given, patient moved",
+      "save": "Save scan",
+      "saved": "Scan {number} recorded",
+      "counts": "{series, plural, one {# series} other {# series}}, {images} images",
+      "doneBy": "by {name}, {when}",
+      "contrast": "Contrast given"
+    },
+    "amend": {
+      "title": "Amend this report",
+      "description": "This makes a new report that replaces the old one. The old one stays on record and the doctor can still see it.",
+      "reason": "Reason for the change",
+      "reasonHint": "For example, wrong value entered",
+      "file": "New report file (optional)",
+      "reportedBy": "Reported by",
+      "cancel": "Cancel",
+      "save": "Release amended report",
+      "finaliseTitle": "Finalise this report",
+      "finaliseDescription": "This makes the final report. The preliminary one stays on record.",
+      "finaliseSave": "Release final report"
+    },
+    "accept": {
+      "owner": "Handled by",
+      "accept": "Accept order",
+      "decline": "Decline",
+      "reason": "Why can't the lab do this test?",
+      "reasonHint": "For example, test not available here",
+      "back": "Back",
+      "confirmDecline": "Decline order",
+      "by": "Accepted by {name}, {when}",
+      "declined": "Order declined. The doctor can see why."
+    },
+    "rejectSample": {
+      "open": "Reject sample",
+      "reason": "Why is the sample not usable?",
+      "choose": "Choose",
+      "back": "Back",
+      "confirm": "Reject sample",
+      "reasons": {
+        "haemolysed": "Haemolysed",
+        "clotted": "Clotted",
+        "insufficient": "Not enough sample",
+        "wrongTube": "Wrong tube",
+        "unlabelled": "Not labelled",
+        "other": "Other"
+      }
+    },
+    "analyser": "Analyser (optional)",
+    "analyserHint": "Machine the values came from",
+    "finalisedToast": "Final report released",
+    "doctorNote": "Doctor's note",
+    "reading": {
+      "clinicalQuestion": "Clinical question",
+      "priors": "{count, plural, one {# earlier study to compare} other {# earlier studies to compare}}",
+      "technique": "Technique",
+      "techniqueHint": "How the scan was done",
+      "region": "Part of the body",
+      "finding": "Finding",
+      "findingHint": "What you see",
+      "abnormal": "Abnormal",
+      "add": "Add a finding",
+      "markNormal": "Mark empty ones normal",
+      "normal": "Normal.",
+      "save": "Save findings",
+      "remove": "Remove this finding"
+    }
+  }
+}

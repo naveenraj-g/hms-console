@@ -13,6 +13,8 @@ import { NavIcon } from "./nav-icon";
 const APP_ICONS: Record<string, string> = {
   console: "layout-dashboard",
   administration: "settings-2",
+  "front-office": "hospital",
+  practitioner: "stethoscope",
   telemedicine: "stethoscope",
   pharmacy: "pill",
   laboratory: "flask-conical",

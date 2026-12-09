@@ -1,0 +1,21 @@
+{
+  "diagnostics": {
+    "releasedAt": "Released {when}",
+    "summary": "Summary",
+    "impression": "Impression",
+    "flag": {
+      "H": "High",
+      "L": "Low",
+      "A": "Abnormal"
+    },
+    "amended": "Amended",
+    "amend": "Amend report",
+    "amendReason": "Reason for the change",
+    "earlierVersion": "Earlier version, released {when}",
+    "reportedBy": "Reported by {name}",
+    "preliminary": "Preliminary",
+    "final": "Final",
+    "analyser": "Analyser: {name}",
+    "finalise": "Finalise report"
+  }
+}

@@ -1,7 +1,7 @@
 {
   "files": {
     "add": "கோப்புகளைச் சேர்",
-    "limits": "{count} கோப்புகள் வரை, ஒவ்வொன்றும் {size} MB வரை",
+    "limits": "{count, plural, one {# கோப்பு வரை, ஒவ்வொன்றும் {size} MB வரை} other {# கோப்புகள் வரை, ஒவ்வொன்றும் {size} MB வரை}}",
     "megabytes": "{value} MB",
     "kilobytes": "{value} KB",
     "remove": "{name} ஐ நீக்கு",

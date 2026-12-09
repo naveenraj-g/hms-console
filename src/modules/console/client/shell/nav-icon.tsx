@@ -1,4 +1,5 @@
 import {
+  BedDoubleIcon,
   BriefcaseMedicalIcon,
   Building2Icon,
   CalendarClockIcon,
@@ -6,6 +7,7 @@ import {
   CircleIcon,
   FileTextIcon,
   FlaskConicalIcon,
+  ScanLineIcon,
   HospitalIcon,
   LayoutDashboardIcon,
   LayoutGridIcon,
@@ -27,12 +29,14 @@ import {
  * an unknown name shows a plain dot instead of breaking the menu.
  */
 const ICONS: Record<string, LucideIcon> = {
+  "bed-double": BedDoubleIcon,
   "briefcase-medical": BriefcaseMedicalIcon,
   "building-2": Building2Icon,
   "calendar-clock": CalendarClockIcon,
   "calendar-plus": CalendarPlusIcon,
   "file-text": FileTextIcon,
   "flask-conical": FlaskConicalIcon,
+  "scan-line": ScanLineIcon,
   hospital: HospitalIcon,
   "layout-dashboard": LayoutDashboardIcon,
   "layout-grid": LayoutGridIcon,

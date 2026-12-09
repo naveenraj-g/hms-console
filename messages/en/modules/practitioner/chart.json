@@ -1,0 +1,204 @@
+{
+  "chart": {
+    "meta": {
+      "title": "Patient chart"
+    },
+    "back": "Back to the list",
+    "ageSex": "{age} years, {gender}",
+    "gender": {
+      "male": "Male",
+      "female": "Female"
+    },
+    "noAllergies": "No known allergies",
+    "summary": "So far",
+    "nothingYet": "Nothing recorded yet.",
+    "mistake": "Entered in error",
+    "noMatch": "Nothing matches.",
+    "addOther": "Add \"{name}\"",
+    "finished": "Visit completed",
+    "closed": "This visit is completed and can no longer be changed.",
+    "status": {
+      "planned": "Scheduled",
+      "arrived": "Waiting",
+      "in-progress": "In progress",
+      "finished": "Completed"
+    },
+    "tabs": {
+      "note": "SOAP note",
+      "observations": "Observations",
+      "diagnosis": "Diagnosis",
+      "orders": "Tests and procedures",
+      "medication": "Medicines"
+    },
+    "note": {
+      "subjective": "Subjective",
+      "subjectiveHint": "What the patient reports",
+      "objective": "Objective",
+      "objectiveHint": "What you find on examination",
+      "assessment": "Assessment",
+      "assessmentHint": "What you think it is",
+      "plan": "Plan",
+      "planHint": "What happens next",
+      "save": "Save note",
+      "unsaved": "Not saved yet",
+      "savedAt": "Saved {when}",
+      "fromObservations": "From observations:"
+    },
+    "vitals": {
+      "systolic": "Systolic",
+      "diastolic": "Diastolic",
+      "pulse": "Pulse",
+      "temperature": "Temperature",
+      "spo2": "SpO2",
+      "respiration": "Breathing rate",
+      "weight": "Weight",
+      "height": "Height",
+      "bloodPressure": "Blood pressure",
+      "record": "Record vitals",
+      "empty": "No vitals recorded.",
+      "title": "Vitals"
+    },
+    "diagnosis": {
+      "certainty": "Certainty",
+      "provisional": "Provisional",
+      "confirmed": "Confirmed",
+      "entered-in-error": "Entered in error",
+      "search": "Search diagnosis or ICD-10 code",
+      "empty": "No diagnosis recorded."
+    },
+    "orders": {
+      "priority": "Priority",
+      "routine": "Routine",
+      "urgent": "Urgent",
+      "stat": "Immediately",
+      "note": "Note for the lab (optional)",
+      "search": "Search a test or procedure",
+      "laboratory": "Lab",
+      "imaging": "Imaging",
+      "procedure": "Procedure",
+      "empty": "Nothing ordered.",
+      "cancel": "Cancel",
+      "cancelled": "Cancelled",
+      "otherType": "Anything not in the list is a",
+      "viewReport": "View report",
+      "progress": {
+        "collected": "Sample collected",
+        "scanned": "Scan done",
+        "resulted": "Report awaited",
+        "accepted": "Accepted by the lab",
+        "declined": "Declined by the lab",
+        "preliminary": "Preliminary report",
+        "completed": "Report ready"
+      },
+      "declinedReason": "Declined by the lab: {reason}"
+    },
+    "medication": {
+      "search": "Search a medicine",
+      "dose": "Dose",
+      "dosePlaceholder": "e.g. 1 tablet",
+      "frequency": "How often",
+      "route": "Route",
+      "food": "With food",
+      "days": "Days",
+      "back": "Back",
+      "add": "Add medicine",
+      "empty": "No medicines.",
+      "stop": "Stop",
+      "stopped": "Stopped",
+      "allergy": "Allergic to {list}. Check before prescribing.",
+      "forDays": "{count, plural, one {# day} other {# days}}",
+      "frequencies": {
+        "OD": "Once a day",
+        "BD": "Twice a day",
+        "TDS": "Three times a day",
+        "QID": "Four times a day",
+        "HS": "At bedtime",
+        "SOS": "When needed",
+        "STAT": "Immediately, once"
+      },
+      "routes": {
+        "oral": "By mouth",
+        "iv": "Into a vein",
+        "im": "Into a muscle",
+        "sc": "Under the skin"
+      },
+      "foods": {
+        "any": "Any time",
+        "before": "Before food",
+        "after": "After food"
+      }
+    },
+    "finish": {
+      "button": "Complete visit",
+      "title": "Complete this visit?",
+      "description": "After this the record cannot be changed.",
+      "noNote": "No SOAP note has been written.",
+      "noDiagnosis": "No diagnosis has been recorded.",
+      "back": "Go back"
+    },
+    "notYet": "This appointment is on a later day. It can be written on that day.",
+    "findings": {
+      "title": "Examination findings",
+      "present": "Present",
+      "absent": "Absent",
+      "general": "General",
+      "abdomen": "Abdomen",
+      "other": "Another finding",
+      "otherHeading": "Added",
+      "add": "Add",
+      "note": "Note (optional)",
+      "record": "{count, plural, =0 {Record findings} one {Record # finding} other {Record # findings}}",
+      "empty": "No findings recorded."
+    },
+    "habits": {
+      "title": "Habits",
+      "alcohol": "Alcohol",
+      "smoking": "Smoking",
+      "note": "How much, since when (optional)",
+      "record": "Record habits",
+      "empty": "No habits recorded.",
+      "answers": {
+        "never": "Never",
+        "former": "Stopped",
+        "occasional": "Occasionally",
+        "regular": "Regularly"
+      }
+    },
+    "scribe": {
+      "choose": {
+        "title": "How do you want to record this visit?",
+        "description": "Let the AI scribe listen to the conversation and fill in the note, observations, diagnosis, tests and medicines for you to check, or enter everything yourself.",
+        "start": "Start encounter with AI scribe",
+        "manual": "Enter manually"
+      },
+      "title": "AI scribe",
+      "listening": "Listening to the doctor and the patient",
+      "paused": "Paused",
+      "writing": "Writing the note and filling in the record...",
+      "doctor": "Doctor",
+      "patient": "Patient",
+      "transcript": "Live conversation",
+      "waiting": "Waiting for the conversation to start...",
+      "picked": "Picked up so far",
+      "nothingPicked": "Nothing yet.",
+      "pause": "Pause",
+      "resume": "Resume",
+      "end": "End encounter",
+      "kind": {
+        "vitals": "Vitals",
+        "habits": "Habits",
+        "finding": "Finding",
+        "diagnosis": "Diagnosis",
+        "medicine": "Medicine",
+        "order": "Test"
+      },
+      "filledToast": "Visit filled in by the AI scribe",
+      "banner": {
+        "title": "Filled in by the AI scribe.",
+        "description": "Everything came from the conversation. Check each tab, correct what is wrong, then complete the visit.",
+        "dismiss": "Close this message"
+      },
+      "heard": "Language heard: {language}"
+    }
+  }
+}

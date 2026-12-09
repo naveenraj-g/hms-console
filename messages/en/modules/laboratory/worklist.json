@@ -1,0 +1,45 @@
+{
+  "worklist": {
+    "pathology": {
+      "title": "Pathology",
+      "intro": "Tests ordered by doctors. Open a patient to accept the tests, enter the samples and results, and release the report."
+    },
+    "radiology": {
+      "title": "Radiology",
+      "intro": "Scans ordered by doctors. Open a patient to accept the scan, record it, write the findings and release the report."
+    },
+    "show": {
+      "label": "What to show",
+      "todo": "To do",
+      "reports": "Reports"
+    },
+    "searchPlaceholder": "Search patient or test",
+    "columns": {
+      "patient": "Patient",
+      "tests": "Tests",
+      "priority": "Priority",
+      "progress": "Progress",
+      "ordered": "Ordered",
+      "flags": "Out of range",
+      "released": "Released",
+      "actions": "Actions",
+      "status": "Status"
+    },
+    "priority": {
+      "stat": "Immediately",
+      "urgent": "Urgent",
+      "routine": "Routine"
+    },
+    "ready": "{ready} of {total} ready",
+    "abnormal": "{count, plural, one {# value} other {# values}}",
+    "open": "Open",
+    "view": "View",
+    "emptyTodo": "Nothing is waiting.",
+    "emptyReports": "No reports released yet.",
+    "ageSex": "{age} years, {gender}",
+    "gender": {
+      "male": "Male",
+      "female": "Female"
+    }
+  }
+}

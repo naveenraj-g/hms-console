@@ -1,0 +1,21 @@
+{
+  "diagnostics": {
+    "releasedAt": "{when} को जारी",
+    "summary": "सारांश",
+    "impression": "निष्कर्ष",
+    "flag": {
+      "H": "अधिक",
+      "L": "कम",
+      "A": "असामान्य"
+    },
+    "amended": "सुधारी गई",
+    "amend": "रिपोर्ट सुधारें",
+    "amendReason": "बदलाव का कारण",
+    "earlierVersion": "पिछला संस्करण, जारी {when}",
+    "reportedBy": "रिपोर्ट: {name}",
+    "preliminary": "प्रारंभिक",
+    "final": "अंतिम",
+    "analyser": "एनालाइज़र: {name}",
+    "finalise": "रिपोर्ट अंतिम करें"
+  }
+}

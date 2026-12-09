@@ -1,0 +1,42 @@
+{
+  "worklist": {
+    "appointments": {
+      "title": "Appointments",
+      "intro": "Your patients in order. Open one to write the visit.",
+      "empty": {
+        "today": "No appointments today.",
+        "upcoming": "No upcoming appointments.",
+        "past": "No past appointments."
+      }
+    },
+    "inpatients": {
+      "title": "Inpatients",
+      "intro": "Your admitted patients. Order tests and medicines from their chart.",
+      "empty": "No inpatients."
+    },
+    "searchPlaceholder": "Search patient or reason",
+    "columns": {
+      "time": "Time",
+      "admitted": "Admitted",
+      "patient": "Patient",
+      "reason": "Reason",
+      "diagnosis": "Diagnosis",
+      "bed": "Bed",
+      "ward": "Ward",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "open": {
+      "start": "Start",
+      "continue": "Continue",
+      "view": "View",
+      "chart": "Open chart"
+    },
+    "period": {
+      "label": "Which appointments",
+      "today": "Today",
+      "upcoming": "Upcoming",
+      "past": "Past"
+    }
+  }
+}
