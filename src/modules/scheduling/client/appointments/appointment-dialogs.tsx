@@ -1,36 +1,25 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { useAction } from "next-safe-action/hooks";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/toast";
-import {
-  CANCEL_REASONS,
-  VISIT_TYPES,
-  cancelAppointment,
-  matchingSlots,
-  rescheduleAppointment,
-  toAppointmentView,
-  updateAppointmentDetails,
-  withBookings,
-  type CancelReason,
-  type Doctor,
-  type VisitType,
-} from "../../entities/booking/directory";
-import type { Appointment } from "../../entities/booking/fhir";
-import { useAppointmentStore } from "./appointment-store";
-import { SlotPicker } from "./slot-picker";
+import { useRouter } from "@/i18n/navigation";
+import { FormServerError } from "@/modules/shared/client/forms";
+import type { ActionError } from "@/modules/shared/entities";
+import { CANCEL_REASONS, VISIT_TYPES, type CancelReason, type VisitType } from "../../entities/booking/directory";
+import type { changeAppointmentAction } from "../../server/actions/appointments";
+import type { AppointmentItem } from "./appointment-parts";
 import { useClinicFormat } from "./use-clinic-format";
 
-/**
- * The small changes to an upcoming appointment, each in its own dialog. Render one only while it is open, so it
- * starts from the appointment as it is now.
- */
+/** The changes that need a form (edit, cancel), each in its own dialog. Render one only while it is open. */
+type ChangeAction = typeof changeAppointmentAction;
 
-function AppointmentDialog({ title, description, onClose, children, footer }: { title: string; description: string; onClose: () => void; children: ReactNode; footer: ReactNode }) {
+function AppointmentDialog({ title, description, onClose, children, footer, error }: { title: string; description: string; onClose: () => void; children: ReactNode; footer: ReactNode; error: ActionError | null }) {
   return (
     <Dialog open onOpenChange={(open) => (open ? undefined : onClose())}>
       <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-md">
@@ -38,7 +27,10 @@ function AppointmentDialog({ title, description, onClose, children, footer }: { 
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
-        <div className="flex min-w-0 flex-col gap-4">{children}</div>
+        <div className="flex min-w-0 flex-col gap-4">
+          {children}
+          <FormServerError error={error} />
+        </div>
         <DialogFooter>{footer}</DialogFooter>
       </DialogContent>
     </Dialog>
@@ -46,100 +38,49 @@ function AppointmentDialog({ title, description, onClose, children, footer }: { 
 }
 
 /** "Dr. X, Wed 9 Dec, 10:00 am": which appointment is being changed. */
-function useSummary(appointment: Appointment) {
+function useSummary(item: AppointmentItem) {
   const format = useClinicFormat();
-  const view = toAppointmentView(appointment);
-  const date = view.start.slice(0, 10);
-  return `${view.doctor}, ${format.shortDate(date)}, ${format.time(date, view.start.slice(11, 16))}`;
+  const date = item.start.slice(0, 10);
+  return `${item.doctor}, ${format.shortDate(date)}, ${format.time(date, item.start.slice(11, 16))}`;
+}
+
+/** Runs the change action, then refreshes the page so the list shows the new state. */
+function useChange(action: ChangeAction, done: string, onClose: () => void) {
+  const router = useRouter();
+  const [error, setError] = useState<ActionError | null>(null);
+  const { execute, isPending } = useAction(action, {
+    onSuccess: () => {
+      toast.add({ type: "success", title: done });
+      onClose();
+      router.refresh();
+    },
+    onError: ({ error: failure }) => setError((failure.serverError as ActionError | undefined) ?? { code: "NETWORK" }),
+  });
+  return { execute, isPending, error };
 }
 
 const field = "flex flex-col gap-1.5 text-sm font-medium";
 
-/**
- * A new day and time with the same doctor. The doctor is deliberately not changeable here: seeing another doctor is
- * a cancellation and a new booking, so both stay on record.
- */
-export function RescheduleDialog({ appointment, doctors, onClose }: { appointment: Appointment; doctors: Doctor[]; onClose: () => void }) {
-  const t = useTranslations("scheduling.appointments.list");
-  const summary = useSummary(appointment);
-  const { booked, replace } = useAppointmentStore();
-  const current = toAppointmentView(appointment);
-
-  // Its own time does not count against it.
-  const doctor = withBookings(doctors, booked, current.patientId, appointment.id).find((item) => item.practitionerId === current.practitionerId);
-  const [pickedDate, setPickedDate] = useState(current.start.slice(0, 10));
-  const [slotId, setSlotId] = useState("");
-
-  const free = doctor ? matchingSlots(doctor, "", "") : [];
-  const date = free.some((item) => item.date === pickedDate) ? pickedDate : (free[0]?.date ?? "");
-  const slot = free.find((item) => item.id === slotId && item.date === date) ?? null;
-  const unchanged = !slot || appointment.slot?.[0]?.reference === `Slot/${slot.id}`;
-
-  const save = () => {
-    if (!doctor || !slot) return;
-    replace(rescheduleAppointment(appointment, doctor, slot));
-    toast.add({ type: "success", title: t("reschedule.done") });
-    onClose();
-  };
-
-  return (
-    <AppointmentDialog
-      title={t("reschedule.title")}
-      description={t("reschedule.description", { appointment: summary })}
-      onClose={onClose}
-      footer={
-        <>
-          <Button type="button" variant="outline" onClick={onClose}>
-            {t("close")}
-          </Button>
-          <Button type="button" disabled={unchanged} onClick={save}>
-            {t("reschedule.save")}
-          </Button>
-        </>
-      }
-    >
-      {doctor ? (
-        <SlotPicker
-          doctor={doctor}
-          date={date}
-          slotId={slot?.id ?? ""}
-          onDate={(next) => {
-            setPickedDate(next);
-            setSlotId("");
-          }}
-          onSlot={setSlotId}
-        />
-      ) : null}
-      <p className="text-xs text-muted-foreground">{t("reschedule.otherDoctor")}</p>
-    </AppointmentDialog>
-  );
-}
-
-export function EditDetailsDialog({ appointment, onClose }: { appointment: Appointment; onClose: () => void }) {
+export function EditDetailsDialog({ item, action, onClose }: { item: AppointmentItem; action: ChangeAction; onClose: () => void }) {
   const t = useTranslations("scheduling.appointments.list");
   const tb = useTranslations("scheduling.appointments.book");
-  const summary = useSummary(appointment);
-  const replace = useAppointmentStore((state) => state.replace);
-  const [visitType, setVisitType] = useState<VisitType>(() => toAppointmentView(appointment).visitType);
-  const [reason, setReason] = useState(() => toAppointmentView(appointment).reason);
-
-  const save = () => {
-    replace(updateAppointmentDetails(appointment, visitType, reason));
-    toast.add({ type: "success", title: t("edit.done") });
-    onClose();
-  };
+  const summary = useSummary(item);
+  const [visitType, setVisitType] = useState<VisitType>(item.visitType);
+  const [reason, setReason] = useState(item.reason);
+  const { execute, isPending, error } = useChange(action, t("edit.done"), onClose);
 
   return (
     <AppointmentDialog
       title={t("edit.title")}
       description={summary}
       onClose={onClose}
+      error={error}
       footer={
         <>
           <Button type="button" variant="outline" onClick={onClose}>
             {t("close")}
           </Button>
-          <Button type="button" onClick={save}>
+          <Button type="button" disabled={isPending} onClick={() => execute({ change: "edit", id: item.id, visitType, reason })}>
             {t("edit.save")}
           </Button>
         </>
@@ -163,29 +104,24 @@ export function EditDetailsDialog({ appointment, onClose }: { appointment: Appoi
   );
 }
 
-export function CancelAppointmentDialog({ appointment, onClose }: { appointment: Appointment; onClose: () => void }) {
+export function CancelAppointmentDialog({ item, action, onClose }: { item: AppointmentItem; action: ChangeAction; onClose: () => void }) {
   const t = useTranslations("scheduling.appointments.list");
-  const summary = useSummary(appointment);
-  const replace = useAppointmentStore((state) => state.replace);
+  const summary = useSummary(item);
   const [reason, setReason] = useState<CancelReason>("pat");
-
-  const cancel = () => {
-    replace(cancelAppointment(appointment, reason));
-    toast.add({ type: "success", title: t("cancel.done") });
-    onClose();
-  };
+  const { execute, isPending, error } = useChange(action, t("cancel.done"), onClose);
 
   return (
     <AppointmentDialog
       title={t("cancel.title")}
       description={t("cancel.description", { appointment: summary })}
       onClose={onClose}
+      error={error}
       footer={
         <>
           <Button type="button" variant="outline" onClick={onClose}>
             {t("cancel.keep")}
           </Button>
-          <Button type="button" variant="destructive" onClick={cancel}>
+          <Button type="button" variant="destructive" disabled={isPending} onClick={() => execute({ change: "cancel", id: item.id, reason })}>
             {t("cancel.confirm")}
           </Button>
         </>

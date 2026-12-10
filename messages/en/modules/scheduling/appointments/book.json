@@ -41,6 +41,7 @@
     "freeTimes": "{count, plural, =0 {Fully booked} one {# free time} other {# free times}}",
     "dayLine": "{count, plural, =0 {No free times} one {# free time} other {# free times}} on {date}",
     "visit": {
+      "WALKIN": "Walk-in",
       "ROUTINE": "Consultation",
       "FOLLOWUP": "Follow-up",
       "CHECKUP": "Health check"
@@ -76,6 +77,34 @@
       "confirm": "Confirm booking"
     },
     "booked": "Appointment booked",
-    "bookedDetail": "{doctor}, {when}"
+    "bookedDetail": "{doctor}, {when}",
+    "walkIn": {
+      "title": "Book appointment",
+      "intro": "Choose the doctor. The patient is already selected.",
+      "patient": "Patient",
+      "doctor": "Doctor",
+      "status": "Status",
+      "type": "Appointment type",
+      "reason": "Reason for visit",
+      "reasonPlaceholder": "Optional, for example stomach pain",
+      "button": "Book appointment",
+      "booked": "Appointment booked",
+      "bookedDetail": "{patient} will see {doctor}.",
+      "statuses": {
+        "arrived": "Arrived",
+        "booked": "Booked"
+      },
+      "doctors": "Doctor",
+      "details": "Filled from the doctor",
+      "specialty": "Specialty",
+      "category": "Category",
+      "place": "Place",
+      "qualification": "Qualification",
+      "languages": "Languages",
+      "when": "Date and time",
+      "now": "Now, when you book",
+      "none": "No doctors are available.",
+      "booking": "Booking..."
+    }
   }
 }

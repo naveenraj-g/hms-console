@@ -41,6 +41,7 @@
     "freeTimes": "{count, plural, =0 {पूरी तरह बुक} one {# खाली समय} other {# खाली समय}}",
     "dayLine": "{date} को {count, plural, =0 {कोई खाली समय नहीं} one {# खाली समय} other {# खाली समय}}",
     "visit": {
+      "WALKIN": "वॉक-इन",
       "ROUTINE": "परामर्श",
       "FOLLOWUP": "फ़ॉलो-अप",
       "CHECKUP": "स्वास्थ्य जाँच"
@@ -76,6 +77,34 @@
       "confirm": "बुकिंग की पुष्टि करें"
     },
     "booked": "अपॉइंटमेंट बुक हो गया",
-    "bookedDetail": "{doctor}, {when}"
+    "bookedDetail": "{doctor}, {when}",
+    "walkIn": {
+      "title": "अपॉइंटमेंट बुक करें",
+      "intro": "डॉक्टर चुनें। मरीज़ पहले से चुना हुआ है।",
+      "patient": "मरीज़",
+      "doctor": "डॉक्टर",
+      "status": "स्थिति",
+      "type": "अपॉइंटमेंट का प्रकार",
+      "reason": "आने का कारण",
+      "reasonPlaceholder": "वैकल्पिक, जैसे पेट दर्द",
+      "button": "अपॉइंटमेंट बुक करें",
+      "booked": "अपॉइंटमेंट बुक हो गया",
+      "bookedDetail": "{patient} {doctor} को दिखाएँगे।",
+      "statuses": {
+        "arrived": "पहुँच गए",
+        "booked": "बुक किया गया"
+      },
+      "doctors": "डॉक्टर",
+      "details": "डॉक्टर की जानकारी से भरा गया",
+      "specialty": "विशेषज्ञता",
+      "category": "श्रेणी",
+      "place": "स्थान",
+      "qualification": "योग्यता",
+      "languages": "भाषाएँ",
+      "when": "दिनांक और समय",
+      "now": "अभी, बुक करते समय",
+      "none": "कोई डॉक्टर उपलब्ध नहीं है।",
+      "booking": "बुक हो रहा है..."
+    }
   }
 }

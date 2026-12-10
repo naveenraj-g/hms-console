@@ -8,6 +8,7 @@
   "book": "Book appointment",
   "none": "No appointments yet. Use Book appointment to add one.",
   "status": {
+    "arrived": "Arrived",
     "booked": "Booked",
     "fulfilled": "Completed",
     "cancelled": "Cancelled",
@@ -16,16 +17,10 @@
   "close": "Close",
   "actions": {
     "menu": "Actions for the appointment with {doctor}",
-    "reschedule": "Reschedule",
     "edit": "Edit details",
-    "cancel": "Cancel appointment"
-  },
-  "reschedule": {
-    "title": "Reschedule appointment",
-    "description": "Now: {appointment}. Choose a new time.",
-    "save": "Save new time",
-    "done": "Appointment rescheduled",
-    "otherDoctor": "To see another doctor, cancel this appointment and book a new one."
+    "cancel": "Cancel appointment",
+    "arrive": "Mark arrived",
+    "complete": "Complete visit"
   },
   "edit": {
     "title": "Edit details",
@@ -61,5 +56,8 @@
   "choose": {
     "title": "Choose a patient",
     "intro": "Pick the patient to book an appointment for."
-  }
+  },
+  "arrived": "Marked as arrived",
+  "completed": "Visit completed",
+  "failed": "Could not update the appointment"
 }

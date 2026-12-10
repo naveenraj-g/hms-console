@@ -9,6 +9,8 @@ import type {
 } from "../application/schedules";
 import type { SchedulesService } from "../domain/schedules.service";
 import type { ListSlots, GetSlot, CreateSlot, CreateSlotFromJson, UpdateSlot, DeleteSlot } from "../application/slots";
+import type { AppointmentsService, DoctorsService } from "../domain/appointments.service";
+import type { BookWalkIn, ChangeAppointment, ListAppointments, ListDoctors } from "../application/appointments";
 import type { SlotsService } from "../domain/slots.service";
 
 /**
@@ -26,6 +28,13 @@ export interface SchedulingRegistry {
   CreateScheduleFromJson: CreateScheduleFromJson;
   UpdateSchedule: UpdateSchedule;
   DeleteSchedule: DeleteSchedule;
+  // Appointments and doctors
+  AppointmentsService: AppointmentsService;
+  DoctorsService: DoctorsService;
+  ListAppointments: ListAppointments;
+  ListDoctors: ListDoctors;
+  BookWalkIn: BookWalkIn;
+  ChangeAppointment: ChangeAppointment;
   // Slots
   SlotsService: SlotsService;
   ListSlots: ListSlots;

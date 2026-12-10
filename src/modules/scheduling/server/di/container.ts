@@ -2,7 +2,7 @@ import "server-only";
 
 import { createContainer } from "@evyweb/ioctopus";
 import { graphQLClient } from "@/modules/shared/server/graphql";
-import { registerSchedulesModule, registerSlotsModule } from "./modules";
+import { registerAppointmentsModule, registerSchedulesModule, registerSlotsModule } from "./modules";
 import type { SchedulingRegistry } from "./types";
 
 /**
@@ -14,6 +14,7 @@ const container = createContainer<SchedulingRegistry>();
 // Infrastructure: the shared gateway client, which every resource's service is built on.
 container.bind("GraphQLClient").toValue(graphQLClient);
 
+registerAppointmentsModule(container);
 registerSchedulesModule(container);
 registerSlotsModule(container);
 

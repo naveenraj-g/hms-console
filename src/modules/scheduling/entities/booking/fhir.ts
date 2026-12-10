@@ -64,7 +64,7 @@ export interface Slot {
   end: string;
 }
 
-export type AppointmentStatus = "booked" | "fulfilled" | "cancelled";
+export type AppointmentStatus = "arrived" | "booked" | "fulfilled" | "cancelled";
 
 export interface Appointment {
   resourceType: "Appointment";
@@ -78,7 +78,9 @@ export interface Appointment {
   cancelationReason?: CodeableConcept;
   start: string;
   end: string;
-  minutesDuration: number;
+  /** Left out for a walk-in: nobody knows how long the visit will take. */
+  minutesDuration?: number;
+  /** Left out for a walk-in: there is no slot. */
   slot?: Reference[];
   created: string;
   participant: { actor: Reference; required: "required"; status: "accepted" }[];

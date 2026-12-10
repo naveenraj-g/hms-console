@@ -7,12 +7,12 @@ import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { patientDisplayName } from "@/modules/patients/entities/patient";
 import { isPatientId } from "@/modules/patients/entities/paths";
 import { getPatientController } from "@/modules/patients/server/interface-adapters/patients";
 import { PatientAppointments } from "@/modules/scheduling/client/appointments/patient-appointments";
 import { appointmentPaths } from "@/modules/scheduling/entities/paths";
-import { getBookingDirectory, getSampleAppointments } from "@/modules/scheduling/server/mock/booking-directory";
+import { changeAppointmentAction } from "@/modules/scheduling/server/actions/appointments";
+import { listAppointmentsController } from "@/modules/scheduling/server/interface-adapters/appointments";
 import { FormServerError } from "@/modules/shared/client/forms";
 import { requirePermission } from "@/modules/shared/server/auth/require-permission";
 import { loadForPage } from "@/modules/shared/server/errors";
@@ -58,10 +58,11 @@ async function Content({ params }: { params: Props["params"] }) {
   if (!isPatientId(patientId)) notFound();
   await requirePermission("front-office-appointments:read");
 
-  const result = await loadForPage(() => getPatientController(patientId));
+  // The patient must exist (and be readable by this user); then their appointments are read from the FHIR server.
+  const patient = await loadForPage(() => getPatientController(patientId));
+  if (patient.error) return <FormServerError error={patient.error} />;
+  const result = await loadForPage(() => listAppointmentsController({ patientId }));
   if (result.error) return <FormServerError error={result.error} />;
 
-  // The patient is real; the visits are sample data.
-  const patient = { id: patientId, name: patientDisplayName(result.data) };
-  return <PatientAppointments patientId={patientId} samples={getSampleAppointments(patient)} doctors={getBookingDirectory().doctors} now={new Date().toISOString()} />;
+  return <PatientAppointments patientId={patientId} appointments={result.data} now={new Date().toISOString()} action={changeAppointmentAction} />;
 }

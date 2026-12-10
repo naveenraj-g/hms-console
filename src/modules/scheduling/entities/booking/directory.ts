@@ -49,7 +49,7 @@ export type Period = (typeof PERIODS)[number];
 
 export const periodOf = (time: string): Period => (time < "12:00" ? "morning" : time < "16:00" ? "afternoon" : "evening");
 
-export const VISIT_TYPES = ["ROUTINE", "FOLLOWUP", "CHECKUP"] as const;
+export const VISIT_TYPES = ["WALKIN", "ROUTINE", "FOLLOWUP", "CHECKUP"] as const;
 export type VisitType = (typeof VISIT_TYPES)[number];
 
 /** Codes of FHIR's appointment-cancellation-reason system: patient, provider, booked by mistake, other. */
@@ -87,7 +87,7 @@ export function filterDoctors(doctors: Doctor[], filters: DoctorFilters): Doctor
   );
 }
 
-const visitTypeConcept = (visitType: VisitType) => ({ coding: [{ system: "http://terminology.hl7.org/CodeSystem/v2-0276", code: visitType }] });
+export const visitTypeConcept = (visitType: VisitType) => ({ coding: [{ system: "http://terminology.hl7.org/CodeSystem/v2-0276", code: visitType }] });
 
 /**
  * The doctors' times with the appointments already booked taken out: a booked time is gone, and a patient cannot be
@@ -189,7 +189,7 @@ export function toAppointmentView(appointment: Appointment) {
     practitionerId: actor(appointment, "Practitioner")?.reference.split("/")[1] ?? "",
     cancelReason: (CANCEL_REASONS as readonly string[]).includes(cancel ?? "") ? (cancel as CancelReason) : null,
     start: appointment.start,
-    minutes: appointment.minutesDuration,
+    minutes: appointment.minutesDuration ?? 0,
     patientId: actor(appointment, "Patient")?.reference.split("/")[1] ?? "",
     patient: actor(appointment, "Patient")?.display ?? "",
     doctor: actor(appointment, "Practitioner")?.display ?? "",

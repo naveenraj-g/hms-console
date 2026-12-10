@@ -1,0 +1,23 @@
+/** Small readers for raw FHIR JSON (the resources the gateway returns under `included`), which is untyped. */
+export type Raw = Record<string, unknown>;
+
+export const asRecord = (value: unknown): Raw => (value && typeof value === "object" && !Array.isArray(value) ? (value as Raw) : {});
+export const asList = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
+export const asText = (value: unknown): string => (typeof value === "string" ? value : "");
+
+/** A CodeableConcept's text, else its first coding's display or code. */
+export function conceptText(value: unknown): string {
+  const concept = asRecord(value);
+  const coding = asRecord(asList(concept.coding)[0]);
+  return asText(concept.text) || asText(coding.display) || asText(coding.code);
+}
+
+/** A person's name: the `text`, else prefix, given and family names put together. */
+export function humanName(value: unknown): string {
+  const name = asRecord(asList(value)[0]);
+  const joined = [...asList(name.prefix), ...asList(name.given), name.family].map(asText).filter(Boolean).join(" ");
+  return asText(name.text) || joined;
+}
+
+/** `Type/id` of a resource, for matching references. */
+export const keyOf = (resource: Raw): string => `${asText(resource.resourceType)}/${asText(resource.id)}`;

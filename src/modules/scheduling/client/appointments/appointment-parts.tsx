@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarClockIcon, ClockIcon, MapPinIcon, MoreHorizontalIcon, PencilIcon, XCircleIcon } from "lucide-react";
+import { CheckCircle2Icon, ClockIcon, LogInIcon, MapPinIcon, MoreHorizontalIcon, PencilIcon, XCircleIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { appointmentPaths } from "../../entities/paths";
@@ -13,9 +13,9 @@ import { useClinicFormat } from "./use-clinic-format";
 /** The pieces of one appointment, drawn the same in the cards and in the table. */
 
 /** Where an appointment stands for the front desk: still to come, or what became of it. */
-export type AppointmentState = "upcoming" | "booked" | "fulfilled" | "cancelled";
+export type AppointmentState = "upcoming" | "arrived" | "booked" | "fulfilled" | "cancelled";
 export type AppointmentItem = ReturnType<typeof toAppointmentView> & { state: AppointmentState };
-export type Change = { kind: "reschedule" | "edit" | "cancel"; id: string };
+export type Change = { kind: "arrive" | "complete" | "edit" | "cancel"; id: string };
 
 export function AppointmentStatus({ item }: { item: AppointmentItem }) {
   const t = useTranslations("scheduling.appointments.list");
@@ -27,19 +27,28 @@ export function AppointmentStatus({ item }: { item: AppointmentItem }) {
   );
 }
 
-/** Reschedule, edit and cancel: only an appointment still to come can change. */
+/**
+ * What the front desk can do: mark a booked patient arrived, mark an arrived one completed (the end time is then
+ * real), edit the type and reason, or cancel. Completed and cancelled appointments are closed.
+ */
 export function AppointmentActions({ item, onChange }: { item: AppointmentItem; onChange: (change: Change) => void }) {
   const t = useTranslations("scheduling.appointments.list.actions");
-  if (item.state !== "upcoming") return null;
+  if (item.status === "fulfilled" || item.status === "cancelled") return null;
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button type="button" variant="ghost" size="icon-sm" aria-label={t("menu", { doctor: item.doctor })} />}>
         <MoreHorizontalIcon />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-44">
-        <DropdownMenuItem onClick={() => onChange({ kind: "reschedule", id: item.id })}>
-          <CalendarClockIcon /> {t("reschedule")}
-        </DropdownMenuItem>
+        {item.status === "booked" ? (
+          <DropdownMenuItem onClick={() => onChange({ kind: "arrive", id: item.id })}>
+            <LogInIcon /> {t("arrive")}
+          </DropdownMenuItem>
+        ) : (
+          <DropdownMenuItem onClick={() => onChange({ kind: "complete", id: item.id })}>
+            <CheckCircle2Icon /> {t("complete")}
+          </DropdownMenuItem>
+        )}
         <DropdownMenuItem onClick={() => onChange({ kind: "edit", id: item.id })}>
           <PencilIcon /> {t("edit")}
         </DropdownMenuItem>
@@ -97,7 +106,8 @@ export function AppointmentCard({ item, onChange, withPatient = false }: { item:
         <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
           <span className="flex items-center gap-1">
             <ClockIcon className="size-3.5 text-muted-foreground" aria-hidden="true" />
-            {format.time(date, item.start.slice(11, 16))} ({t("confirm.minutes", { count: item.minutes })})
+            {format.time(date, item.start.slice(11, 16))}
+            {item.minutes > 0 ? ` (${t("confirm.minutes", { count: item.minutes })})` : ""}
           </span>
           <span className="flex items-center gap-1">
             <MapPinIcon className="size-3.5 text-muted-foreground" aria-hidden="true" />

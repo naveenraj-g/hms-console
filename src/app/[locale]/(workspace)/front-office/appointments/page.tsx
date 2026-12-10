@@ -6,13 +6,11 @@ import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { patientsQueryConfig } from "@/modules/patients/entities/patient";
-import { listPatientsController } from "@/modules/patients/server/interface-adapters/patients";
 import { PatientAppointments } from "@/modules/scheduling/client/appointments/patient-appointments";
 import { appointmentPaths } from "@/modules/scheduling/entities/paths";
-import { getBookingDirectory, getSampleAppointments } from "@/modules/scheduling/server/mock/booking-directory";
+import { changeAppointmentAction } from "@/modules/scheduling/server/actions/appointments";
+import { listAppointmentsController } from "@/modules/scheduling/server/interface-adapters/appointments";
 import { FormServerError } from "@/modules/shared/client/forms";
-import { parseTableQuery } from "@/modules/shared/entities/table/search-params";
 import { requirePermission } from "@/modules/shared/server/auth/require-permission";
 import { loadForPage } from "@/modules/shared/server/errors";
 
@@ -21,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("meta.title") };
 }
 
-/** Every appointment, soonest first. A new one starts from Book appointment, which asks for the patient. */
+/** The newest appointments, read from the FHIR server. A new one starts from Book appointment, which asks for the patient. */
 export default async function AppointmentsPage() {
   const t = await getTranslations("scheduling.appointments.list");
 
@@ -48,10 +46,8 @@ export default async function AppointmentsPage() {
 async function Content() {
   await requirePermission("front-office-appointments:read");
 
-  // Demo: the earlier visits are invented for the patients on the first page of the patient list; new bookings come from the browser.
-  const result = await loadForPage(() => listPatientsController(parseTableQuery({}, patientsQueryConfig)));
+  const result = await loadForPage(() => listAppointmentsController());
   if (result.error) return <FormServerError error={result.error} />;
 
-  const samples = result.data.rows.flatMap((row) => getSampleAppointments({ id: row.id, name: row.name }));
-  return <PatientAppointments samples={samples} doctors={getBookingDirectory().doctors} now={new Date().toISOString()} />;
+  return <PatientAppointments appointments={result.data} now={new Date().toISOString()} action={changeAppointmentAction} />;
 }

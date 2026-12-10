@@ -9,9 +9,10 @@ import { cn } from "@/lib/utils";
 import { patientDisplayName } from "@/modules/patients/entities/patient";
 import { isPatientId } from "@/modules/patients/entities/paths";
 import { getPatientController } from "@/modules/patients/server/interface-adapters/patients";
-import { BookingWorkspace } from "@/modules/scheduling/client/appointments/booking-workspace";
+import { WalkInBooking } from "@/modules/scheduling/client/appointments/walk-in-booking";
 import { appointmentPaths } from "@/modules/scheduling/entities/paths";
-import { getBookingDirectory } from "@/modules/scheduling/server/mock/booking-directory";
+import { bookWalkInAction } from "@/modules/scheduling/server/actions/appointments";
+import { listDoctorsController } from "@/modules/scheduling/server/interface-adapters/appointments";
 import { FormServerError, FreshOnNavigation } from "@/modules/shared/client/forms";
 import { requirePermission } from "@/modules/shared/server/auth/require-permission";
 import { loadForPage } from "@/modules/shared/server/errors";
@@ -23,6 +24,10 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("meta.title") };
 }
 
+/**
+ * Walk-in booking: no schedule and no slots. The backup with days and times is the sibling route `scheduled` (not
+ * linked from anywhere).
+ */
 export default async function BookAppointmentPage({ params }: Props) {
   const t = await getTranslations("scheduling.appointments.book");
 
@@ -30,27 +35,17 @@ export default async function BookAppointmentPage({ params }: Props) {
     <section className="flex flex-col gap-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex flex-col gap-1">
-          <h2 className="text-lg font-semibold">{t("title")}</h2>
-          <p className="text-sm text-muted-foreground">{t("intro")}</p>
+          <h2 className="text-lg font-semibold">{t("walkIn.title")}</h2>
+          <p className="text-sm text-muted-foreground">{t("walkIn.intro")}</p>
         </div>
-        <Suspense>
-          <BackLink params={params} label={t("cancel")} />
-        </Suspense>
+        <Link href={appointmentPaths.list} className={cn(buttonVariants({ variant: "outline" }))}>
+          {t("cancel")}
+        </Link>
       </div>
       <Suspense fallback={<Skeleton className="h-96 w-full" />}>
         <Content params={params} />
       </Suspense>
     </section>
-  );
-}
-
-async function BackLink({ params, label }: { params: Props["params"]; label: string }) {
-  const { patientId } = await params;
-  if (!isPatientId(patientId)) return null;
-  return (
-    <Link href={appointmentPaths.patient(patientId)} className={cn(buttonVariants({ variant: "outline" }))}>
-      {label}
-    </Link>
   );
 }
 
@@ -62,11 +57,13 @@ async function Content({ params }: { params: Props["params"] }) {
   const result = await loadForPage(() => getPatientController(patientId));
   if (result.error) return <FormServerError error={result.error} />;
 
-  const { today, dates, doctors } = getBookingDirectory();
+  // The doctors are the practitioner roles of this organisation, read from the FHIR server.
+  const doctors = await loadForPage(() => listDoctorsController());
+  if (doctors.error) return <FormServerError error={doctors.error} />;
+
   return (
-    // A new visit starts with nothing selected.
     <FreshOnNavigation resetKey={patientId}>
-      <BookingWorkspace patient={{ id: patientId, name: patientDisplayName(result.data) }} today={today} dates={dates} doctors={doctors} />
+      <WalkInBooking patient={{ id: patientId, name: patientDisplayName(result.data) }} doctors={doctors.data} action={bookWalkInAction} />
     </FreshOnNavigation>
   );
 }
