@@ -18,7 +18,7 @@ export default async function PatientAppointmentsLayout({ children, params }: Pr
   const t = await getTranslations("scheduling.appointments.list");
 
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 p-6">
+    <div className="flex w-full flex-col gap-4 p-6">
       {/* One line, so the doctors and times get the height. */}
       <header className="flex items-center gap-3 border-b pb-3">
         <Link href={appointmentPaths.list} aria-label={t("back")} title={t("back")} className={cn(buttonVariants({ variant: "ghost", size: "icon-sm" }))}>

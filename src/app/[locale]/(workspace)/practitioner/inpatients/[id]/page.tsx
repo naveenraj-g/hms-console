@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function InpatientChartPage({ params }: PageProps<"/[locale]/practitioner/inpatients/[id]">) {
   return (
-    <div className="mx-auto w-full max-w-7xl p-6">
+    <div className="w-full p-6">
       <Suspense fallback={<Skeleton className="h-96 w-full" />}>
         <ChartPage params={params} kind="inpatient" />
       </Suspense>

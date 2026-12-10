@@ -35,6 +35,7 @@ const FIELDS = `
 
 const SearchDataSchema = z.object({
   searchFhirAppointments: z.object({
+    total: z.number().nullish(),
     appointments: z.array(AppointmentNodeSchema),
     /** The patients the appointments name, as raw FHIR JSON: the appointment itself holds only a link to each. */
     included: z.array(z.record(z.string(), z.unknown())).nullish(),
@@ -43,11 +44,12 @@ const SearchDataSchema = z.object({
 const CreateDataSchema = z.object({ createFhirAppointment: AppointmentNodeSchema });
 const UpdateDataSchema = z.object({ updateFhirAppointment: AppointmentNodeSchema });
 
-/** The newest appointments first, with the patients they name read in the same request. */
-export const searchAppointments = (variables: { params: SearchParam[]; count: number }): GraphQLOperation<z.infer<typeof SearchDataSchema>> => ({
+/** One page, sorted by the FHIR server, with the patients the page names read in the same request. */
+export const searchAppointments = (variables: { params: SearchParam[]; count: number; offset: number; sort?: string }): GraphQLOperation<z.infer<typeof SearchDataSchema>> => ({
   name: "SearchAppointments",
-  query: `query SearchAppointments($params: [FhirSearchParamInput!], $count: Int!, $include: [String!]) {
-    searchFhirAppointments(params: $params, count: $count, offset: 0, sort: "-date", include: $include) {
+  query: `query SearchAppointments($params: [FhirSearchParamInput!], $count: Int!, $offset: Int!, $sort: String, $include: [String!]) {
+    searchFhirAppointments(params: $params, count: $count, offset: $offset, sort: $sort, include: $include, total: ACCURATE) {
+      total
       appointments { ${FIELDS} }
       included
     }

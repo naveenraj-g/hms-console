@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { compact } from "@/modules/shared/entities/fhir";
+import type { TableQueryConfig } from "@/modules/shared/entities/table/search-params";
 import { CANCEL_REASONS, VISIT_TYPES, visitTypeConcept, type VisitType } from "./booking/directory";
 import type { CodeableConcept } from "./booking/fhir";
 
@@ -27,6 +28,19 @@ export interface DoctorOption {
   locationId?: string;
   location: string;
 }
+
+/** The appointment list: sorted by date and time (oldest first by default), filtered by status and type, all on the FHIR server. */
+export const appointmentsQueryConfig = {
+  pageSizes: [10, 20, 50],
+  sortableColumns: ["start"],
+  filterableColumns: ["status", "visitType"],
+  defaultSort: [{ id: "start", desc: false }],
+  maxSearchLength: 80,
+} as const satisfies TableQueryConfig;
+export type AppointmentSortField = "start";
+
+/** The FHIR statuses the list can filter by. */
+export const APPOINTMENT_STATUSES = ["booked", "arrived", "fulfilled", "cancelled"] as const;
 
 /** FHIR ids are letters, digits, "-" and "." (at most 64): anything else never reaches a search or a reference. */
 const fhirId = z.string().regex(/^[A-Za-z0-9\-.]{1,64}$/);

@@ -1,11 +1,12 @@
 import type { Actor } from "@/modules/shared/entities/auth/actor";
-import type { DoctorOption } from "../../entities/appointment";
+import type { ListQuery, Page } from "@/modules/shared/server/fhir/resource-service";
+import type { AppointmentSortField, DoctorOption } from "../../entities/appointment";
 import type { Appointment } from "../../entities/booking/fhir";
 
 /** What the application needs from Appointment data (the "port"); the tenant comes from the actor's token. */
 export interface AppointmentsService {
-  /** The newest appointments (of one patient when `patientId` is given). */
-  list(actor: Actor, query: { patientId?: string; count: number }): Promise<Appointment[]>;
+  /** One page of appointments (of one patient when `patientId` is given), filtered and sorted by the FHIR server. */
+  list(actor: Actor, query: ListQuery<AppointmentSortField>, patientId?: string): Promise<Page<Appointment>>;
   create(actor: Actor, resource: Record<string, unknown>): Promise<Appointment>;
   /** A merge-patch: an element sent as `null` is removed, one left out is kept. */
   update(actor: Actor, id: string, patch: Record<string, unknown>): Promise<Appointment>;

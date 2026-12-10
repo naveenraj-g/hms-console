@@ -3,7 +3,7 @@
     "title": "Appointments | DrGodly HMS"
   },
   "title": "Appointments",
-  "intro": "Every appointment, soonest first. Use Book appointment to add one for a patient.",
+  "intro": "Every appointment, by date and time, oldest first. Use Book appointment to add one for a patient.",
   "back": "All appointments",
   "book": "Book appointment",
   "none": "No appointments yet. Use Book appointment to add one.",

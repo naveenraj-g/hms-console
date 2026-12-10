@@ -49,7 +49,8 @@ export async function ConsoleShell({ children }: { children: React.ReactNode }) 
             <TopbarBreadcrumb />
           </Suspense>
         </ConsoleTopbar>
-        <div className="flex flex-1 flex-col">{children}</div>
+        {/* One content width for every page; a page that wants less (a form) narrows itself. */}
+        <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col">{children}</div>
       </SidebarInset>
     </SidebarProvider>
   );

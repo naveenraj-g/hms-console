@@ -1,27 +1,49 @@
 import { stripNulls } from "@/modules/shared/entities/fhir";
 import type { Actor } from "@/modules/shared/entities/auth/actor";
 import type { GraphQLClient } from "@/modules/shared/server/graphql";
+import { toSortParam, type ListQuery, type Page } from "@/modules/shared/server/fhir/resource-service";
+import { APPOINTMENT_STATUSES, type AppointmentSortField } from "../../../entities/appointment";
+import { VISIT_TYPES } from "../../../entities/booking/directory";
 import type { Appointment, AppointmentStatus, CodeableConcept } from "../../../entities/booking/fhir";
 import type { AppointmentsService } from "../../domain/appointments.service";
 import { humanName, keyOf } from "../fhir-json";
 import { createAppointment, searchAppointments, updateAppointment, type AppointmentNode } from "./appointment.documents";
 
-const STATUSES: readonly string[] = ["arrived", "booked", "fulfilled", "cancelled"];
+const STATUSES: readonly string[] = APPOINTMENT_STATUSES;
+
+/** The filters of the list as FHIR search parameters: several values of one filter mean "any of them" (a comma). */
+function searchParams(query: ListQuery<AppointmentSortField>, patientId?: string) {
+  const params: { name: string; value: string }[] = [];
+  if (patientId) params.push({ name: "patient", value: `Patient/${patientId}` });
+  const status = (query.filters.status ?? []).filter((value) => STATUSES.includes(value));
+  if (status.length > 0) params.push({ name: "status", value: status.join(",") });
+  const types = (query.filters.visitType ?? []).filter((value) => (VISIT_TYPES as readonly string[]).includes(value));
+  if (types.length > 0) params.push({ name: "appointment-type", value: types.join(",") });
+  return params;
+}
 
 /** Appointments from the gateway over GraphQL: knows the documents and the FHIR shape, nothing about pages or forms. */
 export class AppointmentsGraphqlService implements AppointmentsService {
   constructor(private readonly gateway: GraphQLClient) {}
 
-  async list(actor: Actor, query: { patientId?: string; count: number }): Promise<Appointment[]> {
-    const params = query.patientId ? [{ name: "patient", value: `Patient/${query.patientId}` }] : [];
-    const data = await this.gateway.execute(searchAppointments({ params, count: query.count }), actor);
+  async list(actor: Actor, query: ListQuery<AppointmentSortField>, patientId?: string): Promise<Page<Appointment>> {
+    const data = await this.gateway.execute(
+      searchAppointments({
+        params: searchParams(query, patientId),
+        count: query.pageSize,
+        offset: (query.page - 1) * query.pageSize,
+        sort: toSortParam(query.sort, { start: "date" }),
+      }),
+      actor,
+    );
     const result = data.searchFhirAppointments;
     // The appointment holds only a link to its patient: the name comes from the patient read in the same request.
     const names = new Map((result.included ?? []).map((resource) => [keyOf(resource), humanName(resource.name)]));
-    return result.appointments.flatMap((node) => {
+    const items = result.appointments.flatMap((node) => {
       const appointment = toAppointment(node, names);
       return appointment ? [appointment] : [];
     });
+    return { items, total: result.total ?? items.length };
   }
 
   async create(actor: Actor, resource: Record<string, unknown>): Promise<Appointment> {

@@ -15,7 +15,7 @@ export default async function PatientMedicalRecordsLayout({ children, params }: 
   const t = await getTranslations("patients.medicalRecords");
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 p-6">
+    <div className="flex w-full flex-col gap-6 p-6">
       <header className="flex flex-col gap-4 border-b pb-4">
         <Link href={medicalRecordPaths.list} className="inline-flex w-fit items-center gap-1 text-sm text-muted-foreground underline-offset-4 hover:underline">
           <ArrowLeftIcon className="size-4" aria-hidden="true" />

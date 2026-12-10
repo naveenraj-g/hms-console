@@ -5,7 +5,8 @@
 import { useCallback, useMemo, useState } from "react";
 import { useAction } from "next-safe-action/hooks";
 import { useTranslations } from "next-intl";
-import { DataTable, DataTableColumnHeader, DataTableToolbar, createDataTableColumnHelper, multiSelectFilterFn, useDataTable } from "@/modules/shared/client/table";
+import { DataTable, DataTableColumnHeader, DataTableToolbar, createDataTableColumnHelper, useServerDataTable } from "@/modules/shared/client/table";
+import { APPOINTMENT_STATUSES, appointmentsQueryConfig } from "../../entities/appointment";
 import { toAppointmentView, VISIT_TYPES } from "../../entities/booking/directory";
 import type { Appointment } from "../../entities/booking/fhir";
 import { toast } from "@/components/ui/toast";
@@ -19,20 +20,18 @@ import {
   AppointmentStatus,
   AppointmentWhen,
   type AppointmentItem,
-  type AppointmentState,
   type Change,
 } from "./appointment-parts";
 
 const helper = createDataTableColumnHelper<AppointmentItem>();
 const getRowId = (item: AppointmentItem) => item.id;
-const unique = (values: string[]) => [...new Set(values)].sort((a, b) => a.localeCompare(b)).map((value) => ({ value, label: value }));
 
 /**
  * Appointments, as a table (the default) or cards, with search and filters. What is still to come is
  * listed first, soonest at the top, and can be rescheduled, edited or cancelled. With a `patientId` they are that
  * patient's; without, everyone's, and each row names its patient.
  */
-export function PatientAppointments({ patientId, appointments, now, action }: { patientId?: string; appointments: Appointment[]; now: string; action: typeof changeAppointmentAction }) {
+export function PatientAppointments({ patientId, appointments, rowCount, now, action }: { patientId?: string; appointments: Appointment[]; rowCount: number; now: string; action: typeof changeAppointmentAction }) {
   const t = useTranslations("scheduling.appointments.list");
   const tb = useTranslations("scheduling.appointments.book");
   const router = useRouter();
@@ -53,16 +52,11 @@ export function PatientAppointments({ patientId, appointments, now, action }: { 
     [execute],
   );
 
+  // The server already filtered, sorted and paged: here each row only gets its display state.
   const items = useMemo(() => {
     const at = (value: string) => Date.parse(value);
-    const all = appointments
-      .map(toAppointmentView)
-      .filter((item) => !patientId || item.patientId === patientId)
-      .map((item): AppointmentItem => ({ ...item, state: item.status === "booked" && at(item.start) >= at(now) ? "upcoming" : item.status }));
-    const upcoming = all.filter((item) => item.state === "upcoming").sort((a, b) => at(a.start) - at(b.start));
-    const rest = all.filter((item) => item.state !== "upcoming").sort((a, b) => at(b.start) - at(a.start));
-    return [...upcoming, ...rest];
-  }, [appointments, patientId, now]);
+    return appointments.map(toAppointmentView).map((item): AppointmentItem => ({ ...item, state: item.status === "booked" && at(item.start) >= at(now) ? "upcoming" : item.status }));
+  }, [appointments, now]);
 
   const columns = useMemo(() => {
     const filter = (options: { value: string; label: string }[]) => ({ variant: "multiSelect" as const, options });
@@ -73,45 +67,43 @@ export function PatientAppointments({ patientId, appointments, now, action }: { 
             helper.accessor("patient", {
               header: ({ column }) => <DataTableColumnHeader column={column} title={t("columns.patient")} />,
               cell: (info) => <AppointmentPatient item={info.row.original} />,
-              sortFn: "alphanumeric",
+              enableSorting: false,
               meta: { label: t("columns.patient") },
             }),
           ]),
       helper.accessor("start", {
         header: ({ column }) => <DataTableColumnHeader column={column} title={t("columns.when")} />,
         cell: (info) => <AppointmentWhen item={info.row.original} />,
-        sortFn: "basic",
+        // Sorted on the FHIR server (`_sort=date`).
         meta: { label: t("columns.when") },
       }),
       helper.accessor("doctor", {
-        header: ({ column }) => <DataTableColumnHeader column={column} title={t("columns.doctor")} />,
+        header: t("columns.doctor"),
         cell: (info) => <span className="font-medium">{info.getValue()}</span>,
-        filterFn: multiSelectFilterFn,
-        meta: { label: t("columns.doctor"), filter: filter(unique(items.map((item) => item.doctor))) },
+        enableSorting: false,
+        meta: { label: t("columns.doctor") },
       }),
       helper.accessor("specialty", {
         header: t("columns.specialty"),
         enableSorting: false,
-        filterFn: multiSelectFilterFn,
-        meta: { label: t("columns.specialty"), filter: filter(unique(items.map((item) => item.specialty))) },
+        meta: { label: t("columns.specialty") },
       }),
       helper.accessor("visitType", {
         header: t("columns.visitType"),
         cell: (info) => tb(`visit.${info.getValue()}`),
         enableSorting: false,
-        filterFn: multiSelectFilterFn,
         meta: { label: t("columns.visitType"), filter: filter((VISIT_TYPES).map((value) => ({ value, label: tb(`visit.${value}`) }))) },
       }),
       helper.accessor("location", { header: t("columns.place"), enableSorting: false, meta: { label: t("columns.place") } }),
       helper.accessor("reason", { header: t("columns.reason"), cell: (info) => info.getValue() || "-", enableSorting: false, meta: { label: t("columns.reason") } }),
-      helper.accessor("state", {
+      // Filtered on the FHIR server by the real status; the badge shows the display state ("upcoming").
+      helper.accessor("status", {
         header: t("columns.status"),
         cell: (info) => <AppointmentStatus item={info.row.original} />,
         enableSorting: false,
-        filterFn: multiSelectFilterFn,
         meta: {
           label: t("columns.status"),
-          filter: filter((["upcoming", "arrived", "fulfilled", "cancelled"] satisfies AppointmentState[]).map((value) => ({ value, label: t(`status.${value}`) }))),
+          filter: filter(APPOINTMENT_STATUSES.map((value) => ({ value, label: t(`status.${value}`) }))),
         },
       }),
       helper.display({
@@ -122,9 +114,9 @@ export function PatientAppointments({ patientId, appointments, now, action }: { 
         meta: { label: t("columns.actions") },
       }),
     ]);
-  }, [t, tb, items, patientId, onChange]);
+  }, [t, tb, patientId, onChange]);
 
-  const table = useDataTable({ columns, data: items, getRowId });
+  const { table, isPending, reset } = useServerDataTable({ columns, data: items, rowCount, config: appointmentsQueryConfig, getRowId });
 
   const target = change ? items.find((item) => item.id === change.id) : undefined;
   const close = () => setChange(null);
@@ -134,9 +126,11 @@ export function PatientAppointments({ patientId, appointments, now, action }: { 
       <DataTable
         table={table}
         label={t("title")}
+        isPending={isPending}
+        pageSizes={appointmentsQueryConfig.pageSizes}
         grid={{ renderCard: (item) => <AppointmentCard item={item} onChange={onChange} withPatient={!patientId} />, className: "grid-cols-1 xl:grid-cols-2" }}
-        emptyState={items.length === 0 ? <p className="p-8 text-center text-sm text-muted-foreground">{t("none")}</p> : undefined}
-        toolbar={<DataTableToolbar table={table} searchPlaceholder={t("searchPlaceholder")} />}
+        emptyState={rowCount === 0 ? <p className="p-8 text-center text-sm text-muted-foreground">{t("none")}</p> : undefined}
+        toolbar={<DataTableToolbar table={table} search={false} isPending={isPending} onReset={reset} />}
       />
 
       {change && target ? (

@@ -27,7 +27,7 @@ export default async function ChoosePatientPage({ searchParams }: Props) {
   const t = await getTranslations("scheduling.appointments.list");
 
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 p-6">
+    <div className="flex w-full flex-col gap-6 p-6">
       <header className="flex items-start gap-3">
         <Link href={appointmentPaths.list} aria-label={t("back")} title={t("back")} className={cn(buttonVariants({ variant: "ghost", size: "icon-sm" }), "mt-1")}>
           <ArrowLeftIcon aria-hidden="true" />

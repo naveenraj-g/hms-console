@@ -17,7 +17,7 @@ type Props = LayoutProps<"/[locale]/front-office/patients/[id]">;
  */
 export default function PatientLayout({ children, params }: Props) {
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 p-6">
+    <div className="flex w-full flex-col gap-6 p-6">
       <Suspense fallback={<Skeleton className="h-28 w-full" />}>
         <Header params={params} />
       </Suspense>

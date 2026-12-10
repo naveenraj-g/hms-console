@@ -11,9 +11,11 @@ import { isPatientId } from "@/modules/patients/entities/paths";
 import { getPatientController } from "@/modules/patients/server/interface-adapters/patients";
 import { PatientAppointments } from "@/modules/scheduling/client/appointments/patient-appointments";
 import { appointmentPaths } from "@/modules/scheduling/entities/paths";
+import { appointmentsQueryConfig } from "@/modules/scheduling/entities/appointment";
 import { changeAppointmentAction } from "@/modules/scheduling/server/actions/appointments";
 import { listAppointmentsController } from "@/modules/scheduling/server/interface-adapters/appointments";
 import { FormServerError } from "@/modules/shared/client/forms";
+import { parseTableQuery } from "@/modules/shared/entities/table/search-params";
 import { requirePermission } from "@/modules/shared/server/auth/require-permission";
 import { loadForPage } from "@/modules/shared/server/errors";
 
@@ -24,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("meta.title") };
 }
 
-export default async function PatientAppointmentsPage({ params }: Props) {
+export default async function PatientAppointmentsPage({ params, searchParams }: Props) {
   const t = await getTranslations("scheduling.appointments.list");
 
   return (
@@ -36,7 +38,7 @@ export default async function PatientAppointmentsPage({ params }: Props) {
         </Suspense>
       </div>
       <Suspense fallback={<Skeleton className="h-64 w-full" />}>
-        <Content params={params} />
+        <Content params={params} searchParams={searchParams} />
       </Suspense>
     </section>
   );
@@ -53,7 +55,7 @@ async function BookLink({ params, label }: { params: Props["params"]; label: str
   );
 }
 
-async function Content({ params }: { params: Props["params"] }) {
+async function Content({ params, searchParams }: { params: Props["params"]; searchParams: Props["searchParams"] }) {
   const { patientId } = await params;
   if (!isPatientId(patientId)) notFound();
   await requirePermission("front-office-appointments:read");
@@ -61,8 +63,9 @@ async function Content({ params }: { params: Props["params"] }) {
   // The patient must exist (and be readable by this user); then their appointments are read from the FHIR server.
   const patient = await loadForPage(() => getPatientController(patientId));
   if (patient.error) return <FormServerError error={patient.error} />;
-  const result = await loadForPage(() => listAppointmentsController({ patientId }));
+  const query = parseTableQuery(await searchParams, appointmentsQueryConfig);
+  const result = await loadForPage(() => listAppointmentsController(query, patientId));
   if (result.error) return <FormServerError error={result.error} />;
 
-  return <PatientAppointments patientId={patientId} appointments={result.data} now={new Date().toISOString()} action={changeAppointmentAction} />;
+  return <PatientAppointments patientId={patientId} appointments={result.data.appointments} rowCount={result.data.rowCount} now={new Date().toISOString()} action={changeAppointmentAction} />;
 }

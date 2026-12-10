@@ -31,7 +31,7 @@ export default async function LocationsPage({ searchParams }: Props) {
   // With the hierarchy on screen (it marks itself `data-fill-height`) the page is exactly as tall as the screen below the
   // top bar (h-14), and the hierarchy takes what is left under the title.
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 p-6 lg:has-[[data-fill-height]]:h-[calc(100dvh-3.5rem)]">
+    <div className="flex w-full flex-col gap-6 p-6 lg:has-[[data-fill-height]]:h-[calc(100dvh-3.5rem)]">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex flex-col gap-1">
           <h1 className="text-2xl font-semibold">{t("title")}</h1>
