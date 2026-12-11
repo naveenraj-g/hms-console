@@ -1,6 +1,6 @@
 import type { Actor } from "@/modules/shared/entities/auth/actor";
 import { emptyDocumentReferenceForm } from "../../../entities/document-reference";
-import type { MedicalRecordResult, TUploadMedicalRecords } from "../../../entities/medical-record";
+import { MEDICAL_RECORD_TYPE, type MedicalRecordResult, type TUploadMedicalRecords } from "../../../entities/medical-record";
 import { patientDisplayName } from "../../../entities/patient";
 import { toActionError } from "@/modules/shared/server/errors";
 import type { DocumentReferencesService } from "../../domain/document-references.service";
@@ -26,8 +26,8 @@ export const uploadMedicalRecordsUseCase =
       stored.map(async (file): Promise<MedicalRecordResult> => {
         const form = emptyDocumentReferenceForm();
         form.status = "current";
-        // A coded type is only sent when the FHIR server can validate it; otherwise the chosen kind is kept as text.
-        form.type = FHIR_SERVER_LIMITS.typeCoding ? input.type : { coding: [], text: input.type.text || input.type.coding[0]?.display || "" };
+        // Always "Medical records". The code is only sent when the FHIR server can validate it; otherwise just the text.
+        form.type = FHIR_SERVER_LIMITS.typeCoding ? MEDICAL_RECORD_TYPE : { coding: [], text: MEDICAL_RECORD_TYPE.text };
         form.subject = { reference: `Patient/${patient.id}`, display: patientDisplayName(patient) };
         form.date = savedAt;
         form.description = input.description;
@@ -39,7 +39,7 @@ export const uploadMedicalRecordsUseCase =
               language: "",
               url: file.id,
               title: file.filename,
-              creation: input.recordDate || savedAt,
+              creation: savedAt,
               size: String(file.sizeBytes),
               hash: "",
             },

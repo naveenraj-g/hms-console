@@ -29,20 +29,16 @@
   },
   "cancel": {
     "title": "Cancel this appointment?",
-    "description": "{appointment}. The time becomes free for other patients.",
-    "reason": "Reason for cancelling",
-    "reasons": {
-      "pat": "Cancelled by the patient",
-      "prov": "Cancelled by the doctor or hospital",
-      "oth-err": "Booked by mistake",
-      "other": "Other reason"
-    },
+    "description": "{appointment}. The appointment will be marked as cancelled.",
     "keep": "Keep appointment",
     "confirm": "Cancel appointment",
     "done": "Appointment cancelled"
   },
-  "searchPlaceholder": "Search by patient, doctor, place or reason",
+  "searchPlaceholder": "Search by patient name or ID",
+  "tabs": { "label": "Show", "today": "Today", "done": "Done", "past": "Past" },
+  "range": { "from": "From", "to": "To" },
   "columns": {
+    "mr": "Patient ID",
     "patient": "Patient",
     "when": "Date and time",
     "doctor": "Doctor",

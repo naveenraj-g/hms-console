@@ -30,36 +30,28 @@ export function PatientRegistrationForm({ action }: { action: typeof createPatie
   const { control } = form;
 
   return (
-    <form onSubmit={handleSubmitWithAction} noValidate className="flex flex-col gap-6" aria-busy={isPending}>
+    <form onSubmit={handleSubmitWithAction} noValidate className="flex flex-col gap-4" aria-busy={isPending}>
       <FormServerError error={serverError} />
 
-      <fieldset className="grid gap-4 sm:grid-cols-2">
-        <legend className="mb-3 text-sm font-semibold">{t("person")}</legend>
-        <FormInput control={control} name="name" label={t("name")} placeholder={t("namePlaceholder")} />
-        <FormInput control={control} name="fatherName" label={t("fatherName")} />
-        <FormCode control={control} name="gender" label={t("gender")} resource="Patient" field="gender" />
-        <FormInput control={control} name="age" type="number" label={t("age")} placeholder={t("agePlaceholder")} />
-      </fieldset>
-
-      <fieldset className="grid gap-4 sm:grid-cols-[8rem_minmax(0,1fr)]">
-        <legend className="mb-3 text-sm font-semibold">{t("contact")}</legend>
-        <FormSelect control={control} name="phoneCode" label={t("phoneCode")}>
+      {/* One compact grid (6 columns from "sm" up) so the whole form fits a laptop screen without scrolling. */}
+      <div className="grid gap-x-4 gap-y-3 sm:grid-cols-6">
+        <FormInput control={control} name="name" label={t("name")} placeholder={t("namePlaceholder")} className="sm:col-span-3" />
+        <FormInput control={control} name="fatherName" label={t("fatherName")} className="sm:col-span-3" />
+        <FormCode control={control} name="gender" label={t("gender")} resource="Patient" field="gender" className="sm:col-span-2" />
+        <FormInput control={control} name="age" type="number" label={t("age")} placeholder={t("agePlaceholder")} className="sm:col-span-1" />
+        <FormSelect control={control} name="phoneCode" label={t("phoneCode")} className="sm:col-span-1">
           {PHONE_CODES.map((code) => (
             <NativeSelectOption key={code} value={code}>
               {code}
             </NativeSelectOption>
           ))}
         </FormSelect>
-        <FormInput control={control} name="phone" type="tel" label={t("phone")} placeholder={t("phonePlaceholder")} />
-      </fieldset>
-
-      <fieldset className="grid gap-4 sm:grid-cols-3">
-        <legend className="mb-3 text-sm font-semibold">{t("address")}</legend>
-        <FormTextarea control={control} name="addressLine" label={t("addressLine")} className="sm:col-span-3" />
-        <FormInput control={control} name="city" label={t("city")} />
-        <FormInput control={control} name="state" label={t("state")} />
-        <FormInput control={control} name="postalCode" label={t("postalCode")} />
-      </fieldset>
+        <FormInput control={control} name="phone" type="tel" label={t("phone")} placeholder={t("phonePlaceholder")} className="sm:col-span-2" />
+        <FormTextarea control={control} name="addressLine" label={t("addressLine")} rows={2} className="sm:col-span-6" />
+        <FormInput control={control} name="city" label={t("city")} className="sm:col-span-2" />
+        <FormInput control={control} name="state" label={t("state")} className="sm:col-span-2" />
+        <FormInput control={control} name="postalCode" label={t("postalCode")} className="sm:col-span-2" />
+      </div>
 
       <FormActions isPending={isPending} submit={tc("submit")} submitting={tc("submitting")} cancel={tc("cancel")} cancelHref={patientPaths.list} />
     </form>

@@ -14,6 +14,8 @@ export interface CodeableConcept {
 export interface Reference {
   reference: string;
   display?: string;
+  /** The target's business identifier (here the patient's medical record number). */
+  identifier?: { value: string };
 }
 
 export interface Practitioner {

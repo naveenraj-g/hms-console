@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/toast";
 import { Link, useRouter } from "@/i18n/navigation";
 import { FileDropzone, FileUploadProvider, useFileUploads } from "@/modules/shared/client/filenest";
-import { FormConcept, FormDateTime, FormServerError, FormTextarea, useErrorText } from "@/modules/shared/client/forms";
+import { FormServerError, FormTextarea, useErrorText } from "@/modules/shared/client/forms";
 import type { ActionError } from "@/modules/shared/entities";
 import { configureZodMessages } from "@/modules/shared/entities/validation/zod-config";
 import {
@@ -119,10 +119,6 @@ function UploadForm({ patient, uploadAction, doneHref }: { patient: MedicalRecor
       <section className="space-y-4">
         <h2 className="text-sm font-semibold">{t("details")}</h2>
         <p className="text-sm text-muted-foreground">{t("detailsHelp")}</p>
-        <FormConcept control={form.control} name="type" label={t("type")} description={t("typeHelp")} resource="DocumentReference" field="type" />
-        <div className="grid gap-4 sm:grid-cols-2">
-          <FormDateTime control={form.control} name="recordDate" mode="date" label={t("recordDate")} description={t("recordDateHelp")} />
-        </div>
         <FormTextarea control={form.control} name="description" label={t("description")} description={t("descriptionHelp")} />
       </section>
 

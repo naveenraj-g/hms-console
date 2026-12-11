@@ -8,7 +8,7 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { PatientAppointments } from "@/modules/scheduling/client/appointments/patient-appointments";
 import { appointmentPaths } from "@/modules/scheduling/entities/paths";
-import { appointmentsQueryConfig } from "@/modules/scheduling/entities/appointment";
+import { appointmentsQueryConfig, parseScope } from "@/modules/scheduling/entities/appointment";
 import { changeAppointmentAction } from "@/modules/scheduling/server/actions/appointments";
 import { listAppointmentsController } from "@/modules/scheduling/server/interface-adapters/appointments";
 import { FormServerError } from "@/modules/shared/client/forms";
@@ -50,9 +50,11 @@ export default async function AppointmentsPage({ searchParams }: Props) {
 async function Content({ searchParams }: { searchParams: Props["searchParams"] }) {
   await requirePermission("front-office-appointments:read");
 
-  const query = parseTableQuery(await searchParams, appointmentsQueryConfig);
-  const result = await loadForPage(() => listAppointmentsController(query));
+  const params = await searchParams;
+  const query = parseTableQuery(params, appointmentsQueryConfig);
+  const scope = parseScope(params);
+  const result = await loadForPage(() => listAppointmentsController(query, undefined, scope));
   if (result.error) return <FormServerError error={result.error} />;
 
-  return <PatientAppointments appointments={result.data.appointments} rowCount={result.data.rowCount} now={new Date().toISOString()} action={changeAppointmentAction} />;
+  return <PatientAppointments scope={scope} counts={result.data.counts} appointments={result.data.appointments} rowCount={result.data.rowCount} now={new Date().toISOString()} action={changeAppointmentAction} />;
 }

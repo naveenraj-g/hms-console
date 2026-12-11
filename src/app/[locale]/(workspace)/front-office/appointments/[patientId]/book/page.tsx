@@ -2,15 +2,11 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Link } from "@/i18n/navigation";
-import { cn } from "@/lib/utils";
 import { patientDisplayName } from "@/modules/patients/entities/patient";
 import { isPatientId } from "@/modules/patients/entities/paths";
 import { getPatientController } from "@/modules/patients/server/interface-adapters/patients";
 import { WalkInBooking } from "@/modules/scheduling/client/appointments/walk-in-booking";
-import { appointmentPaths } from "@/modules/scheduling/entities/paths";
 import { bookWalkInAction } from "@/modules/scheduling/server/actions/appointments";
 import { listDoctorsController } from "@/modules/scheduling/server/interface-adapters/appointments";
 import { FormServerError, FreshOnNavigation } from "@/modules/shared/client/forms";
@@ -33,14 +29,9 @@ export default async function BookAppointmentPage({ params }: Props) {
 
   return (
     <section className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex flex-col gap-1">
-          <h2 className="text-lg font-semibold">{t("walkIn.title")}</h2>
-          <p className="text-sm text-muted-foreground">{t("walkIn.intro")}</p>
-        </div>
-        <Link href={appointmentPaths.list} className={cn(buttonVariants({ variant: "outline" }))}>
-          {t("cancel")}
-        </Link>
+      <div className="flex flex-col gap-1">
+        <h2 className="text-lg font-semibold">{t("walkIn.title")}</h2>
+        <p className="text-sm text-muted-foreground">{t("walkIn.intro")}</p>
       </div>
       <Suspense fallback={<Skeleton className="h-96 w-full" />}>
         <Content params={params} />

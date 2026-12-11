@@ -5,7 +5,7 @@
   "title": "Patients",
   "intro": "Register patients and find them by name. Open a patient to see their details and past medical records.",
   "new": "New patient",
-  "searchPlaceholder": "Search by name",
+  "searchPlaceholder": "Search by name or ID",
   "columns": {
     "name": "Name",
     "identifier": "ID",

@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { compact } from "@/modules/shared/entities/fhir";
 import type { TableQueryConfig } from "@/modules/shared/entities/table/search-params";
-import { CANCEL_REASONS, VISIT_TYPES, visitTypeConcept, type VisitType } from "./booking/directory";
+import { VISIT_TYPES, clinicInstant, visitTypeConcept, type VisitType } from "./booking/directory";
 import type { CodeableConcept } from "./booking/fhir";
 
 /**
@@ -39,6 +39,55 @@ export const appointmentsQueryConfig = {
 } as const satisfies TableQueryConfig;
 export type AppointmentSortField = "start";
 
+/**
+ * The three views of the list, which never overlap. Today: the queue, booked and arrived for today. Done: today's
+ * completed and cancelled. Past: before today, every status, optionally narrowed to a range of days (`from`, `to`:
+ * clinic dates, both included).
+ */
+export const APPOINTMENT_TABS = ["today", "done", "past"] as const;
+export type AppointmentTab = (typeof APPOINTMENT_TABS)[number];
+export interface AppointmentScope {
+  tab: AppointmentTab;
+  /** Clinic dates ("2026-12-10"), only used by the past tab. */
+  from?: string;
+  to?: string;
+}
+export type AppointmentCounts = Record<AppointmentTab, number>;
+
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+const validDay = (value: string | undefined) => (value && DAY.test(value) && !Number.isNaN(Date.parse(`${value}T00:00:00Z`)) ? value : undefined);
+const first = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value);
+
+/** The tab and day range from the page's search params (untrusted: anything unknown falls back to today). */
+export function parseScope(params: Record<string, string | string[] | undefined>): AppointmentScope {
+  const tab = (APPOINTMENT_TABS as readonly string[]).includes(first(params.tab) ?? "") ? (first(params.tab) as AppointmentTab) : "today";
+  if (tab !== "past") return { tab };
+  const from = validDay(first(params.from));
+  const to = validDay(first(params.to));
+  return { tab, ...(from ? { from } : {}), ...(to ? { to } : {}) };
+}
+
+const nextDay = (day: string) => new Date(Date.parse(`${day}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+/** The start of a clinic day as a UTC instant (no "+" in it, which a query string would turn into a space). */
+const dayStart = (day: string) => new Date(clinicInstant(day, "00:00")).toISOString();
+
+/** The statuses each tab can hold (past holds all of them). */
+export const TAB_STATUSES: Record<AppointmentTab, readonly string[]> = {
+  today: ["booked", "arrived"],
+  done: ["fulfilled", "cancelled"],
+  past: ["booked", "arrived", "fulfilled", "cancelled"],
+};
+
+/** What a tab means for the FHIR search: the `date` conditions (all must hold) and the statuses it holds. `today` is the clinic's date now. */
+export function scopeSearch(scope: AppointmentScope, today: string): { dates: string[]; statuses: readonly string[] } {
+  const statuses = TAB_STATUSES[scope.tab];
+  if (scope.tab !== "past") return { dates: [`ge${dayStart(today)}`, `lt${dayStart(nextDay(today))}`], statuses };
+  return {
+    statuses,
+    dates: [`lt${dayStart(today)}`, ...(scope.from ? [`ge${dayStart(scope.from)}`] : []), ...(scope.to ? [`lt${dayStart(nextDay(scope.to))}`] : [])],
+  };
+}
+
 /** The FHIR statuses the list can filter by. */
 export const APPOINTMENT_STATUSES = ["booked", "arrived", "fulfilled", "cancelled"] as const;
 
@@ -63,7 +112,7 @@ export const AppointmentChangeSchema = z.discriminatedUnion("change", [
   z.object({ change: z.literal("arrive"), id: fhirId }),
   z.object({ change: z.literal("complete"), id: fhirId }),
   z.object({ change: z.literal("edit"), id: fhirId, visitType: z.enum(VISIT_TYPES), reason: z.string().trim().max(300) }),
-  z.object({ change: z.literal("cancel"), id: fhirId, reason: z.enum(CANCEL_REASONS) }),
+  z.object({ change: z.literal("cancel"), id: fhirId }),
 ]);
 export type TAppointmentChange = z.infer<typeof AppointmentChangeSchema>;
 
@@ -108,6 +157,6 @@ export function changePatch(change: TAppointmentChange, now: Date): Record<strin
     case "edit":
       return { appointmentType: visitTypeConcept(change.visitType), reasonCode: change.reason ? [{ text: change.reason }] : null };
     case "cancel":
-      return { status: "cancelled", cancelationReason: { coding: [{ system: "http://terminology.hl7.org/CodeSystem/appointment-cancellation-reason", code: change.reason }] } };
+      return { status: "cancelled" };
   }
 }

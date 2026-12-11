@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { CodeableConceptSchema, emptyCodeableConcept } from "@/modules/shared/entities/fhir";
+import type { CodeableConcept } from "@/modules/shared/entities/fhir";
 import { MEGABYTE, type FileRules } from "@/modules/shared/entities/files";
 
 /**
@@ -29,20 +29,22 @@ export const MEDICAL_RECORD_RULES: FileRules = {
 export const FILE_ID_PATTERN = /^[A-Za-z0-9_-]{6,80}$/;
 export const isFileId = (value: string) => FILE_ID_PATTERN.test(value);
 
-/** A date as a date picker gives it ("2026-05-17"), or empty. */
-const dateOnly = z.string().trim().regex(/^(\d{4}-\d{2}-\d{2})?$/, "validation.invalidFormat");
+/**
+ * The document type of every uploaded record: LOINC 11503-0 "Medical records" (a code of the DocumentReference.type
+ * value set), with the same words as text. The server sets it; the screen does not ask for it.
+ */
+export const MEDICAL_RECORD_TYPE: CodeableConcept = {
+  coding: [{ system: "http://loinc.org", code: "11503-0", display: "Medical records" }],
+  text: "Medical records",
+};
 
 /** What the user fills in for a batch of files; it applies to every file in the batch. */
 export const MedicalRecordDetailsSchema = z.object({
-  /** What kind of document it is (a code from the value set, and/or free text). */
-  type: CodeableConceptSchema,
   description: z.string().trim().max(500),
-  /** When the original document was made (not when it was uploaded). */
-  recordDate: dateOnly,
 });
 export type TMedicalRecordDetails = z.infer<typeof MedicalRecordDetailsSchema>;
 
-export const emptyMedicalRecordDetails = (): TMedicalRecordDetails => ({ type: emptyCodeableConcept(), description: "", recordDate: "" });
+export const emptyMedicalRecordDetails = (): TMedicalRecordDetails => ({ description: "" });
 
 /** What the server accepts to save uploaded files as records. The names, types and sizes of the files come from FileNest, not from here. */
 export const UploadMedicalRecordsSchema = MedicalRecordDetailsSchema.extend({

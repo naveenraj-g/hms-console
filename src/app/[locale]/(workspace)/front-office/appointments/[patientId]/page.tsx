@@ -11,7 +11,7 @@ import { isPatientId } from "@/modules/patients/entities/paths";
 import { getPatientController } from "@/modules/patients/server/interface-adapters/patients";
 import { PatientAppointments } from "@/modules/scheduling/client/appointments/patient-appointments";
 import { appointmentPaths } from "@/modules/scheduling/entities/paths";
-import { appointmentsQueryConfig } from "@/modules/scheduling/entities/appointment";
+import { appointmentsQueryConfig, parseScope } from "@/modules/scheduling/entities/appointment";
 import { changeAppointmentAction } from "@/modules/scheduling/server/actions/appointments";
 import { listAppointmentsController } from "@/modules/scheduling/server/interface-adapters/appointments";
 import { FormServerError } from "@/modules/shared/client/forms";
@@ -63,9 +63,11 @@ async function Content({ params, searchParams }: { params: Props["params"]; sear
   // The patient must exist (and be readable by this user); then their appointments are read from the FHIR server.
   const patient = await loadForPage(() => getPatientController(patientId));
   if (patient.error) return <FormServerError error={patient.error} />;
-  const query = parseTableQuery(await searchParams, appointmentsQueryConfig);
-  const result = await loadForPage(() => listAppointmentsController(query, patientId));
+  const search = await searchParams;
+  const query = parseTableQuery(search, appointmentsQueryConfig);
+  const scope = parseScope(search);
+  const result = await loadForPage(() => listAppointmentsController(query, patientId, scope));
   if (result.error) return <FormServerError error={result.error} />;
 
-  return <PatientAppointments patientId={patientId} appointments={result.data.appointments} rowCount={result.data.rowCount} now={new Date().toISOString()} action={changeAppointmentAction} />;
+  return <PatientAppointments patientId={patientId} scope={scope} counts={result.data.counts} appointments={result.data.appointments} rowCount={result.data.rowCount} now={new Date().toISOString()} action={changeAppointmentAction} />;
 }

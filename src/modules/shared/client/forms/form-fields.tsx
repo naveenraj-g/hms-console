@@ -112,7 +112,7 @@ export function FormDateTime<T extends FieldValues>({ mode = "datetime", placeho
   );
 }
 
-export function FormTextarea<T extends FieldValues>({ placeholder, disabled, ...rest }: BaseProps<T>) {
+export function FormTextarea<T extends FieldValues>({ placeholder, disabled, rows, ...rest }: BaseProps<T> & { rows?: number }) {
   return (
     <FormField {...rest}>
       {({ id, invalid, describedBy, field }) => (
@@ -121,6 +121,7 @@ export function FormTextarea<T extends FieldValues>({ placeholder, disabled, ...
           id={id}
           placeholder={placeholder}
           disabled={disabled}
+          rows={rows}
           aria-invalid={invalid}
           aria-describedby={describedBy}
           value={(field.value as string | undefined) ?? ""}

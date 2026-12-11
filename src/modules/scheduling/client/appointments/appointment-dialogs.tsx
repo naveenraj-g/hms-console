@@ -11,7 +11,7 @@ import { toast } from "@/components/ui/toast";
 import { useRouter } from "@/i18n/navigation";
 import { FormServerError } from "@/modules/shared/client/forms";
 import type { ActionError } from "@/modules/shared/entities";
-import { CANCEL_REASONS, VISIT_TYPES, type CancelReason, type VisitType } from "../../entities/booking/directory";
+import { VISIT_TYPES, type VisitType } from "../../entities/booking/directory";
 import type { changeAppointmentAction } from "../../server/actions/appointments";
 import type { AppointmentItem } from "./appointment-parts";
 import { useClinicFormat } from "./use-clinic-format";
@@ -19,7 +19,7 @@ import { useClinicFormat } from "./use-clinic-format";
 /** The changes that need a form (edit, cancel), each in its own dialog. Render one only while it is open. */
 type ChangeAction = typeof changeAppointmentAction;
 
-function AppointmentDialog({ title, description, onClose, children, footer, error }: { title: string; description: string; onClose: () => void; children: ReactNode; footer: ReactNode; error: ActionError | null }) {
+function AppointmentDialog({ title, description, onClose, children, footer, error }: { title: string; description: string; onClose: () => void; children?: ReactNode; footer: ReactNode; error: ActionError | null }) {
   return (
     <Dialog open onOpenChange={(open) => (open ? undefined : onClose())}>
       <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-md">
@@ -107,7 +107,6 @@ export function EditDetailsDialog({ item, action, onClose }: { item: Appointment
 export function CancelAppointmentDialog({ item, action, onClose }: { item: AppointmentItem; action: ChangeAction; onClose: () => void }) {
   const t = useTranslations("scheduling.appointments.list");
   const summary = useSummary(item);
-  const [reason, setReason] = useState<CancelReason>("pat");
   const { execute, isPending, error } = useChange(action, t("cancel.done"), onClose);
 
   return (
@@ -121,22 +120,11 @@ export function CancelAppointmentDialog({ item, action, onClose }: { item: Appoi
           <Button type="button" variant="outline" onClick={onClose}>
             {t("cancel.keep")}
           </Button>
-          <Button type="button" variant="destructive" disabled={isPending} onClick={() => execute({ change: "cancel", id: item.id, reason })}>
+          <Button type="button" variant="destructive" disabled={isPending} onClick={() => execute({ change: "cancel", id: item.id })}>
             {t("cancel.confirm")}
           </Button>
         </>
       }
-    >
-      <label className={field}>
-        {t("cancel.reason")}
-        <NativeSelect value={reason} className="w-full font-normal" onChange={(event) => setReason(event.target.value as CancelReason)}>
-          {CANCEL_REASONS.map((value) => (
-            <NativeSelectOption key={value} value={value}>
-              {t(`cancel.reasons.${value}`)}
-            </NativeSelectOption>
-          ))}
-        </NativeSelect>
-      </label>
-    </AppointmentDialog>
+    />
   );
 }

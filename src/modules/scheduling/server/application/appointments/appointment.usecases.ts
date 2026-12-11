@@ -1,15 +1,15 @@
 import type { Actor } from "@/modules/shared/entities/auth/actor";
 import { NotFoundError } from "@/modules/shared/server/errors";
 import { boundedQuery, type ListQuery, type Page } from "@/modules/shared/server/fhir/resource-service";
-import { changePatch, walkInResource, type AppointmentSortField, type DoctorOption, type TAppointmentChange, type TWalkInBooking } from "../../../entities/appointment";
+import { changePatch, walkInResource, type AppointmentScope, type AppointmentSortField, type DoctorOption, type TAppointmentChange, type TWalkInBooking } from "../../../entities/appointment";
 import type { Appointment } from "../../../entities/booking/fhir";
 import type { AppointmentsService, DoctorsService } from "../../domain/appointments.service";
 
 /** One page of appointments; the page and page size are kept within bounds. */
 export const listAppointmentsUseCase =
   (service: AppointmentsService) =>
-  (actor: Actor, query: ListQuery<AppointmentSortField>, patientId?: string): Promise<Page<Appointment>> =>
-    service.list(actor, boundedQuery(query), patientId);
+  (actor: Actor, query: ListQuery<AppointmentSortField>, patientId?: string, scope?: AppointmentScope): Promise<Page<Appointment>> =>
+    service.list(actor, boundedQuery(query), patientId, scope);
 
 export const listDoctorsUseCase =
   (service: DoctorsService) =>

@@ -182,16 +182,15 @@ const actor = (appointment: Appointment, type: string) => appointment.participan
 
 export function toAppointmentView(appointment: Appointment) {
   const code = appointment.appointmentType?.coding?.[0]?.code;
-  const cancel = appointment.cancelationReason?.coding?.[0]?.code;
   return {
     id: appointment.id,
     status: appointment.status,
     practitionerId: actor(appointment, "Practitioner")?.reference.split("/")[1] ?? "",
-    cancelReason: (CANCEL_REASONS as readonly string[]).includes(cancel ?? "") ? (cancel as CancelReason) : null,
     start: appointment.start,
     minutes: appointment.minutesDuration ?? 0,
     patientId: actor(appointment, "Patient")?.reference.split("/")[1] ?? "",
     patient: actor(appointment, "Patient")?.display ?? "",
+    patientMr: actor(appointment, "Patient")?.identifier?.value ?? "",
     doctor: actor(appointment, "Practitioner")?.display ?? "",
     location: actor(appointment, "Location")?.display ?? "",
     specialty: appointment.specialty?.[0]?.text ?? "",

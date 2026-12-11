@@ -21,10 +21,7 @@ export type Change = { kind: "arrive" | "complete" | "edit" | "cancel"; id: stri
 export function AppointmentStatus({ item }: { item: AppointmentItem }) {
   const t = useTranslations("scheduling.appointments.list");
   return (
-    <span className="flex flex-col items-start gap-1">
-      <Badge variant={statusTone(item.state)}>{t(`status.${item.state}`)}</Badge>
-      {item.cancelReason ? <span className="text-xs text-muted-foreground">{t(`cancel.reasons.${item.cancelReason}`)}</span> : null}
-    </span>
+    <Badge variant={statusTone(item.state)}>{t(`status.${item.state}`)}</Badge>
   );
 }
 
@@ -74,11 +71,14 @@ export function AppointmentWhen({ item }: { item: AppointmentItem }) {
 }
 
 /** The patient's name, linking to that patient's own appointments. */
-export function AppointmentPatient({ item }: { item: AppointmentItem }) {
+export function AppointmentPatient({ item, showMr = true }: { item: AppointmentItem; showMr?: boolean }) {
   return (
-    <Link href={appointmentPaths.patient(item.patientId)} className="font-medium hover:underline">
-      {item.patient}
-    </Link>
+    <span className="flex flex-col">
+      <Link href={appointmentPaths.patient(item.patientId)} className="font-medium hover:underline">
+        {item.patient}
+      </Link>
+      {showMr && item.patientMr ? <span className="text-xs text-muted-foreground">{item.patientMr}</span> : null}
+    </span>
   );
 }
 

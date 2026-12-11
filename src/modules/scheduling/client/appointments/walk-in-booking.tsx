@@ -101,31 +101,8 @@ export function WalkInBooking({
         </fieldset>
       </div>
 
-      {/* Right: what is filled from the doctor, then the visit details. */}
+      {/* Right: the visit details. (What is filled from the doctor is `DoctorDetails`, kept but not shown.) */}
       <div className="flex min-h-0 flex-col gap-4 lg:overflow-y-auto lg:pr-1">
-        {doctor ? (
-          <section aria-label={t("walkIn.details")} className="rounded-lg bg-muted/50 p-4">
-            <h3 className="mb-2 text-sm font-medium">{t("walkIn.details")}</h3>
-            <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
-              {(
-                [
-                  [t("walkIn.specialty"), doctor.specialtyName],
-                  [t("walkIn.category"), doctor.category],
-                  [t("walkIn.place"), doctor.location],
-                  [t("walkIn.qualification"), doctor.qualification],
-                  [t("walkIn.languages"), doctor.languages.join(", ")],
-                  [t("walkIn.when"), t("walkIn.now")],
-                ] satisfies [string, string][]
-              ).map(([label, value]) => (
-                <div key={label} className="contents">
-                  <dt className="text-muted-foreground">{label}</dt>
-                  <dd className="min-w-0 font-medium break-words">{value || "-"}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-        ) : null}
-
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="flex flex-col gap-1.5 text-sm font-medium">
             {t("walkIn.status")}

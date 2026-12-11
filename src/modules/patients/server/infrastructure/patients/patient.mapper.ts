@@ -111,10 +111,14 @@ export function toFhirPatch(form: TPatientForm): Record<string, unknown> {
   return Object.fromEntries(EDITABLE_ELEMENTS.map((key) => [key, elements[key] ?? null]));
 }
 
-/** `name` matches any part of any name, so "contains" finds a patient by a few letters. */
+/**
+ * One search box for name and ID. Text with a digit is an identifier (the medical record number, an exact match);
+ * anything else is a name, where `name` matches any part of any name, so "contains" finds a patient by a few letters.
+ */
 export function searchParams(query: ListQuery<PatientSortField>): SearchParam[] {
   const params: SearchParam[] = [];
-  if (query.search) params.push({ name: "name:contains", value: query.search });
+  const text = query.search.replace(/[|,$]/g, " ").trim();
+  if (text) params.push(/\d/.test(text) ? { name: "identifier", value: text } : { name: "name:contains", value: text });
   const active = (query.filters.active ?? []).filter((value) => (ACTIVE_FILTER_VALUES as readonly string[]).includes(value));
   // Both values chosen is the same as no filter.
   if (active.length === 1) params.push({ name: "active", value: active[0] });
