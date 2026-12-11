@@ -74,7 +74,7 @@ export function WardSection({
         </div>
         <div className="flex items-center gap-2">
           {ward.gender ? <Badge variant="outline">{t(`gender.${ward.gender}`)}</Badge> : null}
-          <Badge variant={count.free ? "default" : "secondary"}>{t("freeOf", { free: count.free, total: beds.length })}</Badge>
+          <Badge variant={count.free ? "success" : "danger"}>{t("freeOf", { free: count.free, total: beds.length })}</Badge>
         </div>
       </header>
       <div className="flex flex-wrap gap-4 p-4">

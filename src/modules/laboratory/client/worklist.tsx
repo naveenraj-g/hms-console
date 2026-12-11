@@ -7,6 +7,7 @@ import { ChevronRightIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsStringLiteral, useQueryState } from "nuqs";
 import { Badge } from "@/components/ui/badge";
+import { statusTone } from "@/modules/shared/entities/status-tone";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -78,7 +79,7 @@ function TodoTable({ rows, discipline }: { rows: TodoRow[]; discipline: Discipli
         todoHelper.accessor("priority", {
           header: t("columns.priority"),
           cell: (info) => (
-            <Badge variant={info.getValue() === "stat" ? "destructive" : info.getValue() === "urgent" ? "default" : "secondary"}>{t(`priority.${info.getValue()}`)}</Badge>
+            <Badge variant={statusTone(info.getValue())}>{t(`priority.${info.getValue()}`)}</Badge>
           ),
           enableSorting: false,
           filterFn: multiSelectFilterFn,
@@ -169,13 +170,13 @@ function ReportsTable({ rows, all, discipline, onAmend }: { rows: ReportRow[]; a
         }),
         reportHelper.accessor("status", {
           header: t("columns.status"),
-          cell: (info) => <Badge variant={info.getValue() === "final" ? "secondary" : "outline"}>{td(info.getValue())}</Badge>,
+          cell: (info) => <Badge variant={statusTone(info.getValue())}>{td(info.getValue())}</Badge>,
           enableSorting: false,
           meta: { label: t("columns.status") },
         }),
         reportHelper.accessor("abnormal", {
           header: t("columns.flags"),
-          cell: (info) => (info.getValue() ? <Badge variant="destructive">{t("abnormal", { count: info.getValue() })}</Badge> : "-"),
+          cell: (info) => (info.getValue() ? <Badge variant="danger">{t("abnormal", { count: info.getValue() })}</Badge> : "-"),
           enableSorting: false,
           meta: { label: t("columns.flags") },
         }),

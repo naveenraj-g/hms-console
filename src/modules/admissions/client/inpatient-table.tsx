@@ -57,7 +57,7 @@ export function InpatientTable({ wards, now }: { wards: Ward[]; now: string }) {
         }),
         helper.accessor("type", {
           header: t("columns.type"),
-          cell: (info) => <Badge variant={info.getValue() === "EM" ? "destructive" : "secondary"}>{ta(`type.${info.getValue()}`)}</Badge>,
+          cell: (info) => <Badge variant={info.getValue() === "EM" ? "danger" : "neutral"}>{ta(`type.${info.getValue()}`)}</Badge>,
           enableSorting: false,
           filterFn: multiSelectFilterFn,
           meta: { label: t("columns.type"), filter: { variant: "multiSelect", options: ADMISSION_TYPES.map((value) => ({ value, label: ta(`type.${value}`) })) } },

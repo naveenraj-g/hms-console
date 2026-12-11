@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
+import { statusTone } from "@/modules/shared/entities/status-tone";
 import { DataTableColumnHeader, createDataTableColumnHelper, multiSelectFilterFn } from "@/modules/shared/client/table";
 import { SERVICE_ACTIVE_VALUES, type HealthcareServiceRow } from "../../../entities/healthcare-service";
 import type { deleteHealthcareServiceAction } from "../../../server/actions/healthcare-services";
@@ -42,7 +43,7 @@ export function useHealthcareServiceColumns(deleteAction: typeof deleteHealthcar
         }),
         helper.accessor("active", {
           header: t("columns.status"),
-          cell: (info) => <Badge variant={info.getValue() ? "default" : "secondary"}>{info.getValue() ? t("status.active") : t("status.inactive")}</Badge>,
+          cell: (info) => <Badge variant={statusTone(info.getValue() ? "active" : "inactive")}>{info.getValue() ? t("status.active") : t("status.inactive")}</Badge>,
           enableSorting: false,
           // The URL holds "true" / "false"; the filter compares the boolean as text.
           filterFn: multiSelectFilterFn,

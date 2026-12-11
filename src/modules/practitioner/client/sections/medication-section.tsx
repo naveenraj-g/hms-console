@@ -132,7 +132,7 @@ export function MedicationSection({
             ]
               .filter(Boolean)
               .join(" · "),
-            badge: item.status === "stopped" ? <Badge variant="outline">{t("medication.stopped")}</Badge> : undefined,
+            badge: item.status === "stopped" ? <Badge variant="neutral">{t("medication.stopped")}</Badge> : undefined,
             off: item.status === "stopped",
           };
         })}

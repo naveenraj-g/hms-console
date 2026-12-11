@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
+import { statusTone } from "@/modules/shared/entities/status-tone";
 import type { Address, CodeableConcept, Coding, ContactPoint, HumanName, Identifier, Period, Reference } from "@/modules/shared/entities/fhir";
 
 /**
@@ -58,7 +59,7 @@ export function ViewList({ items }: { items: ReactNode[] }) {
 /** Active or not, as a badge. */
 export function ViewActive({ active }: { active: boolean }) {
   const t = useTranslations("fhirForm.view");
-  return <Badge variant={active ? "default" : "secondary"}>{active ? t("active") : t("inactive")}</Badge>;
+  return <Badge variant={statusTone(active ? "active" : "inactive")}>{active ? t("active") : t("inactive")}</Badge>;
 }
 
 export function ViewYesNo({ value }: { value: boolean }) {

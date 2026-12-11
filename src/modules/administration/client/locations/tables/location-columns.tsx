@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
+import { statusTone } from "@/modules/shared/entities/status-tone";
 import { DataTableColumnHeader, createDataTableColumnHelper, multiSelectFilterFn } from "@/modules/shared/client/table";
 import { LOCATION_STATUSES, type LocationRow } from "../../../entities/location";
 import type { deleteLocationAction } from "../../../server/actions/locations";
@@ -43,7 +44,7 @@ export function useLocationColumns(deleteAction: typeof deleteLocationAction, pe
           header: t("columns.status"),
           cell: (info) => {
             const status = info.getValue();
-            return <Badge variant={status === "active" ? "default" : "secondary"}>{(LOCATION_STATUSES as readonly string[]).includes(status) ? t(`status.${status as (typeof LOCATION_STATUSES)[number]}`) : status}</Badge>;
+            return <Badge variant={statusTone(status)}>{(LOCATION_STATUSES as readonly string[]).includes(status) ? t(`status.${status as (typeof LOCATION_STATUSES)[number]}`) : status}</Badge>;
           },
           enableSorting: false,
           filterFn: multiSelectFilterFn,

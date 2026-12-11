@@ -46,7 +46,7 @@ export function OrganizationsHierarchy({ canCreate, canUpdate, canDelete, delete
               <Building2Icon className="size-4 shrink-0 text-primary" aria-hidden="true" />
               <span title={node.name} className="truncate font-medium">{node.name}</span>
               {node.type ? <Badge variant="secondary" className="shrink-0">{node.type}</Badge> : null}
-              {!node.active ? <Badge variant="outline" className="shrink-0">{t("inactive")}</Badge> : null}
+              {!node.active ? <Badge variant="neutral" className="shrink-0">{t("inactive")}</Badge> : null}
               {node.childCount > 0 ? <span className="ms-auto shrink-0 text-xs tabular-nums text-muted-foreground">{h("inside", { count: node.childCount })}</span> : null}
             </>
           )}

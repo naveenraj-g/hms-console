@@ -4,6 +4,7 @@ import { CheckCircle2Icon, ClockIcon, LogInIcon, MapPinIcon, MoreHorizontalIcon,
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { appointmentPaths } from "../../entities/paths";
+import { statusTone } from "@/modules/shared/entities/status-tone";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -21,7 +22,7 @@ export function AppointmentStatus({ item }: { item: AppointmentItem }) {
   const t = useTranslations("scheduling.appointments.list");
   return (
     <span className="flex flex-col items-start gap-1">
-      <Badge variant={item.state === "upcoming" ? "default" : item.state === "cancelled" ? "outline" : "secondary"}>{t(`status.${item.state}`)}</Badge>
+      <Badge variant={statusTone(item.state)}>{t(`status.${item.state}`)}</Badge>
       {item.cancelReason ? <span className="text-xs text-muted-foreground">{t(`cancel.reasons.${item.cancelReason}`)}</span> : null}
     </span>
   );

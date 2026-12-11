@@ -83,18 +83,12 @@ export function PatientAppointments({ patientId, appointments, rowCount, now, ac
         enableSorting: false,
         meta: { label: t("columns.doctor") },
       }),
-      helper.accessor("specialty", {
-        header: t("columns.specialty"),
-        enableSorting: false,
-        meta: { label: t("columns.specialty") },
-      }),
       helper.accessor("visitType", {
         header: t("columns.visitType"),
         cell: (info) => tb(`visit.${info.getValue()}`),
         enableSorting: false,
         meta: { label: t("columns.visitType"), filter: filter((VISIT_TYPES).map((value) => ({ value, label: tb(`visit.${value}`) }))) },
       }),
-      helper.accessor("location", { header: t("columns.place"), enableSorting: false, meta: { label: t("columns.place") } }),
       helper.accessor("reason", { header: t("columns.reason"), cell: (info) => info.getValue() || "-", enableSorting: false, meta: { label: t("columns.reason") } }),
       // Filtered on the FHIR server by the real status; the badge shows the display state ("upcoming").
       helper.accessor("status", {

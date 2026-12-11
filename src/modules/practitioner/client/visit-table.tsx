@@ -7,6 +7,7 @@ import { ChevronRightIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsStringLiteral, useQueryState } from "nuqs";
 import { Badge } from "@/components/ui/badge";
+import { statusTone } from "@/modules/shared/entities/status-tone";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -96,7 +97,7 @@ export function VisitTable({ visits, view, today }: { visits: Visit[]; view: "ap
     });
     const status = helper.accessor("status", {
       header: t("columns.status"),
-      cell: (info) => <Badge variant={info.getValue() === "in-progress" ? "default" : info.getValue() === "arrived" ? "secondary" : "outline"}>{tc(`status.${info.getValue()}`)}</Badge>,
+      cell: (info) => <Badge variant={statusTone(info.getValue())}>{tc(`status.${info.getValue()}`)}</Badge>,
       enableSorting: false,
       filterFn: multiSelectFilterFn,
       meta: { label: t("columns.status"), filter: { variant: "multiSelect", options: VISIT_STATUSES.map((value) => ({ value, label: tc(`status.${value}`) })) } },

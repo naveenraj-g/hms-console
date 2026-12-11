@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { FileTextIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { statusTone } from "@/modules/shared/entities/status-tone";
 import { useMounted } from "@/modules/shared/client/use-mounted";
 import { DataTableColumnHeader, createDataTableColumnHelper, multiSelectFilterFn } from "@/modules/shared/client/table";
 import { DOCUMENT_STATUSES, type DocumentReferenceRow } from "../../../entities/document-reference";
@@ -73,7 +74,7 @@ export function useMedicalRecordColumns(deleteAction: typeof deleteDocumentRefer
           header: t("columns.status"),
           cell: (info) => {
             const status = info.getValue();
-            return <Badge variant={status === "current" ? "default" : "secondary"}>{(DOCUMENT_STATUSES as readonly string[]).includes(status) ? t(`status.${status as (typeof DOCUMENT_STATUSES)[number]}`) : status}</Badge>;
+            return <Badge variant={statusTone(status)}>{(DOCUMENT_STATUSES as readonly string[]).includes(status) ? t(`status.${status as (typeof DOCUMENT_STATUSES)[number]}`) : status}</Badge>;
           },
           enableSorting: false,
           filterFn: multiSelectFilterFn,

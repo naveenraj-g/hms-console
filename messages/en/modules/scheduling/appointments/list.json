@@ -46,9 +46,7 @@
     "patient": "Patient",
     "when": "Date and time",
     "doctor": "Doctor",
-    "specialty": "Specialty",
     "visitType": "Visit type",
-    "place": "Place",
     "reason": "Reason",
     "status": "Status",
     "actions": "Actions"

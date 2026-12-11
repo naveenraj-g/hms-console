@@ -3,6 +3,7 @@
 import { PaperclipIcon } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
+import { statusTone } from "@/modules/shared/entities/status-tone";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { CLINIC_TIME_ZONE } from "../../entities/clinic-time";
@@ -41,7 +42,7 @@ export function ReportDialog({
             <DialogHeader>
               <DialogTitle className="flex flex-wrap items-center gap-2">
                 {report.report.code.text}
-                {report.report.status !== "final" ? <Badge variant="outline">{t(report.report.status)}</Badge> : null}
+                {report.report.status !== "final" ? <Badge variant={statusTone(report.report.status)}>{t(report.report.status)}</Badge> : null}
               </DialogTitle>
               <DialogDescription>
                 {[

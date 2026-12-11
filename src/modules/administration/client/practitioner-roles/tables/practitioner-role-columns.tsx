@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
+import { statusTone } from "@/modules/shared/entities/status-tone";
 import { DataTableColumnHeader, createDataTableColumnHelper, multiSelectFilterFn } from "@/modules/shared/client/table";
 import { ACTIVE_FILTER_VALUES } from "../../../entities/practitioner";
 import type { PractitionerRoleRow } from "../../../entities/practitioner-role";
@@ -33,7 +34,7 @@ export function usePractitionerRoleColumns(deleteAction: typeof deletePractition
         helper.accessor("specialty", { header: t("columns.specialty"), cell: (info) => info.getValue() || dash, enableSorting: false, meta: { label: t("columns.specialty") } }),
         helper.accessor("active", {
           header: t("columns.status"),
-          cell: (info) => <Badge variant={info.getValue() ? "default" : "secondary"}>{info.getValue() ? t("status.active") : t("status.inactive")}</Badge>,
+          cell: (info) => <Badge variant={statusTone(info.getValue() ? "active" : "inactive")}>{info.getValue() ? t("status.active") : t("status.inactive")}</Badge>,
           enableSorting: false,
           // The URL holds "true" / "false"; the filter compares the boolean as text.
           filterFn: multiSelectFilterFn,

@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
+import { statusTone } from "@/modules/shared/entities/status-tone";
 import {
   DataTableColumnHeader,
   createDataTableColumnHelper,
@@ -58,7 +59,7 @@ export function useOrganizationColumns(deleteAction: typeof deleteOrganizationAc
         id: "active",
         header: t("columns.status"),
         cell: (info) => (
-          <Badge variant={info.getValue() === "true" ? "default" : "secondary"}>
+          <Badge variant={statusTone(info.getValue() === "true" ? "active" : "inactive")}>
             {t(info.getValue() === "true" ? "status.active" : "status.inactive")}
           </Badge>
         ),

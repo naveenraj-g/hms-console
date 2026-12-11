@@ -5,6 +5,7 @@ import { ArrowLeftIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { statusTone } from "@/modules/shared/entities/status-tone";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { toast } from "@/components/ui/toast";
 import { Link } from "@/i18n/navigation";
@@ -215,7 +216,7 @@ export function Bench({ discipline, patientId, seed, fileConfig }: { discipline:
                     <span className="flex min-w-0 flex-1 flex-col">
                       <span className="flex flex-wrap items-center gap-2 font-medium">
                         {item.report.code.text}
-                        {item.report.status !== "final" ? <Badge variant="outline">{td(item.report.status)}</Badge> : null}
+                        {item.report.status !== "final" ? <Badge variant={statusTone(item.report.status)}>{td(item.report.status)}</Badge> : null}
                       </span>
                       <span className="text-xs text-muted-foreground">{format.dateTime(item.report.issued)}</span>
                     </span>

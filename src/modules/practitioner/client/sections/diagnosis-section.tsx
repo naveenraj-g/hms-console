@@ -55,7 +55,7 @@ export function DiagnosisSection({
             id: item.id,
             title: item.code.text ?? "",
             detail: [item.code.coding?.[0]?.code, format.dateTime(item.recordedDate)].filter(Boolean).join(" · "),
-            badge: <Badge variant={state === "confirmed" ? "default" : "secondary"}>{t(`diagnosis.${state}`)}</Badge>,
+            badge: <Badge variant={state === "confirmed" ? "success" : "caution"}>{t(`diagnosis.${state}`)}</Badge>,
             off: state === "entered-in-error",
           };
         })}

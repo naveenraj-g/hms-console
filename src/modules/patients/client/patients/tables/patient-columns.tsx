@@ -3,6 +3,7 @@
 import { useMemo, type ReactNode } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
+import { statusTone } from "@/modules/shared/entities/status-tone";
 import { Link } from "@/i18n/navigation";
 import { DataTableColumnHeader, createDataTableColumnHelper, multiSelectFilterFn } from "@/modules/shared/client/table";
 import { ACTIVE_FILTER_VALUES, GENDERS, type PatientRow } from "../../../entities/patient";
@@ -51,8 +52,8 @@ export function usePatientColumns(nameHref: (id: string) => string, renderAction
           header: t("columns.status"),
           cell: (info) => (
             <span className="flex flex-wrap gap-1">
-              <Badge variant={info.getValue() ? "default" : "secondary"}>{info.getValue() ? t("status.active") : t("status.inactive")}</Badge>
-              {info.row.original.deceased ? <Badge variant="outline">{t("status.deceased")}</Badge> : null}
+              <Badge variant={statusTone(info.getValue() ? "active" : "inactive")}>{info.getValue() ? t("status.active") : t("status.inactive")}</Badge>
+              {info.row.original.deceased ? <Badge variant="danger">{t("status.deceased")}</Badge> : null}
             </span>
           ),
           enableSorting: false,

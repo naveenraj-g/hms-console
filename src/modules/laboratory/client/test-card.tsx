@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
+import { statusTone } from "@/modules/shared/entities/status-tone";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
@@ -84,7 +85,7 @@ function ValueForm({
                 <span className="w-16 text-xs text-muted-foreground">{analyte.unit}</span>
                 <span className="w-24 text-xs text-muted-foreground tabular-nums">{range ? `${range[0]} - ${range[1]}` : ""}</span>
                 {/* The width is kept so the row does not jump when a flag appears. */}
-                <span className="w-20 text-end">{flag ? <Badge variant="destructive">{td(`flag.${flag}`)}</Badge> : null}</span>
+                <span className="w-20 text-end">{flag ? <Badge variant="danger">{td(`flag.${flag}`)}</Badge> : null}</span>
               </label>
             </li>
           );
@@ -158,8 +159,8 @@ export function TestCard({
     <section aria-label={testName(order)} className="flex flex-col gap-3 rounded-xl border bg-card p-4">
       <div className="flex flex-wrap items-center gap-2">
         <h2 className="font-semibold">{testName(order)}</h2>
-        {priority !== "routine" ? <Badge variant={priority === "stat" ? "destructive" : "default"}>{tw(`priority.${priority}`)}</Badge> : null}
-        <Badge variant={stage === "resulted" ? "secondary" : "outline"} className="ms-auto">
+        {priority !== "routine" ? <Badge variant={statusTone(priority)}>{tw(`priority.${priority}`)}</Badge> : null}
+        <Badge variant={statusTone(stage === "ordered" ? "pending" : stage)} className="ms-auto">
           {t(
             `stage.${stage === "performed" ? (radiology ? "scanned" : "collected") : stage === "ordered" ? "toAccept" : stage === "accepted" ? (radiology ? "toScan" : "toCollect") : "resulted"}`,
           )}

@@ -46,9 +46,7 @@
     "patient": "मरीज़",
     "when": "तारीख और समय",
     "doctor": "डॉक्टर",
-    "specialty": "विशेषज्ञता",
     "visitType": "विज़िट का प्रकार",
-    "place": "स्थान",
     "reason": "कारण",
     "status": "स्थिति",
     "actions": "विकल्प"

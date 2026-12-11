@@ -5,6 +5,7 @@ import { ArrowLeftIcon, CircleCheckIcon, PencilIcon, SparklesIcon, TriangleAlert
 import { useTranslations } from "next-intl";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { statusTone } from "@/modules/shared/entities/status-tone";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -240,9 +241,9 @@ export function ChartWorkspace({ visit, doctor, period }: { visit: Visit; doctor
               {visit.patient.allergies.join(", ")}
             </Badge>
           ) : (
-            <Badge variant="outline">{t("noAllergies")}</Badge>
+            <Badge variant="success">{t("noAllergies")}</Badge>
           )}
-          <Badge variant={readOnly ? "secondary" : "default"}>{t(`status.${chart.status}`)}</Badge>
+          <Badge variant={statusTone(chart.status)}>{t(`status.${chart.status}`)}</Badge>
         </div>
       </header>
 

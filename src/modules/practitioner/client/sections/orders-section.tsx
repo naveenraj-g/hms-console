@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
+import { statusTone } from "@/modules/shared/entities/status-tone";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
@@ -103,18 +104,18 @@ export function OrdersSection({
               .join(" · "),
             badge:
               item.status === "revoked" ? (
-                <Badge variant="outline">{t("orders.cancelled")}</Badge>
+                <Badge variant="danger">{t("orders.cancelled")}</Badge>
               ) : report ? (
                 <span className="flex flex-wrap items-center justify-end gap-1.5">
-                  <Badge variant={progress === "preliminary" ? "outline" : "secondary"}>{t(`orders.progress.${progress === "preliminary" ? "preliminary" : "completed"}`)}</Badge>
+                  <Badge variant={statusTone(progress === "preliminary" ? "preliminary" : "completed")}>{t(`orders.progress.${progress === "preliminary" ? "preliminary" : "completed"}`)}</Badge>
                   <Button type="button" size="sm" aria-label={`${t("orders.viewReport")}: ${item.code.text}`} onClick={() => setOpened(report)}>
                     {t("orders.viewReport")}
                   </Button>
                 </span>
               ) : (
                 <span className="flex flex-wrap justify-end gap-1.5">
-                  {progress ? <Badge variant="outline">{t(`orders.progress.${progress}`)}</Badge> : null}
-                  <Badge variant={item.priority === "stat" ? "destructive" : item.priority === "urgent" ? "default" : "secondary"}>{t(`orders.${item.priority}`)}</Badge>
+                  {progress ? <Badge variant={statusTone(progress)}>{t(`orders.progress.${progress}`)}</Badge> : null}
+                  <Badge variant={statusTone(item.priority)}>{t(`orders.${item.priority}`)}</Badge>
                 </span>
               ),
             off: item.status === "revoked",

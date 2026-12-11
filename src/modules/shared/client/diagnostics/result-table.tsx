@@ -28,7 +28,7 @@ export function ResultTable({ results }: { results: ResultObservation[] }) {
             <li key={result.id} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-3 py-1.5">
               <span className="min-w-36 flex-1 text-muted-foreground">{result.code.text}</span>
               <span className={cn("font-medium break-words whitespace-pre-wrap tabular-nums", flag && "text-destructive")}>{value}</span>
-              {flag ? <Badge variant="destructive">{t(`flag.${flag}`)}</Badge> : null}
+              {flag ? <Badge variant="danger">{t(`flag.${flag}`)}</Badge> : null}
               <span className="w-24 text-end text-xs text-muted-foreground tabular-nums">{range(result)}</span>
             </li>
           );

@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
+import { statusTone } from "@/modules/shared/entities/status-tone";
 import { GENDERS } from "../../entities/patient";
 
 export interface PatientIdentityProps {
@@ -34,8 +35,8 @@ export function PatientIdentity({ name, identifier, gender, birthDate, age, phon
   const heading = (
     <>
       <h1 className={compact ? "text-lg font-semibold" : "text-2xl font-semibold"}>{name}</h1>
-      <Badge variant={active ? "default" : "secondary"}>{active ? t("status.active") : t("status.inactive")}</Badge>
-      {deceased ? <Badge variant="outline">{t("status.deceased")}</Badge> : null}
+      <Badge variant={statusTone(active ? "active" : "inactive")}>{active ? t("status.active") : t("status.inactive")}</Badge>
+      {deceased ? <Badge variant="danger">{t("status.deceased")}</Badge> : null}
     </>
   );
   const details = facts.length > 0 ? <p className="text-sm text-muted-foreground">{facts.join(" · ")}</p> : null;
