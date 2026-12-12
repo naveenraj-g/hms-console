@@ -1,12 +1,12 @@
 "use client";
 
 import { PaperclipIcon } from "lucide-react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { statusTone } from "@/modules/shared/entities/status-tone";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { CLINIC_TIME_ZONE } from "../../entities/clinic-time";
+import { useDateTime } from "../datetime/use-date-time";
 import { AMENDMENT_REASON_URL, reportFileHref, versionsOf, type ReleasedReport } from "../../entities/diagnostics/order";
 import { ResultTable } from "./result-table";
 
@@ -26,13 +26,8 @@ export function ReportDialog({
   onAmend?: (report: ReleasedReport) => void;
 }) {
   const t = useTranslations("diagnostics");
-  const format = useFormatter();
-  const when = (instant: string) =>
-    format.dateTime(new Date(instant), {
-      dateStyle: "medium",
-      timeStyle: "short",
-      timeZone: CLINIC_TIME_ZONE,
-    });
+  const clock = useDateTime();
+  const when = (instant: string) => clock.dateTime(instant);
 
   return (
     <Dialog open={report !== null} onOpenChange={(open) => !open && onClose()}>

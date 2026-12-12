@@ -1,11 +1,11 @@
 "use client";
 
 import { useMemo } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useDateTime } from "@/modules/shared/client/datetime/use-date-time";
 import { FileTextIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { statusTone } from "@/modules/shared/entities/status-tone";
-import { useMounted } from "@/modules/shared/client/use-mounted";
 import { DataTableColumnHeader, createDataTableColumnHelper, multiSelectFilterFn } from "@/modules/shared/client/table";
 import { DOCUMENT_STATUSES, type DocumentReferenceRow } from "../../../entities/document-reference";
 import type { deleteDocumentReferenceAction } from "../../../server/actions/document-references";
@@ -15,22 +15,14 @@ const helper = createDataTableColumnHelper<DocumentReferenceRow>();
 const dash = <span className="text-muted-foreground">-</span>;
 
 /**
- * A date (or date and time) in the reader's language; partial dates are shown as stored. A time is shown in the
- * reader's own time zone, which the server does not know: the server's HTML (and the first browser render) use UTC,
- * and it switches to local time once the page has loaded.
+ * A date (or date and time) in the reader's language and Indian Standard Time; partial dates are shown as stored.
  */
 function When({ value, withTime }: { value: string; withTime?: boolean }) {
-  const format = useFormatter();
-  const mounted = useMounted();
+  const clock = useDateTime();
   if (!value) return dash;
-  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
-    const [year, month, day] = value.split("-").map(Number);
-    return <>{format.dateTime(new Date(year, month - 1, day), { dateStyle: "medium" })}</>;
-  }
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return <>{value}</>;
-  const timeZone = mounted ? undefined : "UTC";
-  return <time dateTime={value}>{format.dateTime(date, withTime ? { dateStyle: "medium", timeStyle: "short", timeZone } : { dateStyle: "medium", timeZone })}</time>;
+  if (/^\d{4}(-\d{2}){0,2}$/.test(value)) return <>{clock.dateOnly(value)}</>;
+  if (Number.isNaN(new Date(value).getTime())) return <>{value}</>;
+  return <time dateTime={value}>{withTime ? clock.dateTime(value) : clock.date(value)}</time>;
 }
 
 /** Columns need translated labels, so they are built in a hook and memoised. */

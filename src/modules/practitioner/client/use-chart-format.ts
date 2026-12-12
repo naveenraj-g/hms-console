@@ -1,14 +1,14 @@
 "use client";
 
-import { useFormatter, useTranslations } from "next-intl";
-import { CLINIC_TIME_ZONE } from "@/modules/shared/entities/clinic-time";
+import { useTranslations } from "next-intl";
+import { useDateTime } from "@/modules/shared/client/datetime/use-date-time";
 import type { ChartPatient } from "../entities/chart";
 import type { Observation } from "../entities/fhir";
 import { kindOf, type HabitAnswer, type HabitKey, type Presence } from "../entities/chart";
 
 /** How the doctor's screens write times, patients and vital signs. */
 export function useChartFormat() {
-  const format = useFormatter();
+  const clock = useDateTime();
   const t = useTranslations("practitioner.chart");
 
   const vitalName = (observation: Observation) => t(`vitals.${(observation.code.text ?? "pulse") as "pulse"}`);
@@ -27,8 +27,8 @@ export function useChartFormat() {
 
   return {
     observation,
-    time: (instant: string) => format.dateTime(new Date(instant), { hour: "numeric", minute: "2-digit", timeZone: CLINIC_TIME_ZONE }),
-    dateTime: (instant: string) => format.dateTime(new Date(instant), { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: CLINIC_TIME_ZONE }),
+    time: (instant: string) => clock.time(instant),
+    dateTime: (instant: string) => clock.shortDateTime(instant),
     patient: (patient: ChartPatient) => t("ageSex", { age: patient.age, gender: t(`gender.${patient.gender}`) }),
   };
 }

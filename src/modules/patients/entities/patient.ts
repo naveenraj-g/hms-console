@@ -13,7 +13,7 @@ import {
   emptyPeriod,
   emptyReference,
 } from "@/modules/shared/entities/fhir";
-import { CLINIC_TIME_ZONE } from "@/modules/shared/entities/clinic-time";
+import { clinicClock } from "@/modules/shared/entities/datetime";
 import type { TableQueryConfig } from "@/modules/shared/entities/table/search-params";
 
 /**
@@ -149,10 +149,9 @@ export const patientDisplayName = (patient: Pick<TPatientForm, "names"> & { id: 
 export function ageInYears(birthDate: string, now: Date): number | null {
   const match = /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/.exec(birthDate);
   if (!match) return null;
-  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: CLINIC_TIME_ZONE, year: "numeric", month: "numeric", day: "numeric" }).formatToParts(now);
-  const at = (type: string) => Number(parts.find((part) => part.type === type)?.value);
-  let age = at("year") - Number(match[1]);
-  if (match[2] && (at("month") < Number(match[2]) || (match[3] && at("month") === Number(match[2]) && at("day") < Number(match[3])))) age -= 1;
+  const [year, month, day] = clinicClock.custom(now, "yyyy-M-d").split("-").map(Number);
+  let age = year - Number(match[1]);
+  if (match[2] && (month < Number(match[2]) || (match[3] && month === Number(match[2]) && day < Number(match[3])))) age -= 1;
   return age >= 0 ? age : null;
 }
 

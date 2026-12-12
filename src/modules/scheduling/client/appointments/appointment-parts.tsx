@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import type { toAppointmentView } from "../../entities/booking/directory";
-import { useClinicFormat } from "./use-clinic-format";
+import { useDateTime } from "@/modules/shared/client/datetime/use-date-time";
 
 /** The pieces of one appointment, drawn the same in the cards and in the table. */
 
@@ -60,12 +60,11 @@ export function AppointmentActions({ item, onChange }: { item: AppointmentItem; 
 }
 
 export function AppointmentWhen({ item }: { item: AppointmentItem }) {
-  const format = useClinicFormat();
-  const date = item.start.slice(0, 10);
+  const clock = useDateTime();
   return (
     <time dateTime={item.start} className="flex flex-col whitespace-nowrap">
-      <span className="font-medium">{format.shortDate(date)}</span>
-      <span className="text-xs text-muted-foreground">{format.time(date, item.start.slice(11, 16))}</span>
+      <span className="font-medium">{clock.shortDate(item.start)}</span>
+      <span className="text-xs text-muted-foreground">{clock.time(item.start)}</span>
     </time>
   );
 }
@@ -84,15 +83,14 @@ export function AppointmentPatient({ item, showMr = true }: { item: AppointmentI
 
 export function AppointmentCard({ item, onChange, withPatient = false }: { item: AppointmentItem; onChange: (change: Change) => void; withPatient?: boolean }) {
   const t = useTranslations("scheduling.appointments.book");
-  const format = useClinicFormat();
-  const date = item.start.slice(0, 10);
+  const clock = useDateTime();
 
   return (
     <article className="flex h-full items-start gap-4 rounded-xl border bg-card p-4">
       <time dateTime={item.start} className="flex w-16 shrink-0 flex-col items-center rounded-lg bg-primary/10 py-2 text-primary">
-        <span className="text-xs">{format.month(date)}</span>
-        <span className="text-2xl leading-none font-semibold">{format.dayNumber(date)}</span>
-        <span className="text-xs">{format.weekday(date)}</span>
+        <span className="text-xs">{clock.month(item.start)}</span>
+        <span className="text-2xl leading-none font-semibold">{clock.dayNumber(item.start)}</span>
+        <span className="text-xs">{clock.weekday(item.start)}</span>
       </time>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         {withPatient ? (
@@ -107,7 +105,7 @@ export function AppointmentCard({ item, onChange, withPatient = false }: { item:
         <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
           <span className="flex items-center gap-1">
             <ClockIcon className="size-3.5 text-muted-foreground" aria-hidden="true" />
-            {format.time(date, item.start.slice(11, 16))}
+            {clock.time(item.start)}
             {item.minutes > 0 ? ` (${t("confirm.minutes", { count: item.minutes })})` : ""}
           </span>
           <span className="flex items-center gap-1">

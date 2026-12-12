@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
+    "@date-fns/tz": "^1.5.0",
     "@evyweb/ioctopus": "^1.4.1",
     "@filenest-fs/node": "^0.1.1",
     "@filenest-fs/react": "^0.1.0",

@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, type ReactNode } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useDateTime } from "@/modules/shared/client/datetime/use-date-time";
 import { Badge } from "@/components/ui/badge";
 import { statusTone } from "@/modules/shared/entities/status-tone";
 import { Link } from "@/i18n/navigation";
@@ -11,9 +12,9 @@ import { ACTIVE_FILTER_VALUES, GENDERS, type PatientRow } from "../../../entitie
 const helper = createDataTableColumnHelper<PatientRow>();
 
 function UpdatedAt({ iso }: { iso: string }) {
-  const format = useFormatter();
+  const clock = useDateTime();
   if (!iso) return <span className="text-muted-foreground">-</span>;
-  return <time dateTime={iso}>{format.dateTime(new Date(iso), { dateStyle: "medium", timeZone: "UTC" })}</time>;
+  return <time dateTime={iso}>{clock.date(iso)}</time>;
 }
 
 const dash = <span className="text-muted-foreground">-</span>;

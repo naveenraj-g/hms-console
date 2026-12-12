@@ -7,17 +7,15 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
+import { clinicClock, clinicLocalToInstant } from "@/modules/shared/entities/datetime";
 import { testName, type LabOrder } from "@/modules/shared/entities/diagnostics/order";
 import type { SampleInput, ScanInput } from "../entities/bench";
 import { bodyPartOf, modalityOf, type SpecimenType } from "../entities/tests";
 
-const pad = (value: number) => String(value).padStart(2, "0");
-/** An ISO instant as the value of a date-time field (the demo takes the browser's clock to be the clinic's). */
-export const toLocalInput = (iso: string) => {
-  const date = new Date(iso);
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
-};
-export const fromLocalInput = (value: string) => new Date(value).toISOString();
+/** An ISO instant as the value of a date-time field: the clock in Indian Standard Time, whatever the browser's zone. */
+export const toLocalInput = (iso: string) => clinicClock.custom(iso, "yyyy-MM-dd'T'HH:mm");
+/** The date-time field's text (IST clock) as a UTC instant. */
+export const fromLocalInput = (value: string) => clinicLocalToInstant(value);
 
 /** The id, label number and time of a new sample or scan, made when its form first appears. */
 const fresh = (prefix: string) => {

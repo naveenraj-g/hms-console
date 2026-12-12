@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link, redirect } from "@/i18n/navigation";
 import { getSession } from "@/modules/shared/server/auth/get-session";
+import { getDateTime } from "@/modules/shared/server/datetime";
 import { SignOutButton } from "@/modules/shared/client/auth/sign-out-button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -35,7 +36,7 @@ async function Account() {
   if (!session) redirect({ href: "/", locale });
 
   const t = await getTranslations("auth.console");
-  const format = await getFormatter();
+  const clock = await getDateTime();
   const { user, session: s } = session!;
 
   const rows: [string, string][] = [
@@ -43,7 +44,7 @@ async function Account() {
     [t("rows.email"), user.email],
     [t("rows.emailVerified"), user.emailVerified ? t("yes") : t("no")],
     [t("rows.userId"), user.id],
-    [t("rows.sessionExpires"), format.dateTime(new Date(s.expiresAt), { dateStyle: "medium", timeStyle: "short" })],
+    [t("rows.sessionExpires"), clock.dateTime(s.expiresAt)],
   ];
 
   return (

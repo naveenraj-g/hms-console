@@ -1,4 +1,4 @@
-import { CLINIC_TIME_ZONE } from "@/modules/shared/entities/clinic-time";
+import { clinicClock } from "@/modules/shared/entities/datetime";
 import type { Condition, MedicationRequest, Observation, QuestionnaireResponse, ServiceRequest } from "./fhir";
 
 export type VisitStatus = "planned" | "arrived" | "in-progress" | "finished";
@@ -40,7 +40,7 @@ export interface Visit {
 }
 
 /** The calendar day (YYYY-MM-DD) of an instant at the clinic. */
-export const clinicDay = (instant: string | number) => new Intl.DateTimeFormat("en-CA", { timeZone: CLINIC_TIME_ZONE, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(instant));
+export const clinicDay = (instant: string | number) => clinicClock.day(instant);
 
 export const PERIODS = ["today", "upcoming", "past"] as const;
 export type Period = (typeof PERIODS)[number];

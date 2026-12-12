@@ -14,7 +14,7 @@ import type { ActionError } from "@/modules/shared/entities";
 import { VISIT_TYPES, type VisitType } from "../../entities/booking/directory";
 import type { changeAppointmentAction } from "../../server/actions/appointments";
 import type { AppointmentItem } from "./appointment-parts";
-import { useClinicFormat } from "./use-clinic-format";
+import { useDateTime } from "@/modules/shared/client/datetime/use-date-time";
 
 /** The changes that need a form (edit, cancel), each in its own dialog. Render one only while it is open. */
 type ChangeAction = typeof changeAppointmentAction;
@@ -39,9 +39,8 @@ function AppointmentDialog({ title, description, onClose, children, footer, erro
 
 /** "Dr. X, Wed 9 Dec, 10:00 am": which appointment is being changed. */
 function useSummary(item: AppointmentItem) {
-  const format = useClinicFormat();
-  const date = item.start.slice(0, 10);
-  return `${item.doctor}, ${format.shortDate(date)}, ${format.time(date, item.start.slice(11, 16))}`;
+  const clock = useDateTime();
+  return `${item.doctor}, ${clock.shortDate(item.start)}, ${clock.time(item.start)}`;
 }
 
 /** Runs the change action, then refreshes the page so the list shows the new state. */

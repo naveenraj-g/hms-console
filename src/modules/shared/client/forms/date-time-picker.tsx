@@ -2,14 +2,16 @@
 
 import { useState } from "react";
 import { format } from "date-fns";
-import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { TZDate } from "@date-fns/tz";
+import { useLocale, useTranslations } from "next-intl";
 import { enUS, hi, ta } from "react-day-picker/locale";
 import { CalendarIcon, XIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { useMounted } from "../use-mounted";
+import { CLINIC_TIME_ZONE } from "../../entities/clinic-time";
+import { useDateTime } from "../datetime/use-date-time";
 
 const CALENDAR_LOCALES = { en: enUS, hi, ta } as const;
 
@@ -29,9 +31,12 @@ export interface DateTimePickerProps {
 const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
 const WITH_TIME = /^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}/;
 
+const HAS_OFFSET = /(?:Z|[+-]\d{2}:?\d{2})$/i;
+
 /**
- * The value as a Date in the user's time zone, or undefined when it is empty or only a partial date such as
- * "2026" or "2026-05" (a calendar cannot show those; the raw text is shown instead until it is replaced).
+ * The value as a Date whose own fields (year, hour...) are the wall clock in Indian Standard Time, whatever the
+ * browser's time zone is, or undefined when it is empty or only a partial date such as "2026" or "2026-05" (a
+ * calendar cannot show those; the raw text is shown instead until it is replaced).
  */
 function parseValue(value: string): Date | undefined {
   if (DATE_ONLY.test(value)) {
@@ -40,13 +45,19 @@ function parseValue(value: string): Date | undefined {
   }
   if (WITH_TIME.test(value)) {
     const date = new Date(value.replace(" ", "T"));
-    return Number.isNaN(date.getTime()) ? undefined : date;
+    if (Number.isNaN(date.getTime())) return undefined;
+    // With an offset the value is an exact moment: read its clock in IST. Without one it is already the IST clock.
+    const clock = HAS_OFFSET.test(value) ? new TZDate(date, CLINIC_TIME_ZONE) : date;
+    return new Date(clock.getFullYear(), clock.getMonth(), clock.getDate(), clock.getHours(), clock.getMinutes());
   }
   return undefined;
 }
 
-/** What goes into the form: a plain date, or a full FHIR dateTime with the user's UTC offset (so it means the same moment everywhere). */
-const serialise = (date: Date, mode: "date" | "datetime") => (mode === "date" ? format(date, "yyyy-MM-dd") : format(date, "yyyy-MM-dd'T'HH:mm:ssxxx"));
+/** What goes into the form: a plain date, or a full FHIR dateTime with the IST offset (+05:30), so it means the same moment everywhere. */
+const serialise = (date: Date, mode: "date" | "datetime") =>
+  mode === "date"
+    ? format(date, "yyyy-MM-dd")
+    : format(new TZDate(date.getFullYear(), date.getMonth(), date.getDate(), date.getHours(), date.getMinutes(), 0, 0, CLINIC_TIME_ZONE), "yyyy-MM-dd'T'HH:mm:ssxxx");
 
 /** A time-of-day change on top of a date, keeping the day. */
 function withTime(date: Date, time: string) {
@@ -58,26 +69,25 @@ function withTime(date: Date, time: string) {
 
 /**
  * Pick a date (and a time) instead of typing it, so what reaches the server is always a valid FHIR date or
- * dateTime. The text on the button is formatted in the browser's time zone, so it is drawn only after mount
- * (the server cannot know the zone and would otherwise disagree with the browser).
+ * dateTime. Times are always Indian Standard Time, whatever the browser's time zone, so the text is the same on the
+ * server and in the browser.
  */
 export function DateTimePicker({ value, onChange, mode = "datetime", id, invalid, describedBy, disabled, placeholder }: DateTimePickerProps) {
   const t = useTranslations("fhirForm.datetime");
-  const format_ = useFormatter();
+  const clock = useDateTime();
   const locale = useLocale() as keyof typeof CALENDAR_LOCALES;
   const [open, setOpen] = useState(false);
-  const mounted = useMounted();
 
   const date = parseValue(value);
   const time = date && mode === "datetime" ? format(date, "HH:mm") : "00:00";
   const shown =
     value === ""
       ? undefined
-      : date && mounted
-        ? format_.dateTime(date, mode === "date" ? { dateStyle: "medium" } : { dateStyle: "medium", timeStyle: "short" })
-        : date
-          ? ""
-          : value; // a partial date: shown as it is stored
+      : date
+        ? mode === "date"
+          ? clock.dateOnly(value)
+          : clock.dateTime(serialise(date, mode))
+        : value; // a partial date: shown as it is stored
 
   return (
     <Popover open={open} onOpenChange={setOpen}>

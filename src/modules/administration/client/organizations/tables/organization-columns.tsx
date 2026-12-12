@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useDateTime } from "@/modules/shared/client/datetime/use-date-time";
 import { Badge } from "@/components/ui/badge";
 import { statusTone } from "@/modules/shared/entities/status-tone";
 import {
@@ -16,9 +17,9 @@ import { OrganizationRowActions, type OrganizationRowPermissions } from "./organ
 const helper = createDataTableColumnHelper<OrganizationRow>();
 
 function UpdatedAt({ iso }: { iso: string }) {
-  const format = useFormatter();
+  const dateTime = useDateTime();
   if (!iso) return <span className="text-muted-foreground">-</span>;
-  return <time dateTime={iso}>{format.dateTime(new Date(iso), { dateStyle: "medium", timeZone: "UTC" })}</time>;
+  return <time dateTime={iso}>{dateTime.date(iso)}</time>;
 }
 
 /**

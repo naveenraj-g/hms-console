@@ -1,7 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useDateTime } from "@/modules/shared/client/datetime/use-date-time";
 import { Badge } from "@/components/ui/badge";
 import { statusTone } from "@/modules/shared/entities/status-tone";
 import type { Address, CodeableConcept, Coding, ContactPoint, HumanName, Identifier, Period, Reference } from "@/modules/shared/entities/fhir";
@@ -67,19 +68,13 @@ export function ViewYesNo({ value }: { value: boolean }) {
   return <>{value ? t("yes") : t("no")}</>;
 }
 
-/** A date or date and time in the reader's language and time zone. Partial dates ("2026", "2026-05") are shown as stored. */
+/** A date or date and time in the reader's language and Indian Standard Time. Partial dates ("2026", "2026-05") are shown as stored. */
 export function useWhen() {
-  const format = useFormatter();
+  const clock = useDateTime();
   return (value: string) => {
     if (!value) return "";
-    if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
-      const [year, month, day] = value.split("-").map(Number);
-      return format.dateTime(new Date(year, month - 1, day), { dateStyle: "medium" });
-    }
-    if (/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}/.test(value)) {
-      const date = new Date(value.replace(" ", "T"));
-      if (!Number.isNaN(date.getTime())) return format.dateTime(date, { dateStyle: "medium", timeStyle: "short" });
-    }
+    if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return clock.dateOnly(value);
+    if (/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}/.test(value) && !Number.isNaN(new Date(value.replace(" ", "T")).getTime())) return clock.dateTime(value);
     return value;
   };
 }

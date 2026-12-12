@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { CLINIC_TIME_ZONE } from "@/modules/shared/entities/clinic-time";
+import { clinicClock } from "@/modules/shared/entities/datetime";
 import { emptyAddress, emptyContactPoint, emptyHumanName, emptyCodeableConcept } from "@/modules/shared/entities/fhir";
 import { GENDERS, emptyPatientForm, emptyPatientContact, type TPatientForm } from "./patient";
 
@@ -52,7 +52,7 @@ export const emptyRegistration = (): TPatientRegistration => ({
 });
 
 /** The calendar year at the clinic. */
-const clinicYear = (now: Date) => Number(new Intl.DateTimeFormat("en-CA", { timeZone: CLINIC_TIME_ZONE, year: "numeric" }).format(now));
+const clinicYear = (now: Date) => clinicClock.year(now);
 
 /**
  * The patient this registration stands for. The name is kept as one text (a FHIR HumanName may hold only `text`), the

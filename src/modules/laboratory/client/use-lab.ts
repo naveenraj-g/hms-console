@@ -1,9 +1,9 @@
 "use client";
 
 import { useMemo } from "react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useDateTime } from "@/modules/shared/client/datetime/use-date-time";
 import { useDiagnosticsStore } from "@/modules/shared/client/diagnostics/store";
-import { CLINIC_TIME_ZONE } from "@/modules/shared/entities/clinic-time";
 import { currentReports, disciplineOf, type DiagnosticPatient, type Discipline, type LabOrder, type Work } from "@/modules/shared/entities/diagnostics/order";
 import type { LabSeed } from "../entities/bench";
 
@@ -43,17 +43,10 @@ export function useLabDesk(discipline: Discipline, seed: LabSeed) {
 }
 
 export function useLabFormat() {
-  const format = useFormatter();
+  const clock = useDateTime();
   const t = useTranslations("laboratory.worklist");
   return {
-    dateTime: (instant: string) =>
-      format.dateTime(new Date(instant), {
-        day: "numeric",
-        month: "short",
-        hour: "numeric",
-        minute: "2-digit",
-        timeZone: CLINIC_TIME_ZONE,
-      }),
+    dateTime: (instant: string) => clock.shortDateTime(instant),
     patient: (patient: DiagnosticPatient) => t("ageSex", { age: patient.age, gender: t(`gender.${patient.gender}`) }),
   };
 }
