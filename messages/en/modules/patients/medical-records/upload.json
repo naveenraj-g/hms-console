@@ -1,10 +1,10 @@
 {
   "upload": {
     "meta": {
-      "title": "Upload medical records | DrGodly HMS"
+      "title": "Upload past records | DrGodly HMS"
     },
-    "title": "Upload medical records",
-    "intro": "Add past medical records for a patient: reports, scans, discharge letters. Each file becomes one record.",
+    "title": "Upload past records",
+    "intro": "Add past records for a patient: reports, scans, discharge letters. Each file becomes one record.",
     "files": "Files",
     "noFiles": "Add at least one file.",
     "details": "About these files",

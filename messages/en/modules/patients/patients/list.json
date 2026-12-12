@@ -3,7 +3,7 @@
     "title": "Patients | DrGodly HMS"
   },
   "title": "Patients",
-  "intro": "Register patients and find them by name. Open a patient to see their details and past medical records.",
+  "intro": "Register patients and find them by name. Open a patient to see their details and past records.",
   "new": "New patient",
   "searchPlaceholder": "Search by name or ID",
   "columns": {

@@ -18,9 +18,9 @@ export const patientPaths = {
 
 export const medicalRecordPaths = {
   /** The patients, to choose whose records to look at. */
-  list: `${BASE}/medical-records`,
-  patient: (id: string) => `${BASE}/medical-records/${id}`,
-  upload: (id: string) => `${BASE}/medical-records/${id}/upload`,
+  list: `${BASE}/past-records`,
+  patient: (id: string) => `${BASE}/past-records/${id}`,
+  upload: (id: string) => `${BASE}/past-records/${id}/upload`,
 } as const;
 
 /** An id taken from the address is untrusted: this is the shape a FHIR id can have. */

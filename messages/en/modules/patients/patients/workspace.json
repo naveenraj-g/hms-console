@@ -2,14 +2,14 @@
   "workspace": {
     "meta": {
       "overview": "Patient | DrGodly HMS",
-      "records": "Medical records | DrGodly HMS"
+      "records": "Past records | DrGodly HMS"
     },
     "back": "All patients",
     "born": "Born {date}",
     "tabs": {
       "label": "Patient sections",
       "overview": "Overview",
-      "records": "Medical records",
+      "records": "Past records",
       "edit": "Edit"
     },
     "age": "Age {age, plural, one {# year} other {# years}}"

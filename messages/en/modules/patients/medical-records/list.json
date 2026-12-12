@@ -1,9 +1,9 @@
 {
   "meta": {
-    "title": "Medical records | DrGodly HMS"
+    "title": "Past records | DrGodly HMS"
   },
-  "title": "Medical records",
-  "intro": "Find a patient to see their medical records or add new ones.",
+  "title": "Past records",
+  "intro": "Find a patient to see their past records or add new ones.",
   "uploadAction": "Upload records",
   "searchPlaceholder": "Search by description",
   "onFile": "Records on file",

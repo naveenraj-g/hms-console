@@ -8,7 +8,7 @@ import { isPatientId, medicalRecordPaths } from "@/modules/patients/entities/pat
 import { PatientSummary } from "@/modules/patients/server/patient-summary";
 import { requirePermission } from "@/modules/shared/server/auth/require-permission";
 
-type Props = LayoutProps<"/[locale]/front-office/medical-records/[patientId]">;
+type Props = LayoutProps<"/[locale]/front-office/past-records/[patientId]">;
 
 /** One patient's medical records: who the patient is stays on screen, over the list and over the upload page. */
 export default async function PatientMedicalRecordsLayout({ children, params }: Props) {

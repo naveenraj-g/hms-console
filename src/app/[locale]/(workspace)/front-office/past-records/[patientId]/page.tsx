@@ -18,7 +18,7 @@ import { getRequestIamContext } from "@/modules/shared/server/auth/iam-context";
 import { requirePermission } from "@/modules/shared/server/auth/require-permission";
 import { loadForPage } from "@/modules/shared/server/errors";
 
-type Props = PageProps<"/[locale]/front-office/medical-records/[patientId]">;
+type Props = PageProps<"/[locale]/front-office/past-records/[patientId]">;
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("patients.medicalRecords");
