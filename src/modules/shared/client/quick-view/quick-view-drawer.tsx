@@ -9,11 +9,14 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { ActionError } from "@/modules/shared/entities/errors";
 import { quickViewKeys } from "../query/keys";
 import { FhirJsonBlock } from "./fhir-json-block";
+import { FhirJsonTabs, type FhirJsonResource } from "./fhir-json-tabs";
 import { ResizableSheet } from "./resizable-sheet";
 
 interface QuickViewData<TEntity> {
   entity: TEntity;
   fhir: Record<string, unknown>;
+  /** Other resources the record points to (for example an appointment's referral and its letters): the FHIR JSON tab then has one tab per resource. */
+  related?: FhirJsonResource[];
 }
 
 async function fetchRecord<TEntity>(endpoint: string, signal: AbortSignal): Promise<QuickViewData<TEntity>> {
@@ -51,6 +54,8 @@ export function QuickViewDrawer<TEntity>({
     enabled: open,
   });
   const json = query.data ? JSON.stringify(query.data.fhir, null, 2) : "";
+  const related = query.data?.related ?? [];
+  const mainTitle = typeof query.data?.fhir.resourceType === "string" ? query.data.fhir.resourceType : title;
 
   return (
     <ResizableSheet open={open} onOpenChange={onOpenChange} title={title} description={reference} resizeLabel={t("resize")}>
@@ -80,7 +85,7 @@ export function QuickViewDrawer<TEntity>({
               {render(query.data.entity)}
             </TabsContent>
             <TabsContent value="json" className="min-h-0 flex-1 overflow-hidden p-4">
-              <FhirJsonBlock json={json} />
+              {related.length > 0 ? <FhirJsonTabs resources={[{ title: mainTitle, fhir: query.data!.fhir }, ...related]} /> : <FhirJsonBlock json={json} />}
             </TabsContent>
           </>
         )}

@@ -1,6 +1,7 @@
 "use client";
 
-import { CheckCircle2Icon, ClockIcon, LogInIcon, MapPinIcon, MoreHorizontalIcon, PencilIcon, XCircleIcon } from "lucide-react";
+import { useState } from "react";
+import { CheckCircle2Icon, ClockIcon, EyeIcon, LogInIcon, MapPinIcon, MoreHorizontalIcon, PencilIcon, UserRoundIcon, XCircleIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { appointmentPaths } from "../../entities/paths";
@@ -10,6 +11,9 @@ import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import type { toAppointmentView } from "../../entities/booking/directory";
 import { useDateTime } from "@/modules/shared/client/datetime/use-date-time";
+import { QuickViewDrawer } from "@/modules/shared/client/quick-view";
+import type { AppointmentDetail } from "../../entities/appointment-detail";
+import { AppointmentDetails } from "./appointment-details";
 
 /** The pieces of one appointment, drawn the same in the cards and in the table. */
 
@@ -26,36 +30,70 @@ export function AppointmentStatus({ item }: { item: AppointmentItem }) {
 }
 
 /**
- * What the front desk can do: mark a booked patient arrived, mark an arrived one completed (the end time is then
- * real), edit the type and reason, or cancel. Completed and cancelled appointments are closed.
+ * What the front desk can do: look at the appointment (quick view, always), mark a booked patient arrived, mark an
+ * arrived one completed (the end time is then real), edit the type and reason, or cancel. Completed and cancelled
+ * appointments are closed: only the quick view is left.
  */
 export function AppointmentActions({ item, onChange }: { item: AppointmentItem; onChange: (change: Change) => void }) {
   const t = useTranslations("scheduling.appointments.list.actions");
-  if (item.status === "fulfilled" || item.status === "cancelled") return null;
+  const [viewOpen, setViewOpen] = useState(false);
+  const closed = item.status === "fulfilled" || item.status === "cancelled";
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger render={<Button type="button" variant="ghost" size="icon-sm" aria-label={t("menu", { doctor: item.doctor })} />}>
-        <MoreHorizontalIcon />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="min-w-44">
-        {item.status === "booked" ? (
-          <DropdownMenuItem onClick={() => onChange({ kind: "arrive", id: item.id })}>
-            <LogInIcon /> {t("arrive")}
+    <>
+      <DropdownMenu>
+        <DropdownMenuTrigger render={<Button type="button" variant="ghost" size="icon-sm" aria-label={t("menu", { doctor: item.doctor })} />}>
+          <MoreHorizontalIcon />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="min-w-44">
+          <DropdownMenuItem onClick={() => setViewOpen(true)}>
+            <EyeIcon /> {t("quickView")}
           </DropdownMenuItem>
-        ) : (
-          <DropdownMenuItem onClick={() => onChange({ kind: "complete", id: item.id })}>
-            <CheckCircle2Icon /> {t("complete")}
-          </DropdownMenuItem>
-        )}
-        <DropdownMenuItem onClick={() => onChange({ kind: "edit", id: item.id })}>
-          <PencilIcon /> {t("edit")}
-        </DropdownMenuItem>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem variant="destructive" onClick={() => onChange({ kind: "cancel", id: item.id })}>
-          <XCircleIcon /> {t("cancel")}
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+          {closed ? null : (
+            <>
+              <DropdownMenuSeparator />
+              {item.status === "booked" ? (
+                <DropdownMenuItem onClick={() => onChange({ kind: "arrive", id: item.id })}>
+                  <LogInIcon /> {t("arrive")}
+                </DropdownMenuItem>
+              ) : (
+                <DropdownMenuItem onClick={() => onChange({ kind: "complete", id: item.id })}>
+                  <CheckCircle2Icon /> {t("complete")}
+                </DropdownMenuItem>
+              )}
+              <DropdownMenuItem onClick={() => onChange({ kind: "edit", id: item.id })}>
+                <PencilIcon /> {t("edit")}
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem variant="destructive" onClick={() => onChange({ kind: "cancel", id: item.id })}>
+                <XCircleIcon /> {t("cancel")}
+              </DropdownMenuItem>
+            </>
+          )}
+        </DropdownMenuContent>
+      </DropdownMenu>
+      {viewOpen ? (
+        <QuickViewDrawer<AppointmentDetail>
+          open={viewOpen}
+          onOpenChange={setViewOpen}
+          endpoint={`/api/scheduling/appointments/${item.id}`}
+          title={item.patient || item.doctor}
+          reference={`Appointment/${item.id}`}
+          render={(detail) => <AppointmentDetails detail={detail} />}
+        />
+      ) : null}
+    </>
+  );
+}
+
+/** "Referred by Dr. X": the doctor who sent the patient, or nothing. */
+export function ReferredBy({ item }: { item: AppointmentItem }) {
+  const t = useTranslations("scheduling.appointments.list");
+  if (!item.referredBy) return null;
+  return (
+    <span className="flex items-center gap-1 text-sm">
+      <UserRoundIcon className="size-3.5 text-muted-foreground" aria-hidden="true" />
+      {t("referredByLine", { name: item.referredBy })}
+    </span>
   );
 }
 
@@ -114,6 +152,7 @@ export function AppointmentCard({ item, onChange, withPatient = false }: { item:
           </span>
         </p>
         {item.reason ? <p className="text-sm text-muted-foreground">{item.reason}</p> : null}
+        <ReferredBy item={item} />
         <AppointmentStatus item={item} />
       </div>
       <AppointmentActions item={item} onChange={onChange} />

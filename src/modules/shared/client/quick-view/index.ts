@@ -24,3 +24,4 @@ export {
   ViewWhen,
   ViewYesNo,
 } from "./view-fields";
+export { FhirJsonTabs, type FhirJsonResource } from "./fhir-json-tabs";

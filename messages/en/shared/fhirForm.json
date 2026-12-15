@@ -122,7 +122,8 @@
       "loading": "Loading…",
       "error": "Could not load this record.",
       "retry": "Try again",
-      "resize": "Drag to resize the panel, or use the arrow keys"
+      "resize": "Drag to resize the panel, or use the arrow keys",
+      "resources": "FHIR resources"
     },
     "rowActions": {
       "menu": "Actions for {name}",

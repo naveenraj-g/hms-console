@@ -20,7 +20,8 @@
     "edit": "Edit details",
     "cancel": "Cancel appointment",
     "arrive": "Mark arrived",
-    "complete": "Complete visit"
+    "complete": "Complete visit",
+    "quickView": "Quick view"
   },
   "edit": {
     "title": "Edit details",
@@ -35,8 +36,16 @@
     "done": "Appointment cancelled"
   },
   "searchPlaceholder": "Search by patient name or ID",
-  "tabs": { "label": "Show", "today": "Today", "done": "Done", "past": "Past" },
-  "range": { "from": "From", "to": "To" },
+  "tabs": {
+    "label": "Show",
+    "today": "Today",
+    "done": "Done",
+    "past": "Past"
+  },
+  "range": {
+    "from": "From",
+    "to": "To"
+  },
   "columns": {
     "mr": "Patient ID",
     "patient": "Patient",
@@ -45,7 +54,8 @@
     "visitType": "Visit type",
     "reason": "Reason",
     "status": "Status",
-    "actions": "Actions"
+    "actions": "Actions",
+    "referredBy": "Referred by"
   },
   "choose": {
     "title": "Choose a patient",
@@ -53,5 +63,28 @@
   },
   "arrived": "Marked as arrived",
   "completed": "Visit completed",
-  "failed": "Could not update the appointment"
+  "failed": "Could not update the appointment",
+  "referredByLine": "Referred by {name}",
+  "view": {
+    "visit": "Visit",
+    "when": "Date and time",
+    "status": "Status",
+    "doctor": "Doctor",
+    "specialty": "Specialty",
+    "place": "Place",
+    "type": "Appointment type",
+    "reason": "Reason for visit",
+    "patient": "Patient",
+    "patientName": "Name",
+    "patientId": "Patient ID",
+    "referral": "Referral",
+    "referredBy": "Referred by",
+    "referrerSpecialty": "Their specialty",
+    "referrerClinic": "Clinic or hospital",
+    "referralRecorded": "Recorded",
+    "referralReason": "Reason for referral",
+    "letters": "Referral letter",
+    "openLetter": "View",
+    "openLetterLabel": "View {name} in a new window"
+  }
 }

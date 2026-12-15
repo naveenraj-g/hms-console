@@ -85,5 +85,7 @@ export interface Appointment {
   /** Left out for a walk-in: there is no slot. */
   slot?: Reference[];
   created: string;
+  /** The referral this visit is for (a ServiceRequest); `display` is the referring doctor's name. */
+  basedOn?: Reference[];
   participant: { actor: Reference; required: "required"; status: "accepted" }[];
 }

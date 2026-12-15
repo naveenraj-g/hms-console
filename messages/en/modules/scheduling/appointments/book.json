@@ -104,7 +104,25 @@
       "when": "Date and time",
       "now": "Now, when you book",
       "none": "No doctors are available.",
-      "booking": "Booking..."
+      "booking": "Booking...",
+      "referral": {
+        "title": "Referral",
+        "toggle": "Referred by another doctor",
+        "toggleHelp": "Turn on if a doctor outside the clinic sent the patient.",
+        "name": "Referring doctor",
+        "namePlaceholder": "For example Dr. Suresh Kumar",
+        "nameRequired": "Enter the referring doctor's name.",
+        "specialty": "Specialty",
+        "specialtyPlaceholder": "Optional, for example General medicine",
+        "clinic": "Clinic or hospital",
+        "clinicPlaceholder": "Optional",
+        "reason": "Reason for referral",
+        "reasonPlaceholder": "Optional, from the referral letter",
+        "letter": "Referral letter",
+        "letterHelp": "Scan the letter or upload a file (PDF or photo). Optional.",
+        "documentDescription": "Referral letter",
+        "saving": "Saving the letter..."
+      }
     }
   }
 }

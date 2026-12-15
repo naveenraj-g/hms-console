@@ -4,6 +4,7 @@ import { getActor } from "@/modules/shared/server/auth/actor";
 import type { TableQuery } from "@/modules/shared/entities/table/search-params";
 import { listPage, toListQuery } from "@/modules/shared/server/fhir/resource-service";
 import { APPOINTMENT_TABS, appointmentsQueryConfig, type AppointmentCounts, type AppointmentScope, type AppointmentSortField, type DoctorOption, type TAppointmentChange, type TWalkInBooking } from "../../../entities/appointment";
+import type { AppointmentViewData } from "../../../entities/appointment-detail";
 import type { Appointment } from "../../../entities/booking/fhir";
 import { scheduling } from "../../di";
 
@@ -38,6 +39,11 @@ export async function listDoctorsController(): Promise<DoctorOption[]> {
 export async function bookWalkInController(input: TWalkInBooking): Promise<{ id: string }> {
   const created = await scheduling("BookWalkIn")(await getActor(), input);
   return { id: created.id };
+}
+
+/** Entry point for the quick-view route: one appointment with its referral and letters. */
+export async function viewAppointmentController(id: string): Promise<AppointmentViewData> {
+  return scheduling("ViewAppointment")(await getActor(), id);
 }
 
 /** Entry point for the change action (arrived, completed, edited, cancelled). */

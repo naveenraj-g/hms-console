@@ -3,6 +3,7 @@ import { compact } from "@/modules/shared/entities/fhir";
 import type { TableQueryConfig } from "@/modules/shared/entities/table/search-params";
 import { VISIT_TYPES, clinicInstant, visitTypeConcept, type VisitType } from "./booking/directory";
 import type { CodeableConcept } from "./booking/fhir";
+import { ReferralSchema } from "./referral";
 
 /**
  * A doctor to book with: one PractitionerRole, with the practitioner, the healthcare service and the place it points
@@ -97,13 +98,14 @@ const fhirId = z.string().regex(/^[A-Za-z0-9\-.]{1,64}$/);
 export const WALK_IN_STATUSES = ["arrived", "booked"] as const;
 export type WalkInStatus = (typeof WALK_IN_STATUSES)[number];
 
-/** The walk-in booking: patient, doctor (a PractitionerRole id), status, type and an optional reason. */
+/** The walk-in booking: patient, doctor (a PractitionerRole id), status, type, an optional reason and, when another doctor sent the patient, the referral. */
 export const WalkInBookingSchema = z.object({
   patientId: fhirId,
   doctorId: fhirId,
   status: z.enum(WALK_IN_STATUSES),
   visitType: z.enum(VISIT_TYPES),
   reason: z.string().trim().max(300),
+  referral: ReferralSchema.optional(),
 });
 export type TWalkInBooking = z.infer<typeof WalkInBookingSchema>;
 
@@ -124,7 +126,7 @@ const reference = (type: string, id: string, display: string) => ({ actor: { ref
  * moment until the visit is completed. Service, category and specialty are the doctor's own (from the role and its
  * healthcare service). Empty parts are left out, because the FHIR server refuses empty values.
  */
-export function walkInResource(input: { doctor: DoctorOption; patientId: string; status: WalkInStatus; visitType: VisitType; reason: string; now: Date }): Record<string, unknown> {
+export function walkInResource(input: { doctor: DoctorOption; patientId: string; status: WalkInStatus; visitType: VisitType; reason: string; now: Date; referralId?: string }): Record<string, unknown> {
   const { doctor, now } = input;
   const moment = now.toISOString();
   return compact({
@@ -134,6 +136,8 @@ export function walkInResource(input: { doctor: DoctorOption; patientId: string;
     specialty: doctor.specialty ? [doctor.specialty] : [],
     appointmentType: visitTypeConcept(input.visitType),
     reasonCode: input.reason ? [{ text: input.reason }] : [],
+    // The referral this visit is for (a ServiceRequest), when another doctor sent the patient.
+    basedOn: input.referralId ? [{ reference: `ServiceRequest/${input.referralId}` }] : [],
     start: moment,
     end: moment,
     created: moment,

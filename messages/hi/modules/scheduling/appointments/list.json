@@ -20,7 +20,8 @@
     "edit": "विवरण बदलें",
     "cancel": "अपॉइंटमेंट रद्द करें",
     "arrive": "पहुँचा हुआ चिह्नित करें",
-    "complete": "विज़िट पूरी करें"
+    "complete": "विज़िट पूरी करें",
+    "quickView": "त्वरित दृश्य"
   },
   "edit": {
     "title": "विवरण बदलें",
@@ -35,8 +36,16 @@
     "done": "अपॉइंटमेंट रद्द हो गया"
   },
   "searchPlaceholder": "मरीज़ के नाम या आईडी से खोजें",
-  "tabs": { "label": "दिखाएँ", "today": "आज", "done": "पूर्ण", "past": "पिछले" },
-  "range": { "from": "से", "to": "तक" },
+  "tabs": {
+    "label": "दिखाएँ",
+    "today": "आज",
+    "done": "पूर्ण",
+    "past": "पिछले"
+  },
+  "range": {
+    "from": "से",
+    "to": "तक"
+  },
   "columns": {
     "mr": "मरीज़ आईडी",
     "patient": "मरीज़",
@@ -45,7 +54,8 @@
     "visitType": "विज़िट का प्रकार",
     "reason": "कारण",
     "status": "स्थिति",
-    "actions": "विकल्प"
+    "actions": "विकल्प",
+    "referredBy": "रेफर करने वाले"
   },
   "choose": {
     "title": "मरीज़ चुनें",
@@ -53,5 +63,28 @@
   },
   "arrived": "पहुँचा हुआ चिह्नित किया गया",
   "completed": "विज़िट पूरी हुई",
-  "failed": "अपॉइंटमेंट अपडेट नहीं हो सका"
+  "failed": "अपॉइंटमेंट अपडेट नहीं हो सका",
+  "referredByLine": "{name} द्वारा रेफर",
+  "view": {
+    "visit": "विज़िट",
+    "when": "तारीख़ और समय",
+    "status": "स्थिति",
+    "doctor": "डॉक्टर",
+    "specialty": "विशेषज्ञता",
+    "place": "स्थान",
+    "type": "अपॉइंटमेंट का प्रकार",
+    "reason": "विज़िट का कारण",
+    "patient": "मरीज़",
+    "patientName": "नाम",
+    "patientId": "मरीज़ आईडी",
+    "referral": "रेफरल",
+    "referredBy": "रेफर करने वाले",
+    "referrerSpecialty": "उनकी विशेषज्ञता",
+    "referrerClinic": "क्लिनिक या अस्पताल",
+    "referralRecorded": "दर्ज किया गया",
+    "referralReason": "रेफरल का कारण",
+    "letters": "रेफरल पत्र",
+    "openLetter": "देखें",
+    "openLetterLabel": "{name} को नई विंडो में देखें"
+  }
 }

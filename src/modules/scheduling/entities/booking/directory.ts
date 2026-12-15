@@ -196,5 +196,7 @@ export function toAppointmentView(appointment: Appointment) {
     specialty: appointment.specialty?.[0]?.text ?? "",
     visitType: (VISIT_TYPES as readonly string[]).includes(code ?? "") ? (code as VisitType) : "ROUTINE",
     reason: appointment.reasonCode?.[0]?.text ?? "",
+    /** The doctor who referred the patient (their name only), or empty. */
+    referredBy: appointment.basedOn?.[0]?.display ?? "",
   };
 }

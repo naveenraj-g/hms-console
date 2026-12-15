@@ -93,6 +93,12 @@ export function PatientAppointments({ patientId, scope, counts, appointments, ro
         enableSorting: false,
         meta: { label: t("columns.doctor") },
       }),
+      helper.accessor("referredBy", {
+        header: t("columns.referredBy"),
+        cell: (info) => info.getValue() || <span className="text-muted-foreground">-</span>,
+        enableSorting: false,
+        meta: { label: t("columns.referredBy"), card: "hidden" },
+      }),
       helper.accessor("visitType", {
         header: t("columns.visitType"),
         cell: (info) => tb(`visit.${info.getValue()}`),
