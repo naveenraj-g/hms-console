@@ -6,7 +6,16 @@ export const authClient = createAuthClient({
   baseURL: process.env.NEXT_PUBLIC_APP_URL,
 });
 
-export const { useSession, signOut } = authClient;
+export const { useSession } = authClient;
+
+/**
+ * Signs out here and at IAM. Returns true when the browser is already on its
+ * way to IAM's logout page, so the caller must not navigate elsewhere.
+ */
+export async function signOut() {
+  const { data } = await authClient.signOut();
+  return Boolean(data && "url" in data && data.url);
+}
 
 export type AuthMode = "signin" | "signup";
 

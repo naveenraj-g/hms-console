@@ -17,6 +17,9 @@ Sign-in and sign-up send the user to `/{locale}/auth/continue` (`src/app/[locale
 - The decision is pure and tested in `src/modules/shared/entities/auth/post-login.ts` (`resolvePostLoginTarget`). The IAM value is untrusted (a database field): it is used only if it is a path inside `LANDING_PREFIXES` (the areas THIS app serves, currently `/console`, `/administration` and `/front-office`) or an absolute URL whose origin is in `POST_LOGIN_ALLOWED_ORIGINS` (comma-separated env var). Otherwise: `FALLBACK_PATH_BY_ROLE[role]`, then `/console`. Reason: IAM's URL is shared by every app that signs in through it, so it may point at another app (the old DrGodly app uses `/bezs/...`, a 404 here).
 - When a hospital module gets its own area (for example `/pharmacy`), add it to `LANDING_PREFIXES`. Paths always get the user's locale prefix. A failed IAM call never blocks sign-in; it falls back to `/console`.
 
+## Sign-out ends the IAM session
+Better Auth builds the IAM logout address from the server store, which here is process memory (no database), so after a restart or on another instance sign-out cleared only our cookies and the next sign-in went straight back into the same account. `providerLogoutFallback` (`shared/server/auth/provider-logout.ts`, an after hook on `/sign-out`) then builds it from the account cookie (no ID token: IAM asks the user to confirm). Client code signs out through `signOut()` in `shared/client/auth/auth-client.ts`, which returns true when the browser is already leaving for IAM; do not navigate then.
+
 ## Error, not-found and access screens
 All of them render one shared view, `ErrorView` (`src/modules/shared/client/errors`), so they look and read the same everywhere. Strings are in the `errors` namespace (en, hi, ta), also passed to the client provider.
 

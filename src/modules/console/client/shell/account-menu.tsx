@@ -98,7 +98,7 @@ export function AccountMenu({ user }: { user: AccountUser }) {
               disabled={signingOut}
               onClick={async () => {
                 setSigningOut(true);
-                await signOut();
+                if (await signOut()) return;
                 router.replace("/");
                 router.refresh();
               }}

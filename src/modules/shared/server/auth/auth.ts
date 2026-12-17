@@ -4,6 +4,8 @@ import { betterAuth } from "better-auth";
 import { nextCookies } from "better-auth/next-js";
 import { genericOAuth } from "better-auth/plugins";
 
+import { providerLogoutFallback } from "./provider-logout";
+
 /**
  * This app is an OAuth/OIDC *client* of the IAM server (bezs-iam).
  * Flow: authorization code + PKCE (S256), confidential client (client secret).
@@ -33,6 +35,8 @@ export const auth = betterAuth({
     storeStateStrategy: "cookie",
     storeAccountCookie: true,
   },
+
+  hooks: { after: providerLogoutFallback(IAM_PROVIDER_ID) },
 
   advanced: {
     // localhost cookies are shared across ports; keep ours distinct from IAM's.

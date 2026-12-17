@@ -17,7 +17,7 @@ export function SignOutButton() {
       disabled={pending}
       onClick={async () => {
         setPending(true);
-        await signOut();
+        if (await signOut()) return;
         router.refresh();
         setPending(false);
       }}
