@@ -7,7 +7,9 @@
     "ageSex": "{age} वर्ष, {gender}",
     "gender": {
       "male": "पुरुष",
-      "female": "महिला"
+      "female": "महिला",
+      "other": "अन्य",
+      "unknown": "लिंग दर्ज नहीं है"
     },
     "noAllergies": "कोई ज्ञात एलर्जी नहीं",
     "summary": "अब तक",

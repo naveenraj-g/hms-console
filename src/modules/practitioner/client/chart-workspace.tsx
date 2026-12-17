@@ -211,7 +211,7 @@ export function ChartWorkspace({ visit, doctor, period }: { visit: Visit; doctor
       body: (
         <MedicationSection
           medications={chart.medicationRequests}
-          allergies={visit.patient.allergies}
+          allergies={visit.patient.allergies ?? []}
           withDuration={outpatient}
           readOnly={readOnly}
           onAdd={(rx) => update({ medicationRequests: [...chart.medicationRequests, buildMedicationRequest(newStamp(visit, doctor), visit.kind, rx)] })}
@@ -232,10 +232,10 @@ export function ChartWorkspace({ visit, doctor, period }: { visit: Visit; doctor
         </Avatar>
         <h1 className="text-lg font-semibold">{visit.patient.name}</h1>
         <p className="text-sm text-muted-foreground">
-          {[format.patient(visit.patient), outpatient ? format.dateTime(visit.start) : `${visit.ward}, ${visit.bed}`, visit.reason].join(" · ")}
+          {[format.patient(visit.patient), outpatient ? format.dateTime(visit.start) : `${visit.ward}, ${visit.bed}`, visit.reason].filter(Boolean).join(" · ")}
         </p>
         <div className="ms-auto flex flex-wrap items-center gap-2">
-          {visit.patient.allergies.length > 0 ? (
+          {!visit.patient.allergies ? null : visit.patient.allergies.length > 0 ? (
             <Badge variant="destructive">
               <TriangleAlertIcon aria-hidden="true" />
               {visit.patient.allergies.join(", ")}

@@ -47,6 +47,9 @@ export function useLabFormat() {
   const t = useTranslations("laboratory.worklist");
   return {
     dateTime: (instant: string) => clock.shortDateTime(instant),
-    patient: (patient: DiagnosticPatient) => t("ageSex", { age: patient.age, gender: t(`gender.${patient.gender}`) }),
+    patient: (patient: DiagnosticPatient) => {
+      const gender = t(`gender.${patient.gender}`);
+      return patient.age === undefined ? gender : t("ageSex", { age: patient.age, gender });
+    },
   };
 }

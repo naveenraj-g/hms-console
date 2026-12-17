@@ -7,7 +7,9 @@
     "ageSex": "{age} years, {gender}",
     "gender": {
       "male": "Male",
-      "female": "Female"
+      "female": "Female",
+      "other": "Other",
+      "unknown": "Gender not recorded"
     },
     "noAllergies": "No known allergies",
     "summary": "So far",

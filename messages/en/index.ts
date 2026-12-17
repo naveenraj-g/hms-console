@@ -19,6 +19,7 @@ import administrationHealthcareServicesForm from "./modules/administration/healt
 import administrationHealthcareServicesCreate from "./modules/administration/healthcare-services/create.json";
 import administrationHealthcareServicesEdit from "./modules/administration/healthcare-services/edit.json";
 import administrationPractitionersList from "./modules/administration/practitioners/list.json";
+import practitionersAccount from "./modules/administration/practitioners/account.json";
 import administrationPractitionersForm from "./modules/administration/practitioners/form.json";
 import administrationPractitionersCreate from "./modules/administration/practitioners/create.json";
 import administrationPractitionersEdit from "./modules/administration/practitioners/edit.json";
@@ -131,7 +132,7 @@ const messages = {
   // Administration module: one folder per resource under modules/administration, one file per page or concern.
   administration: {
     practitioners: {
-      ...administrationPractitionersList,
+      ...administrationPractitionersList, ...practitionersAccount,
       ...administrationPractitionersForm,
       ...administrationPractitionersCreate,
       ...administrationPractitionersEdit,

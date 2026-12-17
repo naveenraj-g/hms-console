@@ -19,9 +19,11 @@ export const emptyChart = (status: VisitStatus): Chart => ({ status, note: null,
 export interface ChartPatient {
   id: string;
   name: string;
-  gender: "male" | "female";
-  age: number;
-  allergies: string[];
+  gender: "male" | "female" | "other" | "unknown";
+  /** Absent when the birth date is unknown. */
+  age?: number;
+  /** Absent when allergies have not been read, which is not the same as none. */
+  allergies?: string[];
 }
 
 /** One outpatient visit or one admission, as the doctor's lists and the chart screen see it. */

@@ -9,8 +9,9 @@ export const disciplineOf = (category: string): Discipline | null => (category =
 export interface DiagnosticPatient {
   id: string;
   name: string;
-  gender: "male" | "female";
-  age: number;
+  gender: "male" | "female" | "other" | "unknown";
+  /** Absent when the birth date is unknown. */
+  age?: number;
 }
 
 /** An order as the laboratory sees it: the doctor's ServiceRequest and who it is for. */

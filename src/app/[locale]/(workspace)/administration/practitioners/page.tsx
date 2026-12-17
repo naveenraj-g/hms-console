@@ -11,7 +11,7 @@ import { FormServerError } from "@/modules/shared/client/forms";
 import { DataTableSkeleton } from "@/modules/shared/client/table";
 import { parseTableQuery } from "@/modules/shared/entities/table/search-params";
 import { getRequestIamContext } from "@/modules/shared/server/auth/iam-context";
-import { deletePractitionerAction } from "@/modules/administration/server/actions/practitioners";
+import { deletePractitionerAction, linkPractitionerUserAction, unlinkPractitionerUserAction } from "@/modules/administration/server/actions/practitioners";
 import { requirePermission } from "@/modules/shared/server/auth/require-permission";
 import { loadForPage } from "@/modules/shared/server/errors";
 
@@ -72,6 +72,7 @@ async function PractitionersList({ searchParams }: { searchParams: Props["search
       deleteAction={deletePractitionerAction}
       canUpdate={iam.permissions.includes("practitioner:update")}
       canDelete={iam.permissions.includes("practitioner:delete")}
+      account={iam.permissions.includes("practitioner:link") ? { link: linkPractitionerUserAction, unlink: unlinkPractitionerUserAction } : undefined}
     />
   );
 }

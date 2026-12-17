@@ -14,6 +14,10 @@
       "intro": "Your admitted patients. Order tests and medicines from their chart.",
       "empty": "No inpatients."
     },
+    "notLinked": {
+      "title": "Your account is not linked to a doctor",
+      "description": "Ask the administrator to link your sign-in to your practitioner record. Your appointments appear here after that."
+    },
     "searchPlaceholder": "Search patient or reason",
     "columns": {
       "time": "Time",

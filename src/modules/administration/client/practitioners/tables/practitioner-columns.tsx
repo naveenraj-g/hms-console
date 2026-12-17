@@ -23,7 +23,7 @@ const dash = <span className="text-muted-foreground">-</span>;
 /** Columns need translated labels, so they are built in a hook and memoised (TanStack Table needs a stable array). */
 export function usePractitionerColumns(deleteAction: typeof deletePractitionerAction, permissions: PractitionerRowPermissions) {
   const t = useTranslations("administration.practitioners");
-  const { canUpdate, canDelete } = permissions;
+  const { canUpdate, canDelete, account } = permissions;
 
   return useMemo(
     () =>
@@ -59,18 +59,18 @@ export function usePractitionerColumns(deleteAction: typeof deletePractitionerAc
           meta: { label: t("columns.updated") },
         }),
         // Only people who may edit or delete get the column.
-        ...(canUpdate || canDelete
+        ...(canUpdate || canDelete || account
           ? [
               helper.display({
                 id: "actions",
                 header: () => <span className="sr-only">{t("columns.actions")}</span>,
-                cell: (info) => <PractitionerRowActions row={info.row.original} canUpdate={canUpdate} canDelete={canDelete} deleteAction={deleteAction} />,
+                cell: (info) => <PractitionerRowActions row={info.row.original} canUpdate={canUpdate} canDelete={canDelete} account={account} deleteAction={deleteAction} />,
                 enableSorting: false,
                 meta: { label: t("columns.actions") },
               }),
             ]
           : []),
       ]),
-    [t, deleteAction, canUpdate, canDelete],
+    [t, deleteAction, canUpdate, canDelete, account],
   );
 }

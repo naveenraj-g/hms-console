@@ -39,7 +39,7 @@
     "ageSex": "{age} வயது, {gender}",
     "gender": {
       "male": "ஆண்",
-      "female": "பெண்"
+      "female": "பெண்", "other": "மற்றவை", "unknown": "பாலினம் பதிவு செய்யப்படவில்லை"
     }
   }
 }

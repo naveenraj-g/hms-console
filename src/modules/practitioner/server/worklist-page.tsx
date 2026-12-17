@@ -4,8 +4,12 @@ import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { DataTableSkeleton } from "@/modules/shared/client/table";
 import { requirePermission } from "@/modules/shared/server/auth/require-permission";
+import { loadForPage } from "@/modules/shared/server/errors/page-query";
+import { FormServerError } from "@/modules/shared/client/forms";
 import { VisitTable } from "../client/visit-table";
-import { getClinicToday, getInpatientVisits, getOutpatientVisits } from "./mock/worklist";
+import { listMyVisitsController } from "./interface-adapters/visits";
+import { getClinicToday, getInpatientVisits } from "./mock/worklist";
+import { PractitionerGate } from "./practitioner-gate";
 
 type View = "appointments" | "inpatients";
 
@@ -28,7 +32,15 @@ export async function WorklistPage({ view }: { view: View }) {
 
 async function List({ view }: { view: View }) {
   await requirePermission(`practitioner-${view}:read`);
-  // The clinic's day is decided here, so the server and the browser agree on what "today" is.
-  const today = getClinicToday();
-  return <VisitTable view={view} today={today} visits={view === "inpatients" ? getInpatientVisits() : getOutpatientVisits()} />;
+  return (
+    <PractitionerGate>
+      {async (doctor) => {
+        // The clinic's day is decided on the server, so it and the browser agree on what "today" is.
+        if (view === "inpatients") return <VisitTable view={view} today={getClinicToday()} visits={getInpatientVisits()} />;
+        const result = await loadForPage(() => listMyVisitsController(doctor.id));
+        if (result.error) return <FormServerError error={result.error} />;
+        return <VisitTable view={view} today={result.data.today} visits={result.data.visits} />;
+      }}
+    </PractitionerGate>
+  );
 }

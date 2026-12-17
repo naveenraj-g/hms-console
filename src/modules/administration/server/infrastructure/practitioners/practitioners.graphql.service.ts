@@ -8,7 +8,8 @@ import type { UserLink } from "@/modules/shared/entities/fhir";
 import type { Practitioner, TPractitionerForm } from "../../../entities/practitioner";
 import type { PractitionersService, PractitionerSortField } from "../../domain/practitioners.service";
 import { linkFrom } from "@/modules/shared/server/fhir/user-link";
-import { createPractitioner, deletePractitioner, getPractitioner, practitionerUserLink, searchMyPractitioners, searchPractitioners, updatePractitioner } from "./practitioner.documents";
+import { createPractitioner, deletePractitioner, getPractitioner, practitionerUserLink, searchMyPractitioners, searchPractitioners, updatePractitioner, practitionerNames, practitionerUserLinks } from "./practitioner.documents";
+import { humanName } from "@/modules/shared/server/fhir/fhir-json";
 import { FIELD_MAP, searchParams, sortParam, toPractitioner, toFhirInput, toFhirPatch } from "./practitioner.mapper";
 
 /** Practitioners from the FHIR gateway over GraphQL: knows the documents and the FHIR mapping, nothing about pages or forms. */
@@ -54,6 +55,15 @@ export class PractitionersGraphqlService implements PractitionersService {
   async create(actor: Actor, command: TPractitionerForm): Promise<Practitioner> {
     const data = await this.gateway.execute(createPractitioner(toFhirInput(command)), actor, { fieldMap: FIELD_MAP });
     return toPractitioner(data.createFhirPractitioner);
+  }
+
+  async listUserLinks(actor: Actor, include: string) {
+    const found = (await this.gateway.execute(practitionerNames(), actor)).searchFhirPractitioners.practitioners;
+    const names = new Map(found.map((item) => [item.id, humanName(item.name) || item.id]));
+    // The one asked about is read even if it is past the first 100.
+    const ids = [...new Set([include, ...names.keys()])];
+    const links = await this.gateway.execute(practitionerUserLinks(ids), actor);
+    return Object.values(links).map((link) => ({ practitionerId: link.resourceId, name: names.get(link.resourceId) ?? link.resourceId, userId: link.userId ?? null }));
   }
 
   async getUserLink(actor: Actor, id: string): Promise<UserLink> {

@@ -39,7 +39,7 @@
     "ageSex": "{age} years, {gender}",
     "gender": {
       "male": "Male",
-      "female": "Female"
+      "female": "Female", "other": "Other", "unknown": "Gender not recorded"
     }
   }
 }

@@ -123,3 +123,16 @@ export function clinicLocalToInstant(value: string): string {
   const [hours, minutes] = time.split(":").map(Number);
   return new Date(new TZDate(year, month - 1, day, hours, minutes, 0, 0, CLINIC_TIME_ZONE).getTime()).toISOString();
 }
+
+/**
+ * The patient's age in whole years at `now` (clinic time), worked out from a FHIR birth date, which may be only a year
+ * ("1966": the year alone is known, so the age is the difference of years) or a year and month. Null when there is none.
+ */
+export function ageInYears(birthDate: string, now: Date): number | null {
+  const match = /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/.exec(birthDate);
+  if (!match) return null;
+  const [year, month, day] = clinicClock.custom(now, "yyyy-M-d").split("-").map(Number);
+  let age = year - Number(match[1]);
+  if (match[2] && (month < Number(match[2]) || (match[3] && month === Number(match[2]) && day < Number(match[3])))) age -= 1;
+  return age >= 0 ? age : null;
+}

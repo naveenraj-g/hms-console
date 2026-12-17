@@ -13,7 +13,6 @@ import {
   emptyPeriod,
   emptyReference,
 } from "@/modules/shared/entities/fhir";
-import { clinicClock } from "@/modules/shared/entities/datetime";
 import type { TableQueryConfig } from "@/modules/shared/entities/table/search-params";
 
 /**
@@ -142,18 +141,7 @@ export const humanNameText = (name: { text: string; prefix: string; given: strin
 export const patientDisplayName = (patient: Pick<TPatientForm, "names"> & { id: string }) =>
   humanNameText(patient.names.find((name) => humanNameText(name)) ?? { text: "", prefix: "", given: "", family: "", suffix: "" }) || patient.id;
 
-/**
- * The patient's age in whole years at `now` (clinic time), worked out from a FHIR birth date, which may be only a year
- * ("1966": the year alone is known, so the age is the difference of years) or a year and month. Null when there is none.
- */
-export function ageInYears(birthDate: string, now: Date): number | null {
-  const match = /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/.exec(birthDate);
-  if (!match) return null;
-  const [year, month, day] = clinicClock.custom(now, "yyyy-M-d").split("-").map(Number);
-  let age = year - Number(match[1]);
-  if (match[2] && (month < Number(match[2]) || (match[3] && month === Number(match[2]) && day < Number(match[3])))) age -= 1;
-  return age >= 0 ? age : null;
-}
+export { ageInYears } from "@/modules/shared/entities/datetime";
 
 /** What the table shows per row (plain strings, ready to render). */
 export interface PatientRow {

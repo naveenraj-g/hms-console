@@ -29,6 +29,9 @@ export function useChartFormat() {
     observation,
     time: (instant: string) => clock.time(instant),
     dateTime: (instant: string) => clock.shortDateTime(instant),
-    patient: (patient: ChartPatient) => t("ageSex", { age: patient.age, gender: t(`gender.${patient.gender}`) }),
+    patient: (patient: ChartPatient) => {
+      const gender = t(`gender.${patient.gender}`);
+      return patient.age === undefined ? gender : t("ageSex", { age: patient.age, gender });
+    },
   };
 }

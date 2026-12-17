@@ -62,6 +62,8 @@ import type {
   UnlinkPractitionerUser,
 } from "../application/practitioners";
 import type { PractitionersService } from "../domain/practitioners.service";
+import type { MembersService } from "../domain/members.service";
+import type { GetPractitionerAccount } from "../application/practitioners";
 import type {
   ListPractitionerRoles,
   GetPractitionerRole,
@@ -126,6 +128,8 @@ export interface AdministrationRegistry {
   SearchEndpointOptions: SearchEndpointOptions;
   // Practitioners
   PractitionersService: PractitionersService;
+  MembersService: MembersService;
+  GetPractitionerAccount: GetPractitionerAccount;
   ListMyPractitioners: ListMyPractitioners;
   GetPractitionerUserLink: GetPractitionerUserLink;
   LinkPractitionerUser: LinkPractitionerUser;

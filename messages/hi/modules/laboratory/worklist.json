@@ -39,7 +39,7 @@
     "ageSex": "{age} वर्ष, {gender}",
     "gender": {
       "male": "पुरुष",
-      "female": "महिला"
+      "female": "महिला", "other": "अन्य", "unknown": "लिंग दर्ज नहीं है"
     }
   }
 }

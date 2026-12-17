@@ -79,3 +79,24 @@ export const deletePractitioner = (id: string): GraphQLOperation<z.infer<typeof 
   variables: { id },
   schema: DeleteDataSchema,
 });
+
+const NamesSchema = z.object({
+  searchFhirPractitioners: z.object({ practitioners: z.array(z.object({ id: z.string(), name: z.unknown() })) }),
+});
+
+export const practitionerNames = (): GraphQLOperation<z.infer<typeof NamesSchema>> => ({
+  name: "PractitionerNames",
+  query: `query PractitionerNames { searchFhirPractitioners(count: 100, offset: 0) { practitioners { id name { text prefix given family } } } }`,
+  variables: {},
+  schema: NamesSchema,
+});
+
+/** The user link of several practitioners in ONE request (an alias each). */
+export const practitionerUserLinks = (ids: string[]): GraphQLOperation<Record<string, { resourceId: string; userId?: string | null }>> => ({
+  name: "PractitionerUserLinks",
+  query: `query PractitionerUserLinks(${ids.map((_, i) => `$id${i}: String!`).join(", ")}) {
+    ${ids.map((_, i) => `link${i}: getFhirPractitionerUserLink(id: $id${i}) { resourceId userId }`).join("\n")}
+  }`,
+  variables: Object.fromEntries(ids.map((id, i) => [`id${i}`, id])),
+  schema: z.record(z.string(), z.object({ resourceId: z.string(), userId: z.string().nullish() })),
+});

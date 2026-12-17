@@ -11,3 +11,4 @@ export * from "./search-practitioners.usecase";
 export * from "./unlink-practitioner-user.usecase";
 export * from "./update-practitioner.usecase";
 export * from "./view-practitioner.usecase";
+export * from "./get-practitioner-account.usecase";
