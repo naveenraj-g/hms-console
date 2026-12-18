@@ -3,3 +3,4 @@ export { fhirErrorAdapter, parseOperationOutcome, failureFromIssues, failureFrom
 export { failureFromGraphQLErrors, parseFlattenedIssues, type GraphQLErrorEntry } from "./graphql";
 export { problemJsonAdapter } from "./problem-json";
 export { toFormPath } from "./field-path";
+export { hmsErrorAdapter } from "./hms";

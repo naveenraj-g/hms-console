@@ -165,42 +165,6 @@
         "occasional": "Occasionally",
         "regular": "Regularly"
       }
-    },
-    "scribe": {
-      "choose": {
-        "title": "How do you want to record this visit?",
-        "description": "Let the AI scribe listen to the conversation and fill in the note, observations, diagnosis, tests and medicines for you to check, or enter everything yourself.",
-        "start": "Start encounter with AI scribe",
-        "manual": "Enter manually"
-      },
-      "title": "AI scribe",
-      "listening": "Listening to the doctor and the patient",
-      "paused": "Paused",
-      "writing": "Writing the note and filling in the record...",
-      "doctor": "Doctor",
-      "patient": "Patient",
-      "transcript": "Live conversation",
-      "waiting": "Waiting for the conversation to start...",
-      "picked": "Picked up so far",
-      "nothingPicked": "Nothing yet.",
-      "pause": "Pause",
-      "resume": "Resume",
-      "end": "End encounter",
-      "kind": {
-        "vitals": "Vitals",
-        "habits": "Habits",
-        "finding": "Finding",
-        "diagnosis": "Diagnosis",
-        "medicine": "Medicine",
-        "order": "Test"
-      },
-      "filledToast": "Visit filled in by the AI scribe",
-      "banner": {
-        "title": "Filled in by the AI scribe.",
-        "description": "Everything came from the conversation. Check each tab, correct what is wrong, then complete the visit.",
-        "dismiss": "Close this message"
-      },
-      "heard": "Language heard: {language}"
     }
   }
 }

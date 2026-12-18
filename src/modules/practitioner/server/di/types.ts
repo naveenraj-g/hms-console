@@ -1,5 +1,7 @@
 import type { GraphQLClient } from "@/modules/shared/server/graphql";
 import type { GetMe, GetMyVisit, ListMyVisits } from "../application/visits";
+import type { AcceptNote, AddItem, AnalyzeNote, GetNote, SaveDraft, StartNote, UpdateItem } from "../application/notes";
+import type { NotesService } from "../domain/notes.service";
 import type { VisitsService } from "../domain/visits.service";
 
 /** Every key the module's container knows, and its type. */
@@ -9,4 +11,12 @@ export interface PractitionerRegistry {
   GetMe: GetMe;
   ListMyVisits: ListMyVisits;
   GetMyVisit: GetMyVisit;
+  NotesService: NotesService;
+  GetNote: GetNote;
+  StartNote: StartNote;
+  SaveDraft: SaveDraft;
+  AddItem: AddItem;
+  UpdateItem: UpdateItem;
+  AnalyzeNote: AnalyzeNote;
+  AcceptNote: AcceptNote;
 }

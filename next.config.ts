@@ -7,7 +7,8 @@ const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
+  // The microphone is allowed for this app's own pages only (the consultation scribe); camera, location and payment stay off.
+  { key: "Permissions-Policy", value: "camera=(), microphone=(self), geolocation=(), payment=()" },
   // Ignored over plain http, so harmless in development.
   { key: "Strict-Transport-Security", value: "max-age=31536000" },
 ];

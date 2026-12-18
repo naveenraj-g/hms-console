@@ -16,12 +16,14 @@ const RUN_TIME = [
   ["BETTER_AUTH_URL", "the IAM server's address (not this app's)"],
   ["BETTER_AUTH_CLIENT_SECRET", "the OAuth client secret registered in IAM"],
   ["FHIR_GRAPHQL_URL", "the fhir-gql gateway's /gql/fhir address"],
+  ["HMS_API_URL", "the HMS server's /api/v1 address"],
+  ["INPERSON_AGENT_URL", "the AI agents' base address (the diarization socket)"],
   ["FILENEST_API_URL", "the FileNest server's address"],
   ["FILENEST_PROJECT_ID", "the FileNest project"],
   ["FILENEST_API_KEY", "the FileNest API key"],
 ];
 
-const URLS = ["NEXT_PUBLIC_APP_URL", "BETTER_AUTH_URL", "FHIR_GRAPHQL_URL", "FILENEST_API_URL"];
+const URLS = ["NEXT_PUBLIC_APP_URL", "BETTER_AUTH_URL", "FHIR_GRAPHQL_URL", "HMS_API_URL", "INPERSON_AGENT_URL", "FILENEST_API_URL"];
 
 const buildOnly = process.argv.includes("--build");
 const wanted = buildOnly ? BUILD_TIME : [...BUILD_TIME, ...RUN_TIME];
@@ -38,7 +40,7 @@ for (const name of URLS.filter((n) => wanted.some(([w]) => w === n))) {
   try {
     const url = new URL(value);
     if (!/^https?:$/.test(url.protocol)) problems.push(`${name} must start with http:// or https://`);
-    if (url.pathname.replace(/\/$/, "") !== "" && name !== "FHIR_GRAPHQL_URL") warnings.push(`${name} has a path (${url.pathname}); it should normally be just the origin`);
+    if (url.pathname.replace(/\/$/, "") !== "" && name !== "FHIR_GRAPHQL_URL" && name !== "HMS_API_URL") warnings.push(`${name} has a path (${url.pathname}); it should normally be just the origin`);
   } catch {
     problems.push(`${name} is not a valid URL`);
   }

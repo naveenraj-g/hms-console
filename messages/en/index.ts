@@ -39,6 +39,7 @@ import patientsMedicalRecordsUpload from "./modules/patients/medical-records/upl
 import patientsMedicalRecordsDetails from "./modules/patients/medical-records/details.json";
 import practitionerWorklist from "./modules/practitioner/worklist.json";
 import practitionerChart from "./modules/practitioner/chart.json";
+import practitionerConsultation from "./modules/practitioner/consultation.json";
 import laboratoryWorklist from "./modules/laboratory/worklist.json";
 import laboratoryBench from "./modules/laboratory/bench.json";
 import admissionsBoard from "./modules/admissions/board.json";
@@ -103,7 +104,7 @@ const messages = {
   ...errors,
   ...nav,
   // The doctor's module.
-  practitioner: { ...practitionerWorklist, ...practitionerChart },
+  practitioner: { ...practitionerWorklist, ...practitionerChart, ...practitionerConsultation },
   // Pathology and radiology.
   laboratory: { ...laboratoryWorklist, ...laboratoryBench },
   // Inpatient admissions (front office).

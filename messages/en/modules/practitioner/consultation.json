@@ -1,0 +1,158 @@
+{
+  "consultation": {
+    "start": {
+      "title": "Start this consultation",
+      "description": "Let the AI listen and suggest the note, or write everything yourself. Either way you choose what goes into the record.",
+      "ai": "Start with AI scribe",
+      "manual": "Write it myself",
+      "starting": "Starting...",
+      "notToday": "This appointment is not today, so its consultation cannot be started yet."
+    },
+    "record": {
+      "title": "Listening to the consultation",
+      "connecting": "Connecting to the AI scribe...",
+      "listening": "Listening. Speak as you normally would; both voices are picked up.",
+      "heard": "Heard so far",
+      "waiting": "Nothing heard yet.",
+      "language": "Language heard: {language}",
+      "stop": "End consultation",
+      "stopping": "Finishing the transcript...",
+      "reading": "The AI is reading the conversation. This can take up to a minute.",
+      "transcriptTitle": "The conversation",
+      "doctor": "Doctor",
+      "patient": "Patient",
+      "typeInstead": "Type the conversation instead",
+      "typePlaceholder": "Doctor: What brings you in today?\nPatient: I have had a fever for three days.",
+      "typeHelp": "One line per turn, starting with \"Doctor:\" or \"Patient:\".",
+      "typeSubmit": "Read this conversation",
+      "typeBack": "Use the microphone",
+      "noMic": "The microphone could not be used. Allow it in the browser, or type the conversation.",
+      "noSession": "Could not connect to the AI scribe.",
+      "agentError": "The AI scribe reported a problem: {message}",
+      "closed": "The connection to the AI scribe closed before the transcript was ready.",
+      "skip": "Skip the AI and write it myself",
+      "start": "Start recording",
+      "retry": "Try again",
+      "mute": "Mute microphone",
+      "unmute": "Unmute microphone",
+      "mutedNote": "The microphone is muted. Nothing is being heard until you unmute it."
+    },
+    "tabs": {
+      "note": "Note",
+      "condition": "Diagnosis",
+      "observation": "Findings",
+      "service_request": "Tests",
+      "medication_request": "Medicines"
+    },
+    "soap": {
+      "summary": "Summary",
+      "summaryHint": "A short summary of the visit.",
+      "chiefComplaint": "Chief complaint",
+      "history": "History of the present illness",
+      "symptoms": "Other symptoms",
+      "findings": "Examination findings",
+      "possibleConditions": "Possible conditions",
+      "reasoning": "Clinical reasoning",
+      "nextSteps": "Next steps",
+      "whenToSeekCare": "When to come back or seek care",
+      "perLine": "One per line.",
+      "sections": {
+        "subjective": "What the patient says",
+        "objective": "What you find",
+        "assessment": "Your assessment",
+        "plan": "Plan"
+      }
+    },
+    "items": {
+      "empty": {
+        "condition": "No diagnosis added yet.",
+        "observation": "No findings added yet.",
+        "service_request": "No tests or procedures added yet.",
+        "medication_request": "No medicines added yet."
+      },
+      "add": {
+        "condition": "Add a diagnosis",
+        "observation": "Add a finding",
+        "service_request": "Add a test or procedure",
+        "medication_request": "Add a medicine"
+      },
+      "save": "Add",
+      "saveChanges": "Save changes",
+      "cancel": "Cancel",
+      "edit": "Edit",
+      "remove": "Remove",
+      "removeLabel": "Remove {name}",
+      "fromAi": "Suggested by the AI",
+      "inRecord": "In the patient record",
+      "required": "Write what it is.",
+      "fields": {
+        "display": "Name",
+        "severity": "Severity",
+        "onset": "Since when",
+        "note": "Note",
+        "value": "Value",
+        "unit": "Unit",
+        "dose": "Dose",
+        "frequency": "How often",
+        "duration": "For how long",
+        "route": "How to take it",
+        "patient_instruction": "Instructions for the patient",
+        "priority": "Priority",
+        "reason": "Reason"
+      }
+    },
+    "ai": {
+      "title": "AI suggestions",
+      "description": "Nothing here is in the note until you add it.",
+      "none": "No suggestions yet.",
+      "noneAfter": "Nothing new to suggest.",
+      "failed": "The AI could not finish. Your note is not affected.",
+      "again": "Ask the AI again",
+      "asking": "Asking the AI...",
+      "askedToast": "The AI has read the conversation again.",
+      "note": "Suggested note",
+      "use": "Use",
+      "used": "Used",
+      "useAll": "Use all",
+      "add": "Add",
+      "addLabel": "Add {name} to the note",
+      "addAll": "Add all",
+      "dismiss": "Dismiss",
+      "dismissLabel": "Dismiss {name}",
+      "items": "Suggested entries",
+      "show": "Show AI suggestions ({count})",
+      "hide": "Hide AI suggestions"
+    },
+    "save": {
+      "saving": "Saving...",
+      "saved": "Draft saved",
+      "failed": "Could not save the draft.",
+      "retry": "Try again",
+      "conflict": "This note was changed somewhere else. Reload to see the latest, then make your change again.",
+      "reload": "Reload"
+    },
+    "accept": {
+      "button": "Save to patient record",
+      "amend": "Save changes to the record",
+      "title": "Save this note to the patient record?",
+      "titleAmend": "Save your changes to the patient record?",
+      "description": "The note and what you added become part of the patient's record. Suggestions you did not add are left out.",
+      "descriptionAmend": "A new version is saved. The earlier version stays in the record.",
+      "reason": "Why are you changing it?",
+      "reasonHelp": "Required. It is kept with the new version.",
+      "empty": "The note is empty. Write something or add an entry first.",
+      "confirm": "Save",
+      "saving": "Saving...",
+      "back": "Back",
+      "done": "Saved to the patient record",
+      "doneVersion": "Version {version} is in the record.",
+      "state": "In the record, version {version}",
+      "unsaved": "Changes not yet in the record",
+      "never": "Not in the record yet"
+    },
+    "errors": {
+      "generic": "Something went wrong. Try again."
+    },
+    "switchToAi": "Use the AI scribe instead"
+  }
+}

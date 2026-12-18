@@ -1,0 +1,353 @@
+"use client";
+
+import { useCallback, useMemo, useState } from "react";
+import { ArrowLeftIcon, CircleCheckIcon, PencilIcon, SparklesIcon, TriangleAlertIcon } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { toast } from "@/components/ui/toast";
+import { Link, useRouter } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
+import { statusTone } from "@/modules/shared/entities/status-tone";
+import { NOTE_KINDS, soapIsEmpty, type ItemData, type Note, type NoteItem, type NoteKind, type Soap } from "../../entities/note";
+import { applyAllParts, applyPart, type SoapPartId } from "../../entities/soap-parts";
+import type { Period, Visit } from "../../entities/chart";
+import { practitionerPaths } from "../../entities/paths";
+import { useChartFormat } from "../use-chart-format";
+import { AcceptDialog } from "./accept-dialog";
+import type { ConsultationActions } from "./actions";
+import { ItemsTab } from "./items-tab";
+import { ScribeSession } from "./scribe-session";
+import { SoapEditor } from "./soap-editor";
+import { SuggestionsPanel } from "./suggestions-panel";
+import { useActionText } from "./use-action-text";
+import { useDraftAutosave } from "./use-draft-autosave";
+import type { Turn } from "./pcm";
+
+type Phase = "start" | "record" | "work";
+
+const initialPhase = (note: Note | null): Phase => (note === null ? "start" : note.status === "waiting_for_ai" && note.latestTranscriptId === null ? "record" : "work");
+
+/**
+ * One outpatient consultation, end to end. The doctor either lets the AI scribe listen or writes everything; either way
+ * the AI only suggests (beside the note) and the doctor chooses what goes in. The note is a draft on the HMS server
+ * until "Save to patient record" writes it to FHIR as a SOAP note with the entries it lists.
+ */
+export function ConsultationWorkspace({
+  visit,
+  appointmentId,
+  period,
+  initialNote,
+  actions,
+}: {
+  visit: Visit;
+  appointmentId: string;
+  period: Period;
+  initialNote: Note | null;
+  actions: ConsultationActions;
+}) {
+  const t = useTranslations("practitioner.consultation");
+  const chart = useTranslations("practitioner.chart");
+  const format = useChartFormat();
+  const router = useRouter();
+  const failed = useActionText();
+
+  const [note, setNote] = useState<Note | null>(initialNote);
+  const [soap, setSoap] = useState<Soap>(initialNote?.draft.soap ?? emptyDraft());
+  const [phase, setPhase] = useState<Phase>(() => initialPhase(initialNote));
+  const [starting, setStarting] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
+  const [reading, setReading] = useState(false);
+  const [working, setWorking] = useState(false);
+  const [accepting, setAccepting] = useState(false);
+  const [acceptOpen, setAcceptOpen] = useState(false);
+  const [acceptError, setAcceptError] = useState<string | null>(null);
+  const [acceptKey, setAcceptKey] = useState("");
+
+  const autosave = useDraftAutosave({ noteId: note?.id ?? null, soap, version: initialNote?.draft.version ?? 0, save: actions.saveDraft });
+
+  const upcoming = period === "upcoming";
+  const confirmed = useMemo(() => (note?.items ?? []).filter((item) => item.state === "confirmed"), [note]);
+  const countOf = (kind: NoteKind) => confirmed.filter((item) => item.kind === kind).length;
+
+  /** The note as the server has it now, beside the soap the doctor is typing (which only the draft save changes). */
+  const take = useCallback((next: Note) => setNote(next), []);
+
+  /** Reads the note again after something failed half way (the AI, or a draft saved elsewhere). */
+  const reload = useCallback(async () => {
+    try {
+      const response = await fetch(`/api/practitioner/notes/${encodeURIComponent(appointmentId)}`, { cache: "no-store" });
+      if (!response.ok) return;
+      const fresh = (await response.json()) as Note;
+      setNote(fresh);
+      return fresh;
+    } catch {
+      return undefined;
+    }
+  }, [appointmentId]);
+
+  const startNote = async (withAi: boolean) => {
+    setStarting(true);
+    setProblem(null);
+    const result = await actions.start({ appointmentId, patientId: visit.patient.id, withAi });
+    setStarting(false);
+    if (!result?.data) {
+      setProblem(failed(result));
+      return;
+    }
+    setNote(result.data);
+    setSoap(result.data.draft.soap);
+    autosave.adopt(result.data.draft.soap, result.data.draft.version);
+    setPhase(withAi ? "record" : "work");
+  };
+
+  /** Hands the conversation to the AI. A failure keeps what was heard, so the doctor can ask again. */
+  const readConversation = async (turns: Turn[] | undefined, source: "in_person" | "typed", language?: string) => {
+    if (!note) return;
+    setReading(true);
+    setProblem(null);
+    const result = await actions.analyze({ noteId: note.id, turns, source, language });
+    setReading(false);
+    if (result?.data) {
+      take(result.data);
+      setPhase("work");
+      if (turns === undefined) toast.add({ type: "success", title: t("ai.askedToast") });
+      return;
+    }
+    setProblem(failed(result));
+    const fresh = await reload();
+    if (fresh) setPhase("work");
+  };
+
+  // -- items ---------------------------------------------------------------------
+
+  const itemCall = async (call: () => ReturnType<ConsultationActions["addItem"]>): Promise<string | null> => {
+    setWorking(true);
+    const result = await call();
+    setWorking(false);
+    if (!result?.data) return failed(result);
+    take(result.data);
+    return null;
+  };
+
+  const addItem = (kind: NoteKind, data: ItemData) => itemCall(() => actions.addItem({ noteId: note!.id, kind, data, key: crypto.randomUUID() }));
+  const editItem = (key: string, data: ItemData) => itemCall(() => actions.updateItem({ noteId: note!.id, key, data }));
+  const setState = (key: string, state: "confirmed" | "rejected") => itemCall(() => actions.updateItem({ noteId: note!.id, key, state }));
+
+  const addSuggested = async (items: NoteItem[]) => {
+    for (const item of items) {
+      const error = await setState(item.key, "confirmed");
+      if (error) {
+        setProblem(error);
+        return;
+      }
+    }
+  };
+
+  // -- accepting -----------------------------------------------------------------
+
+  const openAccept = async () => {
+    setAcceptError(null);
+    if (!(await autosave.flushNow())) return;
+    setAcceptKey(crypto.randomUUID());
+    setAcceptOpen(true);
+  };
+
+  const accept = async (reason: string) => {
+    if (!note) return;
+    setAccepting(true);
+    setAcceptError(null);
+    const result = await actions.accept({ noteId: note.id, idempotencyKey: acceptKey, changeReason: reason || undefined });
+    setAccepting(false);
+    if (!result?.data) {
+      setAcceptError(failed(result));
+      return;
+    }
+    const first = note.version === 0;
+    take(result.data);
+    setAcceptOpen(false);
+    toast.add({ type: "success", title: t("accept.done"), description: t("accept.doneVersion", { version: result.data.version }) });
+    if (first) router.push(practitionerPaths.appointments);
+  };
+
+  // -- screen --------------------------------------------------------------------
+
+  const status = note === null ? "arrived" : note.version > 0 && note.status === "accepted" ? "finished" : "in-progress";
+  const recordState = note === null || note.version === 0 ? t("accept.never") : note.status === "accepted" ? t("accept.state", { version: note.version }) : t("accept.unsaved");
+  const emptyNote = soapIsEmpty(soap) && confirmed.length === 0;
+  // A note the doctor chose to write alone shows nothing about the AI: no panel, the editor takes the whole width.
+  const showAi =
+    note !== null &&
+    (note.latestTranscriptId !== null || note.aiSoap !== null || note.status === "waiting_for_ai" || note.status === "ai_ready" || note.status === "ai_failed" || note.items.some((item) => item.origin === "ai"));
+
+  return (
+    <div className="@container/chart flex flex-col gap-4">
+      <header className="flex flex-wrap items-center gap-3 rounded-xl border bg-card px-3 py-2">
+        <Link href={{ pathname: practitionerPaths.appointments, query: period === "today" ? {} : { when: period } }} aria-label={chart("back")} className={cn(buttonVariants({ variant: "ghost", size: "icon" }))}>
+          <ArrowLeftIcon aria-hidden="true" />
+        </Link>
+        <Avatar className="size-9">
+          <AvatarFallback className="bg-primary/10 font-semibold text-primary">{visit.patient.name.slice(0, 2).toUpperCase()}</AvatarFallback>
+        </Avatar>
+        <h1 className="text-lg font-semibold">{visit.patient.name}</h1>
+        <p className="text-sm text-muted-foreground">{[format.patient(visit.patient), format.dateTime(visit.start), visit.reason].filter(Boolean).join(" · ")}</p>
+        <div className="ms-auto flex flex-wrap items-center gap-2">
+          {!visit.patient.allergies ? null : visit.patient.allergies.length > 0 ? (
+            <Badge variant="destructive">
+              <TriangleAlertIcon aria-hidden="true" />
+              {visit.patient.allergies.join(", ")}
+            </Badge>
+          ) : (
+            <Badge variant="success">{chart("noAllergies")}</Badge>
+          )}
+          <Badge variant={statusTone(status)}>{chart(`status.${status}`)}</Badge>
+        </div>
+      </header>
+
+      {phase === "start" ? (
+        <section aria-label={t("start.title")} className="flex flex-col gap-3 rounded-xl border border-primary/30 bg-primary/5 p-4">
+          <div>
+            <h2 className="font-semibold">{t("start.title")}</h2>
+            <p className="text-sm text-muted-foreground">{upcoming ? t("start.notToday") : t("start.description")}</p>
+          </div>
+          {upcoming ? null : (
+            <div className="flex flex-wrap gap-2">
+              <Button type="button" size="lg" disabled={starting} onClick={() => startNote(true)}>
+                {starting ? <Spinner /> : <SparklesIcon aria-hidden="true" />}
+                {starting ? t("start.starting") : t("start.ai")}
+              </Button>
+              <Button type="button" size="lg" variant="outline" disabled={starting} onClick={() => startNote(false)}>
+                <PencilIcon aria-hidden="true" />
+                {t("start.manual")}
+              </Button>
+            </div>
+          )}
+          {problem ? (
+            <p role="alert" className="text-sm text-destructive">
+              {problem}
+            </p>
+          ) : null}
+        </section>
+      ) : null}
+
+      {phase === "record" && note ? (
+        <>
+          <ScribeSession patientName={visit.patient.name} reading={reading} onConversation={(turns, source, language) => readConversation(turns, source, language)} onSkip={() => setPhase("work")} />
+          {problem ? (
+            <p role="alert" className="mx-auto w-full max-w-3xl text-sm text-destructive">
+              {problem}
+            </p>
+          ) : null}
+        </>
+      ) : null}
+
+      {phase === "work" && note ? (
+        <div className={cn("grid items-start gap-4", showAi && "@min-[56rem]/chart:grid-cols-[minmax(0,1fr)_23rem]")}>
+          <section className="flex min-w-0 flex-col gap-3 rounded-xl border bg-card p-4">
+            {showAi ? null : (
+              <Button type="button" variant="outline" className="self-end" onClick={() => setPhase("record")}>
+                <SparklesIcon aria-hidden="true" />
+                {t("switchToAi")}
+              </Button>
+            )}
+            <Tabs defaultValue="note">
+              <TabsList className="max-w-full flex-wrap">
+                <TabsTrigger value="note">{t("tabs.note")}</TabsTrigger>
+                {NOTE_KINDS.map((kind) => (
+                  <TabsTrigger key={kind} value={kind}>
+                    {t(`tabs.${kind}`)}
+                    {countOf(kind) > 0 ? <span className="text-xs text-muted-foreground">{countOf(kind)}</span> : null}
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+              {/* Kept mounted: half-typed text survives a look at another tab. */}
+              <TabsContent value="note" keepMounted className="pt-3">
+                <SoapEditor soap={soap} onChange={setSoap} />
+              </TabsContent>
+              {NOTE_KINDS.map((kind) => (
+                <TabsContent key={kind} value={kind} keepMounted className="pt-3">
+                  <ItemsTab kind={kind} items={confirmed.filter((item) => item.kind === kind)} disabled={working} onAdd={addItem} onUpdate={editItem} onRemove={(key) => setState(key, "rejected")} />
+                </TabsContent>
+              ))}
+            </Tabs>
+
+            <div className="flex flex-wrap items-center gap-3 border-t pt-3">
+              <div className="min-w-0 flex-1 text-sm" aria-live="polite">
+                <p className="flex items-center gap-1.5 text-muted-foreground">
+                  {autosave.state === "saving" ? <Spinner className="size-3.5" /> : null}
+                  {autosave.state === "saving" ? t("save.saving") : autosave.state === "saved" ? t("save.saved") : null}
+                </p>
+                {autosave.state === "error" ? (
+                  <p role="alert" className="flex flex-wrap items-center gap-2 text-destructive">
+                    {t("save.failed")}
+                    <Button type="button" variant="outline" size="xs" onClick={autosave.retry}>
+                      {t("save.retry")}
+                    </Button>
+                  </p>
+                ) : null}
+                {autosave.state === "conflict" ? (
+                  <p role="alert" className="flex flex-wrap items-center gap-2 text-destructive">
+                    {t("save.conflict")}
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="xs"
+                      onClick={async () => {
+                        const fresh = await reload();
+                        if (!fresh) return;
+                        setSoap(fresh.draft.soap);
+                        autosave.adopt(fresh.draft.soap, fresh.draft.version);
+                      }}
+                    >
+                      {t("save.reload")}
+                    </Button>
+                  </p>
+                ) : null}
+                <p className="flex items-center gap-1.5 font-medium">
+                  {note.status === "accepted" ? <CircleCheckIcon className="size-4 text-primary" aria-hidden="true" /> : null}
+                  {recordState}
+                </p>
+              </div>
+              {note.status === "accepted" ? null : (
+                <Button type="button" size="lg" disabled={accepting || working} onClick={openAccept}>
+                  {note.version > 0 ? t("accept.amend") : t("accept.button")}
+                </Button>
+              )}
+            </div>
+            {problem ? (
+              <p role="alert" className="text-sm text-destructive">
+                {problem}
+              </p>
+            ) : null}
+          </section>
+
+          {showAi ? (
+          <aside className="min-w-0 rounded-xl border bg-card p-4 @min-[56rem]/chart:sticky @min-[56rem]/chart:top-18 @min-[56rem]/chart:max-h-[calc(100svh-6rem)] @min-[56rem]/chart:overflow-y-auto" aria-label={t("ai.title")}>
+            <SuggestionsPanel
+              note={note}
+              soap={soap}
+              asking={reading}
+              disabled={working}
+              onUsePart={(id: SoapPartId) => note.aiSoap && setSoap(applyPart(soap, note.aiSoap, id))}
+              onUseAll={() => note.aiSoap && setSoap(applyAllParts(soap, note.aiSoap))}
+              onAdd={(item) => void addSuggested([item])}
+              onDismiss={(item) => void setState(item.key, "rejected")}
+              onAddAll={(kind) => void addSuggested(note.items.filter((item) => item.state === "suggested" && item.kind === kind))}
+              onAskAgain={() => void readConversation(undefined, "in_person")}
+            />
+          </aside>
+          ) : null}
+        </div>
+      ) : null}
+
+      <AcceptDialog open={acceptOpen} amending={(note?.version ?? 0) > 0} empty={emptyNote} busy={accepting} error={acceptError} onOpenChange={setAcceptOpen} onConfirm={accept} />
+    </div>
+  );
+}
+
+function emptyDraft(): Soap {
+  return { subjective: { chiefComplaint: "", history: "", symptoms: [] }, findings: [], assessment: { possibleConditions: [], reasoning: "" }, plan: { nextSteps: [], whenToSeekCare: "" }, summary: "" };
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { ArrowLeftIcon, CircleCheckIcon, PencilIcon, SparklesIcon, TriangleAlertIcon, XIcon } from "lucide-react";
+import { ArrowLeftIcon, CircleCheckIcon, TriangleAlertIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -34,14 +34,12 @@ import {
   type Visit,
 } from "../entities/chart";
 import { practitionerPaths } from "../entities/paths";
-import { SCRIBE_NOTE, SCRIBE_PLAN } from "../entities/scribe";
 import { useChartStore } from "./chart-store";
 import { DiagnosisSection } from "./sections/diagnosis-section";
 import { MedicationSection } from "./sections/medication-section";
 import { NoteSection } from "./sections/note-section";
 import { OrdersSection } from "./sections/orders-section";
 import { ObservationsSection } from "./sections/observations-section";
-import { ScribePanel } from "./scribe-panel";
 import { useChartFormat } from "./use-chart-format";
 
 /** The id and time of something recorded now, read from the clock when it is recorded. */
@@ -93,10 +91,6 @@ export function ChartWorkspace({ visit, doctor, period }: { visit: Visit; doctor
   const [typed, setDraft] = useState<ReturnType<typeof noteToDraft> | null>(null);
   const draft = typed ?? noteToDraft(chart.note);
   const [finishing, setFinishing] = useState(false);
-  // The AI scribe (a demo): offered on an empty outpatient visit, either that or typing everything.
-  const [scribe, setScribe] = useState<"idle" | "listening">("idle");
-  const [chose, setChose] = useState<"manual" | "scribe" | null>(null);
-  const [reviewing, setReviewing] = useState(false);
 
   /** Recording anything means the visit has started. */
   const update = (change: Partial<Chart>) => save(visit.id, { ...chart, status: chart.status === "finished" ? "finished" : "in-progress", ...change });
@@ -107,37 +101,6 @@ export function ChartWorkspace({ visit, doctor, period }: { visit: Visit; doctor
   const orders = chart.serviceRequests.filter((item) => item.status === "active");
   const medicines = chart.medicationRequests.filter((item) => item.status === "active");
   const noteWritten = NOTE_PARTS.some((part) => draft[part].trim());
-
-  const blank = !chart.note && chart.observations.length + chart.conditions.length + chart.serviceRequests.length + chart.medicationRequests.length === 0;
-  const offerScribe = outpatient && !readOnly && blank && chose === null;
-
-  /** The scribe has heard the conversation: fill in every part of the record for the doctor to check. */
-  const fillFromScribe = () => {
-    const base = newStamp(visit, doctor);
-    const stamp = (n: number): Stamp => ({ ...base, id: `${base.id}-${n}` });
-    const plan = SCRIBE_PLAN;
-    const requests = plan.orders.map((order, index) => buildServiceRequest(stamp(10 + index), order.item, order.priority, ""));
-    const writtenNote = SCRIBE_NOTE;
-    save(visit.id, {
-      ...chart,
-      status: "in-progress",
-      note: buildNote(stamp(0), writtenNote, "in-progress"),
-      observations: [...chart.observations, ...buildVitals(stamp(1), plan.vitals), ...buildFindings(stamp(1), plan.findings), ...buildHabits(stamp(1), plan.habits)],
-      conditions: [...chart.conditions, ...plan.diagnoses.map((diagnosis, index) => buildCondition(stamp(20 + index), diagnosis.item, diagnosis.certainty))],
-      serviceRequests: [...chart.serviceRequests, ...requests],
-      medicationRequests: [...chart.medicationRequests, ...plan.medicines.map((rx, index) => buildMedicationRequest(stamp(30 + index), visit.kind, rx))],
-    });
-    // Tests and scans go to the laboratory's worklist, as when the doctor orders them by hand.
-    const { id, name, gender, age } = visit.patient;
-    requests.forEach((request, index) => {
-      if (disciplineOf(plan.orders[index].item.category)) place({ request, patient: { id, name, gender, age }, source: visit.kind });
-    });
-    setDraft(null);
-    setScribe("idle");
-    setChose("scribe");
-    setReviewing(true);
-    toast.add({ type: "success", title: t("scribe.filledToast"), description: visit.patient.name });
-  };
 
   const finish = () => {
     save(visit.id, { ...chart, status: "finished", note: noteWritten ? buildNote(newStamp(visit, doctor), draft, "completed") : chart.note });
@@ -247,40 +210,7 @@ export function ChartWorkspace({ visit, doctor, period }: { visit: Visit; doctor
         </div>
       </header>
 
-      {offerScribe ? (
-        <section aria-label={t("scribe.choose.title")} className="flex flex-col gap-3 rounded-xl border border-primary/30 bg-primary/5 p-4">
-          <div>
-            <h2 className="font-semibold">{t("scribe.choose.title")}</h2>
-            <p className="text-sm text-muted-foreground">{t("scribe.choose.description")}</p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Button type="button" size="lg" onClick={() => { setChose("scribe"); setScribe("listening"); }}>
-              <SparklesIcon aria-hidden="true" />
-              {t("scribe.choose.start")}
-            </Button>
-            <Button type="button" size="lg" variant="outline" onClick={() => setChose("manual")}>
-              <PencilIcon aria-hidden="true" />
-              {t("scribe.choose.manual")}
-            </Button>
-          </div>
-        </section>
-      ) : null}
-
-      {scribe === "listening" ? <ScribePanel patientName={visit.patient.name} onDone={fillFromScribe} /> : null}
-
-      {reviewing && !readOnly ? (
-        <div role="status" className="flex items-start gap-3 rounded-xl border border-primary/30 bg-primary/5 p-3 text-sm">
-          <SparklesIcon className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-          <p className="min-w-0 flex-1">
-            <span className="font-medium">{t("scribe.banner.title")}</span> {t("scribe.banner.description")}
-          </p>
-          <Button type="button" variant="ghost" size="icon-sm" aria-label={t("scribe.banner.dismiss")} onClick={() => setReviewing(false)}>
-            <XIcon aria-hidden="true" />
-          </Button>
-        </div>
-      ) : null}
-
-      <div className={cn("grid items-start gap-4 @min-[48rem]/chart:grid-cols-[minmax(0,1fr)_18rem]", scribe === "listening" && "hidden")}>
+      <div className="grid items-start gap-4 @min-[48rem]/chart:grid-cols-[minmax(0,1fr)_18rem]">
         <Tabs defaultValue={SECTIONS[visit.kind][0]} className="min-w-0 rounded-xl border bg-card p-4">
           <TabsList className="max-w-full flex-wrap">
             {SECTIONS[visit.kind].map((section) => (
