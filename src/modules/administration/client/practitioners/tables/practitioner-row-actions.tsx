@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { EntityRowActions } from "@/modules/shared/client/forms";
 import type { Practitioner, PractitionerRow } from "../../../entities/practitioner";
-import { LinkUserDialog, type AccountActions } from "../dialogs/link-user-dialog";
+import { LinkUserDialog, type AccountActions } from "@/modules/shared/client/accounts";
 import { PractitionerDetails } from "./practitioner-details";
 import type { deletePractitionerAction } from "../../../server/actions/practitioners";
 
@@ -55,7 +55,19 @@ export function PractitionerRowActions({ row, canUpdate, canDelete, account, del
       }}
     />
     {/* Outside the menu, which unmounts its items when it closes. */}
-    {account ? <LinkUserDialog id={row.id} name={name} open={linking} onOpenChange={setLinking} actions={account} /> : null}
+    {account ? (
+      <LinkUserDialog
+        id={row.id}
+        name={name}
+        endpoint={`/api/administration/practitioners/${row.id}/user`}
+        texts={{ title: t("account.title", { name }), description: t("account.description"), choose: t("account.choose"), empty: t("account.empty") }}
+        // The Practitioner app opens with an IAM role, which linking does not give.
+        warn={(member) => (member.roles.some((role) => role.startsWith("practitioner")) ? null : t("account.needsRole"))}
+        open={linking}
+        onOpenChange={setLinking}
+        actions={account}
+      />
+    ) : null}
     </>
   );
 }

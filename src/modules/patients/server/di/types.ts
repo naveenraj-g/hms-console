@@ -12,10 +12,12 @@ import type {
   ViewPatient,
   ListMyPatients,
   CreateMyPatient,
+  GetPatientAccount,
   GetPatientUserLink,
   LinkPatientUser,
   UnlinkPatientUser,
 } from "../application/patients";
+import type { MembersService } from "@/modules/shared/server/members";
 import type { PatientsService } from "../domain/patients.service";
 import type {
   ListCoverages,
@@ -56,6 +58,8 @@ export interface PatientsRegistry {
   ListMyPatients: ListMyPatients;
   CreateMyPatient: CreateMyPatient;
   GetPatientUserLink: GetPatientUserLink;
+  GetPatientAccount: GetPatientAccount;
+  MembersService: MembersService;
   LinkPatientUser: LinkPatientUser;
   UnlinkPatientUser: UnlinkPatientUser;
   // Coverages

@@ -1,8 +1,8 @@
 import type { Actor } from "@/modules/shared/entities/auth/actor";
 import type { UserLink } from "@/modules/shared/entities/fhir";
 import { ValidationError } from "@/modules/shared/server/errors";
-import { isStaff } from "../../../entities/practitioner-account";
-import type { MembersService } from "../../domain/members.service";
+import { isStaff } from "@/modules/shared/entities/accounts";
+import type { MembersService } from "@/modules/shared/server/members";
 import type { PractitionersService } from "../../domain/practitioners.service";
 
 /**
@@ -13,7 +13,7 @@ export const linkPractitionerUserUseCase =
   (service: PractitionersService, members: MembersService) =>
   async (actor: Actor, id: string, userId: string): Promise<UserLink> => {
     const wanted = userId.trim();
-    const member = (await members.list(actor)).find((item) => item.userId === wanted);
+    const member = await members.find(actor, "staff", wanted);
     if (!member || !isStaff(member)) throw new ValidationError("Not a staff member of this organisation", { userId: ["validation.invalidOption"] });
     return service.linkUser(actor, id, wanted);
   };

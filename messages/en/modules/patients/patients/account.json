@@ -1,0 +1,9 @@
+{
+  "account": {
+    "menu": "Link user account",
+    "title": "Link a sign-in to {name}",
+    "description": "The person you link can see this patient's own records when they sign in.",
+    "choose": "People with the patient role",
+    "empty": "No one in this organisation has the patient role yet. Add them in IAM first."
+  }
+}

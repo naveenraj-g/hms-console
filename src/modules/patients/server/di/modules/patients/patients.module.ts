@@ -1,3 +1,4 @@
+import { MembersIamService } from "@/modules/shared/server/members";
 import type { TypedContainer } from "@evyweb/ioctopus";
 import {
   listPatientsUseCase,
@@ -10,6 +11,7 @@ import {
   searchPatientOptionsUseCase,
   listMyPatientsUseCase,
   createMyPatientUseCase,
+  getPatientAccountUseCase,
   getPatientUserLinkUseCase,
   linkPatientUserUseCase,
   unlinkPatientUserUseCase,
@@ -30,7 +32,9 @@ export function registerPatientsModule(container: TypedContainer<PatientsRegistr
   container.bind("ListMyPatients").toHigherOrderFunction(listMyPatientsUseCase, ["PatientsService"]);
   container.bind("CreateMyPatient").toHigherOrderFunction(createMyPatientUseCase, ["PatientsService"]);
   container.bind("GetPatientUserLink").toHigherOrderFunction(getPatientUserLinkUseCase, ["PatientsService"]);
-  container.bind("LinkPatientUser").toHigherOrderFunction(linkPatientUserUseCase, ["PatientsService"]);
+  container.bind("MembersService").toClass(MembersIamService);
+  container.bind("GetPatientAccount").toHigherOrderFunction(getPatientAccountUseCase, ["PatientsService", "MembersService"]);
+  container.bind("LinkPatientUser").toHigherOrderFunction(linkPatientUserUseCase, ["PatientsService", "MembersService"]);
   container.bind("UnlinkPatientUser").toHigherOrderFunction(unlinkPatientUserUseCase, ["PatientsService"]);
   container.bind("ViewPatient").toHigherOrderFunction(viewPatientUseCase, ["PatientsService"]);
 }

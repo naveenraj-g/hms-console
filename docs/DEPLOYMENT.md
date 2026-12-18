@@ -42,7 +42,7 @@ automatically before the build on Vercel and in the Docker image, and again when
 | `BETTER_AUTH_SECRET` | run | `openssl rand -base64 32`. A new value signs everyone out. |
 | `BETTER_AUTH_URL` | run | The **IAM** server's address (not this app's). |
 | `BETTER_AUTH_CLIENT_SECRET` | run | OAuth client secret from IAM. |
-| `FHIR_GRAPHQL_URL` | run | The gateway's `/graphql` address. |
+| `FHIR_GRAPHQL_URL` | run | The gateway's `/gql/fhir` address. |
 | `FILENEST_API_URL`, `FILENEST_PROJECT_ID`, `FILENEST_API_KEY` | run | Server only; the key never reaches the browser. |
 | `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` | **build** (and run) | `openssl rand -base64 32`, generated **once** and kept. See below. |
 | `POST_LOGIN_ALLOWED_ORIGINS` | run, optional | Other app origins IAM may send users to after sign-in. |

@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useAction } from "next-safe-action/hooks";
+import { useCallback, useEffect, useState } from "react";
+import { useAction, type SingleInputActionFn } from "next-safe-action/hooks";
 import { useTranslations } from "next-intl";
+import type { z } from "zod";
 import { CheckIcon, SearchIcon, UnlinkIcon } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -14,23 +15,47 @@ import { toast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
 import { useErrorText } from "@/modules/shared/client/forms";
 import type { ActionError } from "@/modules/shared/entities";
-import { roleLabel, type PractitionerAccount, type StaffChoice, type StaffMember } from "../../../entities/practitioner-account";
-import type { linkPractitionerUserAction, unlinkPractitionerUserAction } from "../../../server/actions/practitioners";
+import { roleLabel, type MemberChoice, type OrgMember, type UserAccount } from "@/modules/shared/entities/accounts";
+import type { LinkUserSchema, UnlinkUserSchema } from "@/modules/shared/entities/fhir";
 
+/** The record's own link and unlink actions, passed down from the page. */
 export interface AccountActions {
-  link: typeof linkPractitionerUserAction;
-  unlink: typeof unlinkPractitionerUserAction;
+  link: SingleInputActionFn<ActionError | undefined, z.ZodType<z.output<typeof LinkUserSchema>, z.input<typeof LinkUserSchema>>, unknown, unknown>;
+  unlink: SingleInputActionFn<ActionError | undefined, z.ZodType<z.output<typeof UnlinkUserSchema>, z.input<typeof UnlinkUserSchema>>, unknown, unknown>;
+}
+
+/** What differs between the kinds of record that can be linked; already translated by the caller. */
+export interface LinkUserTexts {
+  title: string;
+  description: string;
+  /** Accessible name of the list of people. */
+  choose: string;
+  /** Shown when nobody can be linked at all. */
+  empty: string;
+}
+
+interface PickerProps {
+  id: string;
+  name: string;
+  /** GET route that returns a `UserAccount`. */
+  endpoint: string;
+  texts: LinkUserTexts;
+  actions: AccountActions;
+  /** A warning about the chosen person, or null. */
+  warn?: (member: MemberChoice) => string | null;
 }
 
 /** Everything inside the dialog. It is mounted only while open, so every visit reads fresh data. */
-function AccountPicker({ id, name, actions, onClose }: { id: string; name: string; actions: AccountActions; onClose: () => void }) {
-  const t = useTranslations("administration.practitioners.account");
+function AccountPicker({ id, name, endpoint, texts, actions, warn, onClose }: PickerProps & { onClose: () => void }) {
+  const t = useTranslations("userLink");
   const text = useErrorText();
-  const [account, setAccount] = useState<PractitionerAccount | null>(null);
+  const [result, setResult] = useState<{ key: string; account: UserAccount } | null>(null);
   const [failure, setFailure] = useState<ActionError | null>(null);
   const [search, setSearch] = useState("");
+  const [term, setTerm] = useState("");
   const [role, setRole] = useState("");
-  const [selected, setSelected] = useState("");
+  const [choice, setChoice] = useState<MemberChoice | null>(null);
+  const [loadingMore, setLoadingMore] = useState(false);
 
   // Bumping it reads again (after an unlink, or to retry).
   const [version, setVersion] = useState(0);
@@ -39,16 +64,54 @@ function AccountPicker({ id, name, actions, onClose }: { id: string; name: strin
     setVersion((value) => value + 1);
   };
 
+  // The server searches, so typing is collected for a moment first.
+  useEffect(() => {
+    const timer = setTimeout(() => setTerm(search.trim()), 300);
+    return () => clearTimeout(timer);
+  }, [search]);
+
+  /** What the list on screen should answer to. */
+  const key = new URLSearchParams({ ...(term && { q: term }), ...(role && { role }) }).toString();
+  const account = result?.account ?? null;
+  const searching = result !== null && result.key !== `${key}#${version}`;
+
+  const read = useCallback(
+    async (query: string, signal?: AbortSignal) => {
+      const response = await fetch(`${endpoint}?${query}`, { cache: "no-store", signal });
+      const body = (await response.json()) as unknown;
+      if (!response.ok) throw body as ActionError;
+      return body as UserAccount;
+    },
+    [endpoint],
+  );
+  const failureOf = (error: unknown): ActionError => (error && typeof error === "object" && "code" in error ? (error as ActionError) : { code: "NETWORK" });
+
   useEffect(() => {
     const controller = new AbortController();
-    fetch(`/api/administration/practitioners/${encodeURIComponent(id)}/user`, { cache: "no-store", signal: controller.signal })
-      .then(async (response) => ({ ok: response.ok, body: (await response.json()) as unknown }))
-      .then(({ ok, body }) => (ok ? setAccount(body as PractitionerAccount) : setFailure(body as ActionError)))
-      .catch(() => {
-        if (!controller.signal.aborted) setFailure({ code: "NETWORK" });
+    read(key, controller.signal)
+      .then((next) => {
+        setResult({ key: `${key}#${version}`, account: next });
+        setFailure(null);
+      })
+      .catch((error: unknown) => {
+        if (!controller.signal.aborted) setFailure(failureOf(error));
       });
     return () => controller.abort();
-  }, [id, version]);
+  }, [read, key, version]);
+
+  const loadMore = async () => {
+    if (!result) return;
+    setLoadingMore(true);
+    try {
+      const next = await read(`${key}&offset=${result.account.choices.length}`);
+      // Dropped if the search or role changed while it was on its way.
+      setResult((current) => (current === result ? { key: result.key, account: { ...next, choices: [...result.account.choices, ...next.choices] } } : current));
+    } catch (error) {
+      setFailure(failureOf(error));
+    } finally {
+      setLoadingMore(false);
+    }
+  };
 
   const failed = ({ error }: { error: { serverError?: unknown } }) => {
     const reason = (error.serverError as ActionError | undefined) ?? { code: "NETWORK" as const };
@@ -56,8 +119,7 @@ function AccountPicker({ id, name, actions, onClose }: { id: string; name: strin
   };
   const linking = useAction(actions.link, {
     onSuccess: () => {
-      const person = account?.staff.find((item) => item.userId === selected);
-      toast.add({ type: "success", title: t("linkedToast"), description: t("linkedToastDetail", { person: person?.name ?? "", name }) });
+      toast.add({ type: "success", title: t("linkedToast"), description: t("linkedToastDetail", { person: choice?.name ?? "", name }) });
       onClose();
     },
     onError: failed,
@@ -65,7 +127,7 @@ function AccountPicker({ id, name, actions, onClose }: { id: string; name: strin
   const unlinking = useAction(actions.unlink, {
     onSuccess: () => {
       toast.add({ type: "success", title: t("unlinkedToast"), description: name });
-      setSelected("");
+      setChoice(null);
       reload();
     },
     onError: failed,
@@ -93,13 +155,8 @@ function AccountPicker({ id, name, actions, onClose }: { id: string; name: strin
     );
   }
 
-  const { linked, staff } = account;
-  const roles = [...new Set(staff.flatMap((member) => member.roles))].sort();
-  const needle = search.trim().toLowerCase();
-  const shown = staff.filter((member) => (!role || member.roles.includes(role)) && (!needle || `${member.name} ${member.email}`.toLowerCase().includes(needle)));
-  const choice = staff.find((member) => member.userId === selected);
-  // The Practitioner app opens with an IAM role, which linking does not give.
-  const needsRole = choice && !choice.roles.some((value) => value.startsWith("practitioner"));
+  const { linked, choices, total, roles } = account;
+  const warning = choice ? warn?.(choice) : null;
   const currentName = linked?.member?.name ?? t("formerMember");
 
   return (
@@ -134,26 +191,34 @@ function AccountPicker({ id, name, actions, onClose }: { id: string; name: strin
           </div>
         ) : null}
 
-        <fieldset className="min-h-24 overflow-y-auto rounded-lg border" disabled={busy}>
-          <legend className="sr-only">{t("choose")}</legend>
-          {shown.length === 0 ? (
-            <p className="p-6 text-center text-sm text-muted-foreground">{staff.length === 0 ? t("noStaff") : t("noMatch")}</p>
+        <fieldset className={cn("min-h-24 overflow-y-auto rounded-lg border transition-opacity", searching && "opacity-60")} disabled={busy} aria-busy={searching}>
+          <legend className="sr-only">{texts.choose}</legend>
+          {choices.length === 0 ? (
+            <p className="p-6 text-center text-sm text-muted-foreground">{term || role ? t("noMatch") : texts.empty}</p>
           ) : (
             <ul className="divide-y">
-              {shown.map((member) => (
+              {choices.map((member) => (
                 <li key={member.userId}>
-                  <Choice member={member} current={linked?.userId === member.userId} selected={selected === member.userId} onSelect={() => setSelected(member.userId)} />
+                  <Choice member={member} current={linked?.userId === member.userId} selected={choice?.userId === member.userId} onSelect={() => setChoice(member)} />
                 </li>
               ))}
             </ul>
           )}
+          {choices.length < total ? (
+            <div className="flex flex-col items-center gap-1 border-t p-2">
+              <Button type="button" variant="ghost" size="sm" disabled={loadingMore || searching} onClick={loadMore}>
+                {loadingMore ? t("loadingMore") : t("loadMore")}
+              </Button>
+              <p className="text-xs text-muted-foreground">{t("shown", { shown: choices.length, total })}</p>
+            </div>
+          ) : null}
         </fieldset>
       </div>
 
       <DialogFooter className="items-center sm:justify-between">
         <p aria-live="polite" className="text-xs text-muted-foreground">
           {choice ? (linked ? t("willReplace", { person: choice.name, current: currentName }) : t("willLink", { person: choice.name })) : t("pick")}
-          {needsRole ? <span className="mt-0.5 block text-foreground">{t("needsRole")}</span> : null}
+          {warning ? <span className="mt-0.5 block text-foreground">{warning}</span> : null}
         </p>
         <div className="flex shrink-0 gap-2">
           <Button type="button" variant="outline" disabled={busy} onClick={onClose}>
@@ -176,7 +241,7 @@ const initials = (name: string) =>
     .join("")
     .toUpperCase();
 
-function Person({ member, fallback }: { member: StaffMember | null; fallback: string }) {
+function Person({ member, fallback }: { member: OrgMember | null; fallback: string }) {
   const name = member?.name ?? fallback;
   return (
     <span className="flex min-w-0 items-center gap-3">
@@ -192,8 +257,8 @@ function Person({ member, fallback }: { member: StaffMember | null; fallback: st
 }
 
 /** One person in the list: a real radio button, so the arrow keys and screen readers work. */
-function Choice({ member, current, selected, onSelect }: { member: StaffChoice; current: boolean; selected: boolean; onSelect: () => void }) {
-  const t = useTranslations("administration.practitioners.account");
+function Choice({ member, current, selected, onSelect }: { member: MemberChoice; current: boolean; selected: boolean; onSelect: () => void }) {
+  const t = useTranslations("userLink");
   const unavailable = current || Boolean(member.linkedTo);
   return (
     <label
@@ -203,7 +268,7 @@ function Choice({ member, current, selected, onSelect }: { member: StaffChoice; 
         selected && "bg-primary/10 hover:bg-primary/10",
       )}
     >
-      <input type="radio" name="staff" className="sr-only" checked={selected} disabled={unavailable} onChange={onSelect} />
+      <input type="radio" name="member" className="sr-only" checked={selected} disabled={unavailable} onChange={onSelect} />
       <Person member={member} fallback={member.name} />
       <span className="ms-auto flex shrink-0 flex-col items-end gap-1">
         {current ? <Badge variant="success">{t("linkedNow")}</Badge> : member.roles.map((value) => <Badge key={value} variant="secondary">{roleLabel(value)}</Badge>)}
@@ -214,17 +279,16 @@ function Choice({ member, current, selected, onSelect }: { member: StaffChoice; 
   );
 }
 
-/** Links one practitioner to a sign-in, so that person sees their own appointments. */
-export function LinkUserDialog({ id, name, open, onOpenChange, actions }: { id: string; name: string; open: boolean; onOpenChange: (open: boolean) => void; actions: AccountActions }) {
-  const t = useTranslations("administration.practitioners.account");
+/** Links one record to a sign-in, so that person sees their own data. */
+export function LinkUserDialog({ open, onOpenChange, ...picker }: PickerProps & { open: boolean; onOpenChange: (open: boolean) => void }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="flex max-h-[85dvh] flex-col sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>{t("title", { name })}</DialogTitle>
-          <DialogDescription>{t("description")}</DialogDescription>
+          <DialogTitle>{picker.texts.title}</DialogTitle>
+          <DialogDescription>{picker.texts.description}</DialogDescription>
         </DialogHeader>
-        {open ? <AccountPicker id={id} name={name} actions={actions} onClose={() => onOpenChange(false)} /> : null}
+        {open ? <AccountPicker {...picker} onClose={() => onOpenChange(false)} /> : null}
       </DialogContent>
     </Dialog>
   );

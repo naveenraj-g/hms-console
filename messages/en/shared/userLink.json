@@ -1,0 +1,29 @@
+{
+  "userLink": {
+    "current": "Linked now",
+    "none": "No sign-in is linked yet.",
+    "search": "Search by name or email",
+    "roles": "Filter by role",
+    "allRoles": "All",
+    "linkedNow": "Linked now",
+    "linkedElsewhere": "Linked to {name}",
+    "formerMember": "Someone no longer in this organisation",
+    "noMatch": "No one matches. Try another name or role.",
+    "pick": "Choose a person from the list.",
+    "willLink": "{person} will be linked.",
+    "willReplace": "{person} will replace {current}.",
+    "link": "Link account",
+    "linking": "Linking…",
+    "unlink": "Unlink",
+    "unlinking": "Unlinking…",
+    "close": "Cancel",
+    "retry": "Try again",
+    "loading": "Loading staff",
+    "linkedToast": "Account linked",
+    "linkedToastDetail": "{person} is now linked to {name}.",
+    "unlinkedToast": "Account unlinked",
+    "loadMore": "Load more",
+    "loadingMore": "Loading…",
+    "shown": "Showing {shown} of {total}"
+  }
+}

@@ -3,6 +3,7 @@ export * from "./create-my-patient.usecase";
 export * from "./create-patient-from-json.usecase";
 export * from "./create-patient.usecase";
 export * from "./delete-patient.usecase";
+export * from "./get-patient-account.usecase";
 export * from "./get-patient-user-link.usecase";
 export * from "./get-patient.usecase";
 export * from "./link-patient-user.usecase";

@@ -15,7 +15,7 @@ const RUN_TIME = [
   ["BETTER_AUTH_SECRET", "signs this app's session cookies (openssl rand -base64 32)"],
   ["BETTER_AUTH_URL", "the IAM server's address (not this app's)"],
   ["BETTER_AUTH_CLIENT_SECRET", "the OAuth client secret registered in IAM"],
-  ["FHIR_GRAPHQL_URL", "the fhir-gql gateway's /graphql address"],
+  ["FHIR_GRAPHQL_URL", "the fhir-gql gateway's /gql/fhir address"],
   ["FILENEST_API_URL", "the FileNest server's address"],
   ["FILENEST_PROJECT_ID", "the FileNest project"],
   ["FILENEST_API_KEY", "the FileNest API key"],

@@ -27,6 +27,7 @@ import administrationPractitionerRolesForm from "./modules/administration/practi
 import administrationPractitionerRolesCreate from "./modules/administration/practitioner-roles/create.json";
 import administrationPractitionerRolesEdit from "./modules/administration/practitioner-roles/edit.json";
 import patientsPatientsList from "./modules/patients/patients/list.json";
+import patientsPatientsAccount from "./modules/patients/patients/account.json";
 import patientsPatientsForm from "./modules/patients/patients/form.json";
 import patientsPatientsCreate from "./modules/patients/patients/create.json";
 import patientsPatientsRegistration from "./modules/patients/patients/registration.json";
@@ -56,6 +57,7 @@ import administrationLocationsTree from "./modules/administration/locations/tree
 import administrationOrganizationsDependencies from "./modules/administration/organizations/dependencies.json";
 import administrationLocationsDependencies from "./modules/administration/locations/dependencies.json";
 import fhirForm from "./shared/fhirForm.json";
+import userLink from "./shared/userLink.json";
 import files from "./shared/files.json";
 import diagnostics from "./shared/diagnostics.json";
 import categories from "./categories.json";
@@ -116,6 +118,7 @@ const messages = {
   patients: {
     patients: {
       ...patientsPatientsList,
+      ...patientsPatientsAccount,
       ...patientsPatientsForm,
       ...patientsPatientsCreate,
       ...patientsPatientsRegistration,
@@ -166,6 +169,7 @@ const messages = {
     },
   },
   ...fhirForm,
+  ...userLink,
   ...diagnostics,
   ...files,
   ...categories,

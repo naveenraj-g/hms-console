@@ -1,6 +1,7 @@
 import "server-only";
 
 import { cache } from "react";
+import type { MemberQuery, UserAccount } from "@/modules/shared/entities/accounts";
 import type { UserLink } from "@/modules/shared/entities/fhir";
 import type { ResourceView } from "@/modules/shared/server/fhir/resource-service";
 import { getActor } from "@/modules/shared/server/auth/actor";
@@ -47,6 +48,11 @@ export async function viewPatientController(id: string): Promise<ResourceView<Pa
 export async function createMyPatientController(form: TPatientForm): Promise<{ id: string; label: string }> {
   const created = await patients("CreateMyPatient")(await getActor(), form);
   return { id: created.id, label: patientLabel(created) };
+}
+
+/** The "Link user account" dialog: the linked user and the people to choose from. */
+export async function getPatientAccountController(id: string, query: MemberQuery): Promise<UserAccount> {
+  return patients("GetPatientAccount")(await getActor(), id, query);
 }
 
 /** Which user is linked to a patient. */

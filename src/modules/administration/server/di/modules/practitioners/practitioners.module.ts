@@ -15,7 +15,7 @@ import {
   unlinkPractitionerUserUseCase,
 } from "../../../application/practitioners";
 import { PractitionersGraphqlService } from "../../../infrastructure/practitioners";
-import { MembersIamService } from "../../../infrastructure/members";
+import { MembersIamService } from "@/modules/shared/server/members";
 import type { AdministrationRegistry } from "../../types";
 
 /** Practitioners: the service (built on the gateway client), then each use case with the service it needs. */

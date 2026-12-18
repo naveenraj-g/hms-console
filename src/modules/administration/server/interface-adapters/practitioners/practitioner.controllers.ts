@@ -5,7 +5,7 @@ import type { ResourceView } from "@/modules/shared/server/fhir/resource-service
 import { getActor } from "@/modules/shared/server/auth/actor";
 import type { Practitioner, TPractitionerForm, TPractitionerUpdate } from "../../../entities/practitioner";
 import { administration } from "../../di";
-import type { PractitionerAccount } from "../../../entities/practitioner-account";
+import type { MemberQuery, UserAccount } from "@/modules/shared/entities/accounts";
 import { practitionerLabel } from "./practitioner.presenter";
 import type { PractitionerOption } from "./practitioner.option";
 
@@ -65,6 +65,6 @@ export async function createPractitionerFromJsonController(json: string): Promis
 }
 
 /** Who is linked to a practitioner and who could be, for the dialog. */
-export async function getPractitionerAccountController(id: string): Promise<PractitionerAccount> {
-  return administration("GetPractitionerAccount")(await getActor(), id);
+export async function getPractitionerAccountController(id: string, query: MemberQuery): Promise<UserAccount> {
+  return administration("GetPractitionerAccount")(await getActor(), id, query);
 }

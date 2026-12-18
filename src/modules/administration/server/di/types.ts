@@ -62,7 +62,7 @@ import type {
   UnlinkPractitionerUser,
 } from "../application/practitioners";
 import type { PractitionersService } from "../domain/practitioners.service";
-import type { MembersService } from "../domain/members.service";
+import type { MembersService } from "@/modules/shared/server/members";
 import type { GetPractitionerAccount } from "../application/practitioners";
 import type {
   ListPractitionerRoles,

@@ -4,6 +4,7 @@
   },
   "title": "Patients",
   "intro": "Register patients and find them by name. Open a patient to see their details and past records.",
+  "adminIntro": "Register patients with the full record, find them by name and link their sign-ins.",
   "new": "New patient",
   "searchPlaceholder": "Search by name or ID",
   "columns": {
