@@ -17,7 +17,7 @@ export type AddItem = ReturnType<typeof addItemUseCase>;
  */
 export const updateItemUseCase =
   (service: NotesService) =>
-  async (actor: Actor, input: { noteId: number; key: string; data?: ItemData; state?: "confirmed" | "rejected" }): Promise<Note> => {
+  async (actor: Actor, input: { noteId: number; key: string; data?: ItemData; state?: "suggested" | "confirmed" | "rejected" }): Promise<Note> => {
     await service.updateItem(actor, input.noteId, input.key, { data: input.data, state: input.state });
     return service.get(actor, input.noteId);
   };

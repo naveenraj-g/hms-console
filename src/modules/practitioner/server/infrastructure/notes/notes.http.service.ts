@@ -5,10 +5,10 @@ import { AppError, InternalError } from "@/modules/shared/server/errors/app-erro
 import { hmsErrorAdapter } from "@/modules/shared/server/errors/adapters";
 import { upstreamFetch } from "@/modules/shared/server/http";
 import type { z } from "zod";
-import type { ItemData, Note, NoteKind, Soap } from "../../../entities/note";
+import type { Conversation, ItemData, Note, NoteKind, Soap } from "../../../entities/note";
 import type { NotesService } from "../../domain/notes.service";
 import { noteFromServer, soapToServer } from "./notes.mapper";
-import { DraftSavedOut, NoteOut, TranscriptOut } from "./notes.schemas";
+import { DraftSavedOut, NoteOut, TranscriptFullOut, TranscriptOut } from "./notes.schemas";
 
 /** The AI reads a whole conversation and writes a note: slower than any other call here. */
 const AI_TIMEOUT_MS = 200_000;
@@ -67,13 +67,20 @@ export class NotesHttpService implements NotesService {
     await this.call(actor, "note.addItem", `/${noteId}/items`, { method: "POST", json: input });
   }
 
-  async updateItem(actor: Actor, noteId: number, key: string, change: { data?: ItemData; state?: "confirmed" | "rejected" }): Promise<void> {
+  async updateItem(actor: Actor, noteId: number, key: string, change: { data?: ItemData; state?: "suggested" | "confirmed" | "rejected" }): Promise<void> {
     await this.call(actor, "note.updateItem", `/${noteId}/items/${key}`, { method: "PATCH", json: { data: change.data, review_state: change.state } });
   }
 
-  async addTranscript(actor: Actor, noteId: number, input: { turns: { speaker: string; text: string }[]; source: "in_person" | "typed"; language?: string }): Promise<number> {
-    const stored = await this.call(actor, "note.addTranscript", `/${noteId}/transcripts`, { method: "POST", json: input, schema: TranscriptOut });
+  async addTranscript(actor: Actor, noteId: number, input: { turns: { speaker: string; text: string }[]; source: "in_person" | "typed"; language?: string; rawText?: string }): Promise<number> {
+    const stored = await this.call(actor, "note.addTranscript", `/${noteId}/transcripts`, { method: "POST", json: { turns: input.turns, source: input.source, language: input.language, raw_text: input.rawText }, schema: TranscriptOut });
     return stored.transcript_id;
+  }
+
+  async conversation(actor: Actor, noteId: number): Promise<Conversation | null> {
+    const { latestTranscriptId } = await this.get(actor, noteId);
+    if (latestTranscriptId === null) return null;
+    const stored = await this.call(actor, "note.getTranscript", `/${noteId}/transcripts/${latestTranscriptId}`, { schema: TranscriptFullOut });
+    return { source: stored.source, language: stored.language ?? null, turns: stored.turns ?? [], rawText: stored.raw_text ?? null };
   }
 
   async analyze(actor: Actor, noteId: number, transcriptId: number): Promise<void> {

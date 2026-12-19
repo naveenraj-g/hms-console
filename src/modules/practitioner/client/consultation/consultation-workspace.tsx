@@ -19,6 +19,7 @@ import { practitionerPaths } from "../../entities/paths";
 import { useChartFormat } from "../use-chart-format";
 import { AcceptDialog } from "./accept-dialog";
 import type { ConsultationActions } from "./actions";
+import { ConversationDialog } from "./conversation-dialog";
 import { ItemsTab } from "./items-tab";
 import { ScribeSession } from "./scribe-session";
 import { SoapEditor } from "./soap-editor";
@@ -105,11 +106,11 @@ export function ConsultationWorkspace({
   };
 
   /** Hands the conversation to the AI. A failure keeps what was heard, so the doctor can ask again. */
-  const readConversation = async (turns: Turn[] | undefined, source: "in_person" | "typed", language?: string) => {
+  const readConversation = async (turns: Turn[] | undefined, source: "in_person" | "typed", language?: string, rawText?: string) => {
     if (!note) return;
     setReading(true);
     setProblem(null);
-    const result = await actions.analyze({ noteId: note.id, turns, source, language });
+    const result = await actions.analyze({ noteId: note.id, turns, source, language, rawText });
     setReading(false);
     if (result?.data) {
       take(result.data);
@@ -135,7 +136,13 @@ export function ConsultationWorkspace({
 
   const addItem = (kind: NoteKind, data: ItemData) => itemCall(() => actions.addItem({ noteId: note!.id, kind, data, key: crypto.randomUUID() }));
   const editItem = (key: string, data: ItemData) => itemCall(() => actions.updateItem({ noteId: note!.id, key, data }));
-  const setState = (key: string, state: "confirmed" | "rejected") => itemCall(() => actions.updateItem({ noteId: note!.id, key, state }));
+  const setState = (key: string, state: "suggested" | "confirmed" | "rejected") => itemCall(() => actions.updateItem({ noteId: note!.id, key, state }));
+
+  /** Removing an AI suggestion that is not in the patient record yet puts it back among the suggestions; anything else is withdrawn. */
+  const removeItem = (key: string) => {
+    const item = note?.items.find((candidate) => candidate.key === key);
+    return setState(key, item?.origin === "ai" && !item.inRecord ? "suggested" : "rejected");
+  };
 
   const addSuggested = async (items: NoteItem[]) => {
     for (const item of items) {
@@ -235,7 +242,7 @@ export function ConsultationWorkspace({
 
       {phase === "record" && note ? (
         <>
-          <ScribeSession patientName={visit.patient.name} reading={reading} onConversation={(turns, source, language) => readConversation(turns, source, language)} onSkip={() => setPhase("work")} />
+          <ScribeSession patientName={visit.patient.name} reading={reading} onConversation={(turns, source, language, rawText) => readConversation(turns, source, language, rawText)} onSkip={() => setPhase("work")} />
           {problem ? (
             <p role="alert" className="mx-auto w-full max-w-3xl text-sm text-destructive">
               {problem}
@@ -246,35 +253,48 @@ export function ConsultationWorkspace({
 
       {phase === "work" && note ? (
         <div className={cn("grid items-start gap-4", showAi && "@min-[56rem]/chart:grid-cols-[minmax(0,1fr)_23rem]")}>
-          <section className="flex min-w-0 flex-col gap-3 rounded-xl border bg-card p-4">
+          {/* The card takes the height left on the page; the tab content scrolls inside it and the save row stays at the bottom. */}
+          <section className="flex h-[calc(100svh-11rem)] min-h-96 min-w-0 flex-col gap-3 rounded-xl border bg-card p-4">
             {showAi ? null : (
               <Button type="button" variant="outline" className="self-end" onClick={() => setPhase("record")}>
                 <SparklesIcon aria-hidden="true" />
                 {t("switchToAi")}
               </Button>
             )}
-            <Tabs defaultValue="note">
-              <TabsList className="max-w-full flex-wrap">
-                <TabsTrigger value="note">{t("tabs.note")}</TabsTrigger>
-                {NOTE_KINDS.map((kind) => (
-                  <TabsTrigger key={kind} value={kind}>
-                    {t(`tabs.${kind}`)}
-                    {countOf(kind) > 0 ? <span className="text-xs text-muted-foreground">{countOf(kind)}</span> : null}
-                  </TabsTrigger>
-                ))}
-              </TabsList>
+            <Tabs defaultValue="note" className="min-h-0 flex-1">
+              <div className="flex shrink-0 flex-wrap items-center justify-between gap-2">
+                <TabsList className="max-w-full shrink-0 flex-wrap">
+                  <TabsTrigger value="note">{t("tabs.note")}</TabsTrigger>
+                  {NOTE_KINDS.map((kind) => (
+                    <TabsTrigger key={kind} value={kind}>
+                      {t(`tabs.${kind}`)}
+                      {countOf(kind) > 0 ? <span className="text-xs text-muted-foreground">{countOf(kind)}</span> : null}
+                    </TabsTrigger>
+                  ))}
+                </TabsList>
+                {note.latestTranscriptId !== null ? <ConversationDialog appointmentId={appointmentId} /> : null}
+              </div>
               {/* Kept mounted: half-typed text survives a look at another tab. */}
-              <TabsContent value="note" keepMounted className="pt-3">
+              <TabsContent value="note" keepMounted className="min-h-0 overflow-y-auto pe-1 pt-3">
                 <SoapEditor soap={soap} onChange={setSoap} />
               </TabsContent>
               {NOTE_KINDS.map((kind) => (
-                <TabsContent key={kind} value={kind} keepMounted className="pt-3">
-                  <ItemsTab kind={kind} items={confirmed.filter((item) => item.kind === kind)} disabled={working} onAdd={addItem} onUpdate={editItem} onRemove={(key) => setState(key, "rejected")} />
+                <TabsContent key={kind} value={kind} keepMounted className="min-h-0 overflow-y-auto pe-1 pt-3">
+                  <ItemsTab
+                    kind={kind}
+                    items={confirmed.filter((item) => item.kind === kind)}
+                    suggestions={note.items.filter((item) => item.state === "suggested" && item.kind === kind)}
+                    disabled={working}
+                    onAdd={addItem}
+                    onUpdate={editItem}
+                    onRemove={removeItem}
+                    onReview={setState}
+                  />
                 </TabsContent>
               ))}
             </Tabs>
 
-            <div className="flex flex-wrap items-center gap-3 border-t pt-3">
+            <div className="flex shrink-0 flex-wrap items-center gap-3 border-t pt-3">
               <div className="min-w-0 flex-1 text-sm" aria-live="polite">
                 <p className="flex items-center gap-1.5 text-muted-foreground">
                   {autosave.state === "saving" ? <Spinner className="size-3.5" /> : null}
@@ -325,7 +345,7 @@ export function ConsultationWorkspace({
           </section>
 
           {showAi ? (
-          <aside className="min-w-0 rounded-xl border bg-card p-4 @min-[56rem]/chart:sticky @min-[56rem]/chart:top-18 @min-[56rem]/chart:max-h-[calc(100svh-6rem)] @min-[56rem]/chart:overflow-y-auto" aria-label={t("ai.title")}>
+          <aside className="min-w-0 rounded-xl border bg-card p-4 @min-[56rem]/chart:h-[calc(100svh-11rem)] @min-[56rem]/chart:overflow-y-auto" aria-label={t("ai.title")}>
             <SuggestionsPanel
               note={note}
               soap={soap}

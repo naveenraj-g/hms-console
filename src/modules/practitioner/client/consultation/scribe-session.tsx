@@ -29,7 +29,7 @@ export function ScribeSession({
   patientName: string;
   /** The conversation has been handed over and the AI is reading it. */
   reading: boolean;
-  onConversation: (turns: Turn[], source: "in_person" | "typed", language?: string) => void;
+  onConversation: (turns: Turn[], source: "in_person" | "typed", language?: string, rawText?: string) => void;
   onSkip: () => void;
 }) {
   const t = useTranslations("practitioner.consultation.record");
@@ -49,6 +49,8 @@ export function ScribeSession({
   const handedOver = useRef(false);
   const mutedRef = useRef(false);
   const heardLanguage = useRef<string | undefined>(undefined);
+  /** Every line the speech-to-text heard, kept for storing (the state below only drives the screen). */
+  const heardRaw = useRef<string[]>([]);
   const end = useRef<HTMLDivElement>(null);
 
   const stopCapture = useCallback(() => {
@@ -100,6 +102,7 @@ export function ScribeSession({
     setMuted(false);
     setProblem(null);
     setHeard([]);
+    heardRaw.current = [];
     setLanguage(null);
     heardLanguage.current = undefined;
     setSeconds(0);
@@ -145,7 +148,10 @@ export function ScribeSession({
         } catch {
           return;
         }
-        if (message.type === "partial" && message.text) setHeard((lines) => [...lines, message.text!]);
+        if (message.type === "partial" && message.text) {
+          heardRaw.current.push(message.text);
+          setHeard((lines) => [...lines, message.text!]);
+        }
         if (message.type === "language" && message.code) {
           heardLanguage.current = message.code;
           setLanguage(message.code);
@@ -156,7 +162,7 @@ export function ScribeSession({
           const turns = parseConversation(message.transcript);
           closeAll();
           setPhase("idle");
-          if (turns.length > 0) onConversation(turns, "in_person", heardLanguage.current);
+          if (turns.length > 0) onConversation(turns, "in_person", heardLanguage.current, heardRaw.current.join("\n") || undefined);
         }
       };
 
@@ -187,9 +193,9 @@ export function ScribeSession({
   const clock = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
   const busy = phase === "connecting" || phase === "finalizing" || reading;
 
-  // A panel that takes all the width and the height left under the patient header (no overlay: the menus stay).
+  // A panel that takes all the width and exactly the height left under the patient header (no overlay: the menus stay). The height is fixed, so the text boxes inside scroll instead of stretching the page.
   const frame = (label: string, children: React.ReactNode) => (
-    <section aria-label={label} className="flex min-h-[calc(100svh-11rem)] w-full flex-col gap-4 rounded-xl border bg-card p-4 sm:p-6">
+    <section aria-label={label} className="flex h-[calc(100svh-11rem)] min-h-96 w-full flex-col gap-4 rounded-xl border bg-card p-4 sm:p-6">
       {children}
     </section>
   );
@@ -203,7 +209,7 @@ export function ScribeSession({
         <label htmlFor="typed-conversation" className="text-sm text-muted-foreground">
           {t("typeHelp")}
         </label>
-        <Textarea id="typed-conversation" value={typed} disabled={reading} placeholder={t("typePlaceholder")} className="min-h-0 flex-1 resize-none" onChange={(event) => setTyped(event.target.value)} />
+        <Textarea id="typed-conversation" value={typed} disabled={reading} placeholder={t("typePlaceholder")} className="field-sizing-fixed min-h-0 flex-1 resize-none overflow-y-auto" onChange={(event) => setTyped(event.target.value)} />
         {reading ? (
           <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground">
             <Spinner /> {t("reading")}

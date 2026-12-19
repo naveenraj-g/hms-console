@@ -100,7 +100,7 @@ export const UpdateItemSchema = z.object({
   noteId: z.number().int().positive(),
   key: z.string().uuid(),
   data: ItemDataSchema.optional(),
-  state: z.enum(["confirmed", "rejected"]).optional(),
+  state: z.enum(["suggested", "confirmed", "rejected"]).optional(),
 });
 
 export const TranscriptTurnSchema = z.object({ speaker: z.string().min(1).max(32), text: z.string().min(1).max(5000) });
@@ -111,6 +111,8 @@ export const AnalyzeSchema = z.object({
   turns: z.array(TranscriptTurnSchema).min(1).max(5000).optional(),
   source: z.enum(["in_person", "typed"]).default("in_person"),
   language: z.string().max(16).optional(),
+  /** What the microphone heard before speakers were told apart; stored next to the diarized turns. */
+  rawText: z.string().max(200_000).optional(),
 });
 
 export const AcceptSchema = z.object({
@@ -119,3 +121,12 @@ export const AcceptSchema = z.object({
   idempotencyKey: z.string().min(8).max(64),
   changeReason: z.string().max(1000).optional(),
 });
+
+/** A stored spoken or typed conversation: who said what (diarized), and what the microphone heard before that. */
+export type Conversation = {
+  source: "in_person" | "typed" | "livekit" | "upload";
+  language: string | null;
+  turns: { speaker: string; text: string }[];
+  /** Empty for a typed conversation. */
+  rawText: string | null;
+};

@@ -41,7 +41,7 @@
       "note": "Note",
       "condition": "Diagnosis",
       "observation": "Findings",
-      "service_request": "Tests",
+      "service_request": "Lab tests",
       "medication_request": "Medicines"
     },
     "soap": {
@@ -67,13 +67,13 @@
       "empty": {
         "condition": "No diagnosis added yet.",
         "observation": "No findings added yet.",
-        "service_request": "No tests or procedures added yet.",
+        "service_request": "No lab tests added yet.",
         "medication_request": "No medicines added yet."
       },
       "add": {
         "condition": "Add a diagnosis",
         "observation": "Add a finding",
-        "service_request": "Add a test or procedure",
+        "service_request": "Add a lab test",
         "medication_request": "Add a medicine"
       },
       "save": "Add",
@@ -83,6 +83,7 @@
       "remove": "Remove",
       "removeLabel": "Remove {name}",
       "fromAi": "Suggested by the AI",
+      "suggestions": "AI suggestions",
       "inRecord": "In the patient record",
       "required": "Write what it is.",
       "fields": {
@@ -153,6 +154,20 @@
     "errors": {
       "generic": "Something went wrong. Try again."
     },
-    "switchToAi": "Use the AI scribe instead"
+    "switchToAi": "Use the AI scribe instead",
+    "conversation": {
+      "button": "Conversation",
+      "title": "Conversation",
+      "description": "What was said in this consultation. It is only for reading; the note is not changed.",
+      "loading": "Loading the conversation...",
+      "failed": "The conversation could not be loaded. Try again.",
+      "tabs": {
+        "turns": "Doctor and patient",
+        "raw": "As heard"
+      },
+      "language": "Language: {language}",
+      "noTurns": "No conversation is stored for this note.",
+      "noRaw": "Nothing was kept as heard. A typed conversation has no raw text."
+    }
   }
 }

@@ -17,7 +17,8 @@ const asText = (value: string | string[]) => (Array.isArray(value) ? value.join(
 
 /**
  * Everything the AI suggested, beside the note. Nothing here is in the note until the doctor adds it: a part of the
- * suggested SOAP is added to what is written, an entry moves to its tab, and anything can be dismissed.
+ * suggested SOAP is added to what is written, an entry moves to its tab, and anything can be dismissed. The entries of
+ * one kind are also offered in their own tab (`ItemsTab`); both read the same state.
  */
 export function SuggestionsPanel({
   note,

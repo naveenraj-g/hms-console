@@ -38,3 +38,10 @@ export type SoapOutType = z.infer<typeof SoapOut>;
 
 export const DraftSavedOut = z.object({ draft: z.object({ version: z.number() }) });
 export const TranscriptOut = z.object({ transcript_id: z.number() });
+export const TranscriptFullOut = z.object({
+  transcript_id: z.number(),
+  source: z.enum(["in_person", "typed", "livekit", "upload"]),
+  language: z.string().nullish(),
+  turns: z.array(z.object({ speaker: z.string(), text: z.string() })).nullish(),
+  raw_text: z.string().nullish(),
+});

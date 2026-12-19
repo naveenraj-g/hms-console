@@ -11,11 +11,11 @@ export const analyzeNoteUseCase =
   (service: NotesService) =>
   async (
     actor: Actor,
-    input: { noteId: number; turns?: { speaker: string; text: string }[]; source: "in_person" | "typed"; language?: string },
+    input: { noteId: number; turns?: { speaker: string; text: string }[]; source: "in_person" | "typed"; language?: string; rawText?: string },
   ): Promise<Note> => {
     let transcriptId: number | null;
     if (input.turns) {
-      transcriptId = await service.addTranscript(actor, input.noteId, { turns: input.turns, source: input.source, language: input.language });
+      transcriptId = await service.addTranscript(actor, input.noteId, { turns: input.turns, source: input.source, language: input.language, rawText: input.rawText });
     } else {
       transcriptId = (await service.get(actor, input.noteId)).latestTranscriptId;
     }
