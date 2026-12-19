@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { KeyboardIcon, MicIcon, MicOffIcon, SparklesIcon, SquareIcon } from "lucide-react";
+import { KeyboardIcon, MicIcon, MicOffIcon, RotateCcwIcon, SparklesIcon, SquareIcon, UsersIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -12,13 +12,19 @@ import { PCM_WORKLET_CODE, float32ToPcm16, parseConversation, type Turn } from "
 
 type Phase = "idle" | "connecting" | "recording" | "finalizing";
 
+/** What happens once the conversation has been told apart: the AI reads it at once, or the doctor sees it first. */
+type AfterStop = "suggest" | "review";
+
+type Review = { turns: Turn[]; language?: string; rawText?: string };
+
 const LANGUAGE_NAMES: Record<string, string> = { en: "English", ta: "Tamil", hi: "Hindi" };
 
 /**
  * Hears the consultation: the microphone goes straight to the diarization agent (one microphone, both voices), which
  * sends back the conversation with each line labelled Doctor or Patient once the doctor ends it. The conversation is
  * handed to `onConversation`; the AI reads it from there. If the microphone cannot be used, the doctor can type the
- * conversation instead.
+ * conversation instead. The doctor ends the call in one of two ways: straight to the AI's suggestions, or first to a screen
+ * with the conversation as heard beside the one told apart (Doctor and Patient), and then on to the suggestions.
  */
 export function ScribeSession({
   patientName,
@@ -41,12 +47,14 @@ export function ScribeSession({
   const [typing, setTyping] = useState(false);
   const [typed, setTyped] = useState("");
   const [muted, setMuted] = useState(false);
+  const [review, setReview] = useState<Review | null>(null);
 
   const socket = useRef<WebSocket | null>(null);
   const stream = useRef<MediaStream | null>(null);
   const context = useRef<AudioContext | null>(null);
   const node = useRef<AudioWorkletNode | null>(null);
   const handedOver = useRef(false);
+  const afterStop = useRef<AfterStop>("suggest");
   const mutedRef = useRef(false);
   const heardLanguage = useRef<string | undefined>(undefined);
   /** Every line the speech-to-text heard, kept for storing (the state below only drives the screen). */
@@ -102,6 +110,7 @@ export function ScribeSession({
     setMuted(false);
     setProblem(null);
     setHeard([]);
+    setReview(null);
     heardRaw.current = [];
     setLanguage(null);
     heardLanguage.current = undefined;
@@ -162,7 +171,10 @@ export function ScribeSession({
           const turns = parseConversation(message.transcript);
           closeAll();
           setPhase("idle");
-          if (turns.length > 0) onConversation(turns, "in_person", heardLanguage.current, heardRaw.current.join("\n") || undefined);
+          const rawText = heardRaw.current.join("\n") || undefined;
+          if (turns.length === 0) return;
+          if (afterStop.current === "review") setReview({ turns, language: heardLanguage.current, rawText });
+          else onConversation(turns, "in_person", heardLanguage.current, rawText);
         }
       };
 
@@ -185,7 +197,8 @@ export function ScribeSession({
   };
 
   // The microphone stops; the agent notices the silence and sends the labelled conversation.
-  const stop = () => {
+  const stop = (mode: AfterStop) => {
+    afterStop.current = mode;
     stopCapture();
     setPhase("finalizing");
   };
@@ -195,10 +208,68 @@ export function ScribeSession({
 
   // A panel that takes all the width and exactly the height left under the patient header (no overlay: the menus stay). The height is fixed, so the text boxes inside scroll instead of stretching the page.
   const frame = (label: string, children: React.ReactNode) => (
-    <section aria-label={label} className="flex h-[calc(100svh-11rem)] min-h-96 w-full flex-col gap-4 rounded-xl border bg-card p-4 sm:p-6">
+    <section aria-label={label} className="relative flex h-[calc(100svh-11rem)] min-h-96 w-full flex-col gap-4 rounded-xl border bg-card p-4 sm:p-6">
       {children}
+      {busy ? (
+        // The slow steps (telling the voices apart, the AI reading) cover the panel, so it is plain that something is happening.
+        <div role="status" aria-live="polite" className="absolute inset-0 z-10 grid place-items-center rounded-xl bg-card/90 p-6 backdrop-blur-[2px]">
+          <div className="flex max-w-sm flex-col items-center gap-3 text-center">
+            <Spinner className="size-8" />
+            <p className="font-medium">{reading ? t("reading") : phase === "finalizing" ? t("stopping") : t("connecting")}</p>
+          </div>
+        </div>
+      ) : null}
     </section>
   );
+
+  if (review) {
+    return frame(
+      t("review.title"),
+      <>
+        <div>
+          <h2 className="text-lg font-semibold">{t("review.title")}</h2>
+          <p className="text-sm text-muted-foreground">{t("review.help")}</p>
+        </div>
+        <div className="grid min-h-0 flex-1 gap-4 md:grid-cols-2">
+          <div className="flex min-h-0 flex-col gap-2">
+            <h3 className="text-xs font-medium text-muted-foreground">{t("review.heard")}</h3>
+            <div className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto rounded-lg border p-4 text-base">
+              {heard.length === 0 ? <p className="text-muted-foreground">{t("waiting")}</p> : heard.map((line, index) => <p key={index}>{line}</p>)}
+            </div>
+          </div>
+          <div className="flex min-h-0 flex-col gap-2">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-xs font-medium text-muted-foreground">{t("review.turns")}</h3>
+              {review.language ? <Badge variant="outline">{t("language", { language: LANGUAGE_NAMES[review.language] ?? review.language })}</Badge> : null}
+            </div>
+            <ul className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto rounded-lg border p-3">
+              {review.turns.map((turn, index) => (
+                <li key={index} className={cn("rounded-lg border p-2.5", turn.speaker.toLowerCase().startsWith("doctor") ? "bg-primary/5" : "bg-card")}>
+                  <p className="text-xs font-medium text-muted-foreground">{turn.speaker}</p>
+                  <p className="text-sm break-words whitespace-pre-line">{turn.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        {reading ? (
+          <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground">
+            <Spinner /> {t("reading")}
+          </p>
+        ) : null}
+        <div className="flex flex-wrap items-center justify-center gap-3 border-t pt-4">
+          <Button type="button" size="lg" disabled={reading} onClick={() => onConversation(review.turns, "in_person", review.language, review.rawText)}>
+            <SparklesIcon aria-hidden="true" />
+            {t("review.finish")}
+          </Button>
+          <Button type="button" size="lg" variant="outline" disabled={reading} onClick={() => setReview(null)}>
+            <RotateCcwIcon aria-hidden="true" />
+            {t("review.again")}
+          </Button>
+        </div>
+      </>,
+    );
+  }
 
   if (typing) {
     const turns = parseConversation(typed);
@@ -275,9 +346,13 @@ export function ScribeSession({
               {muted ? <MicOffIcon aria-hidden="true" /> : <MicIcon aria-hidden="true" />}
               {muted ? t("unmute") : t("mute")}
             </Button>
-            <Button type="button" variant="destructive" size="lg" onClick={stop}>
+            <Button type="button" variant="destructive" size="lg" onClick={() => stop("suggest")}>
               <SquareIcon aria-hidden="true" />
               {t("stop")}
+            </Button>
+            <Button type="button" variant="outline" size="lg" onClick={() => stop("review")}>
+              <UsersIcon aria-hidden="true" />
+              {t("stopReview")}
             </Button>
           </>
         ) : (

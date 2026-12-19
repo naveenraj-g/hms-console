@@ -15,7 +15,7 @@
       "heard": "Heard so far",
       "waiting": "Nothing heard yet.",
       "language": "Language heard: {language}",
-      "stop": "End consultation",
+      "stop": "End and get suggestions",
       "stopping": "Finishing the transcript...",
       "reading": "The AI is reading the conversation. This can take up to a minute.",
       "transcriptTitle": "The conversation",
@@ -35,7 +35,16 @@
       "retry": "Try again",
       "mute": "Mute microphone",
       "unmute": "Unmute microphone",
-      "mutedNote": "The microphone is muted. Nothing is being heard until you unmute it."
+      "mutedNote": "The microphone is muted. Nothing is being heard until you unmute it.",
+      "stopReview": "End and review the conversation",
+      "review": {
+        "title": "Review the conversation",
+        "help": "Check what was heard and who said it. The AI reads it only when you finish.",
+        "heard": "As heard",
+        "turns": "Doctor and patient",
+        "finish": "Finish and get suggestions",
+        "again": "Record again"
+      }
     },
     "tabs": {
       "note": "Note",
