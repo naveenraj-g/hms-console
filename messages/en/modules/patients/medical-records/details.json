@@ -3,11 +3,6 @@
     "record": "Record",
     "type": "Type",
     "statusLabel": "Status",
-    "status": {
-      "current": "Current",
-      "superseded": "Replaced",
-      "entered-in-error": "Entered in error"
-    },
     "subject": "Patient",
     "added": "Added",
     "description": "Notes",

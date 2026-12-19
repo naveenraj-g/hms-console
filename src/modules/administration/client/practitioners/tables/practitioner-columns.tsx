@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { useDateTime } from "@/modules/shared/client/datetime/use-date-time";
 import { Badge } from "@/components/ui/badge";
+import { humanizeCode } from "@/modules/shared/entities/humanize";
 import { statusTone } from "@/modules/shared/entities/status-tone";
 import { DataTableColumnHeader, createDataTableColumnHelper, multiSelectFilterFn } from "@/modules/shared/client/table";
 import { ACTIVE_FILTER_VALUES, GENDERS, type PractitionerRow } from "../../../entities/practitioner";
@@ -35,10 +36,10 @@ export function usePractitionerColumns(deleteAction: typeof deletePractitionerAc
         }),
         helper.accessor("gender", {
           header: t("columns.gender"),
-          cell: (info) => ((GENDERS as readonly string[]).includes(info.getValue()) ? t(`gender.${info.getValue() as (typeof GENDERS)[number]}`) : dash),
+          cell: (info) => (info.getValue() ? humanizeCode(info.getValue()) : dash),
           enableSorting: false,
           filterFn: multiSelectFilterFn,
-          meta: { label: t("columns.gender"), card: "field", filter: { variant: "multiSelect", options: GENDERS.map((value) => ({ value, label: t(`gender.${value}`) })) } },
+          meta: { label: t("columns.gender"), card: "field", filter: { variant: "multiSelect", options: GENDERS.map((value) => ({ value, label: humanizeCode(value) })) } },
         }),
         helper.accessor("phone", { header: t("columns.phone"), cell: (info) => info.getValue() || dash, enableSorting: false, meta: { label: t("columns.phone") } }),
         helper.accessor("email", { header: t("columns.email"), cell: (info) => info.getValue() || dash, enableSorting: false, meta: { label: t("columns.email") } }),

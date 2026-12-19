@@ -3,11 +3,6 @@
     "record": "பதிவு",
     "type": "வகை",
     "statusLabel": "நிலை",
-    "status": {
-      "current": "தற்போதையது",
-      "superseded": "மாற்றப்பட்டது",
-      "entered-in-error": "தவறுதலாக உள்ளிடப்பட்டது"
-    },
     "subject": "நோயாளி",
     "added": "சேர்க்கப்பட்டது",
     "description": "குறிப்புகள்",

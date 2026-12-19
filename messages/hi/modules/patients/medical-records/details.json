@@ -3,11 +3,6 @@
     "record": "रिकॉर्ड",
     "type": "प्रकार",
     "statusLabel": "स्थिति",
-    "status": {
-      "current": "वर्तमान",
-      "superseded": "बदला गया",
-      "entered-in-error": "गलती से दर्ज"
-    },
     "subject": "मरीज़",
     "added": "जोड़ा गया",
     "description": "टिप्पणियाँ",

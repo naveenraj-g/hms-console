@@ -1,5 +1,6 @@
 "use client";
 
+import { humanizeCode } from "@/modules/shared/entities/humanize";
 import { useState, type ReactNode } from "react";
 import { useAction } from "next-safe-action/hooks";
 import { useTranslations } from "next-intl";
@@ -90,7 +91,7 @@ export function EditDetailsDialog({ item, action, onClose }: { item: Appointment
         <NativeSelect value={visitType} className="w-full font-normal" onChange={(event) => setVisitType(event.target.value as VisitType)}>
           {VISIT_TYPES.map((value) => (
             <NativeSelectOption key={value} value={value}>
-              {tb(`visit.${value}`)}
+              {humanizeCode(value)}
             </NativeSelectOption>
           ))}
         </NativeSelect>

@@ -1,5 +1,6 @@
 "use client";
 
+import { humanizeCode } from "@/modules/shared/entities/humanize";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import {
@@ -21,7 +22,7 @@ import {
   ViewWhen,
   ViewYesNo,
 } from "@/modules/shared/client/quick-view";
-import { GENDERS, ageInYears, humanNameText, patientDisplayName, type Patient } from "../../../entities/patient";
+import { ageInYears, humanNameText, patientDisplayName, type Patient } from "../../../entities/patient";
 
 /**
  * The short read-only view of a patient: only what the registration form captures (name, father's name, gender, age,
@@ -29,7 +30,6 @@ import { GENDERS, ageInYears, humanNameText, patientDisplayName, type Patient } 
  */
 export function PatientBasics({ patient }: { patient: Patient }) {
   const t = useTranslations("patients.patients.registration");
-  const tg = useTranslations("patients.patients.gender");
   // Read once when the drawer opens, so the age does not change under the reader.
   const [now] = useState(() => new Date());
   const age = ageInYears(patient.birthDate, now);
@@ -40,7 +40,7 @@ export function PatientBasics({ patient }: { patient: Patient }) {
       <ViewGrid>
         <ViewField label={t("name")}>{patientDisplayName(patient)}</ViewField>
         <ViewField label={t("fatherName")}>{father ? humanNameText(father.name) : null}</ViewField>
-        <ViewField label={t("gender")}>{(GENDERS as readonly string[]).includes(patient.gender) ? tg(patient.gender as (typeof GENDERS)[number]) : null}</ViewField>
+        <ViewField label={t("gender")}>{patient.gender ? humanizeCode(patient.gender) : null}</ViewField>
         <ViewField label={t("age")}>{age === null ? null : String(age)}</ViewField>
         <ViewField label={t("phone")} wide>
           <ViewContactPoints values={patient.telecoms} />
@@ -56,8 +56,7 @@ export function PatientBasics({ patient }: { patient: Patient }) {
 /** The read-only view of a patient: the same sections as the form's tabs. Used by the patient's overview page. */
 export function PatientDetails({ patient }: { patient: Patient }) {
   const t = useTranslations("patients.patients.form");
-  const tg = useTranslations("patients.patients.gender");
-  const gender = (genderValue: string) => ((GENDERS as readonly string[]).includes(genderValue) ? tg(genderValue as (typeof GENDERS)[number]) : "");
+  const gender = (genderValue: string) => humanizeCode(genderValue);
   const multiple = patient.multipleBirth === "yes" ? (patient.birthOrder ? `${t("basic.yes")} (${patient.birthOrder})` : t("basic.yes")) : patient.multipleBirth === "no" ? t("basic.no") : "";
 
   return (

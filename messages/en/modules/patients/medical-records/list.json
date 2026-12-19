@@ -16,11 +16,6 @@
     "status": "Status",
     "actions": "Actions"
   },
-  "status": {
-    "current": "Current",
-    "superseded": "Replaced",
-    "entered-in-error": "Entered in error"
-  },
   "delete": {
     "title": "Delete this record?",
     "description": "The record {name} will be removed from the FHIR server. The file itself stays in file storage. This cannot be undone.",

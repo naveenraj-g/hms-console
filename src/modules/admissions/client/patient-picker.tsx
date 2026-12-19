@@ -1,5 +1,6 @@
 "use client";
 
+import { humanizeCode } from "@/modules/shared/entities/humanize";
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { SearchIcon } from "lucide-react";
@@ -65,7 +66,6 @@ export function usePatientFacts(id: string | undefined) {
 /** Find a registered patient by name (live data), then show who was chosen. */
 export function PatientPicker({ patient, onChange }: { patient: PickedPatient | null; onChange: (patient: PickedPatient | null) => void }) {
   const t = useTranslations("admissions.admit");
-  const tp = useTranslations("patients.patients");
   const [typed, setTyped] = useState("");
   const [q, setQ] = useState("");
 
@@ -83,7 +83,7 @@ export function PatientPicker({ patient, onChange }: { patient: PickedPatient | 
 
   if (patient) {
     const data = facts.data;
-    const gender = data && ["male", "female", "other", "unknown"].includes(data.gender) ? tp(`gender.${data.gender as "male"}`) : "";
+    const gender = data ? humanizeCode(data.gender) : "";
     return (
       <div className="flex flex-wrap items-center gap-3 rounded-lg border bg-background p-3">
         <Avatar className="size-10">

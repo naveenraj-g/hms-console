@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { BedDoubleIcon, BuildingIcon, ChevronRightIcon, DoorOpenIcon, LayersIcon, LayoutGridIcon, MapPinIcon, PencilIcon, PlusIcon } from "lucide-react";
 import { parseAsString, useQueryState } from "nuqs";
 import { Badge } from "@/components/ui/badge";
+import { humanizeCode } from "@/modules/shared/entities/humanize";
 import { statusTone } from "@/modules/shared/entities/status-tone";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -155,7 +156,7 @@ function LocationRowContent({ node }: { node: LocationTreeNode }) {
         </Badge>
       ) : null}
       {isOperational(node.operationalStatus) ? <Badge variant={OPERATIONAL_TONE[node.operationalStatus]} className="shrink-0">{t(`tree.operational.${node.operationalStatus}`)}</Badge> : null}
-      {node.status && node.status !== "active" ? <Badge variant={statusTone(node.status)} className="shrink-0">{t(`status.${node.status as "suspended" | "inactive"}`)}</Badge> : null}
+      {node.status && node.status !== "active" ? <Badge variant={statusTone(node.status)} className="shrink-0">{humanizeCode(node.status)}</Badge> : null}
       {node.childCount > 0 ? <span className="ms-auto shrink-0 text-xs tabular-nums text-muted-foreground">{h("inside", { count: node.childCount })}</span> : null}
     </>
   );
@@ -238,7 +239,7 @@ function LocationDetailPane({ id, tree, canCreate, canUpdate, onSelect }: { id: 
           <TypeIcon code={code} className="size-5 shrink-0 text-primary" />
           {entity.name}
           {typeName ? <Badge variant="secondary">{typeName}</Badge> : null}
-          <Badge variant={statusTone(entity.status)}>{(["active", "suspended", "inactive"] as const).includes(entity.status as "active") ? l(`status.${entity.status as "active"}`) : entity.status}</Badge>
+          <Badge variant={statusTone(entity.status)}>{humanizeCode(entity.status)}</Badge>
         </CardTitle>
         <CardAction className="flex gap-1.5">
           {canUpdate ? (

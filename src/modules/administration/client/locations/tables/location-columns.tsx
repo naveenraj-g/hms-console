@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { useDateTime } from "@/modules/shared/client/datetime/use-date-time";
 import { Badge } from "@/components/ui/badge";
+import { humanizeCode } from "@/modules/shared/entities/humanize";
 import { statusTone } from "@/modules/shared/entities/status-tone";
 import { DataTableColumnHeader, createDataTableColumnHelper, multiSelectFilterFn } from "@/modules/shared/client/table";
 import { LOCATION_STATUSES, type LocationRow } from "../../../entities/location";
@@ -45,13 +46,13 @@ export function useLocationColumns(deleteAction: typeof deleteLocationAction, pe
           header: t("columns.status"),
           cell: (info) => {
             const status = info.getValue();
-            return <Badge variant={statusTone(status)}>{(LOCATION_STATUSES as readonly string[]).includes(status) ? t(`status.${status as (typeof LOCATION_STATUSES)[number]}`) : status}</Badge>;
+            return <Badge variant={statusTone(status)}>{humanizeCode(status)}</Badge>;
           },
           enableSorting: false,
           filterFn: multiSelectFilterFn,
           meta: {
             label: t("columns.status"),
-            filter: { variant: "multiSelect", options: LOCATION_STATUSES.map((value) => ({ value, label: t(`status.${value}`) })) },
+            filter: { variant: "multiSelect", options: LOCATION_STATUSES.map((value) => ({ value, label: humanizeCode(value) })) },
           },
         }),
         helper.accessor("lastUpdated", {

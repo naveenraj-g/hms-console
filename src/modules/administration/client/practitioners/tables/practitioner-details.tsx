@@ -1,5 +1,6 @@
 "use client";
 
+import { humanizeCode } from "@/modules/shared/entities/humanize";
 import { useTranslations } from "next-intl";
 import {
   ViewActive,
@@ -17,13 +18,12 @@ import {
   ViewSection,
   ViewWhen,
 } from "@/modules/shared/client/quick-view";
-import { GENDERS, type Practitioner } from "../../../entities/practitioner";
+import { type Practitioner } from "../../../entities/practitioner";
 
 /** The read-only "Details" tab of a practitioner's quick view: the same sections as the form's tabs. */
 export function PractitionerDetails({ practitioner }: { practitioner: Practitioner }) {
   const t = useTranslations("administration.practitioners.form");
-  const tg = useTranslations("administration.practitioners.gender");
-  const gender = (GENDERS as readonly string[]).includes(practitioner.gender) ? tg(practitioner.gender as (typeof GENDERS)[number]) : "";
+  const gender = humanizeCode(practitioner.gender);
 
   return (
     <div>

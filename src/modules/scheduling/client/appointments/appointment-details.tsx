@@ -1,5 +1,6 @@
 "use client";
 
+import { humanizeCode } from "@/modules/shared/entities/humanize";
 import { ExternalLinkIcon, FileTextIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { buttonVariants } from "@/components/ui/button";
@@ -18,8 +19,6 @@ const letterUrl = (id: string) => `/api/patients/document-references/${encodeURI
  */
 export function AppointmentDetails({ detail }: { detail: AppointmentDetail }) {
   const t = useTranslations("scheduling.appointments.list.view");
-  const tl = useTranslations("scheduling.appointments.list");
-  const tb = useTranslations("scheduling.appointments.book");
   const clock = useDateTime();
   const view = toAppointmentView(detail.appointment);
   const { referral } = detail;
@@ -29,11 +28,11 @@ export function AppointmentDetails({ detail }: { detail: AppointmentDetail }) {
       <ViewSection title={t("visit")}>
         <ViewGrid>
           <ViewField label={t("when")}>{clock.dateTime(view.start)}</ViewField>
-          <ViewField label={t("status")}>{tl(`status.${view.status}`)}</ViewField>
+          <ViewField label={t("status")}>{humanizeCode(view.status)}</ViewField>
           <ViewField label={t("doctor")}>{view.doctor}</ViewField>
           <ViewField label={t("specialty")}>{view.specialty}</ViewField>
           <ViewField label={t("place")}>{view.location}</ViewField>
-          <ViewField label={t("type")}>{tb(`visit.${view.visitType}`)}</ViewField>
+          <ViewField label={t("type")}>{humanizeCode(view.visitType)}</ViewField>
           <ViewField label={t("reason")} wide>
             {view.reason}
           </ViewField>

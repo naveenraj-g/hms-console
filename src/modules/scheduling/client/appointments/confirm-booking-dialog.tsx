@@ -1,5 +1,6 @@
 "use client";
 
+import { humanizeCode } from "@/modules/shared/entities/humanize";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -35,7 +36,7 @@ export function ConfirmBookingDialog({
     [t("confirm.date"), format.longDate(slot.date)],
     [t("confirm.time"), `${format.time(slot.date, slot.time)} (${t("confirm.minutes", { count: doctor.slotMinutes })})`],
     [t("confirm.place"), doctor.location],
-    [t("confirm.visit"), t(`visit.${visitType}`)],
+    [t("confirm.visit"), humanizeCode(visitType)],
     [t("confirm.reason"), reason.trim() || t("confirm.noReason")],
   ];
 

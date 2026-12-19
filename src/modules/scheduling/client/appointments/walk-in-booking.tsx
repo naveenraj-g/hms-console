@@ -1,5 +1,6 @@
 "use client";
 
+import { humanizeCode } from "@/modules/shared/entities/humanize";
 import { useState } from "react";
 import { useAction } from "next-safe-action/hooks";
 import { useTranslations } from "next-intl";
@@ -186,7 +187,7 @@ function WalkInForm({ patient, doctors, action, upload, uploads }: WalkInProps &
             <NativeSelect value={status} onChange={(event) => setStatus(event.target.value as WalkInStatus)} className="w-full font-normal">
               {WALK_IN_STATUSES.map((value) => (
                 <NativeSelectOption key={value} value={value}>
-                  {t(`walkIn.statuses.${value}`)}
+                  {humanizeCode(value)}
                 </NativeSelectOption>
               ))}
             </NativeSelect>
@@ -196,7 +197,7 @@ function WalkInForm({ patient, doctors, action, upload, uploads }: WalkInProps &
             <NativeSelect value={visitType} onChange={(event) => setVisitType(event.target.value as VisitType)} className="w-full font-normal">
               {VISIT_TYPES.map((value) => (
                 <NativeSelectOption key={value} value={value}>
-                  {t(`visit.${value}`)}
+                  {humanizeCode(value)}
                 </NativeSelectOption>
               ))}
             </NativeSelect>

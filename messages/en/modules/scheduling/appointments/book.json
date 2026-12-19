@@ -40,12 +40,6 @@
     "since": "Practising since {year}",
     "freeTimes": "{count, plural, =0 {Fully booked} one {# free time} other {# free times}}",
     "dayLine": "{count, plural, =0 {No free times} one {# free time} other {# free times}} on {date}",
-    "visit": {
-      "WALKIN": "Walk-in",
-      "ROUTINE": "Consultation",
-      "FOLLOWUP": "Follow-up",
-      "CHECKUP": "Health check"
-    },
     "panel": {
       "title": "Your selection",
       "empty": "Select a doctor",
@@ -90,10 +84,6 @@
       "button": "Book appointment",
       "booked": "Appointment booked",
       "bookedDetail": "{patient} will see {doctor}.",
-      "statuses": {
-        "arrived": "Arrived",
-        "booked": "Booked"
-      },
       "doctors": "Doctor",
       "details": "Filled from the doctor",
       "specialty": "Specialty",

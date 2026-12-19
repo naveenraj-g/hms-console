@@ -7,13 +7,6 @@
   "back": "All appointments",
   "book": "Book appointment",
   "none": "No appointments yet. Use Book appointment to add one.",
-  "status": {
-    "arrived": "Arrived",
-    "booked": "Booked",
-    "fulfilled": "Completed",
-    "cancelled": "Cancelled",
-    "upcoming": "Upcoming"
-  },
   "close": "Close",
   "actions": {
     "menu": "Actions for the appointment with {doctor}",

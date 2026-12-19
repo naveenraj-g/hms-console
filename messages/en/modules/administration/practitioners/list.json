@@ -15,12 +15,6 @@
     "updated": "Updated",
     "actions": "Actions"
   },
-  "gender": {
-    "male": "Male",
-    "female": "Female",
-    "other": "Other",
-    "unknown": "Unknown"
-  },
   "status": {
     "active": "Active",
     "inactive": "Inactive"

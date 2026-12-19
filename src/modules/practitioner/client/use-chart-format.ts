@@ -1,5 +1,6 @@
 "use client";
 
+import { humanizeCode } from "@/modules/shared/entities/humanize";
 import { useTranslations } from "next-intl";
 import { useDateTime } from "@/modules/shared/client/datetime/use-date-time";
 import type { ChartPatient } from "../entities/chart";
@@ -30,7 +31,7 @@ export function useChartFormat() {
     time: (instant: string) => clock.time(instant),
     dateTime: (instant: string) => clock.shortDateTime(instant),
     patient: (patient: ChartPatient) => {
-      const gender = t(`gender.${patient.gender}`);
+      const gender = humanizeCode(patient.gender);
       return patient.age === undefined ? gender : t("ageSex", { age: patient.age, gender });
     },
   };

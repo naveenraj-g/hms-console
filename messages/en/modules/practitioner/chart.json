@@ -5,12 +5,6 @@
     },
     "back": "Back to the list",
     "ageSex": "{age} years, {gender}",
-    "gender": {
-      "male": "Male",
-      "female": "Female",
-      "other": "Other",
-      "unknown": "Gender not recorded"
-    },
     "noAllergies": "No known allergies",
     "summary": "So far",
     "nothingYet": "Nothing recorded yet.",
@@ -21,7 +15,7 @@
     "closed": "This visit is completed and can no longer be changed.",
     "status": {
       "planned": "Scheduled",
-      "arrived": "Waiting",
+      "arrived": "Arrived",
       "in-progress": "In progress",
       "finished": "Completed"
     },

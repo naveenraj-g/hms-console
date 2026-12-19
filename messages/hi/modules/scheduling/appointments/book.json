@@ -40,12 +40,6 @@
     "since": "{year} से कार्यरत",
     "freeTimes": "{count, plural, =0 {पूरी तरह बुक} one {# खाली समय} other {# खाली समय}}",
     "dayLine": "{date} को {count, plural, =0 {कोई खाली समय नहीं} one {# खाली समय} other {# खाली समय}}",
-    "visit": {
-      "WALKIN": "वॉक-इन",
-      "ROUTINE": "परामर्श",
-      "FOLLOWUP": "फ़ॉलो-अप",
-      "CHECKUP": "स्वास्थ्य जाँच"
-    },
     "panel": {
       "title": "आपका चयन",
       "empty": "डॉक्टर चुनें",
@@ -90,10 +84,6 @@
       "button": "अपॉइंटमेंट बुक करें",
       "booked": "अपॉइंटमेंट बुक हो गया",
       "bookedDetail": "{patient} {doctor} को दिखाएँगे।",
-      "statuses": {
-        "arrived": "पहुँच गए",
-        "booked": "बुक किया गया"
-      },
       "doctors": "डॉक्टर",
       "details": "डॉक्टर की जानकारी से भरा गया",
       "specialty": "विशेषज्ञता",

@@ -2,6 +2,7 @@
 // The table object is stable while its rows and filters change: opt out of the React Compiler's caching.
 "use no memo";
 
+import { humanizeCode } from "@/modules/shared/entities/humanize";
 import { useCallback, useMemo, useState } from "react";
 import { useAction } from "next-safe-action/hooks";
 import { useTranslations } from "next-intl";
@@ -9,7 +10,7 @@ import { parseAsInteger, parseAsString, useQueryStates } from "nuqs";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DataTable, DataTableColumnHeader, DataTableToolbar, createDataTableColumnHelper, useServerDataTable } from "@/modules/shared/client/table";
-import { APPOINTMENT_STATUSES, APPOINTMENT_TABS, TAB_STATUSES, appointmentsQueryConfig, type AppointmentCounts, type AppointmentScope, type AppointmentTab } from "../../entities/appointment";
+import { APPOINTMENT_TABS, TAB_STATUSES, appointmentsQueryConfig, type AppointmentCounts, type AppointmentScope, type AppointmentTab } from "../../entities/appointment";
 import { toAppointmentView, VISIT_TYPES } from "../../entities/booking/directory";
 import type { Appointment } from "../../entities/booking/fhir";
 import { toast } from "@/components/ui/toast";
@@ -26,7 +27,6 @@ import {
   type Change,
 } from "./appointment-parts";
 
-type AppointmentStatusKey = (typeof APPOINTMENT_STATUSES)[number];
 const helper = createDataTableColumnHelper<AppointmentItem>();
 const getRowId = (item: AppointmentItem) => item.id;
 
@@ -37,7 +37,6 @@ const getRowId = (item: AppointmentItem) => item.id;
  */
 export function PatientAppointments({ patientId, scope, counts, appointments, rowCount, now, action }: { patientId?: string; scope: AppointmentScope; counts: AppointmentCounts; appointments: Appointment[]; rowCount: number; now: string; action: typeof changeAppointmentAction }) {
   const t = useTranslations("scheduling.appointments.list");
-  const tb = useTranslations("scheduling.appointments.book");
   const router = useRouter();
   const [change, setChange] = useState<Change | null>(null);
   // Arrived and completed need no form: one click, then the list is read again.
@@ -101,9 +100,9 @@ export function PatientAppointments({ patientId, scope, counts, appointments, ro
       }),
       helper.accessor("visitType", {
         header: t("columns.visitType"),
-        cell: (info) => tb(`visit.${info.getValue()}`),
+        cell: (info) => humanizeCode(info.getValue()),
         enableSorting: false,
-        meta: { label: t("columns.visitType"), filter: filter((VISIT_TYPES).map((value) => ({ value, label: tb(`visit.${value}`) }))) },
+        meta: { label: t("columns.visitType"), filter: filter((VISIT_TYPES).map((value) => ({ value, label: humanizeCode(value) }))) },
       }),
       helper.accessor("reason", { header: t("columns.reason"), cell: (info) => info.getValue() || "-", enableSorting: false, meta: { label: t("columns.reason") } }),
       // Filtered on the FHIR server by the real status; the badge shows the display state ("upcoming").
@@ -113,7 +112,7 @@ export function PatientAppointments({ patientId, scope, counts, appointments, ro
         enableSorting: false,
         meta: {
           label: t("columns.status"),
-          filter: filter(TAB_STATUSES[scope.tab].map((value) => ({ value, label: t(`status.${value as AppointmentStatusKey}`) }))),
+          filter: filter(TAB_STATUSES[scope.tab].map((value) => ({ value, label: humanizeCode(value) }))),
         },
       }),
       helper.display({
@@ -124,7 +123,7 @@ export function PatientAppointments({ patientId, scope, counts, appointments, ro
         meta: { label: t("columns.actions") },
       }),
     ]);
-  }, [t, tb, patientId, onChange, scope.tab]);
+  }, [t, patientId, onChange, scope.tab]);
 
   const { table, isPending, reset } = useServerDataTable({ columns, data: items, rowCount, config: appointmentsQueryConfig, getRowId });
 

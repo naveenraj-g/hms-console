@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useDateTime } from "@/modules/shared/client/datetime/use-date-time";
 import { FileTextIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { humanizeCode } from "@/modules/shared/entities/humanize";
 import { statusTone } from "@/modules/shared/entities/status-tone";
 import { DataTableColumnHeader, createDataTableColumnHelper, multiSelectFilterFn } from "@/modules/shared/client/table";
 import { DOCUMENT_STATUSES, type DocumentReferenceRow } from "../../../entities/document-reference";
@@ -66,11 +67,11 @@ export function useMedicalRecordColumns(deleteAction: typeof deleteDocumentRefer
           header: t("columns.status"),
           cell: (info) => {
             const status = info.getValue();
-            return <Badge variant={statusTone(status)}>{(DOCUMENT_STATUSES as readonly string[]).includes(status) ? t(`status.${status as (typeof DOCUMENT_STATUSES)[number]}`) : status}</Badge>;
+            return <Badge variant={statusTone(status)}>{humanizeCode(status)}</Badge>;
           },
           enableSorting: false,
           filterFn: multiSelectFilterFn,
-          meta: { label: t("columns.status"), filter: { variant: "multiSelect", options: DOCUMENT_STATUSES.map((value) => ({ value, label: t(`status.${value}`) })) } },
+          meta: { label: t("columns.status"), filter: { variant: "multiSelect", options: DOCUMENT_STATUSES.map((value) => ({ value, label: humanizeCode(value) })) } },
         }),
         helper.display({
           id: "actions",

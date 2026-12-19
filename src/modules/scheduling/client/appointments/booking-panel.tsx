@@ -1,5 +1,6 @@
 "use client";
 
+import { humanizeCode } from "@/modules/shared/entities/humanize";
 import { CalendarCheckIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -69,7 +70,7 @@ export function BookingPanel({
           <NativeSelect value={visitType} onChange={(event) => onVisitType(event.target.value as VisitType)} className="w-full font-normal">
             {VISIT_TYPES.map((value) => (
               <NativeSelectOption key={value} value={value}>
-                {t(`visit.${value}`)}
+                {humanizeCode(value)}
               </NativeSelectOption>
             ))}
           </NativeSelect>

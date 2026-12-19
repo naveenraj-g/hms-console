@@ -1,5 +1,6 @@
 "use client";
 
+import { humanizeCode } from "@/modules/shared/entities/humanize";
 import { useTranslations } from "next-intl";
 import {
   ViewAddress,
@@ -21,7 +22,6 @@ import type { Location } from "../../../entities/location";
 /** The read-only "Details" tab of a location's quick view: the same sections as the form's tabs. */
 export function LocationDetails({ location }: { location: Location }) {
   const t = useTranslations("administration.locations.form");
-  const ts = useTranslations("administration.locations.status");
   const { latitude, longitude, altitude } = location.position;
 
   return (
@@ -29,7 +29,7 @@ export function LocationDetails({ location }: { location: Location }) {
       <ViewSection title={t("tabs.basic")}>
         <ViewGrid>
           <ViewField label={t("basic.name")}>{location.name}</ViewField>
-          <ViewField label={t("basic.status")}>{(["active", "suspended", "inactive"] as const).includes(location.status) ? ts(location.status) : location.status}</ViewField>
+          <ViewField label={t("basic.status")}>{humanizeCode(location.status)}</ViewField>
           <ViewField label={t("basic.mode")}>{location.mode}</ViewField>
           <ViewField label={t("basic.operationalStatus")}>
             <ViewCoding value={location.operationalStatus} />

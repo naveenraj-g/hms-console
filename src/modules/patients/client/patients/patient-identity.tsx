@@ -2,8 +2,8 @@
 
 import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
+import { humanizeCode } from "@/modules/shared/entities/humanize";
 import { statusTone } from "@/modules/shared/entities/status-tone";
-import { GENDERS } from "../../entities/patient";
 
 export interface PatientIdentityProps {
   name: string;
@@ -25,7 +25,7 @@ export function PatientIdentity({ name, identifier, gender, birthDate, age, phon
   const t = useTranslations("patients.patients");
   const facts = [
     identifier,
-    (GENDERS as readonly string[]).includes(gender) ? t(`gender.${gender as (typeof GENDERS)[number]}`) : "",
+    humanizeCode(gender),
     age ? t("workspace.age", { age: Number(age) }) : "",
     // A year alone is what an age was turned into: only a real date is worth showing as a birth date.
     birthDate.length > 4 ? t("workspace.born", { date: birthDate }) : "",

@@ -7,6 +7,7 @@ import { ChevronRightIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { parseAsStringLiteral, useQueryState } from "nuqs";
 import { Badge } from "@/components/ui/badge";
+import { humanizeCode } from "@/modules/shared/entities/humanize";
 import { statusTone } from "@/modules/shared/entities/status-tone";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
@@ -40,7 +41,6 @@ const getRowId = (row: Row) => row.id;
  */
 export function VisitTable({ visits, view, today }: { visits: Visit[]; view: "appointments" | "inpatients"; today: string }) {
   const t = useTranslations("practitioner.worklist");
-  const tc = useTranslations("practitioner.chart");
   const format = useChartFormat();
   const charts = useChartStore((state) => state.charts);
   const [period, setPeriod] = useQueryState("when", parseAsStringLiteral(PERIODS).withDefault("today"));
@@ -97,10 +97,10 @@ export function VisitTable({ visits, view, today }: { visits: Visit[]; view: "ap
     });
     const status = helper.accessor("status", {
       header: t("columns.status"),
-      cell: (info) => <Badge variant={statusTone(info.getValue())}>{tc(`status.${info.getValue()}`)}</Badge>,
+      cell: (info) => <Badge variant={statusTone(info.getValue())}>{humanizeCode(info.getValue())}</Badge>,
       enableSorting: false,
       filterFn: multiSelectFilterFn,
-      meta: { label: t("columns.status"), filter: { variant: "multiSelect", options: VISIT_STATUSES.map((value) => ({ value, label: tc(`status.${value}`) })) } },
+      meta: { label: t("columns.status"), filter: { variant: "multiSelect", options: VISIT_STATUSES.map((value) => ({ value, label: humanizeCode(value) })) } },
     });
     const actions = helper.display({
       id: "actions",
@@ -129,7 +129,7 @@ export function VisitTable({ visits, view, today }: { visits: Visit[]; view: "ap
     if (view === "inpatients") return helper.columns([patient, text("bed"), ward, time, text("diagnosis"), actions]);
     if (period === "past") return helper.columns([time, patient, text("reason"), text("diagnosis"), status, actions]);
     return helper.columns([time, patient, text("reason"), status, actions]);
-  }, [t, tc, format, view, visits, period]);
+  }, [t, format, view, visits, period]);
 
   const table = useDataTable({ columns, data: rows, getRowId });
 

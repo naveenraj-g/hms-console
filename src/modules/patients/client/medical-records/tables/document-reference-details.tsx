@@ -4,6 +4,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { DownloadIcon, ExternalLinkIcon } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { humanizeCode } from "@/modules/shared/entities/humanize";
 import { MEGABYTE } from "@/modules/shared/entities/files";
 import {
   ViewConcept,
@@ -41,7 +42,7 @@ export function DocumentReferenceDetails({ document }: { document: DocumentRefer
           <ViewField label={t("type")}>
             <ViewConcept value={document.type} />
           </ViewField>
-          <ViewField label={t("statusLabel")}>{t(`status.${document.status}`)}</ViewField>
+          <ViewField label={t("statusLabel")}>{humanizeCode(document.status)}</ViewField>
           <ViewField label={t("subject")}>
             <ViewReference value={document.subject} />
           </ViewField>

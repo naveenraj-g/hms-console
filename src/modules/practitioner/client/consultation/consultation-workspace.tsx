@@ -11,6 +11,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "@/components/ui/toast";
 import { Link, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
+import { humanizeCode } from "@/modules/shared/entities/humanize";
 import { statusTone } from "@/modules/shared/entities/status-tone";
 import { NOTE_KINDS, soapIsEmpty, type ItemData, type Note, type NoteItem, type NoteKind, type Soap } from "../../entities/note";
 import { applyAllParts, applyPart, type SoapPartId } from "../../entities/soap-parts";
@@ -210,7 +211,7 @@ export function ConsultationWorkspace({
           ) : (
             <Badge variant="success">{chart("noAllergies")}</Badge>
           )}
-          <Badge variant={statusTone(status)}>{chart(`status.${status}`)}</Badge>
+          <Badge variant={statusTone(status)}>{humanizeCode(status)}</Badge>
         </div>
       </header>
 

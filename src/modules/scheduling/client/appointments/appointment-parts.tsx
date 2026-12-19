@@ -1,5 +1,6 @@
 "use client";
 
+import { humanizeCode } from "@/modules/shared/entities/humanize";
 import { useState } from "react";
 import { CheckCircle2Icon, ClockIcon, EyeIcon, LogInIcon, MapPinIcon, MoreHorizontalIcon, PencilIcon, UserRoundIcon, XCircleIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -23,9 +24,8 @@ export type AppointmentItem = ReturnType<typeof toAppointmentView> & { state: Ap
 export type Change = { kind: "arrive" | "complete" | "edit" | "cancel"; id: string };
 
 export function AppointmentStatus({ item }: { item: AppointmentItem }) {
-  const t = useTranslations("scheduling.appointments.list");
   return (
-    <Badge variant={statusTone(item.state)}>{t(`status.${item.state}`)}</Badge>
+    <Badge variant={statusTone(item.state)}>{humanizeCode(item.state)}</Badge>
   );
 }
 
@@ -138,7 +138,7 @@ export function AppointmentCard({ item, onChange, withPatient = false }: { item:
         ) : null}
         <p className={withPatient ? "text-sm" : "font-semibold"}>{item.doctor}</p>
         <p className="text-sm text-muted-foreground">
-          {item.specialty} · {t(`visit.${item.visitType}`)}
+          {item.specialty} · {humanizeCode(item.visitType)}
         </p>
         <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
           <span className="flex items-center gap-1">

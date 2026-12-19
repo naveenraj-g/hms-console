@@ -18,12 +18,6 @@
     "actions": "செயல்கள்",
     "age": "வயது"
   },
-  "gender": {
-    "male": "ஆண்",
-    "female": "பெண்",
-    "other": "பிற",
-    "unknown": "தெரியாது"
-  },
   "status": {
     "active": "செயலில்",
     "inactive": "செயலற்றது",

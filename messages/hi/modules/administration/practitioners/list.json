@@ -15,12 +15,6 @@
     "updated": "अपडेट",
     "actions": "कार्रवाई"
   },
-  "gender": {
-    "male": "पुरुष",
-    "female": "महिला",
-    "other": "अन्य",
-    "unknown": "अज्ञात"
-  },
   "status": {
     "active": "सक्रिय",
     "inactive": "निष्क्रिय"
