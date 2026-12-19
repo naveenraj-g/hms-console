@@ -1,3 +1,4 @@
+import { unstable_rethrow } from "next/navigation";
 import { NextResponse } from "next/server";
 import { assertPermission } from "@/modules/shared/server/auth/assert-permission";
 import { getGatewayToken } from "@/modules/shared/server/auth/gateway-token";
@@ -23,6 +24,8 @@ export async function GET() {
     if (!base) return NextResponse.json({ code: "INTERNAL" }, { status: 500 });
     return NextResponse.json({ token: await getGatewayToken(), wsUrl: socketUrl(base) }, { headers: { "cache-control": "no-store" } });
   } catch (error) {
+    // Next's own throws (connection() while prerendering, redirects) must pass through, not be logged as failures.
+    unstable_rethrow(error);
     const failure = toActionError(error, { action: "practitioner.scribe.session" });
     const status = failure.code === "UNAUTHENTICATED" ? 401 : failure.code === "FORBIDDEN" ? 403 : 502;
     return NextResponse.json(failure, { status });
