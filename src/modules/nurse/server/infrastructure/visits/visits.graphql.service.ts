@@ -2,6 +2,7 @@ import type { Actor } from "@/modules/shared/entities/auth/actor";
 import type { GraphQLClient } from "@/modules/shared/server/graphql";
 import { NURSE_VISIT_STATUSES, type NurseVisit } from "../../../entities/visit";
 import type { VisitsService } from "../../domain/visits.service";
+import { findMyPractitionerId } from "@/modules/shared/server/vitals/vitals.documents";
 import { searchClinicVisit, searchClinicVisits } from "./visit.documents";
 import { toVisits } from "./visit.mapper";
 
@@ -20,6 +21,12 @@ export class VisitsGraphqlService implements VisitsService {
       actor,
     );
     return toVisits(data.searchFhirAppointments, new Date());
+  }
+
+  async me(actor: Actor): Promise<{ id: string } | null> {
+    const data = await this.gateway.execute(findMyPractitionerId(), actor);
+    const mine = data.searchMyFhirPractitioners.practitioners[0];
+    return mine ? { id: mine.id } : null;
   }
 
   async find(actor: Actor, id: string): Promise<NurseVisit | null> {

@@ -7,4 +7,6 @@ export interface VisitsService {
   listSince(actor: Actor, since: string): Promise<NurseVisit[]>;
   /** One appointment, or null. */
   find(actor: Actor, id: string): Promise<NurseVisit | null>;
+  /** The Practitioner record the signed-in user is linked to, or null when the account is not linked. */
+  me(actor: Actor): Promise<{ id: string } | null>;
 }

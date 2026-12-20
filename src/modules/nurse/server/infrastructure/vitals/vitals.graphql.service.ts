@@ -1,5 +1,5 @@
 import type { Actor } from "@/modules/shared/entities/auth/actor";
-import { AppError, ConflictError, NotFoundError, ValidationError } from "@/modules/shared/server/errors";
+import { AppError, ConflictError, ForbiddenError, NotFoundError, ValidationError } from "@/modules/shared/server/errors";
 import { humanName } from "@/modules/shared/server/fhir/fhir-json";
 import type { GraphQLClient } from "@/modules/shared/server/graphql";
 import { ensureVisitEncounter, findVisitEncounter, participantId, readVisitAppointment, type VisitAppointmentNode } from "@/modules/shared/server/encounters/visit-encounter";
@@ -51,13 +51,14 @@ export class VitalsGraphqlService implements VitalsService {
   async add(actor: Actor, appointmentId: string, values: VitalValues, takenAt: string | null): Promise<void> {
     const numbers = numbersOf(values);
     if (Object.keys(numbers).length === 0) throw new ValidationError("Enter at least one measurement");
+    // First, before anything is written (the first reading starts the visit's Encounter): an unlinked account stops here.
+    const performer = await this.performer(actor);
     const { appointment, patientId } = await this.openVisit(actor, appointmentId);
 
     const now = instant();
     const encounter = await ensureVisitEncounter(this.gateway, actor, appointment, patientId);
     this.assertNotFinished(encounter.status);
     const encounterId = encounter.id;
-    const performer = await this.performer(actor);
     const readingId = newReadingId();
     await inGroups(
       Object.entries(wanted(numbers)).map(([key, group]) => () =>
@@ -118,30 +119,26 @@ export class VitalsGraphqlService implements VitalsService {
 
   /**
    * Who is named on the reading: the nurse's PractitionerRole (works here, as a nurse) when she has one, otherwise her
-   * Practitioner, otherwise nobody (the account is not linked yet).
+   * Practitioner. A reading is never saved without one: an account that is not linked to a Practitioner is refused (the
+   * pages show a notice first; this is the check that cannot be skipped), and a failed lookup stops the save instead of
+   * saving a reading nobody took.
    */
-  private async performer(actor: Actor): Promise<{ reference: string; display?: string } | null> {
+  private async performer(actor: Actor): Promise<{ reference: string; display?: string }> {
+    const mine = await this.gateway.execute(findMyPractitionerId(), actor);
+    const practitioner = mine.searchMyFhirPractitioners.practitioners[0];
+    if (!practitioner) throw new ForbiddenError("Your account is not linked to a practitioner record");
+    const practitionerId = practitioner.id;
+    // Her name is saved with the reference (`display`), so a reading always says who took it without looking her up again.
+    const display = humanName(practitioner.name) || undefined;
     try {
-      const mine = await this.gateway.execute(findMyPractitionerId(), actor);
-      const practitioner = mine.searchMyFhirPractitioners.practitioners[0];
-      if (!practitioner) return null;
-      const practitionerId = practitioner.id;
-      // Her name is saved with the reference (`display`), so a reading always says who took it without looking her up again.
-      const display = humanName(practitioner.name) || undefined;
-      try {
-        const roles = await this.gateway.execute(findPractitionerRoleIds(practitionerId), actor);
-        const roleId = roles.searchFhirPractitionerRoles.practitionerRoles[0]?.id;
-        if (roleId) return { reference: `PractitionerRole/${roleId}`, display };
-      } catch (error) {
-        // No permission to read roles (or the read failed): fall back to the Practitioner.
-        if (!(error instanceof AppError)) throw error;
-      }
-      return { reference: `Practitioner/${practitionerId}`, display };
+      const roles = await this.gateway.execute(findPractitionerRoleIds(practitionerId), actor);
+      const roleId = roles.searchFhirPractitionerRoles.practitionerRoles[0]?.id;
+      if (roleId) return { reference: `PractitionerRole/${roleId}`, display };
     } catch (error) {
-      // Only a failed lookup is ignored: the reading is still saved, just without a performer.
-      if (error instanceof AppError) return null;
-      throw error;
+      // No permission to read roles (or the read failed): fall back to the Practitioner.
+      if (!(error instanceof AppError)) throw error;
     }
+    return { reference: `Practitioner/${practitionerId}`, display };
   }
 }
 

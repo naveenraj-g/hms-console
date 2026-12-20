@@ -7,6 +7,7 @@ import { DataTableSkeleton } from "@/modules/shared/client/table";
 import { requirePermission } from "@/modules/shared/server/auth/require-permission";
 import { loadForPage } from "@/modules/shared/server/errors/page-query";
 import { OutpatientList } from "../client/outpatient-list";
+import { NurseGate } from "./nurse-gate";
 import { listTodaysVisitsController } from "./interface-adapters/visits";
 
 /** The nurse's outpatient page: today's appointments, to open one and record the vitals. */
@@ -27,7 +28,13 @@ export async function OutpatientPage() {
 
 async function List() {
   await requirePermission("nurse-outpatient:read");
-  const result = await loadForPage(() => listTodaysVisitsController());
-  if (result.error) return <FormServerError error={result.error} />;
-  return <OutpatientList visits={result.data.visits} />;
+  return (
+    <NurseGate>
+      {async () => {
+        const result = await loadForPage(() => listTodaysVisitsController());
+        if (result.error) return <FormServerError error={result.error} />;
+        return <OutpatientList visits={result.data.visits} />;
+      }}
+    </NurseGate>
+  );
 }

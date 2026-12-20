@@ -21,5 +21,9 @@
     },
     "record": "Open",
     "view": "View"
+  },
+  "notLinked": {
+    "title": "Your account is not linked to a practitioner",
+    "description": "Ask the administrator to link your sign-in to your practitioner record. You can record vitals after that."
   }
 }

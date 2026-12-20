@@ -5,6 +5,7 @@ import { FormServerError, FreshOnNavigation } from "@/modules/shared/client/form
 import { requirePermission } from "@/modules/shared/server/auth/require-permission";
 import { loadForPage } from "@/modules/shared/server/errors/page-query";
 import { VisitWorkspace } from "../client/visit-workspace";
+import { NurseGate } from "./nurse-gate";
 import { getVisitController } from "./interface-adapters/visits";
 import { getVitalsController } from "./interface-adapters/vitals";
 
@@ -13,16 +14,22 @@ export async function VitalsPage({ params }: { params: Promise<{ id: string }> }
   const { id } = await params;
   await requirePermission("nurse-outpatient:read");
 
-  const visit = await loadForPage(() => getVisitController(id));
-  if (visit.error) return <FormServerError error={visit.error} />;
-  if (!visit.data) notFound();
-
-  const vitals = await loadForPage(() => getVitalsController(id));
-  if (vitals.error) return <FormServerError error={vitals.error} />;
-
   return (
-    <FreshOnNavigation resetKey={id}>
-      <VisitWorkspace visit={visit.data} vitals={vitals.data} />
-    </FreshOnNavigation>
+    <NurseGate>
+      {async () => {
+        const visit = await loadForPage(() => getVisitController(id));
+        if (visit.error) return <FormServerError error={visit.error} />;
+        if (!visit.data) notFound();
+
+        const vitals = await loadForPage(() => getVitalsController(id));
+        if (vitals.error) return <FormServerError error={vitals.error} />;
+
+        return (
+          <FreshOnNavigation resetKey={id}>
+            <VisitWorkspace visit={visit.data} vitals={vitals.data} />
+          </FreshOnNavigation>
+        );
+      }}
+    </NurseGate>
   );
 }
