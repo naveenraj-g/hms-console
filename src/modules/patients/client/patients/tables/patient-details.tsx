@@ -39,6 +39,7 @@ export function PatientBasics({ patient }: { patient: Patient }) {
     <ViewSection title={t("person")}>
       <ViewGrid>
         <ViewField label={t("name")}>{patientDisplayName(patient)}</ViewField>
+        <ViewField label={t("patientId")}>{patient.identifiers.find((item) => item.value)?.value ?? null}</ViewField>
         <ViewField label={t("fatherName")}>{father ? humanNameText(father.name) : null}</ViewField>
         <ViewField label={t("gender")}>{patient.gender ? humanizeCode(patient.gender) : null}</ViewField>
         <ViewField label={t("age")}>{age === null ? null : String(age)}</ViewField>

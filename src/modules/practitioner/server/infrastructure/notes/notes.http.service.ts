@@ -53,8 +53,8 @@ export class NotesHttpService implements NotesService {
     return noteFromServer(await this.call(actor, "note.get", `/${noteId}`, { schema: NoteOut }));
   }
 
-  async start(actor: Actor, input: { appointmentId: string; patientId: string; withAi: boolean }): Promise<Note> {
-    const json = { appointment_id: input.appointmentId, patient_id: input.patientId, with_ai: input.withAi };
+  async start(actor: Actor, input: { appointmentId: string; patientId: string; withAi: boolean; encounterId?: string }): Promise<Note> {
+    const json = { appointment_id: input.appointmentId, patient_id: input.patientId, with_ai: input.withAi, encounter_id: input.encounterId };
     return noteFromServer(await this.call(actor, "note.start", "", { method: "POST", json, schema: NoteOut }));
   }
 

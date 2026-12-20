@@ -6,7 +6,7 @@ export interface NotesService {
   /** The note of an appointment, or null when it has not been started. */
   find(actor: Actor, appointmentId: string): Promise<Note | null>;
   get(actor: Actor, noteId: number): Promise<Note>;
-  start(actor: Actor, input: { appointmentId: string; patientId: string; withAi: boolean }): Promise<Note>;
+  start(actor: Actor, input: { appointmentId: string; patientId: string; withAi: boolean; encounterId?: string }): Promise<Note>;
   /** Returns the draft's new version; a stale `expectedVersion` is a CONFLICT. */
   saveDraft(actor: Actor, noteId: number, soap: Soap, expectedVersion: number): Promise<number>;
   addItem(actor: Actor, noteId: number, input: { key: string; kind: NoteKind; data: ItemData }): Promise<void>;

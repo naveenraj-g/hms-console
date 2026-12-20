@@ -1,0 +1,25 @@
+{
+  "outpatient": {
+    "title": "Outpatient",
+    "intro": "Today's appointments. Open one to record the patient's vitals before the doctor sees them.",
+    "tabs": {
+      "waiting": "To see ({count})",
+      "seen": "Seen ({count})"
+    },
+    "columns": {
+      "time": "Time",
+      "patient": "Patient",
+      "doctor": "Doctor",
+      "reason": "Reason for visit",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "age": "{age} years",
+    "empty": {
+      "waiting": "No one is waiting.",
+      "seen": "The doctor has not finished with anyone yet today."
+    },
+    "record": "Open",
+    "view": "View"
+  }
+}

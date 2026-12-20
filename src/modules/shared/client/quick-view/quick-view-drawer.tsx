@@ -15,6 +15,8 @@ import { ResizableSheet } from "./resizable-sheet";
 interface QuickViewData<TEntity> {
   entity: TEntity;
   fhir: Record<string, unknown>;
+  /** The name of the first FHIR tab, when the resource type alone would not tell the tabs apart (several resources of one type). */
+  fhirTitle?: string;
   /** Other resources the record points to (for example an appointment's referral and its letters): the FHIR JSON tab then has one tab per resource. */
   related?: FhirJsonResource[];
 }
@@ -55,7 +57,7 @@ export function QuickViewDrawer<TEntity>({
   });
   const json = query.data ? JSON.stringify(query.data.fhir, null, 2) : "";
   const related = query.data?.related ?? [];
-  const mainTitle = typeof query.data?.fhir.resourceType === "string" ? query.data.fhir.resourceType : title;
+  const mainTitle = query.data?.fhirTitle ?? (typeof query.data?.fhir.resourceType === "string" ? query.data.fhir.resourceType : title);
 
   return (
     <ResizableSheet open={open} onOpenChange={onOpenChange} title={title} description={reference} resizeLabel={t("resize")}>

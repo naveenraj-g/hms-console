@@ -15,6 +15,7 @@
     "state": "மாநிலம்",
     "postalCode": "அஞ்சல் குறியீடு",
     "age": "வயது",
-    "agePlaceholder": "ஆண்டுகள்"
+    "agePlaceholder": "ஆண்டுகள்",
+    "patientId": "நோயாளி அடையாள எண்"
   }
 }

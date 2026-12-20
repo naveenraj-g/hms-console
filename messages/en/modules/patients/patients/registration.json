@@ -15,6 +15,7 @@
     "state": "State",
     "postalCode": "PIN code",
     "age": "Age",
-    "agePlaceholder": "Years"
+    "agePlaceholder": "Years",
+    "patientId": "Patient ID"
   }
 }

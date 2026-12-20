@@ -1,0 +1,74 @@
+{
+  "vitals": {
+    "fields": {
+      "temperature": "तापमान",
+      "pulse": "नाड़ी",
+      "respiratoryRate": "श्वसन दर",
+      "spo2": "ऑक्सीजन सैचुरेशन",
+      "systolic": "सिस्टोलिक (ऊपरी)",
+      "diastolic": "डायस्टोलिक (निचला)",
+      "weight": "वज़न",
+      "height": "लंबाई",
+      "bloodSugarFasting": "ब्लड शुगर (खाली पेट)",
+      "bloodSugarRandom": "ब्लड शुगर (रैंडम)",
+      "painScore": "दर्द का स्कोर",
+      "hipToWaist": "कूल्हे-कमर का अनुपात",
+      "neckCircumference": "गर्दन का घेरा",
+      "capillaryRefill": "केशिका भराव",
+      "oxygenSupport": "ऑक्सीजन सहायता",
+      "comment": "टिप्पणी"
+    },
+    "columns": {
+      "taken": "लिया गया",
+      "temperature": "तापमान",
+      "pulse": "नाड़ी",
+      "respiratoryRate": "श्वसन दर",
+      "spo2": "SpO₂",
+      "bloodPressure": "रक्तचाप",
+      "weight": "वज़न",
+      "height": "लंबाई",
+      "bmi": "बीएमआई",
+      "actions": "कार्रवाई"
+    },
+    "tiles": {
+      "bloodPressure": "रक्तचाप",
+      "temperature": "तापमान",
+      "pulse": "नाड़ी",
+      "respiratoryRate": "श्वसन दर",
+      "spo2": "SpO₂",
+      "weight": "वज़न",
+      "height": "लंबाई",
+      "bmi": "बीएमआई",
+      "bloodSugarFasting": "ब्लड शुगर (खाली पेट)",
+      "bloodSugarRandom": "ब्लड शुगर (रैंडम)",
+      "painScore": "दर्द का स्कोर",
+      "hipToWaist": "कूल्हा-कमर",
+      "neckCircumference": "गर्दन का घेरा",
+      "capillaryRefill": "केशिका भराव",
+      "oxygenSupport": "ऑक्सीजन"
+    },
+    "bmi": "बीएमआई (kg/m²)",
+    "takenAt": "{time} पर लिया गया",
+    "choices": {
+      "lt2": "2 सेकंड से कम",
+      "gt2": "2 सेकंड से अधिक",
+      "room-air": "कमरे की हवा",
+      "nasal-cannula": "नेज़ल कैनुला",
+      "face-mask": "फेस मास्क",
+      "non-rebreather": "नॉन-रीब्रीदर मास्क",
+      "ventilator": "वेंटिलेटर"
+    },
+    "menu": "{time} पर ली गई रीडिंग की कार्रवाइयाँ",
+    "edit": "बदलें",
+    "view": {
+      "title": "{time} पर लिए गए वाइटल्स",
+      "reading": "रीडिंग {id}",
+      "sectionReading": "रीडिंग",
+      "sectionTakenBy": "किसने लिया",
+      "name": "नाम",
+      "references": "संदर्भ",
+      "noPerformer": "इस रीडिंग के लिए कोई दर्ज नहीं है।",
+      "sectionMeasurements": "माप"
+    }
+  }
+}

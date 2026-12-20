@@ -19,6 +19,8 @@ export const emptyChart = (status: VisitStatus): Chart => ({ status, note: null,
 export interface ChartPatient {
   id: string;
   name: string;
+  /** The patient's ID (medical record number); absent when there is none. */
+  identifier?: string;
   gender: "male" | "female" | "other" | "unknown";
   /** Absent when the birth date is unknown. */
   age?: number;

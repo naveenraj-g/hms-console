@@ -1,5 +1,5 @@
 import { ageInYears } from "@/modules/shared/entities/datetime";
-import { asList, asRecord, asText, conceptText, humanName, keyOf, type Raw } from "@/modules/shared/server/fhir/fhir-json";
+import { asList, asRecord, asText, conceptText, humanName, keyOf, patientIdentifier, type Raw } from "@/modules/shared/server/fhir/fhir-json";
 import { emptyChart, type ChartPatient, type Visit, type VisitStatus } from "../../../entities/chart";
 import type { AppointmentNode, AppointmentPage } from "./visit.documents";
 
@@ -13,7 +13,8 @@ function toPatient(reference: string, resource: Raw, now: Date): ChartPatient {
   const age = ageInYears(asText(resource.birthDate), now);
   const id = reference.split("/")[1] ?? reference;
   // No `allergies`: they are not read yet, which is different from the patient having none.
-  return { id, name: humanName(resource.name) || id, gender, ...(age === null ? {} : { age }) };
+  const identifier = patientIdentifier(resource);
+  return { id, name: humanName(resource.name) || id, ...(identifier ? { identifier } : {}), gender, ...(age === null ? {} : { age }) };
 }
 
 function toVisit(node: AppointmentNode, patients: Map<string, Raw>, now: Date): Visit | null {

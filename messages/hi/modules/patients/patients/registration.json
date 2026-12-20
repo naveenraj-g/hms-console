@@ -15,6 +15,7 @@
     "state": "राज्य",
     "postalCode": "पिन कोड",
     "age": "आयु",
-    "agePlaceholder": "वर्ष"
+    "agePlaceholder": "वर्ष",
+    "patientId": "रोगी आईडी"
   }
 }

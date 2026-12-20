@@ -208,7 +208,7 @@ export function ScribeSession({
 
   // A panel that takes all the width and exactly the height left under the patient header (no overlay: the menus stay). The height is fixed, so the text boxes inside scroll instead of stretching the page.
   const frame = (label: string, children: React.ReactNode) => (
-    <section aria-label={label} className="relative flex h-[calc(100svh-11rem)] min-h-96 w-full flex-col gap-4 rounded-xl border bg-card p-4 sm:p-6">
+    <section aria-label={label} className="relative flex h-[calc(100svh-var(--chart-offset,11rem))] min-h-96 w-full flex-col gap-4 rounded-xl border bg-card p-4 sm:p-6">
       {children}
       {busy ? (
         // The slow steps (telling the voices apart, the AI reading) cover the panel, so it is plain that something is happening.

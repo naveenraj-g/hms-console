@@ -1,0 +1,37 @@
+{
+  "vitals": {
+    "title": "Vitals",
+    "age": "{age} years",
+    "seeing": "Seeing {doctor}",
+    "reason": "For {reason}",
+    "locked": "The visit is completed, so the vitals can no longer be changed.",
+    "groups": {
+      "body": "Body measurements",
+      "circulation": "Heart, breathing and temperature",
+      "sugarAndPain": "Blood sugar and pain",
+      "reading": "This reading"
+    },
+    "save": "Save vitals",
+    "saving": "Saving...",
+    "saved": "Vitals saved",
+    "intro": "Every reading taken for this visit, newest first.",
+    "add": "Add vitals",
+    "empty": "No vitals have been recorded for this visit yet.",
+    "back": "Back to the list",
+    "tabs": {
+      "vitals": "Vitals"
+    },
+    "cancel": "Cancel",
+    "notMeasured": "Not measured",
+    "unit": "Unit",
+    "takenAt": "Taken at",
+    "takenAtHint": "Leave empty to use the time you save.",
+    "backToVisit": "Back to the visit",
+    "form": {
+      "addTitle": "Add vitals",
+      "addDescription": "Enter what you measured. Leave out anything you did not measure.",
+      "editTitle": "Edit vitals",
+      "editDescription": "The reading taken {time}."
+    }
+  }
+}

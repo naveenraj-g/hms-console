@@ -51,7 +51,8 @@
       "condition": "Diagnosis",
       "observation": "Findings",
       "service_request": "Lab tests",
-      "medication_request": "Medicines"
+      "medication_request": "Medicines",
+      "vitals": "Vitals"
     },
     "soap": {
       "summary": "Summary",
@@ -177,6 +178,12 @@
       "language": "Language: {language}",
       "noTurns": "No conversation is stored for this note.",
       "noRaw": "Nothing was kept as heard. A typed conversation has no raw text."
+    },
+    "vitals": {
+      "empty": "The nurse has not recorded vitals for this visit yet.",
+      "unavailable": "The vitals could not be loaded. The note still works; reload the page to try again.",
+      "earlier": "Earlier readings",
+      "readOnly": "Recorded by the nurse. They are part of this visit's record and cannot be changed here."
     }
   }
 }

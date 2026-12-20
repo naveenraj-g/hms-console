@@ -1,0 +1,74 @@
+{
+  "vitals": {
+    "fields": {
+      "temperature": "வெப்பநிலை",
+      "pulse": "நாடித்துடிப்பு",
+      "respiratoryRate": "சுவாச வீதம்",
+      "spo2": "ஆக்சிஜன் அளவு",
+      "systolic": "சிஸ்டாலிக் (மேல்)",
+      "diastolic": "டயஸ்டாலிக் (கீழ்)",
+      "weight": "எடை",
+      "height": "உயரம்",
+      "bloodSugarFasting": "இரத்த சர்க்கரை (வெறும் வயிறு)",
+      "bloodSugarRandom": "இரத்த சர்க்கரை (எப்போதும்)",
+      "painScore": "வலி மதிப்பெண்",
+      "hipToWaist": "இடுப்பு–இடை விகிதம்",
+      "neckCircumference": "கழுத்து சுற்றளவு",
+      "capillaryRefill": "தந்துகி நிரப்பல்",
+      "oxygenSupport": "ஆக்சிஜன் ஆதரவு",
+      "comment": "குறிப்புகள்"
+    },
+    "columns": {
+      "taken": "எடுத்த நேரம்",
+      "temperature": "வெப்பம்",
+      "pulse": "நாடி",
+      "respiratoryRate": "சுவாசம்",
+      "spo2": "SpO₂",
+      "bloodPressure": "இ.அழுத்தம்",
+      "weight": "எடை",
+      "height": "உயரம்",
+      "bmi": "பிஎம்ஐ",
+      "actions": "செயல்கள்"
+    },
+    "tiles": {
+      "bloodPressure": "இரத்த அழுத்தம்",
+      "temperature": "வெப்பநிலை",
+      "pulse": "நாடித்துடிப்பு",
+      "respiratoryRate": "சுவாச வீதம்",
+      "spo2": "SpO₂",
+      "weight": "எடை",
+      "height": "உயரம்",
+      "bmi": "பிஎம்ஐ",
+      "bloodSugarFasting": "இரத்த சர்க்கரை (வெறும் வயிறு)",
+      "bloodSugarRandom": "இரத்த சர்க்கரை (எப்போதும்)",
+      "painScore": "வலி மதிப்பெண்",
+      "hipToWaist": "இடுப்பு–இடை",
+      "neckCircumference": "கழுத்து சுற்றளவு",
+      "capillaryRefill": "தந்துகி நிரப்பல்",
+      "oxygenSupport": "ஆக்சிஜன்"
+    },
+    "bmi": "பிஎம்ஐ (kg/m²)",
+    "takenAt": "{time} அன்று எடுத்தது",
+    "choices": {
+      "lt2": "2 விநாடிகளுக்கு குறைவு",
+      "gt2": "2 விநாடிகளுக்கு மேல்",
+      "room-air": "அறைக் காற்று",
+      "nasal-cannula": "மூக்கு குழாய்",
+      "face-mask": "முகக் கவசம்",
+      "non-rebreather": "மறுசுவாசமற்ற முகக் கவசம்",
+      "ventilator": "வென்டிலேட்டர்"
+    },
+    "menu": "{time} அன்று எடுத்த பதிவுக்கான செயல்கள்",
+    "edit": "திருத்து",
+    "view": {
+      "title": "{time} அன்று எடுத்த உடல் அளவுகள்",
+      "reading": "பதிவு {id}",
+      "sectionReading": "பதிவு",
+      "sectionTakenBy": "எடுத்தவர்",
+      "name": "பெயர்",
+      "references": "குறிப்பு",
+      "noPerformer": "இந்தப் பதிவுக்கு யாரும் பதிவு செய்யப்படவில்லை.",
+      "sectionMeasurements": "அளவுகள்"
+    }
+  }
+}

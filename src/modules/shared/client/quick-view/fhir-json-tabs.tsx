@@ -26,9 +26,10 @@ export function FhirJsonTabs({ resources }: { resources: FhirJsonResource[] }) {
 
   return (
     <Tabs defaultValue="0" className="flex h-full min-h-0 flex-col gap-3">
-      <TabsList aria-label={t("resources")} className="w-fit max-w-full flex-wrap justify-start">
+      {/* The base list is one row high (h-8); with many resources (a vitals reading has up to a dozen) the tabs wrap, so the list must grow with its rows or they spill over the code below. */}
+      <TabsList aria-label={t("resources")} className="w-fit max-w-full flex-wrap justify-start gap-1 group-data-horizontal/tabs:h-auto">
         {tabs.map((tab) => (
-          <TabsTrigger key={tab.value} value={tab.value} className="px-3">
+          <TabsTrigger key={tab.value} value={tab.value} className="h-7 flex-none px-3">
             {tab.label}
           </TabsTrigger>
         ))}

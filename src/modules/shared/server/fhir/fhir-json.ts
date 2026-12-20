@@ -31,3 +31,13 @@ export function humanName(value: unknown): string {
 
 /** `Type/id` of a resource, for matching references. */
 export const keyOf = (resource: Raw): string => `${asText(resource.resourceType)}/${asText(resource.id)}`;
+
+/**
+ * The patient's ID as people use it: the medical record number (the identifier typed MR, v2-0203), else the first
+ * identifier that has a value. "" when the patient has none.
+ */
+export function patientIdentifier(patient: Raw): string {
+  const identifiers = asList(patient.identifier).map(asRecord);
+  const mr = identifiers.find((item) => asList(asRecord(item.type).coding).some((coding) => asText(asRecord(coding).code) === "MR") && asText(item.value));
+  return asText((mr ?? identifiers.find((item) => asText(item.value)))?.value);
+}

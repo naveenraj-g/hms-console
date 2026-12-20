@@ -59,7 +59,7 @@ export function VisitTable({ visits, view, today }: { visits: Visit[]; view: "ap
             start: visit.start,
             period: periodOf(visit.start, today),
             patient: visit.patient.name,
-            about: format.patient(visit.patient),
+            about: [visit.patient.identifier, format.patient(visit.patient)].filter(Boolean).join(" · "),
             reason: visit.reason,
             visitType: visit.visitType ?? "",
             status: chart.status,

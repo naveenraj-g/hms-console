@@ -1,0 +1,74 @@
+{
+  "vitals": {
+    "fields": {
+      "temperature": "Temperature",
+      "pulse": "Pulse",
+      "respiratoryRate": "Respiratory rate",
+      "spo2": "Oxygen saturation",
+      "systolic": "Systolic (upper)",
+      "diastolic": "Diastolic (lower)",
+      "weight": "Weight",
+      "height": "Height",
+      "bloodSugarFasting": "Blood sugar (fasting)",
+      "bloodSugarRandom": "Blood sugar (random)",
+      "painScore": "Pain score",
+      "hipToWaist": "Hip to waist ratio",
+      "neckCircumference": "Neck circumference",
+      "capillaryRefill": "Capillary refill",
+      "oxygenSupport": "Oxygen supplementation",
+      "comment": "Comments"
+    },
+    "columns": {
+      "taken": "Taken",
+      "temperature": "Temp",
+      "pulse": "Pulse",
+      "respiratoryRate": "Resp. rate",
+      "spo2": "SpO₂",
+      "bloodPressure": "BP",
+      "weight": "Weight",
+      "height": "Height",
+      "bmi": "BMI",
+      "actions": "Actions"
+    },
+    "tiles": {
+      "bloodPressure": "Blood pressure",
+      "temperature": "Temperature",
+      "pulse": "Pulse",
+      "respiratoryRate": "Respiratory rate",
+      "spo2": "SpO₂",
+      "weight": "Weight",
+      "height": "Height",
+      "bmi": "BMI",
+      "bloodSugarFasting": "Blood sugar (fasting)",
+      "bloodSugarRandom": "Blood sugar (random)",
+      "painScore": "Pain score",
+      "hipToWaist": "Hip to waist",
+      "neckCircumference": "Neck circumference",
+      "capillaryRefill": "Capillary refill",
+      "oxygenSupport": "Oxygen"
+    },
+    "bmi": "BMI (kg/m²)",
+    "takenAt": "Taken {time}",
+    "choices": {
+      "lt2": "Less than 2 seconds",
+      "gt2": "More than 2 seconds",
+      "room-air": "Room air",
+      "nasal-cannula": "Nasal cannula",
+      "face-mask": "Face mask",
+      "non-rebreather": "Non-rebreather mask",
+      "ventilator": "Ventilator"
+    },
+    "menu": "Actions for the reading taken {time}",
+    "edit": "Edit",
+    "view": {
+      "title": "Vitals taken {time}",
+      "reading": "Reading {id}",
+      "sectionReading": "Reading",
+      "sectionTakenBy": "Taken by",
+      "name": "Name",
+      "references": "Reference",
+      "noPerformer": "Nobody is recorded for this reading.",
+      "sectionMeasurements": "Measurements"
+    }
+  }
+}
