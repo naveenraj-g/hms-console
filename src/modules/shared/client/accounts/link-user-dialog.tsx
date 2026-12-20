@@ -161,7 +161,8 @@ function AccountPicker({ id, name, endpoint, texts, actions, warn, onClose }: Pi
 
   return (
     <>
-      <div className="flex min-h-0 flex-1 flex-col gap-4">
+      {/* The middle scrolls (a fieldset cannot clip its own content); the footer below stays put. */}
+      <div className="-mx-1 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-1">
         <section aria-label={t("current")} className={cn("flex items-center gap-3 rounded-lg border p-3", linked ? "bg-primary/5" : "border-dashed")}>
           {linked ? (
             <>
@@ -191,7 +192,7 @@ function AccountPicker({ id, name, endpoint, texts, actions, warn, onClose }: Pi
           </div>
         ) : null}
 
-        <fieldset className={cn("min-h-24 min-w-0 flex-1 overflow-y-auto rounded-lg border transition-opacity", searching && "opacity-60")} disabled={busy} aria-busy={searching}>
+        <fieldset className={cn("min-h-24 min-w-0 shrink-0 rounded-lg border transition-opacity", searching && "opacity-60")} disabled={busy} aria-busy={searching}>
           <legend className="sr-only">{texts.choose}</legend>
           {choices.length === 0 ? (
             <p className="p-6 text-center text-sm text-muted-foreground">{term || role ? t("noMatch") : texts.empty}</p>
@@ -215,7 +216,7 @@ function AccountPicker({ id, name, endpoint, texts, actions, warn, onClose }: Pi
         </fieldset>
       </div>
 
-      <DialogFooter className="items-center sm:justify-between">
+      <DialogFooter className="shrink-0 items-center sm:justify-between">
         <p aria-live="polite" className="text-xs text-muted-foreground">
           {choice ? (linked ? t("willReplace", { person: choice.name, current: currentName }) : t("willLink", { person: choice.name })) : t("pick")}
           {warning ? <span className="mt-0.5 block text-foreground">{warning}</span> : null}
@@ -283,8 +284,8 @@ function Choice({ member, current, selected, onSelect }: { member: MemberChoice;
 export function LinkUserDialog({ open, onOpenChange, ...picker }: PickerProps & { open: boolean; onOpenChange: (open: boolean) => void }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      {/* The list takes the spare height and scrolls; on a very short screen the whole dialog scrolls, so the footer is never covered. */}
-      <DialogContent className="flex max-h-[90dvh] flex-col overflow-y-auto sm:max-w-lg">
+      {/* Header on top, buttons at the bottom, and the part between them scrolls, so the buttons are always in view. */}
+      <DialogContent className="flex max-h-[90dvh] flex-col overflow-hidden sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>{picker.texts.title}</DialogTitle>
           <DialogDescription>{picker.texts.description}</DialogDescription>
