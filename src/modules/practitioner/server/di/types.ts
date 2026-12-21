@@ -2,6 +2,8 @@ import type { GraphQLClient } from "@/modules/shared/server/graphql";
 import type { GetMe, GetMyVisit, ListMyVisits } from "../application/visits";
 import type { AcceptNote, AddItem, AnalyzeNote, GetConversation, GetNote, SaveDraft, StartNote, UpdateItem } from "../application/notes";
 import type { GetVisitVitals, ViewVisitReading } from "../application/vitals";
+import type { GetVisitLifestyle, ViewVisitEntry } from "../application/lifestyle";
+import type { VisitLifestyleService } from "../domain/lifestyle.service";
 import type { VisitEncountersService } from "../domain/encounters.service";
 import type { NotesService } from "../domain/notes.service";
 import type { VisitVitalsService } from "../domain/vitals.service";
@@ -27,4 +29,7 @@ export interface PractitionerRegistry {
   VisitVitalsService: VisitVitalsService;
   GetVisitVitals: GetVisitVitals;
   ViewVisitReading: ViewVisitReading;
+  VisitLifestyleService: VisitLifestyleService;
+  GetVisitLifestyle: GetVisitLifestyle;
+  ViewVisitEntry: ViewVisitEntry;
 }

@@ -1,6 +1,8 @@
 import type { GraphQLClient } from "@/modules/shared/server/graphql";
 import type { GetMe, GetVisit, ListTodaysVisits } from "../application/visits";
 import type { GetVitals, SaveVitals, ViewReading } from "../application/vitals";
+import type { GetLastLifestyle, GetLifestyle, SaveLifestyle, ViewEntry } from "../application/lifestyle";
+import type { LifestyleService } from "../domain/lifestyle.service";
 import type { VisitsService } from "../domain/visits.service";
 import type { VitalsService } from "../domain/vitals.service";
 
@@ -15,4 +17,9 @@ export interface NurseRegistry {
   GetVitals: GetVitals;
   SaveVitals: SaveVitals;
   ViewReading: ViewReading;
+  LifestyleService: LifestyleService;
+  GetLifestyle: GetLifestyle;
+  GetLastLifestyle: GetLastLifestyle;
+  SaveLifestyle: SaveLifestyle;
+  ViewEntry: ViewEntry;
 }

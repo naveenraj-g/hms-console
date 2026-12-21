@@ -1,0 +1,52 @@
+{
+  "lifestyle": {
+    "fields": {
+      "smoking": "Smoking",
+      "smokingPacks": "Cigarette packs per day",
+      "smokingYears": "Years of smoking",
+      "tobaccoChewing": "Tobacco chewing",
+      "alcohol": "Alcohol",
+      "alcoholUnits": "Alcohol units per week",
+      "diet": "Diet",
+      "waterIntake": "Water intake",
+      "caffeineCups": "Caffeinated drinks",
+      "activity": "Physical activity",
+      "activityMinutes": "Activity per week",
+      "sleepHours": "Sleep per night",
+      "stress": "Stress",
+      "comment": "Comments"
+    },
+    "columns": {
+      "taken": "Taken",
+      "actions": "Actions"
+    },
+    "choices": {
+      "never": "Never",
+      "former": "Former",
+      "current": "Current",
+      "occasional": "Occasional",
+      "regular": "Regular",
+      "vegetarian": "Vegetarian",
+      "non-vegetarian": "Non-vegetarian",
+      "mixed": "Mixed",
+      "sedentary": "Sedentary",
+      "light": "Light",
+      "moderate": "Moderate",
+      "active": "Active",
+      "low": "Low",
+      "high": "High"
+    },
+    "menu": "Actions for the entry taken {time}",
+    "edit": "Edit",
+    "view": {
+      "title": "Lifestyle taken {time}",
+      "entry": "Entry {id}",
+      "sectionEntry": "Entry",
+      "sectionTakenBy": "Taken by",
+      "name": "Name",
+      "references": "Reference",
+      "noPerformer": "Nobody is recorded for this entry.",
+      "sectionHabits": "Habits"
+    }
+  }
+}

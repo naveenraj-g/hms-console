@@ -10,6 +10,7 @@ import { periodOf, type Visit } from "../entities/chart";
 import { acceptNoteAction, addItemAction, analyzeNoteAction, saveDraftAction, startNoteAction, updateItemAction } from "./actions/notes";
 import { getNoteController } from "./interface-adapters/notes";
 import { getMyVisitController } from "./interface-adapters/visits";
+import { getVisitLifestyleController } from "./interface-adapters/lifestyle";
 import { getVisitVitalsController } from "./interface-adapters/vitals";
 import { getClinicToday, getInpatientVisits } from "./mock/worklist";
 import { PractitionerGate } from "./practitioner-gate";
@@ -21,6 +22,16 @@ import { PractitionerGate } from "./practitioner-gate";
 async function readVitals(appointmentId: string) {
   try {
     return await getVisitVitalsController(appointmentId);
+  } catch (error) {
+    unstable_rethrow(error);
+    return null;
+  }
+}
+
+/** The lifestyle entries the nurse recorded, or null when they cannot be read: like the vitals, a failure only hides the tab's content. */
+async function readLifestyle(appointmentId: string) {
+  try {
+    return await getVisitLifestyleController(appointmentId);
   } catch (error) {
     unstable_rethrow(error);
     return null;
@@ -42,7 +53,7 @@ export async function ChartPage({ params, kind }: { params: Promise<{ id: string
 
         if (kind === "outpatient") {
           // The doctor's consultation note lives on the HMS server; the page only hands over what it has now.
-          const [note, vitals] = await Promise.all([loadForPage(() => getNoteController(id)), readVitals(id)]);
+          const [note, vitals, lifestyle] = await Promise.all([loadForPage(() => getNoteController(id)), readVitals(id), readLifestyle(id)]);
           if (note.error) return <FormServerError error={note.error} />;
           return (
             <FreshOnNavigation resetKey={id}>
@@ -52,6 +63,7 @@ export async function ChartPage({ params, kind }: { params: Promise<{ id: string
                 period={period}
                 initialNote={note.data}
                 vitals={vitals}
+                lifestyle={lifestyle}
                 actions={{ start: startNoteAction, saveDraft: saveDraftAction, addItem: addItemAction, updateItem: updateItemAction, analyze: analyzeNoteAction, accept: acceptNoteAction }}
               />
             </FreshOnNavigation>

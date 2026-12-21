@@ -1,0 +1,52 @@
+{
+  "lifestyle": {
+    "fields": {
+      "smoking": "धूम्रपान",
+      "smokingPacks": "प्रतिदिन सिगरेट के पैकेट",
+      "smokingYears": "धूम्रपान के वर्ष",
+      "tobaccoChewing": "तंबाकू चबाना",
+      "alcohol": "शराब",
+      "alcoholUnits": "प्रति सप्ताह शराब की मात्रा",
+      "diet": "आहार",
+      "waterIntake": "पानी का सेवन",
+      "caffeineCups": "कैफीन वाले पेय",
+      "activity": "शारीरिक गतिविधि",
+      "activityMinutes": "प्रति सप्ताह गतिविधि",
+      "sleepHours": "प्रति रात नींद",
+      "stress": "तनाव",
+      "comment": "टिप्पणियाँ"
+    },
+    "columns": {
+      "taken": "दर्ज किया गया",
+      "actions": "कार्रवाइयाँ"
+    },
+    "choices": {
+      "never": "कभी नहीं",
+      "former": "पहले करते थे",
+      "current": "वर्तमान में",
+      "occasional": "कभी-कभी",
+      "regular": "नियमित",
+      "vegetarian": "शाकाहारी",
+      "non-vegetarian": "मांसाहारी",
+      "mixed": "मिश्रित",
+      "sedentary": "निष्क्रिय",
+      "light": "हल्की",
+      "moderate": "मध्यम",
+      "active": "सक्रिय",
+      "low": "कम",
+      "high": "अधिक"
+    },
+    "menu": "{time} पर दर्ज प्रविष्टि की कार्रवाइयाँ",
+    "edit": "संपादित करें",
+    "view": {
+      "title": "{time} पर दर्ज जीवनशैली",
+      "entry": "प्रविष्टि {id}",
+      "sectionEntry": "प्रविष्टि",
+      "sectionTakenBy": "किसने दर्ज किया",
+      "name": "नाम",
+      "references": "संदर्भ",
+      "noPerformer": "इस प्रविष्टि के लिए कोई दर्ज नहीं है।",
+      "sectionHabits": "आदतें"
+    }
+  }
+}

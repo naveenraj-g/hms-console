@@ -52,7 +52,9 @@
       "observation": "Findings",
       "service_request": "Lab tests",
       "medication_request": "Medicines",
-      "vitals": "Vitals"
+      "vitals": "Vitals",
+      "lifestyle": "Lifestyle",
+      "intake": "Intake"
     },
     "soap": {
       "summary": "Summary",
@@ -183,6 +185,11 @@
       "empty": "The nurse has not recorded vitals for this visit yet.",
       "unavailable": "The vitals could not be loaded. The note still works; reload the page to try again.",
       "earlier": "Earlier readings",
+      "readOnly": "Recorded by the nurse. They are part of this visit's record and cannot be changed here."
+    },
+    "lifestyle": {
+      "empty": "The nurse has not recorded lifestyle for this visit yet.",
+      "unavailable": "The lifestyle could not be loaded. The note still works; reload the page to try again.",
       "readOnly": "Recorded by the nurse. They are part of this visit's record and cannot be changed here."
     }
   }

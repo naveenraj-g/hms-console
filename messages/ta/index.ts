@@ -40,6 +40,7 @@ import practitionerWorklist from "./modules/practitioner/worklist.json";
 import practitionerChart from "./modules/practitioner/chart.json";
 import practitionerConsultation from "./modules/practitioner/consultation.json";
 import nurseOutpatient from "./modules/nurse/outpatient.json";
+import nurseLifestyle from "./modules/nurse/lifestyle.json";
 import nurseVitals from "./modules/nurse/vitals.json";
 import laboratoryWorklist from "./modules/laboratory/worklist.json";
 import laboratoryBench from "./modules/laboratory/bench.json";
@@ -63,6 +64,7 @@ import fhirForm from "./shared/fhirForm.json";
 import userLink from "./shared/userLink.json";
 import files from "./shared/files.json";
 import diagnostics from "./shared/diagnostics.json";
+import lifestyle from "./shared/lifestyle.json";
 import vitals from "./shared/vitals.json";
 import categories from "./categories.json";
 import m_asset_management from "./modules/asset-management.json";
@@ -107,7 +109,7 @@ const messages = {
   ...nav,
   // The doctor's module.
   practitioner: { ...practitionerWorklist, ...practitionerChart, ...practitionerConsultation },
-  nurse: { ...nurseOutpatient, ...nurseVitals },
+  nurse: { ...nurseOutpatient, ...nurseVitals, ...nurseLifestyle },
   // Pathology and radiology.
   laboratory: { ...laboratoryWorklist, ...laboratoryBench },
   // Inpatient admissions (front office).
@@ -177,6 +179,7 @@ const messages = {
   ...userLink,
   ...diagnostics,
   ...vitals,
+  ...lifestyle,
   ...files,
   ...categories,
   modules: {

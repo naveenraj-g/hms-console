@@ -1,0 +1,52 @@
+{
+  "lifestyle": {
+    "fields": {
+      "smoking": "புகைபிடித்தல்",
+      "smokingPacks": "ஒரு நாளைக்கு சிகரெட் பாக்கெட்டுகள்",
+      "smokingYears": "புகைபிடித்த ஆண்டுகள்",
+      "tobaccoChewing": "புகையிலை மெல்லுதல்",
+      "alcohol": "மது",
+      "alcoholUnits": "வாரத்திற்கு மது அளவு",
+      "diet": "உணவு முறை",
+      "waterIntake": "தண்ணீர் அருந்துதல்",
+      "caffeineCups": "காஃபின் பானங்கள்",
+      "activity": "உடல் செயல்பாடு",
+      "activityMinutes": "வாரத்திற்கு செயல்பாடு",
+      "sleepHours": "இரவு தூக்கம்",
+      "stress": "மன அழுத்தம்",
+      "comment": "குறிப்புகள்"
+    },
+    "columns": {
+      "taken": "பதிவு நேரம்",
+      "actions": "செயல்கள்"
+    },
+    "choices": {
+      "never": "ஒருபோதும் இல்லை",
+      "former": "முன்பு",
+      "current": "தற்போது",
+      "occasional": "எப்போதாவது",
+      "regular": "தொடர்ந்து",
+      "vegetarian": "சைவம்",
+      "non-vegetarian": "அசைவம்",
+      "mixed": "கலப்பு",
+      "sedentary": "அசைவற்றது",
+      "light": "இலகுவானது",
+      "moderate": "மிதமானது",
+      "active": "சுறுசுறுப்பானது",
+      "low": "குறைவு",
+      "high": "அதிகம்"
+    },
+    "menu": "{time} அன்று பதிவான உள்ளீட்டின் செயல்கள்",
+    "edit": "திருத்து",
+    "view": {
+      "title": "{time} அன்று பதிவான வாழ்க்கை முறை",
+      "entry": "உள்ளீடு {id}",
+      "sectionEntry": "உள்ளீடு",
+      "sectionTakenBy": "பதிவு செய்தவர்",
+      "name": "பெயர்",
+      "references": "குறிப்பு",
+      "noPerformer": "இந்த உள்ளீட்டிற்கு யாரும் பதிவாகவில்லை.",
+      "sectionHabits": "பழக்கங்கள்"
+    }
+  }
+}

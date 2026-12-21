@@ -9,7 +9,7 @@ type Param = { name: string; value: string };
 // The gateway's decimal can arrive as a number or as text.
 const Quantity = z.object({ value: z.union([z.number(), z.string()]).nullish(), unit: z.string().nullish() });
 
-const ObservationSchema = z.object({
+export const ObservationSchema = z.object({
   id: z.string(),
   status: z.string(),
   identifier: z.array(IdentifierNodeSchema).nullish(),
@@ -26,7 +26,7 @@ const ObservationSchema = z.object({
 });
 
 // Everything a vital-sign Observation holds, so the quick view can show it as FHIR.
-const OBSERVATION = `id status identifier { system value } category { ${CODEABLE_CONCEPT} } code { ${CODEABLE_CONCEPT} } subject { ${REFERENCE} } encounter { ${REFERENCE} } performer { ${REFERENCE} } effectiveDateTime valueQuantity { value unit } valueString valueCodeableConcept { ${CODEABLE_CONCEPT} } component { code { text } valueQuantity { value unit } }`;
+export const OBSERVATION = `id status identifier { system value } category { ${CODEABLE_CONCEPT} } code { ${CODEABLE_CONCEPT} } subject { ${REFERENCE} } encounter { ${REFERENCE} } performer { ${REFERENCE} } effectiveDateTime valueQuantity { value unit } valueString valueCodeableConcept { ${CODEABLE_CONCEPT} } component { code { text } valueQuantity { value unit } }`;
 
 export interface VitalObservations {
   searchFhirObservations: { observations: z.infer<typeof ObservationSchema>[] };

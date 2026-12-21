@@ -22,12 +22,13 @@ import { AcceptDialog } from "./accept-dialog";
 import type { ConsultationActions } from "./actions";
 import { ConversationDialog } from "./conversation-dialog";
 import { VitalsSummary } from "@/modules/shared/client/vitals/vitals-summary";
+import type { Lifestyle } from "@/modules/shared/entities/lifestyle";
 import { latestReading, type Vitals } from "@/modules/shared/entities/vitals";
 import { ItemsTab } from "./items-tab";
 import { ScribeSession } from "./scribe-session";
 import { SoapEditor } from "./soap-editor";
 import { SuggestionsPanel } from "./suggestions-panel";
-import { VitalsPanel } from "./vitals-panel";
+import { IntakePanel } from "./intake-panel";
 import { useActionText } from "./use-action-text";
 import { useDraftAutosave } from "./use-draft-autosave";
 import type { Turn } from "./pcm";
@@ -47,6 +48,7 @@ export function ConsultationWorkspace({
   period,
   initialNote,
   vitals,
+  lifestyle,
   actions,
 }: {
   visit: Visit;
@@ -55,6 +57,8 @@ export function ConsultationWorkspace({
   initialNote: Note | null;
   /** What the nurse recorded for the visit; null when it could not be read. */
   vitals: Vitals | null;
+  /** The habits the nurse recorded for the visit; null when they could not be read. */
+  lifestyle: Lifestyle | null;
   actions: ConsultationActions;
 }) {
   const t = useTranslations("practitioner.consultation");
@@ -64,6 +68,7 @@ export function ConsultationWorkspace({
   const failed = useActionText();
 
   const latest = vitals ? latestReading(vitals) : null;
+  const intakeCount = (vitals?.readings.length ?? 0) + (lifestyle?.entries.length ?? 0);
   const [note, setNote] = useState<Note | null>(initialNote);
   const [soap, setSoap] = useState<Soap>(initialNote?.draft.soap ?? emptyDraft());
   const [phase, setPhase] = useState<Phase>(() => initialPhase(initialNote));
@@ -268,35 +273,35 @@ export function ConsultationWorkspace({
         <div className={cn("grid items-start gap-4", showAi && "@min-[56rem]/chart:grid-cols-[minmax(0,1fr)_23rem]")}>
           {/* The card takes the height left on the page; the tab content scrolls inside it and the save row stays at the bottom. */}
           <section className="flex h-[calc(100svh-var(--chart-offset))] min-h-96 min-w-0 flex-col gap-3 rounded-xl border bg-card p-4">
-            {showAi ? null : (
-              <Button type="button" variant="outline" className="self-end" onClick={() => setPhase("record")}>
-                <SparklesIcon aria-hidden="true" />
-                {t("switchToAi")}
-              </Button>
-            )}
             <Tabs defaultValue="note" className="min-h-0 flex-1">
               <div className="flex shrink-0 flex-wrap items-center justify-between gap-2">
                 <TabsList className="max-w-full shrink-0 flex-wrap">
                   <TabsTrigger value="note">{t("tabs.note")}</TabsTrigger>
-                  <TabsTrigger value="vitals">
-                    {t("tabs.vitals")}
-                    {vitals && vitals.readings.length > 0 ? <span className="text-xs text-muted-foreground">{vitals.readings.length}</span> : null}
-                  </TabsTrigger>
                   {NOTE_KINDS.map((kind) => (
                     <TabsTrigger key={kind} value={kind}>
                       {t(`tabs.${kind}`)}
                       {countOf(kind) > 0 ? <span className="text-xs text-muted-foreground">{countOf(kind)}</span> : null}
                     </TabsTrigger>
                   ))}
+                  <TabsTrigger value="intake">
+                    {t("tabs.intake")}
+                    {intakeCount > 0 ? <span className="text-xs text-muted-foreground">{intakeCount}</span> : null}
+                  </TabsTrigger>
                 </TabsList>
-                {note.latestTranscriptId !== null ? <ConversationDialog appointmentId={appointmentId} /> : null}
+                {/* Beside the tabs, and below them when the row is too narrow. */}
+                <div className="flex flex-wrap items-center gap-2">
+                  {showAi ? null : (
+                    <Button type="button" variant="outline" onClick={() => setPhase("record")}>
+                      <SparklesIcon aria-hidden="true" />
+                      {t("switchToAi")}
+                    </Button>
+                  )}
+                  {note.latestTranscriptId !== null ? <ConversationDialog appointmentId={appointmentId} /> : null}
+                </div>
               </div>
               {/* Kept mounted: half-typed text survives a look at another tab. */}
               <TabsContent value="note" keepMounted className="min-h-0 overflow-y-auto pe-1 pt-3">
                 <SoapEditor soap={soap} onChange={setSoap} />
-              </TabsContent>
-              <TabsContent value="vitals" className="min-h-0 overflow-y-auto pe-1 pt-3">
-                <VitalsPanel appointmentId={appointmentId} vitals={vitals} />
               </TabsContent>
               {NOTE_KINDS.map((kind) => (
                 <TabsContent key={kind} value={kind} keepMounted className="min-h-0 overflow-y-auto pe-1 pt-3">
@@ -312,6 +317,9 @@ export function ConsultationWorkspace({
                   />
                 </TabsContent>
               ))}
+              <TabsContent value="intake" className="min-h-0 overflow-y-auto pe-1 pt-3">
+                <IntakePanel appointmentId={appointmentId} vitals={vitals} lifestyle={lifestyle} />
+              </TabsContent>
             </Tabs>
 
             <div className="flex shrink-0 flex-wrap items-center gap-3 border-t pt-3">

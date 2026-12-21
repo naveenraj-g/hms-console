@@ -19,7 +19,8 @@
     "empty": "No vitals have been recorded for this visit yet.",
     "back": "Back to the list",
     "tabs": {
-      "vitals": "Vitals"
+      "vitals": "Vitals",
+      "lifestyle": "Lifestyle"
     },
     "cancel": "Cancel",
     "notMeasured": "Not measured",

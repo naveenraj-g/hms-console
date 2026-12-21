@@ -1,0 +1,29 @@
+{
+  "lifestyle": {
+    "locked": "The visit is completed, so the lifestyle can no longer be changed.",
+    "intro": "Every lifestyle entry taken for this visit, newest first.",
+    "add": "Add lifestyle",
+    "empty": "No lifestyle has been recorded for this visit yet.",
+    "groups": {
+      "smoking": "Smoking and tobacco",
+      "drinkAndEat": "Alcohol, diet and drinks",
+      "activityAndSleep": "Activity, sleep and stress",
+      "entry": "This entry"
+    },
+    "save": "Save lifestyle",
+    "saving": "Saving...",
+    "saved": "Lifestyle saved",
+    "cancel": "Cancel",
+    "notAsked": "Not asked",
+    "takenAt": "Taken at",
+    "takenAtHint": "Leave empty to use the time you save.",
+    "backToVisit": "Back to the visit",
+    "prefilled": "Filled in from the patient's last entry. Check each answer and change what is different today.",
+    "form": {
+      "addTitle": "Add lifestyle",
+      "addDescription": "Ask about the patient's habits. Leave out anything you did not ask.",
+      "editTitle": "Edit lifestyle",
+      "editDescription": "The entry taken {time}."
+    }
+  }
+}
