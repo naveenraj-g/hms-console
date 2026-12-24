@@ -45,3 +45,6 @@ next-env.d.ts
 !.env.build.example
 
 certificates
+
+# Session file of a backend that signs in as a service user (docs/notices/iam_token.py)
+.iam-session.json

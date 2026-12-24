@@ -40,9 +40,25 @@ reading side.
   pipeline never sends an organisation id, and one token sees one organisation's records. A pipeline that serves two
   clinics needs one token each.
 - Permissions the token needs: `communication:read`, `communication:update`, `patient:read`.
-- **Open point (IAM owner):** which identity the pipeline uses today. The simplest is a dedicated service user in the
-  clinic's organisation, in a role with those three permissions, with a token fetched the same way the console's is.
-  Client credentials with token exchange come later; keep the token in one function so that change touches one place.
+- **Who signs in.** Until client credentials exist, the pipeline signs in as a **service user** with the `backend-service`
+  role (`bezs-iam/scripts/seed-backend-service-role.ts`: `communication` read and update, `patient` read, no menu). Other
+  backends can use the same user for now. The user must have **no two-factor sign-in**.
+- **How it gets the token: `iam_token.py`** (in this folder; `pip install httpx`). Set `IAM_URL`, `IAM_SERVICE_EMAIL` and
+  `IAM_SERVICE_PASSWORD` in the environment, then:
+
+  ```python
+  from iam_token import get_iam_jwt, get_iam_jwt_async
+  token = get_iam_jwt()                 # or: token = await get_iam_jwt_async()
+  headers = {"Authorization": f"Bearer {token}"}
+  ```
+
+  What it does: (1) `POST {IAM}/api/auth/sign-in/email` once, and stores the **session token** with its expiry in a small
+  file (`.iam-session.json`, mode 0600; about 7 days); (2) for every call, `GET {IAM}/api/auth/token` with that session as
+  a bearer token, which returns the **JWT** for the gateway (about 15 minutes). If the stored session is missing,
+  expired or refused, it signs in again by itself. IAM allows only 5 sign-ins a minute, which is why the session is kept.
+  Check the setup with `python iam_token.py` (prints the user, organisation, permission count and expiry, never the token).
+  Keep the password in the environment or a secret store, and keep the session file out of git.
+- Later this is replaced by client credentials; `get_iam_jwt()` is the only place that changes.
 - Never log the token, and never put it in a message or ticket.
 
 ## 3. Reading the waiting messages (poll)
