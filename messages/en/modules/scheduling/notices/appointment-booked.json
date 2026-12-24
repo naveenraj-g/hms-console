@@ -1,0 +1,18 @@
+{
+  "notices": {
+    "appointmentBooked": {
+      "subject": "Your visit to {clinic} is booked",
+      "preheader": "{doctor}, {date} at {time}",
+      "greeting": "Hello {name},",
+      "intro": "Your visit is booked. Here are the details.",
+      "doctor": "Doctor",
+      "service": "Service",
+      "place": "Place",
+      "date": "Date",
+      "time": "Time",
+      "bring": "Please bring any earlier reports and scans, and the medicines you take now.",
+      "help": "If you cannot come, or want to change the time, call us on {phone}.",
+      "closing": "See you soon,"
+    }
+  }
+}

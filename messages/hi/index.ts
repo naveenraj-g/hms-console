@@ -52,6 +52,7 @@ import admissionsBoard from "./modules/admissions/board.json";
 import admissionsAdmit from "./modules/admissions/admit.json";
 import schedulingAppointmentsList from "./modules/scheduling/appointments/list.json";
 import schedulingAppointmentsBook from "./modules/scheduling/appointments/book.json";
+import schedulingNoticesAppointmentBooked from "./modules/scheduling/notices/appointment-booked.json";
 import administrationLocationsList from "./modules/administration/locations/list.json";
 import administrationLocationsForm from "./modules/administration/locations/form.json";
 import administrationLocationsCreate from "./modules/administration/locations/create.json";
@@ -67,6 +68,7 @@ import administrationLocationsDependencies from "./modules/administration/locati
 import fhirForm from "./shared/fhirForm.json";
 import userLink from "./shared/userLink.json";
 import files from "./shared/files.json";
+import notices from "./shared/notices.json";
 import diagnostics from "./shared/diagnostics.json";
 import lifestyle from "./shared/lifestyle.json";
 import vitals from "./shared/vitals.json";
@@ -126,6 +128,7 @@ const messages = {
       list: schedulingAppointmentsList,
       ...schedulingAppointmentsBook,
     },
+    ...schedulingNoticesAppointmentBooked,
   },
   // Patients module (front office): one folder per resource under modules/patients, one file per page or concern.
   patients: {
@@ -189,6 +192,7 @@ const messages = {
   ...orderable,
   ...lifestyle,
   ...files,
+  ...notices,
   ...categories,
   modules: {
     ...m_asset_management.modules,

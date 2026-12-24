@@ -11,7 +11,8 @@ import type { SchedulesService } from "../domain/schedules.service";
 import type { ListSlots, GetSlot, CreateSlot, CreateSlotFromJson, UpdateSlot, DeleteSlot } from "../application/slots";
 import type { AppointmentsService, DoctorsService } from "../domain/appointments.service";
 import type { ReferralsService } from "../domain/referrals.service";
-import type { BookWalkIn, ChangeAppointment, ListAppointments, ListDoctors, ViewAppointment } from "../application/appointments";
+import type { AppointmentNotices, BookWalkIn, ChangeAppointment, ListAppointments, ListDoctors, NotifyAppointmentBooked, ViewAppointment } from "../application/appointments";
+import type { NoticesService, PatientContactService } from "../domain/notices.service";
 import type { SlotsService } from "../domain/slots.service";
 
 /**
@@ -33,9 +34,13 @@ export interface SchedulingRegistry {
   AppointmentsService: AppointmentsService;
   DoctorsService: DoctorsService;
   ReferralsService: ReferralsService;
+  NoticesService: NoticesService;
+  PatientContactService: PatientContactService;
+  AppointmentNotices: AppointmentNotices;
   ListAppointments: ListAppointments;
   ListDoctors: ListDoctors;
   BookWalkIn: BookWalkIn;
+  NotifyAppointmentBooked: NotifyAppointmentBooked;
   ChangeAppointment: ChangeAppointment;
   ViewAppointment: ViewAppointment;
   // Slots

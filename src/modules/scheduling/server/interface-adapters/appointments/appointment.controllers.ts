@@ -37,7 +37,10 @@ export async function listDoctorsController(): Promise<DoctorOption[]> {
 
 /** Entry point for the walk-in action: validated booking in, `{ id }` out. */
 export async function bookWalkInController(input: TWalkInBooking): Promise<{ id: string }> {
-  const created = await scheduling("BookWalkIn")(await getActor(), input);
+  const actor = await getActor();
+  const created = await scheduling("BookWalkIn")(actor, input);
+  // The patient is told once the booking is safely saved. This never fails the booking (see the use case).
+  await scheduling("NotifyAppointmentBooked")(actor, { appointment: created, patientId: input.patientId });
   return { id: created.id };
 }
 
