@@ -1,0 +1,299 @@
+# Terminology retrieval for the consultation agent
+
+For the agent team. It describes how the consultation agent should read the clinic's code lists (value sets) through a
+**retrieval tool**, instead of having the codes written into the prompt or the code.
+
+## 1. The idea in one minute
+
+- The clinic decides which tests and scans a doctor may order. That list is a FHIR **value set** with a canonical URL, for
+  example `https://hms.drgodly.com/fhir/ValueSet/kumaran-orderable-services` (50 tests and scans, each with a code, a name,
+  a one-sentence definition and everyday synonyms).
+- The **front end sends the value set URLs** with the consultation request. The agent never has them written in
+  its code, so a new list or a second clinic needs no agent change.
+- The agent has a **retrieval tool** that reads a value set from the FHIR GraphQL gateway. It calls the gateway **with the
+  same bearer token the agent endpoint received**.
+- The agent may only suggest codes that came out of the tool. Before anything is saved, the HMS server checks every
+  suggested code against the value set again (section 8). The model's answer is a suggestion, never a fact.
+
+```
+ doctor's browser ─▶ console ─▶ HMS server ─▶ agent endpoint   (token T, conversation, valueSets[])
+                                                   │
+                                                   │ retrieval tool  (same token T)
+                                                   ▼
+                                     FHIR GraphQL gateway ─▶ FHIR server (terminology)
+```
+
+## 2. What the agent endpoint receives
+
+Today the HMS server posts `{"conversation": ["Doctor: ...", "Patient: ..."]}` to `/api/agent/consultation-workflow` with the
+doctor's token. **Proposed addition** (to agree with the HMS server team, field names are not final):
+
+```json
+{
+  "conversation": ["Doctor: What brings you in?", "Patient: ..."],
+  "valueSets": [
+    {
+      "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-orderable-services",
+      "use": "ServiceRequest.code",
+      "description": "Tests and scans the clinic can order"
+    }
+  ]
+}
+```
+
+- `url` is the canonical URL. It is the same on every server. **Never send or use numeric ids**: a value set has a different
+  id in every database.
+- `use` and `description` tell the model what the list is for. The agent builds the tool description from them.
+- The agent must treat `valueSets` as the **allowlist**: the tool refuses any URL that was not in the request (section 5).
+- The URLs known today:
+
+| Value set | Canonical URL | Concepts |
+|---|---|---|
+| All orderable services | `https://hms.drgodly.com/fhir/ValueSet/kumaran-orderable-services` | 50 |
+| Pathology tests | `https://hms.drgodly.com/fhir/ValueSet/kumaran-pathology-tests` | 40 |
+| Imaging studies | `https://hms.drgodly.com/fhir/ValueSet/kumaran-imaging-studies` | 10 |
+
+## 3. The endpoint
+
+| | |
+|---|---|
+| Hosted | `POST https://hms-api.drgodly.com/gql/fhir` |
+| Local | `POST http://localhost:8005/gql/fhir` |
+| Body | JSON: `{ "query": "...", "variables": { ... } }` |
+| Headers | `Content-Type: application/json`, `Authorization: Bearer <token>`, optional `X-Request-ID` |
+
+- **Token.** Use the exact bearer token the agent endpoint received (the doctor's IAM token). Do not mint, refresh or cache
+  it beyond the request. The gateway verifies it and scopes every answer to the token's organisation, so the agent never
+  sends an organisation id. Never log the token. (Later this becomes a client-credentials / token-exchange flow; the
+  tool code should take the token from one function so that change touches one place.)
+- **`X-Request-ID`.** If the agent endpoint received one, forward it. The same id then shows in the console's, the
+  gateway's and the FHIR server's logs.
+- Terminology is read-only. There are no mutations here.
+
+## 4. The two queries
+
+Keep the query text **fixed in code** and send only `variables`. Never build a query string from the model's output.
+
+### 4.1 Read a value set (search inside it)
+
+```graphql
+query ExpandValueSet($url: String!, $q: String, $limit: Int!, $offset: Int!) {
+  expandTerminologyValueSetByUrl(url: $url, q: $q, limit: $limit, offset: $offset) {
+    url
+    title
+    total
+    offset
+    concepts {
+      code
+      display
+      system
+      definition
+      synonyms
+    }
+  }
+}
+```
+
+Variables: `{ "url": "<canonical url>", "q": "liver", "limit": 10, "offset": 0 }`
+
+- `q` is an optional text filter inside the set. Leave it out (`null`) to read the whole list.
+- `total` is the number of matches, so `offset + concepts.length < total` means there is more.
+- Each concept: `code` + `system` identify it (always keep the pair), `display` is the official name,
+  `definition` is one sentence on what it is, `synonyms` are everyday names (for example "LFT", "sugar test").
+  `definition` may be `null` and `synonyms` may be `[]`.
+- A concept with `definition: null` and `synonyms: []` is still valid. Rarely a concept comes back with an internal id of 0:
+  that only means the terminology service has no extra data for it. Use its `code` and `system` as normal.
+
+Example answer (shortened):
+
+```json
+{
+  "data": {
+    "expandTerminologyValueSetByUrl": {
+      "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-orderable-services",
+      "title": "Kumaran orderable services",
+      "total": 7,
+      "offset": 0,
+      "concepts": [
+        {
+          "code": "24325-3",
+          "display": "Hepatic function 2000 panel - Serum or Plasma",
+          "system": "http://loinc.org",
+          "definition": "A group of blood tests that show how well the liver is working.",
+          "synonyms": ["Liver function test"]
+        }
+      ]
+    }
+  }
+}
+```
+
+### 4.2 Check a code against a value set
+
+```graphql
+query CheckCode($url: String!, $system: String!, $code: String!) {
+  validateCodeInValueSet(url: $url, system: $system, code: $code) {
+    result
+    message
+    display
+  }
+}
+```
+
+`result: true` means the code is in the set. A code outside the set is a normal `result: false`, not an error. Use it
+on the model's final answer, or let the tool run it for you (section 5).
+
+## 5. Designing the retrieval tool
+
+Give the model **one search tool**, and run the check yourself in code.
+
+```json
+{
+  "name": "search_clinic_codes",
+  "description": "Find the clinic's codes for tests and scans. Search by the everyday name or a short term (for example 'liver', 'LFT', 'sugar'). Returns code, system, official name, definition and everyday names. Only codes returned here may be suggested.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "value_set": { "type": "string", "enum": ["<the urls from the request>"] },
+      "query":     { "type": "string", "maxLength": 80 },
+      "limit":     { "type": "integer", "minimum": 1, "maximum": 25, "default": 10 },
+      "offset":    { "type": "integer", "minimum": 0, "default": 0 }
+    },
+    "required": ["value_set"]
+  }
+}
+```
+
+Rules the tool code (not the model) must enforce:
+
+| Rule | Value | Why |
+|---|---|---|
+| URL allowlist | only URLs in `valueSets` of this request | the model must not read other lists |
+| Page size | `limit` at most 25 (the gateway caps nothing and the FHIR server refuses more than 200) | keeps answers small |
+| Calls per consultation | about 6 tool calls, then stop and answer | cost, latency and the rate limit below |
+| Timeout | 5 seconds per call | the doctor is waiting |
+| Retries | one retry on a timeout or a 5xx, none on 4xx | a 4xx will not fix itself |
+| Query text | at most 80 characters, clinical terms only | see section 9 |
+| Result size | return at most the 25 concepts and shorten `definition` to about 200 characters in the tool result | token budget |
+
+**Small lists need no tool.** The three sets above have 50 concepts or fewer. If the agent team prefers, read the whole
+set once at the start of the request (`limit: 100`, no `q`) and put it in the prompt: one call, no tool loop, and the
+list is the same for the whole run. Use the tool when a list is too big for the prompt (for example the 6,000 LOINC
+document types, or a future ICD-10 list). Both paths use the same query.
+
+**Paging a whole set:** call with `offset` 0, 100, 200 ... until `offset + concepts.length >= total`. The FHIR server allows at most
+200 per page.
+
+## 6. Errors
+
+The gateway answers HTTP 200 with a GraphQL `errors` array. Each error has `extensions.code`, which is the HTTP status
+as a number.
+
+| `extensions.code` | Meaning | What the agent does |
+|---|---|---|
+| 401 | token missing, invalid or expired | stop; tell the caller the session ended. Do not retry. |
+| 403 | the user may not read terminology | stop; report |
+| 404 | the value set URL is not loaded on this server | tell the model "this list is not available"; do not guess codes |
+| 422 or 400 | bad variable (for example `limit` above 200) | a bug in the tool; fix, do not retry |
+| 429 | rate limit | wait a moment, retry once, then answer without the tool |
+| 5xx | the gateway or FHIR server failed | one retry, then answer without the tool |
+
+If the tool cannot be used, the agent still writes the SOAP note. It simply suggests **no** coded tests (the doctor adds
+them by hand). It must never invent a code.
+
+## 7. Limits to keep in mind
+
+- **Rate limit.** The gateway allows 400 reads (queries) and 80 writes per minute **per user**, shared with everything the
+  doctor does in the console in that minute. A few tool calls per consultation are fine; a loop is not. That is why
+  section 5 caps the calls.
+- **Size.** Prefer `limit` 10 with a `q` over reading everything when the list is big.
+- **Time.** Each call is a round trip through the gateway to the FHIR server, usually well under a second.
+
+## 8. Do not trust the model's codes
+
+1. The tool result is the only source of codes. The agent builds each suggestion from `{system, code, display}` of a
+   tool result. A code the model "remembers" is dropped.
+2. Before returning, the agent may run `validateCodeInValueSet` on each suggested code (cheap, one call each; batch
+   them if there are many).
+3. The HMS server checks again when the doctor saves (the doctor presses "Save to patient record"): a code outside the
+   value set is rejected. This is the check that counts. The agent's own check only saves the doctor a bad suggestion.
+4. What goes into the saved ServiceRequest is the code and its system (for tests: LOINC `http://loinc.org`). The
+   doctor-facing name is the clinic's everyday name, not the LOINC official name.
+
+## 9. Privacy
+
+- The tool's `query` is a clinical term only. Never put the patient's name, age, phone, id or a sentence from the
+  conversation into it.
+- Log the value set URL, the query length, the count and the timing. Do not log queries, concept lists or the token.
+- Keep patient context out of the tool call entirely: it is not needed to look up a code.
+
+## 10. Reference implementation (Python)
+
+```python
+import httpx
+
+GATEWAY = "https://hms-api.drgodly.com/gql/fhir"   # from configuration, not hard-coded
+MAX_LIMIT = 25
+
+EXPAND = """
+query ExpandValueSet($url: String!, $q: String, $limit: Int!, $offset: Int!) {
+  expandTerminologyValueSetByUrl(url: $url, q: $q, limit: $limit, offset: $offset) {
+    total
+    concepts { code display system definition synonyms }
+  }
+}
+"""
+
+async def search_clinic_codes(token: str, request_id: str | None, allowed: set[str],
+                              value_set: str, query: str | None = None,
+                              limit: int = 10, offset: int = 0) -> dict:
+    if value_set not in allowed:
+        return {"error": "That list is not available for this request."}
+    variables = {
+        "url": value_set,
+        "q": (query or "").strip()[:80] or None,
+        "limit": max(1, min(limit, MAX_LIMIT)),
+        "offset": max(0, offset),
+    }
+    headers = {"Authorization": f"Bearer {token}"}      # the token the agent endpoint received
+    if request_id:
+        headers["X-Request-ID"] = request_id
+    async with httpx.AsyncClient(timeout=5.0) as http:
+        r = await http.post(GATEWAY, json={"query": EXPAND, "variables": variables}, headers=headers)
+    body = r.json()
+    if body.get("errors"):
+        code = body["errors"][0].get("extensions", {}).get("code")
+        return {"error": f"The list could not be read ({code})."}   # map as in section 6
+    page = body["data"]["expandTerminologyValueSetByUrl"]
+    return {
+        "total": page["total"],
+        "concepts": [
+            {**c, "definition": (c["definition"] or "")[:200]} for c in page["concepts"]
+        ],
+    }
+```
+
+## 11. Try it by hand
+
+In the gateway's GraphQL playground, or with curl (use a real token; never paste one into chat or a ticket):
+
+```bash
+curl -s https://hms-api.drgodly.com/gql/fhir \
+  -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"query":"query($u:String!){expandTerminologyValueSetByUrl(url:$u,limit:5){total concepts{code display definition synonyms}}}",
+       "variables":{"u":"https://hms.drgodly.com/fhir/ValueSet/kumaran-orderable-services"}}'
+```
+
+## 12. Open points to agree
+
+- The request field name and shape for `valueSets` (section 2), and who adds it: the console sends the URLs, the HMS
+  server forwards them to the agent.
+- Prefetch or tool for the lists we have today (section 5). Suggested: prefetch for the three small sets, the tool for
+  large ones later.
+- Translations (Hindi, Tamil names) exist in the database but are not returned yet. Ask if the agent needs them.
+- Later: client credentials with token exchange instead of the doctor's token (the agent then acts as itself on the
+  doctor's behalf).
+
+Where the code lives: the gateway queries are in `fhir-gql/app/gql/fhir/terminology.py`; the console's own use of the
+same query is `hms-console/src/modules/shared/server/terminology/value-sets.ts`; the value set files and loader are in
+`fhir-server/data/Kumaran`.
