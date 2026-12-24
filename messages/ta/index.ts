@@ -13,6 +13,7 @@ import appearance from "./appearance.json";
 import table from "./table.json";
 import errors from "./errors.json";
 import nav from "./nav.json";
+import administrationDefinitionsList from "./modules/administration/definitions/list.json";
 import administrationHealthcareServicesList from "./modules/administration/healthcare-services/list.json";
 import administrationHealthcareServicesForm from "./modules/administration/healthcare-services/form.json";
 import administrationHealthcareServicesCreate from "./modules/administration/healthcare-services/create.json";
@@ -165,6 +166,7 @@ const messages = {
       ...administrationLocationsTree,
       ...administrationLocationsDependencies,
     },
+    ...administrationDefinitionsList,
     healthcareServices: {
       ...administrationHealthcareServicesList,
       ...administrationHealthcareServicesForm,
