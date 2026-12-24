@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "title": "Result findings"
+  },
+  "title": "Result findings",
+  "intro": "Templates that define observation codes, units, data types, and reference ranges for clinical and laboratory results.",
+  "new": "New observation definition",
+  "searchPlaceholder": "Search by report name, code, or category…",
+  "columns": {
+    "name": "Report name",
+    "code": "Code",
+    "category": "Category",
+    "dataType": "Data types",
+    "unit": "Unit",
+    "intervals": "Ranges",
+    "updated": "Updated",
+    "actions": "Actions"
+  },
+  "delete": {
+    "title": "Delete observation definition?",
+    "description": "This will permanently delete \"{name}\" from the server.",
+    "confirm": "Delete",
+    "deleting": "Deleting…",
+    "cancel": "Cancel",
+    "done": "Observation definition deleted",
+    "doneDetail": "\"{name}\" has been deleted."
+  }
+}

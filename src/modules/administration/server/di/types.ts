@@ -74,6 +74,16 @@ import type {
   ViewPractitionerRole,
 } from "../application/practitioner-roles";
 import type { PractitionerRolesService } from "../domain/practitioner-roles.service";
+import type {
+  ListObservationDefinitions,
+  GetObservationDefinition,
+  ViewObservationDefinition,
+  CreateObservationDefinition,
+  CreateObservationDefinitionFromJson,
+  UpdateObservationDefinition,
+  DeleteObservationDefinition,
+} from "../application/observation-definitions";
+import type { ObservationDefinitionsService } from "../domain/observation-definitions.service";
 
 /**
  * Everything this module can resolve, by name. Typed: a wrong name or a wrong dependency is a compile
@@ -151,4 +161,13 @@ export interface AdministrationRegistry {
   UpdatePractitionerRole: UpdatePractitionerRole;
   DeletePractitionerRole: DeletePractitionerRole;
   ViewPractitionerRole: ViewPractitionerRole;
+  // ObservationDefinitions
+  ObservationDefinitionsService: ObservationDefinitionsService;
+  ListObservationDefinitions: ListObservationDefinitions;
+  GetObservationDefinition: GetObservationDefinition;
+  ViewObservationDefinition: ViewObservationDefinition;
+  CreateObservationDefinition: CreateObservationDefinition;
+  CreateObservationDefinitionFromJson: CreateObservationDefinitionFromJson;
+  UpdateObservationDefinition: UpdateObservationDefinition;
+  DeleteObservationDefinition: DeleteObservationDefinition;
 }

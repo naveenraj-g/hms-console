@@ -1,0 +1,80 @@
+{
+  "form": {
+    "tabs": {
+      "label": "Observation definition sections",
+      "needsAttention": "Needs attention",
+      "basic": "Basic",
+      "quantitative": "Quantitative",
+      "intervals": "Reference ranges",
+      "valueSets": "Value sets",
+      "identifiers": "Identifiers"
+    },
+    "basic": {
+      "code": "Observation code",
+      "codeHelp": "The LOINC or clinical code identifying what is being measured or observed.",
+      "preferredReportName": "Preferred report name",
+      "preferredReportNameHelp": "Short label shown on lab reports and result entry screens.",
+      "multipleResultsAllowed": "Allow multiple results",
+      "multipleResultsAllowedHelp": "Turn on if more than one observation result can be recorded for this definition.",
+      "permittedDataType": "Permitted data types",
+      "permittedDataTypeHelp": "FHIR data types allowed when recording an observation value.",
+      "categories": "Categories",
+      "categoriesHelp": "Classification of the observation (for example laboratory or vital signs).",
+      "addCategory": "Add category",
+      "method": "Method",
+      "methodHelp": "Technique or method used to perform the observation."
+    },
+    "quantitative": {
+      "unit": "Primary unit",
+      "customaryUnit": "Customary unit",
+      "unitHelp": "Preferred UCUM or clinical unit for quantitative results.",
+      "customaryUnitHelp": "Alternative unit used in local reporting, if any.",
+      "conversionFactor": "Conversion factor",
+      "conversionFactorHelp": "Factor to convert from customary unit to primary unit.",
+      "decimalPrecision": "Decimal precision",
+      "decimalPrecisionHelp": "Number of decimal places to display in results."
+    },
+    "intervals": {
+      "title": "Qualified reference intervals",
+      "help": "Normal, critical, or absolute ranges by patient gender, age, or clinical context.",
+      "add": "Add range",
+      "category": "Range category",
+      "gender": "Gender",
+      "anyOption": "Any",
+      "categories": {
+        "reference": "Reference",
+        "critical": "Critical",
+        "absolute": "Absolute"
+      },
+      "genders": {
+        "male": "Male",
+        "female": "Female",
+        "other": "Other",
+        "unknown": "Unknown"
+      },
+      "lowValue": "Low value",
+      "lowUnit": "Low unit",
+      "highValue": "High value",
+      "highUnit": "High unit",
+      "age": "Age",
+      "ageLow": "Age min",
+      "ageHigh": "Age max",
+      "ageUnit": "Age unit",
+      "gestationalAge": "Gestational age",
+      "context": "Context",
+      "condition": "Condition / note"
+    },
+    "valueSets": {
+      "help": "Optional FHIR ValueSet references for coded observation results.",
+      "valid": "Valid coded value set",
+      "normal": "Normal coded value set",
+      "abnormal": "Abnormal coded value set",
+      "critical": "Critical coded value set"
+    },
+    "identifiers": {
+      "title": "Identifiers",
+      "help": "External or local codes assigned to this observation definition.",
+      "add": "Add identifier"
+    }
+  }
+}

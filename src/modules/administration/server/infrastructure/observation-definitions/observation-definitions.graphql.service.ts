@@ -1,0 +1,149 @@
+import type { Actor } from "@/modules/shared/entities/auth/actor";
+import { NotFoundError } from "@/modules/shared/server/errors";
+import { IDENTIFIER_KEYS, elements } from "@/modules/shared/server/fhir/field-map";
+import { toFhirJson } from "@/modules/shared/server/fhir/fhir-json";
+import type { ResourceView } from "@/modules/shared/server/fhir/resource-service";
+import type { GraphQLClient } from "@/modules/shared/server/graphql";
+import type { ObservationDefinition } from "../../../entities/observation-definition";
+import type {
+  ListObservationDefinitionsQuery,
+  ObservationDefinitionCommand,
+  ObservationDefinitionsService,
+} from "../../domain/observation-definitions.service";
+import type { Page } from "../../domain/organizations.service";
+import {
+  createObservationDefinition,
+  deleteObservationDefinition,
+  getObservationDefinition,
+  searchObservationDefinitions,
+  updateObservationDefinition,
+} from "./observation-definition.documents";
+import { toFhirInput, toFhirPatch, toFhirSort, toObservationDefinition } from "./observation-definition.mapper";
+
+const concept = (fhir: string, form: string): Record<string, string> => ({
+  [`${fhir}`]: `${form}.text`,
+  [`${fhir}.text`]: `${form}.text`,
+  [`${fhir}.coding.*`]: `${form}.text`,
+  [`${fhir}.coding.*.code`]: `${form}.text`,
+});
+
+const conceptList = (fhir: string, form: string): Record<string, string> => ({
+  [`${fhir}.*`]: `${form}.*`,
+  [`${fhir}.*.text`]: `${form}.*`,
+  [`${fhir}.*.coding.*`]: `${form}.*`,
+  [`${fhir}.*.coding.*.code`]: `${form}.*`,
+});
+
+/**
+ * Where FHIR errors that name an element land on the form. Anything not listed is shown above the form.
+ */
+const FIELD_MAP: Record<string, string> = {
+  ...concept("code", "code"),
+  ...conceptList("category", "categories"),
+  ...elements("identifier.*", "identifiers.*", IDENTIFIER_KEYS),
+  "identifier.*.type": "identifiers.*.type",
+  preferredReportName: "preferredReportName",
+  permittedDataType: "permittedDataType",
+  "permittedDataType.*": "permittedDataType",
+  multipleResultsAllowed: "multipleResultsAllowed",
+  ...concept("method", "method"),
+  "quantitativeDetails.conversionFactor": "quantitativeDetails.conversionFactor",
+  "quantitativeDetails.decimalPrecision": "quantitativeDetails.decimalPrecision",
+  "qualifiedInterval.*.category": "qualifiedInterval.*.category",
+  "qualifiedInterval.*.gender": "qualifiedInterval.*.gender",
+  "qualifiedInterval.*.condition": "qualifiedInterval.*.condition",
+  "qualifiedInterval.*.range.low.value": "qualifiedInterval.*.range.low.value",
+  "qualifiedInterval.*.range.high.value": "qualifiedInterval.*.range.high.value",
+  validCodedValueSet: "validCodedValueSet.reference",
+  "validCodedValueSet.reference": "validCodedValueSet.reference",
+  normalCodedValueSet: "normalCodedValueSet.reference",
+  "normalCodedValueSet.reference": "normalCodedValueSet.reference",
+  abnormalCodedValueSet: "abnormalCodedValueSet.reference",
+  "abnormalCodedValueSet.reference": "abnormalCodedValueSet.reference",
+  criticalCodedValueSet: "criticalCodedValueSet.reference",
+  "criticalCodedValueSet.reference": "criticalCodedValueSet.reference",
+};
+
+const matchesSearch = (item: ObservationDefinition, q: string): boolean => {
+  const needle = q.toLowerCase();
+  return [
+    item.preferredReportName,
+    item.code.text,
+    item.code.coding[0]?.display,
+    item.code.coding[0]?.code,
+    item.categories[0]?.text,
+    item.categories[0]?.coding[0]?.display,
+  ].some((value) => value?.toLowerCase().includes(needle));
+};
+
+/** Services from the FHIR gateway over GraphQL for ObservationDefinition. */
+export class ObservationDefinitionsGraphqlService implements ObservationDefinitionsService {
+  constructor(private readonly gateway: GraphQLClient) {}
+
+  async list(actor: Actor, query: ListObservationDefinitionsQuery): Promise<Page<ObservationDefinition>> {
+    const hasClientFilter = Boolean(query.search) || query.dataTypes.length > 0;
+    const data = await this.gateway.execute(
+      searchObservationDefinitions({
+        count: hasClientFilter ? 200 : query.pageSize,
+        offset: hasClientFilter ? 0 : (query.page - 1) * query.pageSize,
+        sort: toFhirSort(query.sort),
+      }),
+      actor,
+    );
+    const result = data.searchFhirObservationDefinitions;
+    const items = result.observationDefinitions.map(toObservationDefinition);
+
+    if (!hasClientFilter) {
+      return { items, total: result.total ?? items.length };
+    }
+
+    const filtered = items.filter((item) => {
+      if (query.search && !matchesSearch(item, query.search)) return false;
+      if (
+        query.dataTypes.length > 0 &&
+        !query.dataTypes.some((dt) => item.permittedDataType.includes(dt))
+      ) {
+        return false;
+      }
+      return true;
+    });
+    const start = (query.page - 1) * query.pageSize;
+    return { items: filtered.slice(start, start + query.pageSize), total: filtered.length };
+  }
+
+  async get(actor: Actor, id: string): Promise<ObservationDefinition> {
+    const data = await this.gateway.execute(getObservationDefinition(id), actor);
+    if (!data.getFhirObservationDefinition) throw new NotFoundError();
+    return toObservationDefinition(data.getFhirObservationDefinition);
+  }
+
+  async view(actor: Actor, id: string): Promise<ResourceView<ObservationDefinition>> {
+    const data = await this.gateway.execute(getObservationDefinition(id), actor);
+    const node = data.getFhirObservationDefinition;
+    if (!node) throw new NotFoundError();
+    return { entity: toObservationDefinition(node), fhir: toFhirJson("ObservationDefinition", node) };
+  }
+
+  async create(actor: Actor, command: ObservationDefinitionCommand): Promise<ObservationDefinition> {
+    const data = await this.gateway.execute(createObservationDefinition(toFhirInput(command)), actor, {
+      fieldMap: FIELD_MAP,
+    });
+    return toObservationDefinition(data.createFhirObservationDefinition);
+  }
+
+  async createFromFhir(actor: Actor, resource: Record<string, unknown>): Promise<ObservationDefinition> {
+    const data = await this.gateway.execute(createObservationDefinition(resource), actor);
+    return toObservationDefinition(data.createFhirObservationDefinition);
+  }
+
+  async update(actor: Actor, id: string, command: ObservationDefinitionCommand): Promise<ObservationDefinition> {
+    const data = await this.gateway.execute(updateObservationDefinition(id, toFhirPatch(command)), actor, {
+      fieldMap: FIELD_MAP,
+    });
+    return toObservationDefinition(data.updateFhirObservationDefinition);
+  }
+
+  async delete(actor: Actor, id: string): Promise<void> {
+    await this.gateway.execute(deleteObservationDefinition(id), actor);
+  }
+}

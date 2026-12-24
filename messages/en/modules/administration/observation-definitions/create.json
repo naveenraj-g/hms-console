@@ -1,0 +1,14 @@
+{
+  "create": {
+    "meta": {
+      "title": "New observation definition"
+    },
+    "title": "New observation definition",
+    "intro": "Define a result template with its code, data types, units, and reference ranges.",
+    "submit": "Create observation definition",
+    "submitting": "Creating…",
+    "cancel": "Cancel",
+    "saved": "Observation definition created",
+    "savedDetail": "\"{name}\" has been saved."
+  }
+}
