@@ -260,7 +260,11 @@ async def search_clinic_codes(token: str, request_id: str | None, allowed: set[s
         headers["X-Request-ID"] = request_id
     async with httpx.AsyncClient(timeout=5.0) as http:
         r = await http.post(GATEWAY, json={"query": EXPAND, "variables": variables}, headers=headers)
-    body = r.json()
+    try:
+        r.raise_for_status()          # a 5xx or a proxy error page has no GraphQL body
+        body = r.json()
+    except (httpx.HTTPStatusError, ValueError):
+        return {"error": "The list could not be read."}
     if body.get("errors"):
         code = body["errors"][0].get("extensions", {}).get("code")
         return {"error": f"The list could not be read ({code})."}   # map as in section 6
@@ -297,3 +301,86 @@ curl -s https://hms-api.drgodly.com/gql/fhir \
 Where the code lives: the gateway queries are in `fhir-gql/app/gql/fhir/terminology.py`; the console's own use of the
 same query is `hms-console/src/modules/shared/server/terminology/value-sets.ts`; the value set files and loader are in
 `fhir-server/data/Kumaran`.
+
+## 13. The whole flow, step by step
+
+The agent does its work first, and only then are the codes checked. The check is done **by the agent's code, not by the
+model**: a tool is something the model may choose not to call, and a safety check must run every time.
+
+```
+1  receive      conversation + valueSets[] + the doctor's token
+2  generate     the model writes the SOAP note and may call search_clinic_codes (section 5) to find codes
+3  propose      the model returns its answer in a fixed format, with coded items as {system, code, display}
+4  check        the agent's CODE checks every proposed code (below)
+5  repair       if any code is invalid, the agent tells the model which ones and why, and goes back to step 2
+6  finish       when all codes pass, or the repair rounds are used up, return the result
+```
+
+### Step 4: check in code
+
+For each proposed code:
+
+1. **Seen in this run?** The agent keeps every `{system, code}` that a search tool result returned during this request.
+   A code in that set came from the clinic's list, so it is valid. No call is needed.
+2. **Not seen?** Call `validateCodeInValueSet(url, system, code)` (section 4.2). Only the codes the model did not get from
+   the tool, which are exactly the ones that need checking, cost a call.
+3. `result: true` keeps the code. `result: false`, or an error, marks it invalid.
+
+### Step 5: repair loop (bounded)
+
+- Send the model one short message: the invalid codes and the reason ("not in the clinic's list"), and ask it to choose
+  again from the list (it may search again).
+- At most **2 repair rounds**. Each round counts against the tool-call budget and the rate limit (section 7).
+- After the last round, **drop every code that is still invalid**. Never keep an unchecked code, and never invent one to
+  fill the gap. The item stays in the note as plain text, and the doctor adds the code by hand.
+- If the check itself cannot run (401, 5xx, timeout), treat the codes as unchecked and drop them the same way.
+  The doctor's final save is checked again by the HMS server (section 8), so this is a convenience, not the last line.
+
+### A sketch of the code
+
+```python
+CHECK = """
+query CheckCode($url: String!, $system: String!, $code: String!) {
+  validateCodeInValueSet(url: $url, system: $system, code: $code) { result message }
+}
+"""
+
+async def is_in_value_set(token, request_id, url, system, code) -> bool:
+    headers = {"Authorization": f"Bearer {token}"}
+    if request_id:
+        headers["X-Request-ID"] = request_id
+    try:
+        async with httpx.AsyncClient(timeout=5.0) as http:
+            r = await http.post(GATEWAY, headers=headers,
+                                json={"query": CHECK, "variables": {"url": url, "system": system, "code": code}})
+        r.raise_for_status()
+        body = r.json()
+    except (httpx.HTTPError, ValueError):
+        return False                                  # cannot check: treat as not valid
+    if body.get("errors"):
+        return False
+    return bool(body["data"]["validateCodeInValueSet"]["result"])
+
+
+MAX_REPAIR_ROUNDS = 2
+
+async def run_consultation(ctx):          # ctx: token, request_id, value_set_url, conversation, seen_codes, ...
+    answer = await model_turn(ctx)                         # steps 2 and 3
+    for round_ in range(MAX_REPAIR_ROUNDS + 1):
+        bad = []
+        for item in answer.coded_items:                    # {system, code, display}
+            key = (item.system, item.code)
+            if key in ctx.seen_codes:                      # came from a tool result in this run
+                continue
+            if not await is_in_value_set(ctx.token, ctx.request_id, ctx.value_set_url, item.system, item.code):
+                bad.append(item)
+        if not bad:
+            return answer                                  # step 6: all codes pass
+        if round_ == MAX_REPAIR_ROUNDS:
+            break
+        answer = await model_turn(ctx, feedback=rejected_message(bad))   # step 5
+    return answer.without(bad)                             # drop what is still invalid
+```
+
+`ctx.seen_codes` is filled by the search tool: after each successful call it adds `(system, code)` for every concept
+returned. The model never writes to it.
