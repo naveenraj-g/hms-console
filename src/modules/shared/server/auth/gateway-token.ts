@@ -2,6 +2,8 @@ import "server-only";
 
 import { cache } from "react";
 import { headers } from "next/headers";
+import { unstable_rethrow } from "next/navigation";
+import { connection } from "next/server";
 import { UnauthenticatedError } from "../errors/app-error";
 
 const TOKEN_TIMEOUT_MS = 5000;
@@ -35,6 +37,8 @@ export async function fetchIamJwt(requestHeaders: Headers): Promise<string> {
       signal: AbortSignal.timeout(TOKEN_TIMEOUT_MS),
     });
   } catch (error) {
+    // A prerender that is stopped by Next is not "IAM could not be reached".
+    unstable_rethrow(error);
     throw new UnauthenticatedError(`IAM could not be reached for a token: ${error instanceof Error ? error.message : "unknown error"}`);
   }
   if (!response.ok) throw new UnauthenticatedError(`IAM refused to issue a token (${response.status})`);
@@ -54,7 +58,10 @@ export async function fetchIamJwt(requestHeaders: Headers): Promise<string> {
  * are shared across ports). When IAM is upgraded to issue gateway-ready OAuth access tokens, only this
  * function changes.
  */
-export const getGatewayToken = cache(async (): Promise<string> => fetchIamJwt(await headers()));
+export const getGatewayToken = cache(async (): Promise<string> => {
+  await connection(); // request-time work, never part of a prerender (see getRequestIamContext)
+  return fetchIamJwt(await headers());
+});
 
 /**
  * The claims (payload) of a JWT, without verifying it. Only for a token we just received directly from IAM

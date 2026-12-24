@@ -2,6 +2,8 @@ import "server-only";
 
 import { cache } from "react";
 import { headers as requestHeaders } from "next/headers";
+import { unstable_rethrow } from "next/navigation";
+import { connection } from "next/server";
 import { parseIamContext, type IamContext } from "@/modules/shared/entities/auth/iam-context";
 import { auth } from "./auth";
 import { decodeJwtClaims, fetchIamJwt } from "./gateway-token";
@@ -24,7 +26,10 @@ const USERINFO_TIMEOUT_MS = 5000;
 export async function getIamContext(headers: Headers): Promise<IamContext | null> {
   try {
     return parseIamContext(decodeJwtClaims(await fetchIamJwt(headers)));
-  } catch {
+  } catch (error) {
+    // Next stops a prerender by throwing from the request-time call it reached: that must not be taken for an
+    // IAM failure (and must not start the userinfo call below).
+    unstable_rethrow(error);
     // Fall through to userinfo.
   }
   return getIamContextFromUserinfo(headers);
@@ -50,6 +55,7 @@ async function getIamContextFromUserinfo(headers: Headers): Promise<IamContext |
 
     return parseIamContext(await response.json());
   } catch (error) {
+    unstable_rethrow(error);
     console.warn("[iam] could not read the user context:", error instanceof Error ? error.message : error);
     return null;
   }
@@ -58,5 +64,12 @@ async function getIamContextFromUserinfo(headers: Headers): Promise<IamContext |
 /**
  * Same, for the current request (Server Components, layouts, actions). `cache` makes the sidebar,
  * the user menu and a page guard share ONE userinfo call per request. Call inside <Suspense>.
+ *
+ * `connection()` first: this is request-time work (the user's cookies, then calls to IAM). Without it Next
+ * may start the IAM calls while it prerenders a page's shell or a prefetch, cancel them when the prerender
+ * ends, and the failure was logged as "could not read the user context" although nothing was wrong.
  */
-export const getRequestIamContext = cache(async () => getIamContext(await requestHeaders()));
+export const getRequestIamContext = cache(async () => {
+  await connection();
+  return getIamContext(await requestHeaders());
+});
