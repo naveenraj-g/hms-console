@@ -8,7 +8,6 @@ export default function Error({ error, retry }: { error: unknown; retry: () => v
   return (
     <>
       <ErrorHeader />
-      
       <main className="flex flex-1 flex-col">
         <RouteError error={error} retry={retry} />
       </main>

@@ -82,6 +82,7 @@ import type {
   CreateObservationDefinitionFromJson,
   UpdateObservationDefinition,
   DeleteObservationDefinition,
+  GetObservationDefinitionDependencies,
 } from "../application/observation-definitions";
 import type { ObservationDefinitionsService } from "../domain/observation-definitions.service";
 
@@ -170,4 +171,5 @@ export interface AdministrationRegistry {
   CreateObservationDefinitionFromJson: CreateObservationDefinitionFromJson;
   UpdateObservationDefinition: UpdateObservationDefinition;
   DeleteObservationDefinition: DeleteObservationDefinition;
+  GetObservationDefinitionDependencies: GetObservationDefinitionDependencies;
 }

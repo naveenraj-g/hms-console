@@ -168,3 +168,36 @@ export const deleteObservationDefinition = (id: string): GraphQLOperation<z.infe
   variables: { id },
   schema: DeleteDataSchema,
 });
+
+const ActivityDefinitionsDataSchema = z.object({
+  searchFhirActivityDefinitions: z.object({
+    total: z.number().nullish(),
+    activityDefinitions: z.array(
+      z.object({
+        id: z.string(),
+        name: z.string().nullish(),
+        title: z.string().nullish(),
+        observationResultRequirement: z.array(z.object({ reference: z.string().nullish() })).nullish(),
+      }),
+    ),
+  }),
+});
+
+/**
+ * The tests (ActivityDefinitions) and the result definitions each one asks for. R4 has no search parameter for
+ * `observationResultRequirement`, so the tests are read and the ones that name the record are picked in code.
+ */
+export const searchActivityDefinitionRequirements = (variables: {
+  count: number;
+  offset: number;
+}): GraphQLOperation<z.infer<typeof ActivityDefinitionsDataSchema>> => ({
+  name: "SearchActivityDefinitionRequirements",
+  query: `query SearchActivityDefinitionRequirements($count: Int!, $offset: Int!) {
+    searchFhirActivityDefinitions(count: $count, offset: $offset, total: ACCURATE) {
+      total
+      activityDefinitions { id name title observationResultRequirement { reference } }
+    }
+  }`,
+  variables,
+  schema: ActivityDefinitionsDataSchema,
+});

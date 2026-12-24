@@ -8,3 +8,7 @@ export {
 } from "./create-observation-definition-from-json.usecase";
 export { updateObservationDefinitionUseCase, type UpdateObservationDefinition } from "./update-observation-definition.usecase";
 export { deleteObservationDefinitionUseCase, type DeleteObservationDefinition } from "./delete-observation-definition.usecase";
+export {
+  getObservationDefinitionDependenciesUseCase,
+  type GetObservationDefinitionDependencies,
+} from "./get-observation-definition-dependencies.usecase";

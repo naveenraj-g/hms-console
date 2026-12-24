@@ -1,5 +1,6 @@
 import type { Actor } from "@/modules/shared/entities/auth/actor";
-import { NotFoundError } from "@/modules/shared/server/errors";
+import type { DependencyReport } from "@/modules/shared/entities/hierarchy";
+import { AppError, NotFoundError } from "@/modules/shared/server/errors";
 import { IDENTIFIER_KEYS, elements } from "@/modules/shared/server/fhir/field-map";
 import { toFhirJson } from "@/modules/shared/server/fhir/fhir-json";
 import type { ResourceView } from "@/modules/shared/server/fhir/resource-service";
@@ -15,9 +16,11 @@ import {
   createObservationDefinition,
   deleteObservationDefinition,
   getObservationDefinition,
+  searchActivityDefinitionRequirements,
   searchObservationDefinitions,
   updateObservationDefinition,
 } from "./observation-definition.documents";
+import { testsAskingFor } from "./observation-definition.dependents";
 import { toFhirInput, toFhirPatch, toFhirSort, toObservationDefinition } from "./observation-definition.mapper";
 
 const concept = (fhir: string, form: string): Record<string, string> => ({
@@ -76,6 +79,8 @@ const matchesSearch = (item: ObservationDefinition, q: string): boolean => {
 };
 
 const FETCH_BATCH = 200;
+/** The most pages one search reads, so a very large list can never keep a request busy (2000 definitions). */
+const MAX_BATCHES = 10;
 
 /** Services from the FHIR gateway over GraphQL for ObservationDefinition. */
 export class ObservationDefinitionsGraphqlService implements ObservationDefinitionsService {
@@ -101,7 +106,7 @@ export class ObservationDefinitionsGraphqlService implements ObservationDefiniti
 
     const items: ObservationDefinition[] = [];
     let offset = 0;
-    while (true) {
+    for (let batchNumber = 0; batchNumber < MAX_BATCHES; batchNumber++) {
       const data = await this.gateway.execute(
         searchObservationDefinitions({ count: FETCH_BATCH, offset, sort }),
         actor,
@@ -155,6 +160,28 @@ export class ObservationDefinitionsGraphqlService implements ObservationDefiniti
       fieldMap: FIELD_MAP,
     });
     return toObservationDefinition(data.updateFhirObservationDefinition);
+  }
+
+  /**
+   * The tests that ask for this definition's result (`ActivityDefinition.observationResultRequirement`). Deleting it would
+   * silently remove a result row from each of them, so the delete is refused while any exist. The mode is ignored: a
+   * definition has no status to switch off, so only `delete` can matter. A user who may not read tests gets an empty answer (the check then covers what
+   * they can see), the same as the other dependency checks.
+   */
+  async dependencies(actor: Actor, id: string): Promise<DependencyReport> {
+    const items: { id: string; name: string }[] = [];
+    try {
+      for (let offset = 0, batchNumber = 0; batchNumber < MAX_BATCHES; batchNumber++, offset += FETCH_BATCH) {
+        const data = await this.gateway.execute(searchActivityDefinitionRequirements({ count: FETCH_BATCH, offset }), actor);
+        const result = data.searchFhirActivityDefinitions;
+        items.push(...testsAskingFor(result.activityDefinitions, id));
+        if (result.activityDefinitions.length < FETCH_BATCH || offset + FETCH_BATCH >= (result.total ?? 0)) break;
+      }
+    } catch (error) {
+      if (error instanceof AppError && error.code === "FORBIDDEN") return { groups: [] };
+      throw error;
+    }
+    return { groups: items.length > 0 ? [{ kind: "activityDefinition", total: items.length, items: items.slice(0, 5) }] : [] };
   }
 
   async delete(actor: Actor, id: string): Promise<void> {

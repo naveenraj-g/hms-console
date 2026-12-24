@@ -1,6 +1,7 @@
 import "server-only";
 
 import type { ResourceView } from "@/modules/shared/server/fhir/resource-service";
+import type { DependencyMode, DependencyReport } from "@/modules/shared/entities/hierarchy";
 import { getActor } from "@/modules/shared/server/auth/actor";
 import type {
   ObservationDefinition,
@@ -51,4 +52,9 @@ export async function viewObservationDefinitionController(
 export async function createObservationDefinitionFromJsonController(json: string): Promise<{ id: string }> {
   const created = await administration("CreateObservationDefinitionFromJson")(await getActor(), json);
   return { id: created.id };
+}
+
+/** Entry point for the dependency check: the tests that still ask for this definition's result. */
+export async function getObservationDefinitionDependenciesController(id: string, mode: DependencyMode): Promise<DependencyReport> {
+  return administration("GetObservationDefinitionDependencies")(await getActor(), id, mode);
 }

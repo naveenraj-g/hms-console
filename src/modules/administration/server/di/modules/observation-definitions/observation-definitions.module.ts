@@ -7,6 +7,7 @@ import {
   createObservationDefinitionFromJsonUseCase,
   updateObservationDefinitionUseCase,
   deleteObservationDefinitionUseCase,
+  getObservationDefinitionDependenciesUseCase,
 } from "../../../application/observation-definitions";
 import { ObservationDefinitionsGraphqlService } from "../../../infrastructure/observation-definitions";
 import type { AdministrationRegistry } from "../../types";
@@ -35,4 +36,7 @@ export function registerObservationDefinitionsModule(container: TypedContainer<A
   container
     .bind("DeleteObservationDefinition")
     .toHigherOrderFunction(deleteObservationDefinitionUseCase, ["ObservationDefinitionsService"]);
+  container
+    .bind("GetObservationDefinitionDependencies")
+    .toHigherOrderFunction(getObservationDefinitionDependenciesUseCase, ["ObservationDefinitionsService"]);
 }

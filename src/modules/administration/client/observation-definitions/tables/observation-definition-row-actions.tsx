@@ -22,6 +22,7 @@ export function ObservationDefinitionRowActions({
   deleteAction: typeof deleteObservationDefinitionAction;
 } & ObservationDefinitionRowPermissions) {
   const t = useTranslations("administration.observationDefinitions");
+  const d = useTranslations("administration.observationDefinitions.dependencies");
   const name = row.name;
 
   return (
@@ -31,6 +32,12 @@ export function ObservationDefinitionRowActions({
       editHref={canUpdate ? `/administration/observation-definitions/${row.id}` : undefined}
       canDelete={canDelete}
       action={deleteAction}
+      dependencies={{
+        endpoint: `/api/administration/observation-definitions/${row.id}/dependencies`,
+        title: d("titleDelete", { name }),
+        description: d("descriptionDelete"),
+        kindLabel: (kind, total) => d(`kinds.${kind as "activityDefinition"}`, { count: total }),
+      }}
       quickView={{
         endpoint: `/api/administration/observation-definitions/${row.id}`,
         reference: `ObservationDefinition/${row.id}`,

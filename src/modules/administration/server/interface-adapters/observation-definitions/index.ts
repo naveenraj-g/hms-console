@@ -6,4 +6,5 @@ export {
   deleteObservationDefinitionController,
   getObservationDefinitionController,
   viewObservationDefinitionController,
+  getObservationDefinitionDependenciesController,
 } from "./observation-definition.controllers";

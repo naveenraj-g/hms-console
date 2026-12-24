@@ -1,5 +1,6 @@
 import type { Actor } from "@/modules/shared/entities/auth/actor";
 import type { ResourceView } from "@/modules/shared/server/fhir/resource-service";
+import type { DependencyCheckable } from "@/modules/shared/server/fhir/hierarchy";
 import type {
   ObservationDataType,
   ObservationDefinition,
@@ -24,7 +25,7 @@ export interface ListObservationDefinitionsQuery {
 export type ObservationDefinitionCommand = TObservationDefinitionForm;
 
 /** What the application needs from ObservationDefinition data (the "port"); tenant comes from the actor's token. */
-export interface ObservationDefinitionsService {
+export interface ObservationDefinitionsService extends DependencyCheckable {
   list(actor: Actor, query: ListObservationDefinitionsQuery): Promise<Page<ObservationDefinition>>;
   get(actor: Actor, id: string): Promise<ObservationDefinition>;
   /** One record for the quick-view drawer: the entity and its FHIR JSON, from one read. */
