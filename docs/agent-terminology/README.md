@@ -184,22 +184,129 @@ document types, or a future ICD-10 list). Both paths use the same query.
 **Paging a whole set:** call with `offset` 0, 100, 200 ... until `offset + concepts.length >= total`. The FHIR server allows at most
 200 per page.
 
-## 6. Errors
+## 6. Errors: what comes back and how to read it
 
-The gateway answers HTTP 200 with a GraphQL `errors` array. Each error has `extensions.code`, which is the HTTP status
-as a number.
+Errors come in **two layers**. Check the HTTP status first, then the body.
 
-| `extensions.code` | Meaning | What the agent does |
-|---|---|---|
-| 401 | token missing, invalid or expired | stop; tell the caller the session ended. Do not retry. |
-| 403 | the user may not read terminology | stop; report |
-| 404 | the value set URL is not loaded on this server | tell the model "this list is not available"; do not guess codes |
-| 422 or 400 | bad variable (for example `limit` above 200) | a bug in the tool; fix, do not retry |
-| 429 | rate limit | wait a moment, retry once, then answer without the tool |
-| 5xx | the gateway or FHIR server failed | one retry, then answer without the tool |
+### 6.1 Layer 1: refused before GraphQL runs (HTTP status is not 200)
+
+The token check and the rate limit run in front of GraphQL, so they answer with a plain HTTP error and a small JSON body.
+There is **no `errors` array** here and no `data`.
+
+```http
+HTTP/1.1 401 Unauthorized
+{ "detail": "Token expired" }
+```
+
+`detail` is one of `Missing authentication token`, `Token expired`, `Invalid token`, `Invalid or expired token`.
+
+```http
+HTTP/1.1 429 Too Many Requests
+Retry-After: 60
+X-RateLimit-Limit: 400
+X-RateLimit-Remaining: 0
+X-RateLimit-Window: 60
+{ "detail": "Rate limit exceeded. Please slow down." }
+```
+
+A 5xx from a proxy or a crash may have no JSON body at all, so parse defensively.
+
+### 6.2 Layer 2: GraphQL ran and reported a problem (HTTP 200 with an `errors` array)
+
+```json
+{
+  "data": null,
+  "errors": [
+    {
+      "message": "No ValueSet matches the given id/url(+version).",
+      "locations": [{ "line": 2, "column": 3 }],
+      "path": ["expandTerminologyValueSetByUrl"],
+      "extensions": { "code": 404 }
+    }
+  ]
+}
+```
+
+- `message` is a readable sentence. Fine to log, **not** to show to the doctor as is.
+- `path` says which field failed.
+- `extensions.code` is the HTTP status of the failure behind it, **as a number** (404, not "NOT_FOUND").
+- When the FHIR server explained itself, `extensions.operationOutcome` also holds its FHIR OperationOutcome. The agent
+  does not need it; log it at most.
+- `data` is `null` when the one field we ask for failed, which is the case for both queries here.
+- Read the **first** error. Our two queries ask for one field, so there is one error.
+
+Errors that have **no** `extensions.code` (a mistake in the query text or the variables, or an unexpected gateway fault):
+
+```json
+{ "data": null, "errors": [ { "message": "Variable '$limit' of required type 'Int!' was not provided.", "locations": [{ "line": 1, "column": 36 }] } ] }
+```
+
+```json
+{ "data": null, "errors": [ { "message": "Unexpected error.", "path": ["expandTerminologyValueSetByUrl"] } ] }
+```
+
+The first is a bug in the tool (the query or variable types are wrong). The second is a gateway fault. Treat both as "list unavailable".
+
+### 6.3 What each one means and what the agent does
+
+| Where | Code | Meaning | What the agent does |
+|---|---|---|---|
+| HTTP status | 401 | token missing, invalid or expired | stop; tell the caller the session ended. Do not retry. |
+| HTTP status | 429 | rate limit (`Retry-After` says how long) | wait the number of seconds if it is short, retry once, then answer without the tool |
+| HTTP status | 5xx / no JSON | gateway or proxy failed | one retry, then answer without the tool |
+| `extensions.code` | 404 | the value set URL is not loaded on this server | tell the model "this list is not available"; do not guess codes |
+| `extensions.code` | 400 | for `validateCodeInValueSet`: the value set URL is unknown | same as 404 |
+| `extensions.code` | 403 | the user may not read terminology | stop; report |
+| `extensions.code` | 422 | invalid input (for example `limit` above 200) | a bug in the tool; fix it, do not retry |
+| `extensions.code` | 5xx | the FHIR server failed behind the gateway | one retry, then answer without the tool |
+| none | none | bad query or variables, or "Unexpected error." | log it; answer without the tool |
 
 If the tool cannot be used, the agent still writes the SOAP note. It simply suggests **no** coded tests (the doctor adds
 them by hand). It must never invent a code.
+
+### 6.4 One function that reads all of it
+
+Use a single helper so every call classifies errors the same way:
+
+```python
+import httpx
+
+class GatewayError(Exception):
+    def __init__(self, kind: str, status: int | None = None, retry_after: int | None = None):
+        self.kind, self.status, self.retry_after = kind, status, retry_after   # kind: auth | rate_limited | not_found | forbidden | bad_request | unavailable
+
+async def gql(http: httpx.AsyncClient, url: str, headers: dict, query: str, variables: dict) -> dict:
+    try:
+        r = await http.post(url, json={"query": query, "variables": variables}, headers=headers)
+    except httpx.HTTPError:
+        raise GatewayError("unavailable")                       # timeout, connection refused
+    # Layer 1: refused before GraphQL (plain HTTP error, body is {"detail": ...} or not JSON at all)
+    if r.status_code == 401:
+        raise GatewayError("auth", 401)
+    if r.status_code == 429:
+        raise GatewayError("rate_limited", 429, int(r.headers.get("Retry-After", "60")))
+    if r.status_code >= 400:
+        raise GatewayError("unavailable", r.status_code)
+    try:
+        body = r.json()
+    except ValueError:
+        raise GatewayError("unavailable", r.status_code)
+    # Layer 2: GraphQL answered 200 with an errors array
+    errors = body.get("errors")
+    if errors:
+        code = (errors[0].get("extensions") or {}).get("code")     # a number, or None
+        if code in (404, 400):
+            raise GatewayError("not_found", code)
+        if code == 403:
+            raise GatewayError("forbidden", 403)
+        if code == 422 or code is None:
+            raise GatewayError("bad_request", code)
+        raise GatewayError("unavailable", code)
+    return body["data"]
+```
+
+`search_clinic_codes` (section 10) and `is_in_value_set` (section 13) call `gql(...)` and turn a `GatewayError` into the
+tool result or the "drop the code" decision in the table above.
 
 ## 7. Limits to keep in mind
 
@@ -258,17 +365,15 @@ async def search_clinic_codes(token: str, request_id: str | None, allowed: set[s
     headers = {"Authorization": f"Bearer {token}"}      # the token the agent endpoint received
     if request_id:
         headers["X-Request-ID"] = request_id
-    async with httpx.AsyncClient(timeout=5.0) as http:
-        r = await http.post(GATEWAY, json={"query": EXPAND, "variables": variables}, headers=headers)
     try:
-        r.raise_for_status()          # a 5xx or a proxy error page has no GraphQL body
-        body = r.json()
-    except (httpx.HTTPStatusError, ValueError):
+        async with httpx.AsyncClient(timeout=5.0) as http:
+            data = await gql(http, GATEWAY, headers, EXPAND, variables)   # gql() is in section 6.4
+    except GatewayError as e:
+        # Map as in the table in section 6.3. Examples:
+        if e.kind == "not_found":
+            return {"error": "This list is not available."}
         return {"error": "The list could not be read."}
-    if body.get("errors"):
-        code = body["errors"][0].get("extensions", {}).get("code")
-        return {"error": f"The list could not be read ({code})."}   # map as in section 6
-    page = body["data"]["expandTerminologyValueSetByUrl"]
+    page = data["expandTerminologyValueSetByUrl"]
     return {
         "total": page["total"],
         "concepts": [
@@ -351,15 +456,10 @@ async def is_in_value_set(token, request_id, url, system, code) -> bool:
         headers["X-Request-ID"] = request_id
     try:
         async with httpx.AsyncClient(timeout=5.0) as http:
-            r = await http.post(GATEWAY, headers=headers,
-                                json={"query": CHECK, "variables": {"url": url, "system": system, "code": code}})
-        r.raise_for_status()
-        body = r.json()
-    except (httpx.HTTPError, ValueError):
+            data = await gql(http, GATEWAY, headers, CHECK, {"url": url, "system": system, "code": code})
+    except GatewayError:
         return False                                  # cannot check: treat as not valid
-    if body.get("errors"):
-        return False
-    return bool(body["data"]["validateCodeInValueSet"]["result"])
+    return bool(data["validateCodeInValueSet"]["result"])
 
 
 MAX_REPAIR_ROUNDS = 2
