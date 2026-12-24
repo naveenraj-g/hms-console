@@ -1,0 +1,14 @@
+{
+  "edit": {
+    "meta": {
+      "title": "Edit observation definition"
+    },
+    "title": "Edit observation definition",
+    "intro": "Update the observation code, data types, units, or reference ranges.",
+    "submit": "Save changes",
+    "submitting": "Saving…",
+    "cancel": "Cancel",
+    "saved": "Observation definition updated",
+    "savedDetail": "\"{name}\" has been updated."
+  }
+}

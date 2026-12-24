@@ -4,3 +4,4 @@ export { registerHealthcareServicesModule } from "./healthcare-services/healthca
 export { registerEndpointsModule } from "./endpoints/endpoints.module";
 export { registerPractitionersModule } from "./practitioners/practitioners.module";
 export { registerPractitionerRolesModule } from "./practitioner-roles/practitioner-roles.module";
+export { registerObservationDefinitionsModule } from "./observation-definitions/observation-definitions.module";
