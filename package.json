@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 4001",
+    "dev:hosted-iam": "next dev --experimental-https -H local.drgodly.com -p 4001",
     "build": "next build",
     "start": "next start -p 4001",
     "lint": "eslint",
