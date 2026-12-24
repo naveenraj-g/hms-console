@@ -1,5 +1,6 @@
 import { z } from "zod";
 import {
+  META,
   ADDRESS,
   CODEABLE_CONCEPT,
   CONTACT_POINT,
@@ -8,6 +9,7 @@ import {
   REFERENCE,
 } from "@/modules/shared/server/fhir/fragments";
 import {
+  MetaNodeSchema,
   AddressNodeSchema,
   CodeableConceptNodeSchema,
   ContactPointNodeSchema,
@@ -33,7 +35,7 @@ const LIST_FIELDS = `
 
 const FIELDS = `
   id
-  meta { lastUpdated }
+  meta { ${META} }
   active
   name
   alias
@@ -53,7 +55,7 @@ const FIELDS = `
 
 export const OrganizationNodeSchema = z.object({
   id: z.string(),
-  meta: z.object({ lastUpdated: z.string().nullish() }).nullish(),
+  meta: MetaNodeSchema.nullish(),
   active: z.boolean().nullish(),
   name: z.string().nullish(),
   alias: z.array(z.string()).nullish(),

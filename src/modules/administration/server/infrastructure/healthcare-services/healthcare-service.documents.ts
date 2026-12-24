@@ -1,6 +1,7 @@
 import { z } from "zod";
-import { CODEABLE_CONCEPT, CONTACT_POINT, IDENTIFIER, REFERENCE } from "@/modules/shared/server/fhir/fragments";
+import { META, CODEABLE_CONCEPT, CONTACT_POINT, IDENTIFIER, REFERENCE } from "@/modules/shared/server/fhir/fragments";
 import {
+  MetaNodeSchema,
   CodeableConceptNodeSchema,
   ContactPointNodeSchema,
   IdentifierNodeSchema,
@@ -27,7 +28,7 @@ const LIST_FIELDS = `
 
 const FIELDS = `
   id
-  meta { lastUpdated }
+  meta { ${META} }
   active
   name
   comment
@@ -57,7 +58,7 @@ const concepts = z.array(CodeableConceptNodeSchema).nullish();
 
 export const HealthcareServiceNodeSchema = z.object({
   id: z.string(),
-  meta: z.object({ lastUpdated: z.string().nullish() }).nullish(),
+  meta: MetaNodeSchema.nullish(),
   active: z.boolean().nullish(),
   name: z.string().nullish(),
   comment: z.string().nullish(),

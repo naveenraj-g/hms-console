@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useDateTime } from "@/modules/shared/client/datetime/use-date-time";
 import { ReadingActions } from "@/modules/shared/client/vitals/reading-actions";
 import { VitalsTable } from "@/modules/shared/client/vitals/vitals-table";
 import { VitalsTiles } from "@/modules/shared/client/vitals/vitals-tiles";
@@ -12,10 +13,24 @@ import { latestReading, type Vitals, type VitalsReading } from "@/modules/shared
  */
 export function VitalsPanel({ appointmentId, vitals }: { appointmentId: string; vitals: Vitals | null }) {
   const t = useTranslations("practitioner.consultation.vitals");
+  const clock = useDateTime();
 
   if (vitals === null) return <p className="rounded-xl border border-dashed p-6 text-center text-sm text-muted-foreground">{t("unavailable")}</p>;
   const latest = latestReading(vitals);
-  if (latest === null) return <p className="rounded-xl border border-dashed p-6 text-center text-sm text-muted-foreground">{t("empty")}</p>;
+  if (latest === null) {
+    // Nothing yet at this visit: the last reading from an earlier visit, clearly marked as old (never shown as today's).
+    if (vitals.lastVisit) {
+      return (
+        <div className="flex flex-col gap-3">
+          <p role="note" className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm">
+            {t("fromEarlierVisit", { when: clock.dateTime(vitals.lastVisit.recordedAt) })}
+          </p>
+          <VitalsTiles reading={vitals.lastVisit} />
+        </div>
+      );
+    }
+    return <p className="rounded-xl border border-dashed p-6 text-center text-sm text-muted-foreground">{t("empty")}</p>;
+  }
 
   const earlier = vitals.readings.slice(1);
   const actions = (reading: VitalsReading) => <ReadingActions endpoint={`/api/practitioner/vitals/${encodeURIComponent(appointmentId)}/${encodeURIComponent(reading.id)}`} reading={reading} />;

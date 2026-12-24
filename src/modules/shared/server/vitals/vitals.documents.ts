@@ -47,6 +47,22 @@ export const searchVitalObservations = (encounterId: string): GraphQLOperation<V
   schema: z.object({ searchFhirObservations: z.object({ observations: z.array(ObservationSchema) }) }),
 });
 
+/** The patient's newest vital-sign Observations from any visit (the first reading is whole: a reading is at most about 16 of them). */
+export const searchPatientVitals = (patientId: string): GraphQLOperation<VitalObservations> => ({
+  name: "SearchPatientVitals",
+  query: `query SearchPatientVitals($params: [FhirSearchParamInput!], $sort: String) {
+    searchFhirObservations(params: $params, count: 60, offset: 0, sort: $sort) { observations { ${OBSERVATION} } }
+  }`,
+  variables: {
+    params: [
+      { name: "patient", value: `Patient/${patientId}` },
+      { name: "category", value: CATEGORY },
+    ] satisfies Param[],
+    sort: "-date",
+  } as never,
+  schema: z.object({ searchFhirObservations: z.object({ observations: z.array(ObservationSchema) }) }),
+});
+
 export const createObservation = (input: Record<string, unknown>): GraphQLOperation<{ createFhirObservation: { id: string } }> => ({
   name: "CreateVitalObservation",
   query: `mutation CreateVitalObservation($input: FhirObservationInput!) { createFhirObservation(input: $input) { id } }`,

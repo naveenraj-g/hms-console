@@ -9,7 +9,7 @@ export class VisitVitalsGraphqlService implements VisitVitalsService {
   constructor(private readonly gateway: GraphQLClient) {}
 
   get(actor: Actor, appointmentId: string): Promise<Vitals> {
-    return readVisitVitals(this.gateway, actor, appointmentId);
+    return readVisitVitals(this.gateway, actor, appointmentId, { withLastVisit: true });
   }
 
   view(actor: Actor, appointmentId: string, readingId: string) {

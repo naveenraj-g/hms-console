@@ -1,0 +1,120 @@
+{
+  "resourceType": "ObservationDefinition",
+  "id": "cbc-hematocrit",
+  "identifier": [
+    {
+      "system": "urn:hms:lab-analyte",
+      "value": "hematocrit"
+    }
+  ],
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "laboratory",
+          "display": "Laboratory"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "4544-3",
+        "display": "Hematocrit [Volume Fraction] of Blood by Automated count"
+      }
+    ],
+    "text": "Haematocrit (PCV)"
+  },
+  "permittedDataType": [
+    "Quantity"
+  ],
+  "multipleResultsAllowed": false,
+  "method": {
+    "text": "Calculated from RBC count and MCV (automated analyser)"
+  },
+  "preferredReportName": "Haematocrit (PCV)",
+  "quantitativeDetails": {
+    "customaryUnit": {
+      "coding": [
+        {
+          "system": "http://unitsofmeasure.org",
+          "code": "%",
+          "display": "%"
+        }
+      ]
+    },
+    "unit": {
+      "coding": [
+        {
+          "system": "http://unitsofmeasure.org",
+          "code": "%",
+          "display": "%"
+        }
+      ]
+    },
+    "decimalPrecision": 1
+  },
+  "qualifiedInterval": [
+    {
+      "category": "reference",
+      "range": {
+        "low": {
+          "value": 40,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        },
+        "high": {
+          "value": 50,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        }
+      },
+      "context": {
+        "text": "Adult male"
+      },
+      "gender": "male",
+      "age": {
+        "low": {
+          "value": 18,
+          "unit": "years",
+          "system": "http://unitsofmeasure.org",
+          "code": "a"
+        }
+      }
+    },
+    {
+      "category": "reference",
+      "range": {
+        "low": {
+          "value": 36,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        },
+        "high": {
+          "value": 46,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        }
+      },
+      "context": {
+        "text": "Adult female"
+      },
+      "gender": "female",
+      "age": {
+        "low": {
+          "value": 18,
+          "unit": "years",
+          "system": "http://unitsofmeasure.org",
+          "code": "a"
+        }
+      }
+    }
+  ]
+}

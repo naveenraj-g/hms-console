@@ -3,26 +3,25 @@ import "server-only";
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { Skeleton } from "@/components/ui/skeleton";
-import { FreshOnNavigation } from "@/modules/shared/client/forms";
-import { fileNestBrowserConfig } from "@/modules/shared/server/filenest";
 import { DataTableSkeleton } from "@/modules/shared/client/table";
 import type { Discipline } from "@/modules/shared/entities/diagnostics/order";
 import { requirePermission } from "@/modules/shared/server/auth/require-permission";
-import { Bench } from "../client/bench";
-import { Worklist } from "../client/worklist";
-import { getLabSeed } from "./mock/orders";
+import { FormServerError } from "@/modules/shared/client/forms";
+import { loadForPage } from "@/modules/shared/server/errors/page-query";
+import { ArrowLeftIcon } from "lucide-react";
+import { Link } from "@/i18n/navigation";
+import { humanizeCode } from "@/modules/shared/entities/humanize";
+import { parseTableQuery } from "@/modules/shared/entities/table/search-params";
+import { LabPatientsTable } from "../client/patients-table";
+import { OrdersList } from "../client/orders-list";
+import { labPatientsQueryConfig } from "../entities/lab-patient";
+import { laboratoryPaths } from "../entities/paths";
+import { getPatientDeskController, listLabPatientsController } from "./interface-adapters/patients";
+import { respondToOrderAction } from "./actions/orders";
+import { LabGate } from "./lab-gate";
 
-/** File storage may not be set up (see .env.example); a report can then be released without a file. */
-function getFileConfig() {
-  try {
-    return fileNestBrowserConfig();
-  } catch {
-    return null;
-  }
-}
-
-/** The Pathology or Radiology worklist. */
-export async function LabListPage({ discipline }: { discipline: Discipline }) {
+/** The Pathology or Radiology desk: the clinic's patients. */
+export async function LabListPage({ discipline, searchParams }: { discipline: Discipline; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const t = await getTranslations("laboratory.worklist");
 
   return (
@@ -32,18 +31,28 @@ export async function LabListPage({ discipline }: { discipline: Discipline }) {
         <p className="max-w-2xl text-sm text-muted-foreground">{t(`${discipline}.intro`)}</p>
       </header>
       <Suspense fallback={<DataTableSkeleton columns={5} rows={8} />}>
-        <List discipline={discipline} />
+        <List discipline={discipline} searchParams={searchParams} />
       </Suspense>
     </div>
   );
 }
 
-async function List({ discipline }: { discipline: Discipline }) {
+async function List({ discipline, searchParams }: { discipline: Discipline; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   await requirePermission(`laboratory-${discipline}:read`);
-  return <Worklist discipline={discipline} seed={getLabSeed()} fileConfig={getFileConfig()} />;
+  // Both desks start with the clinic's real patients.
+  const query = parseTableQuery(await searchParams, labPatientsQueryConfig);
+  return (
+    <LabGate>
+      {async () => {
+        const result = await loadForPage(() => listLabPatientsController(query));
+        if (result.error) return <FormServerError error={result.error} />;
+        return <LabPatientsTable rows={result.data.rows} rowCount={result.data.rowCount} discipline={discipline} />;
+      }}
+    </LabGate>
+  );
 }
 
-/** One patient's tests at one desk. Orders placed by a doctor exist only in the browser, so there is no 404 here. */
+/** One patient and their tests at one desk. */
 export function LabBenchPage({ discipline, params }: { discipline: Discipline; params: Promise<{ patientId: string }> }) {
   return (
     <div className="mx-auto w-full max-w-7xl p-6">
@@ -58,10 +67,34 @@ async function Patient({ discipline, params }: { discipline: Discipline; params:
   const { patientId } = await params;
   await requirePermission(`laboratory-${discipline}:read`);
 
+  return <PatientOrders discipline={discipline} patientId={patientId} />;
+}
+
+/** One patient and every order of theirs at this desk (to accept, accepted, completed, declined). */
+async function PatientOrders({ discipline, patientId }: { discipline: Discipline; patientId: string }) {
+  const t = await getTranslations("laboratory.patients");
   return (
-    // A new visit to the page starts with empty fields.
-    <FreshOnNavigation resetKey={patientId}>
-      <Bench discipline={discipline} patientId={patientId} seed={getLabSeed()} fileConfig={getFileConfig()} />
-    </FreshOnNavigation>
+    <LabGate>
+      {async () => {
+        const result = await loadForPage(() => getPatientDeskController(discipline, patientId));
+        if (result.error) return <FormServerError error={result.error} />;
+        const { patient, orders } = result.data;
+        return (
+          <div className="flex flex-col gap-6">
+            <header className="flex flex-col gap-2">
+              <Link href={laboratoryPaths.list(discipline)} className="inline-flex w-fit items-center gap-1 text-sm text-muted-foreground underline-offset-4 hover:underline">
+                <ArrowLeftIcon className="size-4" aria-hidden="true" />
+                {t("back")}
+              </Link>
+              <h1 className="text-2xl font-semibold">{patient.name}</h1>
+              <p className="text-sm text-muted-foreground">
+                {[patient.identifier, patient.gender ? humanizeCode(patient.gender) : "", patient.age ? t("years", { age: patient.age }) : ""].filter(Boolean).join(" · ")}
+              </p>
+            </header>
+            <OrdersList orders={orders} respond={respondToOrderAction} hidePatient discipline={discipline} />
+          </div>
+        );
+      }}
+    </LabGate>
   );
 }

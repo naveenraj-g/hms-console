@@ -73,7 +73,7 @@ export const ITEM_FIELDS: Record<NoteKind, readonly string[]> = {
   condition: ["display", "severity", "onset", "note"],
   observation: ["display", "value", "unit", "note"],
   medication_request: ["display", "dose", "frequency", "duration", "route", "patient_instruction", "note"],
-  service_request: ["display", "priority", "reason", "patient_instruction", "note"],
+  service_request: ["display", "category", "priority", "reason", "patient_instruction", "note"],
 };
 
 // -- What the browser sends to the actions -------------------------------------------

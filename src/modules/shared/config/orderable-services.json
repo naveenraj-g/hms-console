@@ -1,0 +1,112 @@
+{
+  "valueSets": {
+    "orderable": {
+      "id": "kumaran-orderable-services",
+      "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-orderable-services"
+    },
+    "pathology": {
+      "id": "kumaran-pathology-tests",
+      "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-pathology-tests"
+    },
+    "imaging": {
+      "id": "kumaran-imaging-studies",
+      "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-imaging-studies"
+    }
+  },
+  "kinds": {
+    "pathology": {
+      "category": {
+        "system": "http://snomed.info/sct",
+        "code": "108252007",
+        "display": "Laboratory procedure"
+      }
+    },
+    "imaging": {
+      "category": {
+        "system": "http://snomed.info/sct",
+        "code": "363679005",
+        "display": "Imaging"
+      }
+    }
+  },
+  "groups": [
+    { "id": "liver", "kind": "pathology", "codes": [
+      {"code": "24325-3", "name": "Liver function test", "aliases": ["lft", "liver profile", "liver panel", "hepatic", "sgot sgpt"]},
+      {"code": "34543-9", "name": "Bilirubin, total and direct", "aliases": ["jaundice", "bilirubin"]},
+      {"code": "1975-2", "name": "Bilirubin, total", "aliases": ["jaundice", "tsb"]},
+      {"code": "1968-7", "name": "Bilirubin, direct", "aliases": ["conjugated"]},
+      {"code": "6768-6", "name": "Alkaline phosphatase", "aliases": ["alp"]},
+      {"code": "1920-8", "name": "AST (SGOT)", "aliases": ["sgot", "ast", "liver enzyme"]},
+      {"code": "1742-6", "name": "ALT (SGPT)", "aliases": ["sgpt", "alt", "liver enzyme"]},
+      {"code": "2885-2", "name": "Total protein", "aliases": ["protein"]},
+      {"code": "1751-7", "name": "Albumin", "aliases": ["serum albumin"]}
+    ] },
+    { "id": "pancreas", "kind": "pathology", "codes": [
+      {"code": "1798-8", "name": "Amylase", "aliases": ["serum amylase", "pancreas"]},
+      {"code": "3040-3", "name": "Lipase", "aliases": ["serum lipase", "pancreas"]}
+    ] },
+    { "id": "kidney", "kind": "pathology", "codes": [
+      {"code": "24362-6", "name": "Renal function test", "aliases": ["kft", "rft", "kidney function", "kidney profile"]},
+      {"code": "3094-0", "name": "Blood urea nitrogen (BUN)", "aliases": ["bun", "urea", "blood urea"]},
+      {"code": "2160-0", "name": "Creatinine", "aliases": ["serum creatinine"]},
+      {"code": "2951-2", "name": "Sodium", "aliases": ["na", "electrolytes"]},
+      {"code": "2823-3", "name": "Potassium", "aliases": ["k", "electrolytes"]}
+    ] },
+    { "id": "sugarLipids", "kind": "pathology", "codes": [
+      {"code": "1558-6", "name": "Fasting blood glucose", "aliases": ["fbs", "fasting sugar", "blood sugar", "glucose", "diabetes"]},
+      {"code": "1521-4", "name": "Post-meal blood glucose", "aliases": ["ppbs", "pp sugar", "postprandial", "blood sugar", "glucose"]},
+      {"code": "2345-7", "name": "Random blood glucose", "aliases": ["rbs", "random sugar", "blood sugar", "glucose"]},
+      {"code": "4548-4", "name": "HbA1c", "aliases": ["glycated haemoglobin", "a1c", "diabetes", "sugar"]},
+      {"code": "100898-6", "name": "Lipid profile", "aliases": ["cholesterol", "lipid panel", "triglycerides", "ldl", "hdl"]}
+    ] },
+    { "id": "haematology", "kind": "pathology", "codes": [
+      {"code": "57021-8", "name": "Complete blood count", "aliases": ["cbc", "hemogram", "blood count", "haemoglobin", "hemoglobin"]},
+      {"code": "4537-7", "name": "ESR", "aliases": ["erythrocyte sedimentation rate"]}
+    ] },
+    { "id": "coagulation", "kind": "pathology", "codes": [
+      {"code": "5902-2", "name": "Prothrombin time", "aliases": ["pt", "clotting"]},
+      {"code": "6301-6", "name": "INR", "aliases": ["pt inr", "clotting"]},
+      {"code": "11067-6", "name": "Bleeding time", "aliases": ["bt", "clotting"]}
+    ] },
+    { "id": "serology", "kind": "pathology", "codes": [
+      {"code": "5196-1", "name": "Hepatitis B surface antigen", "aliases": ["hbsag", "hepatitis b", "hbv"]},
+      {"code": "13955-0", "name": "Hepatitis C antibody", "aliases": ["hcv", "anti hcv", "hepatitis c"]},
+      {"code": "16126-5", "name": "H. pylori antibody (blood)", "aliases": ["h pylori", "helicobacter"]},
+      {"code": "17780-8", "name": "H. pylori antigen (stool)", "aliases": ["h pylori", "helicobacter"]}
+    ] },
+    { "id": "tumourMarkers", "kind": "pathology", "codes": [
+      {"code": "1834-1", "name": "Alpha-fetoprotein", "aliases": ["afp", "tumour marker", "tumor marker"]},
+      {"code": "24108-3", "name": "CA 19-9", "aliases": ["ca19-9", "tumour marker", "tumor marker"]}
+    ] },
+    { "id": "urineStool", "kind": "pathology", "codes": [
+      {"code": "24356-8", "name": "Urine routine examination", "aliases": ["urine routine", "urinalysis", "urine"]},
+      {"code": "57803-9", "name": "Stool occult blood", "aliases": ["fobt", "occult blood", "stool blood", "stool"]},
+      {"code": "10704-5", "name": "Stool routine examination", "aliases": ["stool routine", "stool examination", "ova", "parasites", "worms", "stool"]}
+    ] },
+    { "id": "histopathology", "kind": "pathology", "codes": [
+      {"code": "11529-5", "name": "Biopsy (surgical pathology)", "aliases": ["histopathology", "biopsy", "hpe"]},
+      {"code": "65752-8", "name": "Liver biopsy", "aliases": ["histopathology", "hpe"]},
+      {"code": "66114-0", "name": "Stomach biopsy", "aliases": ["gastric biopsy", "histopathology", "hpe"]},
+      {"code": "65755-1", "name": "Rectal biopsy", "aliases": ["colon biopsy", "histopathology", "hpe"]},
+      {"code": "66121-5", "name": "Tissue biopsy", "aliases": ["histopathology", "hpe"]}
+    ] },
+    { "id": "elastography", "kind": "imaging", "codes": [
+      {"code": "77615-3", "name": "FibroScan (liver stiffness)", "aliases": ["fibroscan", "elastography", "liver stiffness", "fibrosis"]},
+      {"code": "81894-8", "name": "FibroScan fat score (CAP)", "aliases": ["fibroscan", "cap", "fatty liver", "steatosis"]}
+    ] },
+    { "id": "ultrasound", "kind": "imaging", "codes": [
+      {"code": "24558-9", "name": "Ultrasound abdomen", "aliases": ["usg", "us abdomen", "sonography", "scan"]},
+      {"code": "28614-6", "name": "Ultrasound liver", "aliases": ["usg liver", "sonography", "scan"]},
+      {"code": "103901-5", "name": "Ultrasound abdomen and pelvis", "aliases": ["usg", "sonography", "scan"]}
+    ] },
+    { "id": "xray", "kind": "imaging", "codes": [
+      {"code": "24648-8", "name": "X-ray chest, PA view", "aliases": ["cxr", "chest x-ray", "xray", "x ray"]},
+      {"code": "24647-0", "name": "X-ray chest, PA and lateral views", "aliases": ["cxr", "chest x-ray", "xray", "x ray"]}
+    ] },
+    { "id": "ct", "kind": "imaging", "codes": [
+      {"code": "41806-1", "name": "CT abdomen", "aliases": ["ct scan", "abdomen ct"]},
+      {"code": "36424-0", "name": "CT abdomen without contrast", "aliases": ["ct scan", "plain ct"]},
+      {"code": "79103-8", "name": "CT abdomen with contrast", "aliases": ["ct scan", "contrast ct"]}
+    ] }
+  ]
+}

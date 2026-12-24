@@ -110,6 +110,7 @@
         "duration": "For how long",
         "route": "How to take it",
         "patient_instruction": "Instructions for the patient",
+        "category": "Type of test",
         "priority": "Priority",
         "reason": "Reason"
       }
@@ -185,12 +186,14 @@
       "empty": "The nurse has not recorded vitals for this visit yet.",
       "unavailable": "The vitals could not be loaded. The note still works; reload the page to try again.",
       "earlier": "Earlier readings",
-      "readOnly": "Recorded by the nurse. They are part of this visit's record and cannot be changed here."
+      "readOnly": "Recorded by the nurse. They are part of this visit's record and cannot be changed here.",
+      "fromEarlierVisit": "From an earlier visit, recorded {when}. Nothing has been recorded at this visit yet."
     },
     "lifestyle": {
       "empty": "The nurse has not recorded lifestyle for this visit yet.",
       "unavailable": "The lifestyle could not be loaded. The note still works; reload the page to try again.",
-      "readOnly": "Recorded by the nurse. They are part of this visit's record and cannot be changed here."
+      "readOnly": "Recorded by the nurse. They are part of this visit's record and cannot be changed here.",
+      "fromEarlierVisit": "From an earlier visit, recorded {when}. Nothing has been recorded at this visit yet."
     }
   }
 }

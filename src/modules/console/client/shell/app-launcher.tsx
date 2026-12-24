@@ -19,6 +19,7 @@ const APP_ICONS: Record<string, string> = {
   telemedicine: "stethoscope",
   pharmacy: "pill",
   laboratory: "flask-conical",
+  billing: "receipt",
 };
 
 /** Grid of the applications the user can open (like the Google apps menu), in the top bar. */

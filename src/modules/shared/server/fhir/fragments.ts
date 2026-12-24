@@ -10,3 +10,9 @@ export const CONTACT_POINT = `system value use rank period { ${PERIOD} }`;
 export const ADDRESS = `use type text line city district state postalCode country period { ${PERIOD} }`;
 export const HUMAN_NAME = `use text family given prefix suffix period { ${PERIOD} }`;
 export const REFERENCE = "reference display";
+/**
+ * What the FHIR server stamps on every resource (`meta`): version, last change, and its own extensions (the owning
+ * organisation `org-id`, `created-by`, `updated-by`, `created-at`). Selected for the single-record read, so the
+ * quick view's FHIR JSON tab shows the record as the server holds it.
+ */
+export const META = "versionId lastUpdated extension { url valueString valueDateTime }";

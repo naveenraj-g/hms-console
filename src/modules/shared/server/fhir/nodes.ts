@@ -49,6 +49,11 @@ export const HumanNameNodeSchema = z.object({
   suffix: z.array(z.string()).nullish(),
   period: PeriodNodeSchema.nullish(),
 });
+export const MetaNodeSchema = z.object({
+  versionId: z.string().nullish(),
+  lastUpdated: z.string().nullish(),
+  extension: z.array(z.object({ url: z.string(), valueString: z.string().nullish(), valueDateTime: z.string().nullish() })).nullish(),
+});
 export const ReferenceNodeSchema = z.object({
   reference: z.string().nullish(),
   display: z.string().nullish(),

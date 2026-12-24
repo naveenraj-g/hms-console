@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDownIcon, PencilIcon, PlusIcon, SparklesIcon, XIcon } from "lucide-react";
+import { ChevronDownIcon, ListChecksIcon, PencilIcon, PlusIcon, SparklesIcon, XIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { OrderableBrowseDialog } from "@/modules/shared/client/terminology/orderable-browse-dialog";
+import { orderableCategory, type OrderableConcept } from "@/modules/shared/entities/terminology/orderable-services";
 import type { ItemData, NoteItem, NoteKind } from "../../entities/note";
 import { ItemForm } from "./item-form";
 
@@ -15,7 +17,8 @@ const AI_SURFACE = "bg-[color-mix(in_oklab,var(--primary)_14%,var(--card))]";
 /** The line under an entry's name: its other fields, in the order the form shows them. */
 const detailsOf = (data: ItemData): string =>
   Object.entries(data)
-    .filter(([name]) => name !== "display" && name !== "note")
+    // Codes and the official (LOINC) name travel with an entry but are not shown on its line.
+    .filter(([name]) => name !== "display" && name !== "note" && !name.endsWith("_code") && name !== "display_official")
     .map(([, value]) => value)
     .join(" · ");
 
@@ -43,10 +46,27 @@ export function ItemsTab({
 }) {
   const t = useTranslations("practitioner.consultation.items");
   const ai = useTranslations("practitioner.consultation.ai");
+  const orderable = useTranslations("orderable");
   const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState<string | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [aiOpen, setAiOpen] = useState(false);
+  const [browsing, setBrowsing] = useState(false);
+
+  /** Adds the tests ticked in the browse dialog, one order each; stops at the first that fails. */
+  const addTicked = async (concepts: OrderableConcept[]) => {
+    for (const concept of concepts) {
+      const category = concept.kind ? orderableCategory(concept.kind) : undefined;
+      const error = await onAdd(kind, {
+        display: concept.display,
+        display_code: concept.code,
+        display_official: concept.officialName,
+        ...(category && { category: category.display, category_code: category.code }),
+      });
+      if (error) return error;
+    }
+    return null;
+  };
 
   /** Adds suggestions one after another, so a failure stops at the one that failed. */
   const review = async (rows: NoteItem[], state: "confirmed" | "rejected") => {
@@ -73,6 +93,12 @@ export function ItemsTab({
               {t(`add.${kind}`)}
             </Button>
           )}
+          {kind === "service_request" && !adding ? (
+            <Button type="button" variant="outline" disabled={disabled} onClick={() => setBrowsing(true)}>
+              <ListChecksIcon aria-hidden="true" />
+              {orderable("browse")}
+            </Button>
+          ) : null}
           {suggestions.length > 0 ? (
             // The notch under the button points into the panel, so the two read as one dropdown.
             <div className="relative ms-auto">
@@ -141,6 +167,14 @@ export function ItemsTab({
           }}
         />
       )}
+      {kind === "service_request" ? (
+        <OrderableBrowseDialog
+          open={browsing}
+          onOpenChange={setBrowsing}
+          orderedCodes={new Set(items.map((item) => item.data.display_code).filter(Boolean))}
+          onConfirm={addTicked}
+        />
+      ) : null}
       {problem ? (
         <p role="alert" className="text-sm text-destructive">
           {problem}

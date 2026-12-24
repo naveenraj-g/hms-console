@@ -1,0 +1,42 @@
+{
+  "orderable": {
+    "placeholder": "Search a test or scan…",
+    "search": "Type a name, or LFT, USG, CBC…",
+    "browse": "Browse tests",
+    "empty": "No test matches. You can still use what you typed.",
+    "useTyped": "Use “{text}” as typed",
+    "loading": "Loading…",
+    "error": "Could not load the list. Try again.",
+    "kinds": {
+      "pathology": "Lab tests",
+      "imaging": "Imaging"
+    },
+    "groups": {
+      "liver": "Liver",
+      "pancreas": "Pancreas",
+      "kidney": "Kidney",
+      "sugarLipids": "Sugar and lipids",
+      "haematology": "Blood counts",
+      "coagulation": "Clotting",
+      "serology": "Infections and antibodies",
+      "tumourMarkers": "Tumour markers",
+      "urineStool": "Urine and stool",
+      "histopathology": "Biopsy",
+      "elastography": "FibroScan",
+      "ultrasound": "Ultrasound",
+      "xray": "X-ray",
+      "ct": "CT scan"
+    },
+    "dialog": {
+      "title": "Choose tests and scans",
+      "description": "Tick everything the patient needs, then press Add.",
+      "filter": "Filter",
+      "selected": "{count} selected",
+      "add": "Add {count, plural, one {# order} other {# orders}}",
+      "cancel": "Cancel",
+      "none": "Nothing ticked yet",
+      "alreadyOrdered": "Already ordered"
+    },
+    "clear": "Clear"
+  }
+}

@@ -290,7 +290,8 @@ export function ConsultationWorkspace({
                 </TabsList>
                 {/* Beside the tabs, and below them when the row is too narrow. */}
                 <div className="flex flex-wrap items-center gap-2">
-                  {showAi ? null : (
+                  {/* Starting the scribe makes no sense once the visit is in the record. */}
+                  {showAi || note.version > 0 ? null : (
                     <Button type="button" variant="outline" onClick={() => setPhase("record")}>
                       <SparklesIcon aria-hidden="true" />
                       {t("switchToAi")}

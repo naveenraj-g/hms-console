@@ -1,0 +1,98 @@
+{
+  "bill": {
+    "back": "All patients",
+    "years": "{age} years",
+    "failed": "Could not save. Try again.",
+    "saving": "Saving...",
+    "tabs": {
+      "orders": "Orders ({count})",
+      "charges": "Bill ({count})",
+      "invoices": "Invoices ({count})"
+    },
+    "orders": {
+      "empty": "No priced tests have been ordered for this patient.",
+      "hint": "Select the tests to charge, then add them to the bill.",
+      "noPrice": "No price set",
+      "add": "Add to bill ({count})",
+      "added": "Added to the bill",
+      "columns": {
+        "select": "Select",
+        "test": "Test",
+        "kind": "Type",
+        "doctor": "Ordered by",
+        "ordered": "Ordered",
+        "price": "Price",
+        "state": "Billing"
+      },
+      "kind": {
+        "lab": "Lab",
+        "imaging": "Imaging"
+      },
+      "state": {
+        "not-charged": "Not charged",
+        "charged": "On the bill",
+        "invoiced": "Invoiced",
+        "paid": "Paid"
+      }
+    },
+    "charges": {
+      "empty": "Nothing is on the bill yet. Add tests from the Orders tab.",
+      "columns": {
+        "test": "Test",
+        "listPrice": "List price",
+        "amount": "Amount charged",
+        "reason": "Reason for the change",
+        "actions": "Actions"
+      },
+      "total": "Total",
+      "edit": "Change price",
+      "remove": "Remove",
+      "removed": "Removed from the bill",
+      "generate": "Generate invoice",
+      "generated": "Invoice issued",
+      "dialog": {
+        "title": "Change the price of {test}",
+        "amount": "Amount (INR)",
+        "reason": "Why is it changed? (discount, extra charge)",
+        "save": "Save price",
+        "cancel": "Cancel",
+        "saved": "Price saved",
+        "hint": "List price: {price}. Typing the list price again takes the change away.",
+        "reasonRequired": "Write why the price is changed."
+      }
+    },
+    "invoices": {
+      "empty": "No invoices yet.",
+      "columns": {
+        "number": "Invoice",
+        "date": "Date",
+        "items": "Tests",
+        "total": "Total",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "status": {
+        "issued": "Waiting for payment",
+        "balanced": "Paid",
+        "cancelled": "Cancelled",
+        "draft": "Draft",
+        "entered-in-error": "Entered in error"
+      },
+      "markPaid": "Mark as paid",
+      "paidLine": "{payment}, {time}",
+      "dialog": {
+        "title": "Payment for {number}",
+        "description": "Total {total}. How did the patient pay?",
+        "method": "Payment method",
+        "methods": {
+          "cash": "Cash",
+          "upi": "UPI",
+          "card": "Card"
+        },
+        "confirm": "Mark as paid",
+        "cancel": "Cancel",
+        "saved": "Invoice marked as paid"
+      }
+    }
+  }
+}

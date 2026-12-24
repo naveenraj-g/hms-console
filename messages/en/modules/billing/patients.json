@@ -1,0 +1,23 @@
+{
+  "list": {
+    "title": "Billing",
+    "intro": "Find the patient, then bill their tests."
+  },
+  "notLinked": {
+    "title": "Your account is not linked to a practitioner record",
+    "description": "Every charge and bill names who made it. Ask an administrator to link your account to a practitioner, then sign in again."
+  },
+  "patients": {
+    "title": "Patients",
+    "searchPlaceholder": "Search by name or full ID",
+    "columns": {
+      "name": "Name",
+      "identifier": "ID",
+      "gender": "Gender",
+      "age": "Age",
+      "actions": "Actions"
+    },
+    "open": "Open",
+    "openLabel": "Open the bill of {name}"
+  }
+}

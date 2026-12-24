@@ -1,0 +1,186 @@
+{
+  "orders": {
+    "tabs": {
+      "new": "To accept ({count})",
+      "accepted": "Accepted ({count})",
+      "rejected": "Declined ({count})",
+      "completed": "Completed ({count})"
+    },
+    "empty": {
+      "new": "No tests are waiting. New orders from doctors appear here.",
+      "accepted": "No accepted tests yet.",
+      "rejected": "No declined tests.",
+      "completed": "No completed tests yet."
+    },
+    "columns": {
+      "patient": "Patient",
+      "test": "Test",
+      "priority": "Priority",
+      "doctor": "Ordered by",
+      "ordered": "Ordered",
+      "status": "Status",
+      "actions": "Actions",
+      "payment": "Payment"
+    },
+    "waiting": "Waiting",
+    "by": "By {name}",
+    "accept": "Accept",
+    "failed": "Could not save the answer. Try again.",
+    "decline": {
+      "open": "Decline",
+      "title": "Decline {test}",
+      "description": "Tell the doctor why {patient}'s test cannot be done.",
+      "reason": "Reason",
+      "reasonRequired": "Write why the test is declined.",
+      "cancel": "Cancel",
+      "confirm": "Decline test"
+    },
+    "open": "Open",
+    "payment": {
+      "not-billed": "Not billed",
+      "awaiting": "Awaiting payment",
+      "paid": "Paid",
+      "unknown": "Not known"
+    },
+    "acceptAfterPayment": "Accept is available after the payment."
+  },
+  "notLinked": {
+    "title": "Your account is not linked to a staff record",
+    "description": "Ask an administrator to link your user to your Practitioner record. The laboratory names who answered each order."
+  },
+  "work": {
+    "title": "Order",
+    "back": "Back to the orders",
+    "orderedBy": "Ordered by {name}",
+    "reason": "Reason: {reason}",
+    "failed": "Could not save. Try again.",
+    "sample": {
+      "title": "1. Sample",
+      "acceptFirst": "Accept the order first, then take the sample.",
+      "hint": "Container for this test: {container}.",
+      "type": "Sample type",
+      "collectedAt": "Taken at",
+      "now": "Now",
+      "note": "Note",
+      "save": "Save sample",
+      "taken": "{type}, taken {time} by {name}",
+      "guide": {
+        "title": "What this sample needs",
+        "container": "Tube",
+        "volume": "Volume",
+        "minimum": "At least",
+        "preparation": "Patient preparation",
+        "handling": "Handling",
+        "rejection": "Reject the sample if",
+        "usage": "About this test",
+        "timing": "Timing"
+      },
+      "volume": "Volume taken",
+      "method": "How it was taken",
+      "container": "Tube"
+    },
+    "results": {
+      "title": "2. Results",
+      "needSample": "Record the sample first.",
+      "analyte": "Test",
+      "value": "Result",
+      "range": "Normal range",
+      "flag": {
+        "title": "Flag",
+        "H": "High",
+        "L": "Low",
+        "A": "Abnormal"
+      },
+      "remark": "Remark",
+      "save": "Save results",
+      "locked": "The report is final, so the results cannot be changed.",
+      "choose": "Choose",
+      "findingsTitle": "2. Findings",
+      "needScan": "Record the scan first.",
+      "saveFindings": "Save findings"
+    },
+    "report": {
+      "title": "3. Report",
+      "needResults": "Save the results first.",
+      "conclusion": "Summary for the doctor",
+      "final": "Release final report",
+      "preliminary": "Release as preliminary",
+      "finalNote": "A final report completes the order and cannot be changed.",
+      "released": "Released {time} by {name}",
+      "impression": "Impression for the doctor",
+      "needFindings": "Save the findings first."
+    },
+    "scan": {
+      "title": "1. Scan",
+      "acceptFirst": "Accept the order first, then record the scan.",
+      "prepare": "Preparation for this scan",
+      "modality": "Scan type",
+      "startedAt": "Scanned at",
+      "now": "Now",
+      "bodyPart": "Body part scanned",
+      "contrast": "Contrast or preparation used",
+      "contrastHint": "For example: none, oral contrast, IV contrast",
+      "note": "Note",
+      "save": "Save scan",
+      "done": "{modality} of {part}, done {time}",
+      "contrastLine": "Contrast: {contrast}"
+    },
+    "saving": "Saving...",
+    "saved": {
+      "sample": "Sample saved",
+      "scan": "Scan saved",
+      "results": "Results saved",
+      "findings": "Findings saved",
+      "preliminary": "Report released as preliminary",
+      "final": "Final report released. The order is complete."
+    }
+  },
+  "report": {
+    "view": "View report",
+    "title": "{test}: report",
+    "overview": "Report",
+    "patient": "Patient",
+    "orderedBy": "Ordered by",
+    "released": "Released",
+    "priority": "Priority",
+    "reason": "Reason for the test",
+    "summary": "Summary for the doctor",
+    "noSummary": "No summary was written.",
+    "results": "Results",
+    "analyte": "Test",
+    "value": "Result",
+    "range": "Normal range",
+    "flag": "Flag",
+    "remark": "Remark",
+    "sample": "Sample",
+    "sampleType": "Sample type",
+    "takenAt": "Taken at",
+    "takenBy": "Taken by",
+    "volume": "Volume",
+    "tube": "Tube",
+    "method": "How it was taken",
+    "note": "Note",
+    "impression": "Impression",
+    "findings": "Findings",
+    "scan": "Scan",
+    "modality": "Scan type",
+    "scanAt": "Scanned at",
+    "bodyPart": "Body part",
+    "contrast": "Contrast"
+  },
+  "patients": {
+    "title": "Patients",
+    "searchPlaceholder": "Search by name or full ID",
+    "columns": {
+      "name": "Name",
+      "identifier": "ID",
+      "gender": "Gender",
+      "age": "Age",
+      "actions": "Actions"
+    },
+    "open": "Open",
+    "openLabel": "Open the tests of {name}",
+    "back": "All patients",
+    "years": "{age} years"
+  }
+}

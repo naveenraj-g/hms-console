@@ -5,9 +5,19 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { ConceptPicker } from "@/modules/shared/client/terminology/concept-picker";
+import { OrderablePicker } from "@/modules/shared/client/terminology/orderable-picker";
+import { orderableCategory } from "@/modules/shared/entities/terminology/orderable-services";
 import { ITEM_FIELDS, type ItemData, type NoteKind } from "../../entities/note";
 
 const LONG = new Set(["note", "patient_instruction"]);
+
+/** Fields chosen from the terminology search (the FHIR field they are searched in) instead of typed. */
+const PICKED: Record<string, { field: string; keepCode: boolean }> = {
+  // The category keeps its code too: the laboratory sends imaging to Radiology by it.
+  category: { field: "category", keepCode: true },
+  priority: { field: "priority", keepCode: false },
+};
 
 /**
  * The fields of one entry (a diagnosis, a finding, a test or a medicine). Plain text: only the name is required.
@@ -53,6 +63,77 @@ export function ItemForm({
         {fields.map((name) => {
           const id = `${formId}-${name}`;
           const wide = name === "display" || LONG.has(name);
+          const picked = PICKED[name];
+          // A test is found in the clinic's own list (the LOINC code is kept beside the name); anything else can still be typed.
+          if (kind === "service_request" && name === "display") {
+            return (
+              <div key={name} className="flex flex-col gap-1.5 sm:col-span-2">
+                <label htmlFor={id} className="text-sm font-medium">
+                  {t(`fields.${name as "display"}`)}
+                </label>
+                <OrderablePicker
+                  id={id}
+                  value={values.display ?? ""}
+                  invalid={error === t("required") ? true : undefined}
+                  onClear={() => {
+                    const next = { ...values };
+                    delete next.display;
+                    delete next.display_code;
+                    delete next.display_official;
+                    setValues(next);
+                  }}
+                  onPick={(choice) => {
+                    const next = { ...values };
+                    delete next.display_code;
+                    delete next.display_official;
+                    if ("concept" in choice) {
+                      const { concept } = choice;
+                      next.display = concept.display;
+                      next.display_code = concept.code;
+                      // LOINC's own name goes on the coding; the everyday name above stays the order's text.
+                      next.display_official = concept.officialName;
+                      // The category follows from the test, so the doctor does not pick it.
+                      if (concept.kind) {
+                        const category = orderableCategory(concept.kind);
+                        next.category = category.display;
+                        next.category_code = category.code;
+                      }
+                    } else {
+                      next.display = choice.text;
+                    }
+                    setValues(next);
+                  }}
+                />
+              </div>
+            );
+          }
+          if (picked) {
+            const shown = values[name];
+            return (
+              <div key={name} className="flex flex-col gap-1.5">
+                <label htmlFor={id} className="text-sm font-medium">
+                  {t(`fields.${name as "display"}`)}
+                </label>
+                <ConceptPicker
+                  id={id}
+                  resource="ServiceRequest"
+                  field={picked.field}
+                  selected={shown ? { code: picked.keepCode ? (values[`${name}_code`] ?? shown) : shown, display: shown } : undefined}
+                  onPick={(concept) => {
+                    const next = { ...values };
+                    delete next[name];
+                    delete next[`${name}_code`];
+                    if (concept) {
+                      // A priority is saved as its code ("urgent"); a category as its name with the code beside it.
+                      next[name] = picked.keepCode ? concept.display : concept.code;
+                      if (picked.keepCode) next[`${name}_code`] = concept.code;
+                    }
+                    setValues(next);
+                  }}
+                />
+              </div>
+            );
+          }
           return (
             <div key={name} className={wide ? "flex flex-col gap-1.5 sm:col-span-2" : "flex flex-col gap-1.5"}>
               <label htmlFor={id} className="text-sm font-medium">

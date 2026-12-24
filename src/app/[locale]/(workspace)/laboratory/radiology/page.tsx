@@ -7,6 +7,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("radiology.title") };
 }
 
-export default function RadiologyPage() {
-  return <LabListPage discipline="radiology" />;
+export default function RadiologyPage({ searchParams }: PageProps<"/[locale]/laboratory/radiology">) {
+  return <LabListPage discipline="radiology" searchParams={searchParams} />;
 }

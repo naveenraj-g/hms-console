@@ -114,6 +114,8 @@ export interface Lifestyle {
   entries: LifestyleEntry[];
   /** The visit is completed: no more entries or changes. */
   locked: boolean;
+  /** The patient's newest entry from an EARLIER visit; only when this visit has none yet, and only for the doctor's screen. */
+  lastVisit?: LifestyleEntry | null;
 }
 
 /** The newest entry, or null when there is none (the list is newest first). */

@@ -1,0 +1,123 @@
+{
+  "resourceType": "ActivityDefinition",
+  "id": "complete-blood-count",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/complete-blood-count",
+  "identifier": [
+    {
+      "system": "urn:hms:lab-test",
+      "value": "CBC"
+    }
+  ],
+  "version": "1.0.0",
+  "name": "CompleteBloodCount",
+  "title": "Complete blood count (CBC)",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-22",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Whole-blood count with differential: haemoglobin and red cell indices, total and differential white cells, and platelets. One EDTA sample, no fasting.",
+  "purpose": "Look for anaemia, infection or inflammation, and platelet problems; monitor blood counts during treatment.",
+  "usage": "No fasting. Run on the haematology analyser within 24 hours. Results are reported together as one report. Check a blood smear when the analyser flags an abnormal count.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "IN",
+          "display": "India"
+        }
+      ]
+    }
+  ],
+  "topic": [
+    {
+      "text": "Haematology"
+    }
+  ],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "57021-8",
+        "display": "CBC W Auto Differential panel - Blood"
+      }
+    ],
+    "text": "Complete blood count (CBC)"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [
+    {
+      "type": "practitioner",
+      "role": {
+        "text": "Laboratory technician"
+      }
+    }
+  ],
+  "specimenRequirement": [
+    {
+      "reference": "SpecimenDefinition/cbc-edta-specimen",
+      "display": "Whole blood in an EDTA tube"
+    }
+  ],
+  "observationResultRequirement": [
+    {
+      "reference": "ObservationDefinition/cbc-hemoglobin",
+      "display": "Haemoglobin (Hb)"
+    },
+    {
+      "reference": "ObservationDefinition/cbc-rbc",
+      "display": "RBC count"
+    },
+    {
+      "reference": "ObservationDefinition/cbc-hematocrit",
+      "display": "Haematocrit (PCV)"
+    },
+    {
+      "reference": "ObservationDefinition/cbc-mcv",
+      "display": "MCV"
+    },
+    {
+      "reference": "ObservationDefinition/cbc-mch",
+      "display": "MCH"
+    },
+    {
+      "reference": "ObservationDefinition/cbc-mchc",
+      "display": "MCHC"
+    },
+    {
+      "reference": "ObservationDefinition/cbc-rdw",
+      "display": "RDW-CV"
+    },
+    {
+      "reference": "ObservationDefinition/cbc-wbc",
+      "display": "Total WBC count"
+    },
+    {
+      "reference": "ObservationDefinition/cbc-neutrophils",
+      "display": "Neutrophils"
+    },
+    {
+      "reference": "ObservationDefinition/cbc-lymphocytes",
+      "display": "Lymphocytes"
+    },
+    {
+      "reference": "ObservationDefinition/cbc-monocytes",
+      "display": "Monocytes"
+    },
+    {
+      "reference": "ObservationDefinition/cbc-eosinophils",
+      "display": "Eosinophils"
+    },
+    {
+      "reference": "ObservationDefinition/cbc-basophils",
+      "display": "Basophils"
+    },
+    {
+      "reference": "ObservationDefinition/cbc-platelets",
+      "display": "Platelet count"
+    }
+  ]
+}

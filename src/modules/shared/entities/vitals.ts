@@ -85,6 +85,11 @@ export interface Vitals {
   readings: VitalsReading[];
   /** The visit is completed: no more readings or changes. */
   locked: boolean;
+  /**
+   * The patient's newest reading from an EARLIER visit. Only filled in when this visit has no reading yet and only for
+   * the doctor's screen, so it can be shown labelled as old (never as today's).
+   */
+  lastVisit?: VitalsReading | null;
 }
 
 /** Body mass index from weight (kg) and height (cm), or null until both are usable. */

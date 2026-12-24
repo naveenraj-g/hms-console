@@ -1,6 +1,7 @@
 import { z } from "zod";
-import { ADDRESS, CODEABLE_CONCEPT, CONTACT_POINT, IDENTIFIER, REFERENCE } from "@/modules/shared/server/fhir/fragments";
+import { META, ADDRESS, CODEABLE_CONCEPT, CONTACT_POINT, IDENTIFIER, REFERENCE } from "@/modules/shared/server/fhir/fragments";
 import {
+  MetaNodeSchema,
   AddressNodeSchema,
   CodeableConceptNodeSchema,
   CodingNodeSchema,
@@ -26,7 +27,7 @@ const LIST_FIELDS = `
 
 export const FIELDS = `
   id
-  meta { lastUpdated }
+  meta { ${META} }
   status
   operationalStatus { system code display }
   name
@@ -48,7 +49,7 @@ export const FIELDS = `
 
 export const LocationNodeSchema = z.object({
   id: z.string(),
-  meta: z.object({ lastUpdated: z.string().nullish() }).nullish(),
+  meta: MetaNodeSchema.nullish(),
   status: z.string().nullish(),
   operationalStatus: CodingNodeSchema.nullish(),
   name: z.string().nullish(),

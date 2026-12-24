@@ -2,11 +2,11 @@
   "worklist": {
     "pathology": {
       "title": "Pathology",
-      "intro": "Tests ordered by doctors. Open a patient to accept the tests, enter the samples and results, and release the report."
+      "intro": "Find the patient, then open their tests. Accept or decline each one there."
     },
     "radiology": {
       "title": "Radiology",
-      "intro": "Scans ordered by doctors. Open a patient to accept the scan, record it, write the findings and release the report."
+      "intro": "Find the patient, then open their scans. Accept or decline each one there."
     },
     "show": {
       "label": "What to show",
@@ -39,7 +39,9 @@
     "ageSex": "{age} years, {gender}",
     "gender": {
       "male": "Male",
-      "female": "Female", "other": "Other", "unknown": "Gender not recorded"
+      "female": "Female",
+      "other": "Other",
+      "unknown": "Gender not recorded"
     }
   }
 }

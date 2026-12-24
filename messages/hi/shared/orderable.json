@@ -1,0 +1,42 @@
+{
+  "orderable": {
+    "placeholder": "जाँच या स्कैन खोजें…",
+    "search": "नाम लिखें, या LFT, USG, CBC…",
+    "browse": "जाँचें देखें",
+    "empty": "कोई जाँच नहीं मिली। आप जो लिखा है वही उपयोग कर सकते हैं।",
+    "useTyped": "“{text}” जैसा लिखा है वैसा उपयोग करें",
+    "loading": "लोड हो रहा है…",
+    "error": "सूची लोड नहीं हो सकी। फिर कोशिश करें।",
+    "kinds": {
+      "pathology": "लैब जाँच",
+      "imaging": "इमेजिंग"
+    },
+    "groups": {
+      "liver": "लिवर",
+      "pancreas": "अग्न्याशय",
+      "kidney": "किडनी",
+      "sugarLipids": "शुगर और लिपिड",
+      "haematology": "ब्लड काउंट",
+      "coagulation": "खून जमने की जाँच",
+      "serology": "संक्रमण और एंटीबॉडी",
+      "tumourMarkers": "ट्यूमर मार्कर",
+      "urineStool": "मूत्र और मल",
+      "histopathology": "बायोप्सी",
+      "elastography": "फाइब्रोस्कैन",
+      "ultrasound": "अल्ट्रासाउंड",
+      "xray": "एक्स-रे",
+      "ct": "सीटी स्कैन"
+    },
+    "dialog": {
+      "title": "जाँच और स्कैन चुनें",
+      "description": "मरीज़ को जो भी चाहिए उस पर निशान लगाएँ, फिर जोड़ें दबाएँ।",
+      "filter": "खोजें",
+      "selected": "{count} चुने गए",
+      "add": "{count} जोड़ें",
+      "cancel": "रद्द करें",
+      "none": "अभी कुछ नहीं चुना",
+      "alreadyOrdered": "पहले से ऑर्डर किया"
+    },
+    "clear": "हटाएँ"
+  }
+}

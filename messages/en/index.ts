@@ -45,6 +45,9 @@ import nurseLifestyle from "./modules/nurse/lifestyle.json";
 import nurseVitals from "./modules/nurse/vitals.json";
 import laboratoryWorklist from "./modules/laboratory/worklist.json";
 import laboratoryBench from "./modules/laboratory/bench.json";
+import laboratoryOrders from "./modules/laboratory/orders.json";
+import billingPatients from "./modules/billing/patients.json";
+import billingBill from "./modules/billing/bill.json";
 import admissionsBoard from "./modules/admissions/board.json";
 import admissionsAdmit from "./modules/admissions/admit.json";
 import schedulingAppointmentsList from "./modules/scheduling/appointments/list.json";
@@ -67,6 +70,7 @@ import files from "./shared/files.json";
 import diagnostics from "./shared/diagnostics.json";
 import lifestyle from "./shared/lifestyle.json";
 import vitals from "./shared/vitals.json";
+import orderable from "./shared/orderable.json";
 import categories from "./categories.json";
 import m_asset_management from "./modules/asset-management.json";
 import m_blood_bank from "./modules/blood-bank.json";
@@ -112,7 +116,8 @@ const messages = {
   practitioner: { ...practitionerWorklist, ...practitionerChart, ...practitionerConsultation },
   nurse: { ...nurseOutpatient, ...nurseVitals, ...nurseLifestyle },
   // Pathology and radiology.
-  laboratory: { ...laboratoryWorklist, ...laboratoryBench },
+  laboratory: { ...laboratoryWorklist, ...laboratoryBench, ...laboratoryOrders },
+  billing: { ...billingPatients, ...billingBill },
   // Inpatient admissions (front office).
   admissions: { ...admissionsBoard, ...admissionsAdmit },
   // Scheduling module (front office): appointment booking.
@@ -180,6 +185,7 @@ const messages = {
   ...userLink,
   ...diagnostics,
   ...vitals,
+  ...orderable,
   ...lifestyle,
   ...files,
   ...categories,

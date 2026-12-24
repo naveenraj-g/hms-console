@@ -1,0 +1,36 @@
+{
+  "resourceType": "ActivityDefinition",
+  "id": "liver-function-test",
+  "url": "https://hms.drgodly.com/fhir/ActivityDefinition/liver-function-test",
+  "identifier": [{ "system": "urn:hms:lab-test", "value": "LFT" }],
+  "version": "1.0.0",
+  "name": "LiverFunctionTest",
+  "title": "Liver function test",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-22",
+  "publisher": "Kumaran Gastro and Liver Care Center",
+  "description": "Serum liver function panel: bilirubin (total and direct), AST, ALT, alkaline phosphatase and albumin. One venous blood sample, fasting.",
+  "purpose": "Detect and monitor liver injury and cholestasis, and check the liver's protein production.",
+  "usage": "Patient fasts 8 to 12 hours. Run on the biochemistry analyser; protect the sample from light. Results are reported together as one report.",
+  "jurisdiction": [{ "coding": [{ "system": "urn:iso:std:iso:3166", "code": "IN", "display": "India" }] }],
+  "topic": [{ "text": "Biochemistry" }],
+  "kind": "ServiceRequest",
+  "code": {
+    "coding": [{ "system": "http://loinc.org", "code": "24325-3", "display": "Hepatic function 2000 panel - Serum or Plasma" }],
+    "text": "Liver function test"
+  },
+  "intent": "order",
+  "priority": "routine",
+  "doNotPerform": false,
+  "participant": [{ "type": "practitioner", "role": { "text": "Laboratory technician" } }],
+  "specimenRequirement": [{ "reference": "SpecimenDefinition/lft-serum-specimen", "display": "Serum from venous blood" }],
+  "observationResultRequirement": [
+    { "reference": "ObservationDefinition/lft-bilirubin-total", "display": "Bilirubin, total" },
+    { "reference": "ObservationDefinition/lft-bilirubin-direct", "display": "Bilirubin, direct" },
+    { "reference": "ObservationDefinition/lft-ast", "display": "AST (SGOT)" },
+    { "reference": "ObservationDefinition/lft-alt", "display": "ALT (SGPT)" },
+    { "reference": "ObservationDefinition/lft-alp", "display": "Alkaline phosphatase" },
+    { "reference": "ObservationDefinition/lft-albumin", "display": "Albumin" }
+  ]
+}

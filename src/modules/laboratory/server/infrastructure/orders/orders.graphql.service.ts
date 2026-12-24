@@ -1,0 +1,54 @@
+import type { Actor } from "@/modules/shared/entities/auth/actor";
+import type { GraphQLClient } from "@/modules/shared/server/graphql";
+import { findPerformer, instant, WRITE } from "@/modules/shared/server/vitals/write-helpers";
+import { findMyPractitionerId } from "@/modules/shared/server/vitals/vitals.documents";
+import type { LabOrder, RespondToOrderInput } from "../../../entities/lab-order";
+import type { LabOrdersService } from "../../domain/orders.service";
+import { createTask } from "./order.documents";
+import { LAB_TASK_SYSTEM } from "./order.mapper";
+import { readOrders } from "./order.reader";
+
+const PAGE = 100;
+
+/** The clinic's orders and the laboratory's answers, from the gateway over GraphQL. */
+export class LabOrdersGraphqlService implements LabOrdersService {
+  constructor(private readonly gateway: GraphQLClient) {}
+
+  async listActive(actor: Actor): Promise<LabOrder[]> {
+    // Finished orders stay on the desk (their own tab), so completed ones are read too.
+    return (await readOrders(this.gateway, actor, [{ name: "status", value: "active,completed" }], PAGE)).orders;
+  }
+
+  async listForPatient(actor: Actor, patientId: string): Promise<LabOrder[]> {
+    return (await readOrders(this.gateway, actor, [{ name: "patient", value: `Patient/${patientId}` }, { name: "status", value: "active,completed" }], PAGE, { payment: true })).orders;
+  }
+
+  async find(actor: Actor, id: string): Promise<LabOrder | null> {
+    return (await readOrders(this.gateway, actor, [{ name: "_id", value: id }], 1, { payment: true })).orders[0] ?? null;
+  }
+
+  async respond(actor: Actor, order: LabOrder, input: RespondToOrderInput): Promise<void> {
+    const performer = await findPerformer(this.gateway, actor);
+    await this.gateway.execute(
+      createTask({
+        resourceType: "Task",
+        // The identifier names the order, so an answer can be found from it; the use case refuses a second answer.
+        identifier: [{ system: LAB_TASK_SYSTEM, value: order.id }],
+        status: input.decision,
+        intent: "order",
+        focus: { reference: `ServiceRequest/${order.id}` },
+        owner: performer,
+        authoredOn: instant(),
+        ...(input.decision === "rejected" && { statusReason: { text: input.reason } }),
+      }),
+      actor,
+      WRITE,
+    );
+  }
+
+  async me(actor: Actor): Promise<{ id: string } | null> {
+    const data = await this.gateway.execute(findMyPractitionerId(), actor);
+    const mine = data.searchMyFhirPractitioners.practitioners[0];
+    return mine ? { id: mine.id } : null;
+  }
+}

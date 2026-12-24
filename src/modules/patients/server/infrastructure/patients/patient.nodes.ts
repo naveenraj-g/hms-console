@@ -1,6 +1,7 @@
 import { z } from "zod";
-import { ADDRESS, CODEABLE_CONCEPT, CONTACT_POINT, HUMAN_NAME, IDENTIFIER, PERIOD, REFERENCE } from "@/modules/shared/server/fhir/fragments";
+import { META, ADDRESS, CODEABLE_CONCEPT, CONTACT_POINT, HUMAN_NAME, IDENTIFIER, PERIOD, REFERENCE } from "@/modules/shared/server/fhir/fragments";
 import {
+  MetaNodeSchema,
   AddressNodeSchema,
   CodeableConceptNodeSchema,
   ContactPointNodeSchema,
@@ -25,7 +26,7 @@ export const LIST_FIELDS = `
 
 export const FIELDS = `
   id
-  meta { lastUpdated }
+  meta { ${META} }
   active
   gender
   birthDate
@@ -55,7 +56,7 @@ export const FIELDS = `
 
 export const PatientNodeSchema = z.object({
   id: z.string(),
-  meta: z.object({ lastUpdated: z.string().nullish() }).nullish(),
+  meta: MetaNodeSchema.nullish(),
   active: z.boolean().nullish(),
   gender: z.string().nullish(),
   birthDate: z.string().nullish(),

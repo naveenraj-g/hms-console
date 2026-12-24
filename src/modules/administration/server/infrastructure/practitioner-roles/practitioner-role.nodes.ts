@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { CODEABLE_CONCEPT, CONTACT_POINT, IDENTIFIER, PERIOD, REFERENCE } from "@/modules/shared/server/fhir/fragments";
-import { CodeableConceptNodeSchema, ContactPointNodeSchema, IdentifierNodeSchema, PeriodNodeSchema, ReferenceNodeSchema } from "@/modules/shared/server/fhir/nodes";
+import { META, CODEABLE_CONCEPT, CONTACT_POINT, IDENTIFIER, PERIOD, REFERENCE } from "@/modules/shared/server/fhir/fragments";
+import { MetaNodeSchema, CodeableConceptNodeSchema, ContactPointNodeSchema, IdentifierNodeSchema, PeriodNodeSchema, ReferenceNodeSchema } from "@/modules/shared/server/fhir/nodes";
 
 export const LIST_FIELDS = `
   id
@@ -14,7 +14,7 @@ export const LIST_FIELDS = `
 
 export const FIELDS = `
   id
-  meta { lastUpdated }
+  meta { ${META} }
   active
   period { ${PERIOD} }
   practitioner { ${REFERENCE} }
@@ -36,7 +36,7 @@ const references = z.array(ReferenceNodeSchema).nullish();
 
 export const PractitionerRoleNodeSchema = z.object({
   id: z.string(),
-  meta: z.object({ lastUpdated: z.string().nullish() }).nullish(),
+  meta: MetaNodeSchema.nullish(),
   active: z.boolean().nullish(),
   period: PeriodNodeSchema.nullish(),
   practitioner: ReferenceNodeSchema.nullish(),

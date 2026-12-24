@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { CODEABLE_CONCEPT, IDENTIFIER, PERIOD, REFERENCE } from "@/modules/shared/server/fhir/fragments";
-import { CodeableConceptNodeSchema, CodingNodeSchema, IdentifierNodeSchema, PeriodNodeSchema, ReferenceNodeSchema } from "@/modules/shared/server/fhir/nodes";
+import { META, CODEABLE_CONCEPT, IDENTIFIER, PERIOD, REFERENCE } from "@/modules/shared/server/fhir/fragments";
+import { MetaNodeSchema, CodeableConceptNodeSchema, CodingNodeSchema, IdentifierNodeSchema, PeriodNodeSchema, ReferenceNodeSchema } from "@/modules/shared/server/fhir/nodes";
 
 const ATTACHMENT = "contentType language url size hash title creation";
 
@@ -18,7 +18,7 @@ export const LIST_FIELDS = `
 
 export const FIELDS = `
   id
-  meta { lastUpdated }
+  meta { ${META} }
   masterIdentifier { ${IDENTIFIER} }
   identifier { ${IDENTIFIER} }
   status
@@ -59,7 +59,7 @@ const references = z.array(ReferenceNodeSchema).nullish();
 
 export const DocumentReferenceNodeSchema = z.object({
   id: z.string(),
-  meta: z.object({ lastUpdated: z.string().nullish() }).nullish(),
+  meta: MetaNodeSchema.nullish(),
   masterIdentifier: IdentifierNodeSchema.nullish(),
   identifier: z.array(IdentifierNodeSchema).nullish(),
   status: z.string().nullish(),
