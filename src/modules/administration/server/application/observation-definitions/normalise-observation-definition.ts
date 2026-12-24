@@ -1,6 +1,11 @@
-import type {
-  ObservationDefinitionCommand,
-} from "../../domain/observation-definitions.service";
+import type { CodeableConcept } from "@/modules/shared/entities/fhir";
+import type { QuantityRangeForm, SimpleQuantityForm } from "../../../entities/observation-definition";
+import type { ObservationDefinitionCommand } from "../../domain/observation-definitions.service";
+
+const hasQuantity = (q: SimpleQuantityForm): boolean => Boolean(q.value || q.unit || q.system || q.code);
+const hasRange = (r: QuantityRangeForm): boolean => hasQuantity(r.low) || hasQuantity(r.high);
+const hasConcept = (c: CodeableConcept): boolean =>
+  Boolean(c.text || c.coding.some((item) => Boolean(item.code || item.display || item.system)));
 
 /** Trims text and drops completely empty qualifiedInterval rows before sending to the gateway. */
 export function normaliseObservationDefinition(command: ObservationDefinitionCommand): ObservationDefinitionCommand {
@@ -12,15 +17,11 @@ export function normaliseObservationDefinition(command: ObservationDefinitionCom
       .filter(
         (row) =>
           Boolean(
-            row.range.low.value ||
-              row.range.high.value ||
-              row.age.low.value ||
-              row.age.high.value ||
-              row.gestationalAge.low.value ||
-              row.gestationalAge.high.value ||
-              row.context.text ||
-              row.context.coding.length > 0 ||
-              row.appliesTo.length > 0 ||
+            hasRange(row.range) ||
+              hasRange(row.age) ||
+              hasRange(row.gestationalAge) ||
+              hasConcept(row.context) ||
+              row.appliesTo.some(hasConcept) ||
               row.gender ||
               row.condition,
           ),

@@ -66,15 +66,16 @@ const FIELD_MAP: Record<string, string> = {
 
 const matchesSearch = (item: ObservationDefinition, q: string): boolean => {
   const needle = q.toLowerCase();
-  return [
+  const candidates: (string | undefined)[] = [
     item.preferredReportName,
     item.code.text,
-    item.code.coding[0]?.display,
-    item.code.coding[0]?.code,
-    item.categories[0]?.text,
-    item.categories[0]?.coding[0]?.display,
-  ].some((value) => value?.toLowerCase().includes(needle));
+    ...item.code.coding.flatMap((c) => [c.display, c.code]),
+    ...item.categories.flatMap((cat) => [cat.text, ...cat.coding.flatMap((c) => [c.display, c.code])]),
+  ];
+  return candidates.some((value) => value?.toLowerCase().includes(needle));
 };
+
+const FETCH_BATCH = 200;
 
 /** Services from the FHIR gateway over GraphQL for ObservationDefinition. */
 export class ObservationDefinitionsGraphqlService implements ObservationDefinitionsService {
@@ -82,27 +83,40 @@ export class ObservationDefinitionsGraphqlService implements ObservationDefiniti
 
   async list(actor: Actor, query: ListObservationDefinitionsQuery): Promise<Page<ObservationDefinition>> {
     const hasClientFilter = Boolean(query.search) || query.dataTypes.length > 0;
-    const data = await this.gateway.execute(
-      searchObservationDefinitions({
-        count: hasClientFilter ? 200 : query.pageSize,
-        offset: hasClientFilter ? 0 : (query.page - 1) * query.pageSize,
-        sort: toFhirSort(query.sort),
-      }),
-      actor,
-    );
-    const result = data.searchFhirObservationDefinitions;
-    const items = result.observationDefinitions.map(toObservationDefinition);
+    const sort = toFhirSort(query.sort);
 
     if (!hasClientFilter) {
+      const data = await this.gateway.execute(
+        searchObservationDefinitions({
+          count: query.pageSize,
+          offset: (query.page - 1) * query.pageSize,
+          sort,
+        }),
+        actor,
+      );
+      const result = data.searchFhirObservationDefinitions;
+      const items = result.observationDefinitions.map(toObservationDefinition);
       return { items, total: result.total ?? items.length };
+    }
+
+    const items: ObservationDefinition[] = [];
+    let offset = 0;
+    while (true) {
+      const data = await this.gateway.execute(
+        searchObservationDefinitions({ count: FETCH_BATCH, offset, sort }),
+        actor,
+      );
+      const result = data.searchFhirObservationDefinitions;
+      const batch = result.observationDefinitions.map(toObservationDefinition);
+      items.push(...batch);
+      const total = result.total;
+      if (batch.length < FETCH_BATCH || (total !== null && total !== undefined && items.length >= total)) break;
+      offset += FETCH_BATCH;
     }
 
     const filtered = items.filter((item) => {
       if (query.search && !matchesSearch(item, query.search)) return false;
-      if (
-        query.dataTypes.length > 0 &&
-        !query.dataTypes.some((dt) => item.permittedDataType.includes(dt))
-      ) {
+      if (query.dataTypes.length > 0 && !query.dataTypes.some((dt) => item.permittedDataType.includes(dt))) {
         return false;
       }
       return true;

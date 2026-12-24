@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Controller, useFieldArray, type UseFormReturn } from "react-hook-form";
 import { Badge } from "@/components/ui/badge";
@@ -8,7 +8,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ConceptListField, IdentifierFields, RowList } from "@/modules/shared/client/fhir";
-import { FormConcept, FormInput, FormSelect, FormSwitch, useErrorTab } from "@/modules/shared/client/forms";
+import { FormConcept, FormInput, FormSelect, FormSwitch, useErrorTab, useErrorText } from "@/modules/shared/client/forms";
 import { emptyIdentifier } from "@/modules/shared/entities/fhir";
 import {
   OBSERVATION_DATA_TYPES,
@@ -43,6 +43,9 @@ export function ObservationDefinitionFormFields({
   serverError: unknown;
 }) {
   const t = useTranslations("administration.observationDefinitions.form");
+  const { field: fieldError } = useErrorText();
+  const dataTypeHelpId = useId();
+  const dataTypeErrorId = useId();
   const { control, formState, watch } = form;
   const [tab, setTab] = useState<TabId>("basic");
 
@@ -102,31 +105,42 @@ export function ObservationDefinitionFormFields({
         <Controller
           control={control}
           name="permittedDataType"
-          render={({ field }) => (
-            <fieldset className="space-y-2">
-              <legend className="text-sm font-medium">{t("basic.permittedDataType")}</legend>
-              <p className="text-xs text-muted-foreground">{t("basic.permittedDataTypeHelp")}</p>
-              <div className="grid grid-cols-2 gap-2 pt-1 sm:grid-cols-4">
-                {OBSERVATION_DATA_TYPES.map((dt) => {
-                  const checked = field.value.includes(dt);
-                  return (
-                    <Label key={dt} className="flex cursor-pointer items-center gap-2 text-sm font-normal">
-                      <Checkbox
-                        checked={checked}
-                        onCheckedChange={(next) => {
-                          const isChecked = next === true;
-                          field.onChange(
-                            isChecked ? [...field.value, dt] : field.value.filter((item) => item !== dt),
-                          );
-                        }}
-                      />
-                      <span>{dt}</span>
-                    </Label>
-                  );
-                })}
-              </div>
-            </fieldset>
-          )}
+          render={({ field, fieldState }) => {
+            const errorText = fieldError(fieldState.error?.message);
+            const describedBy = [dataTypeHelpId, errorText ? dataTypeErrorId : undefined].filter(Boolean).join(" ");
+            return (
+              <fieldset className="space-y-2" aria-invalid={fieldState.invalid} aria-describedby={describedBy}>
+                <legend className="text-sm font-medium">{t("basic.permittedDataType")}</legend>
+                <p id={dataTypeHelpId} className="text-xs text-muted-foreground">
+                  {t("basic.permittedDataTypeHelp")}
+                </p>
+                <div className="grid grid-cols-2 gap-2 pt-1 sm:grid-cols-4">
+                  {OBSERVATION_DATA_TYPES.map((dt) => {
+                    const checked = field.value.includes(dt);
+                    return (
+                      <Label key={dt} className="flex cursor-pointer items-center gap-2 text-sm font-normal">
+                        <Checkbox
+                          checked={checked}
+                          onCheckedChange={(next) => {
+                            const isChecked = next === true;
+                            field.onChange(
+                              isChecked ? [...field.value, dt] : field.value.filter((item) => item !== dt),
+                            );
+                          }}
+                        />
+                        <span>{dt}</span>
+                      </Label>
+                    );
+                  })}
+                </div>
+                {errorText ? (
+                  <p id={dataTypeErrorId} className="text-sm text-destructive" role="alert">
+                    {errorText}
+                  </p>
+                ) : null}
+              </fieldset>
+            );
+          }}
         />
 
         <ConceptListField
@@ -256,7 +270,7 @@ export function ObservationDefinitionFormFields({
                 <FormInput
                   control={control}
                   name={`qualifiedInterval.${index}.age.low.unit`}
-                  label={t("intervals.ageUnit")}
+                  label={t("intervals.ageLowUnit")}
                 />
                 <FormInput
                   control={control}
@@ -266,7 +280,30 @@ export function ObservationDefinitionFormFields({
                 <FormInput
                   control={control}
                   name={`qualifiedInterval.${index}.age.high.unit`}
-                  label={t("intervals.ageUnit")}
+                  label={t("intervals.ageHighUnit")}
+                />
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-4">
+                <FormInput
+                  control={control}
+                  name={`qualifiedInterval.${index}.gestationalAge.low.value`}
+                  label={t("intervals.gestationalAgeLow")}
+                />
+                <FormInput
+                  control={control}
+                  name={`qualifiedInterval.${index}.gestationalAge.low.unit`}
+                  label={t("intervals.gestationalAgeLowUnit")}
+                />
+                <FormInput
+                  control={control}
+                  name={`qualifiedInterval.${index}.gestationalAge.high.value`}
+                  label={t("intervals.gestationalAgeHigh")}
+                />
+                <FormInput
+                  control={control}
+                  name={`qualifiedInterval.${index}.gestationalAge.high.unit`}
+                  label={t("intervals.gestationalAgeHighUnit")}
                 />
               </div>
 
