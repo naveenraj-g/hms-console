@@ -1,0 +1,80 @@
+{
+  "form": {
+    "tabs": {
+      "label": "Specimen definition sections",
+      "needsAttention": "Needs attention",
+      "basic": "Basic",
+      "tested": "Tested specimens",
+      "identifier": "Identifier"
+    },
+    "basic": {
+      "typeCollected": "Sample type collected",
+      "typeCollectedHelp": "The kind of biological specimen collected from the patient (for example venous blood or urine).",
+      "timeAspect": "Timing / aspect",
+      "timeAspectHelp": "Time aspect of collection, such as morning fasting or 24-hour.",
+      "collection": "Collection methods",
+      "collectionHelp": "How the specimen is collected (for example venipuncture or midstream catch).",
+      "addCollection": "Add collection method",
+      "patientPreparation": "Patient preparation",
+      "patientPreparationHelp": "Instructions for the patient before collection, such as fasting.",
+      "addPreparation": "Add preparation"
+    },
+    "tested": {
+      "title": "Tested specimen forms and containers",
+      "help": "Containers, volume requirements, retention time, and rejection criteria for laboratory testing.",
+      "add": "Add tested specimen",
+      "preference": "Preference",
+      "preferences": {
+        "preferred": "Preferred",
+        "alternate": "Alternate"
+      },
+      "isDerived": "Derived specimen",
+      "isDerivedHelp": "Turn on if this tested form is derived (for example serum or plasma separated from whole blood).",
+      "type": "Tested specimen type",
+      "requirement": "Requirements",
+      "retentionTime": "Retention time",
+      "retentionValue": "Retention value",
+      "retentionUnit": "Retention unit",
+      "rejectionCriterion": "Rejection criteria",
+      "rejectionCriterionHelp": "Reasons the laboratory may reject the sample (for example hemolyzed or insufficient volume).",
+      "addRejection": "Add rejection criterion",
+      "container": {
+        "type": "Container type",
+        "cap": "Cap color / type",
+        "material": "Container material",
+        "capacityValue": "Capacity value",
+        "capacityUnit": "Capacity unit",
+        "minVolumeValue": "Min volume value",
+        "minVolumeUnit": "Min volume unit",
+        "minVolumeText": "Minimum volume (text)",
+        "minimumVolume": "Minimum volume",
+        "capacity": "Capacity",
+        "description": "Container description",
+        "preparation": "Container preparation",
+        "additive": "Container additives",
+        "additiveHelp": "Additives or preservatives inside the container (for example EDTA or heparin).",
+        "addAdditive": "Add additive",
+        "additiveConcept": "Additive"
+      },
+      "handling": {
+        "title": "Handling instructions",
+        "help": "Temperature range, storage duration, and handling steps.",
+        "add": "Add handling step",
+        "temperatureQualifier": "Temperature qualifier",
+        "temperatureRange": "Temperature range",
+        "tempLowValue": "Min temp",
+        "tempLowUnit": "Min temp unit",
+        "tempHighValue": "Max temp",
+        "tempHighUnit": "Max temp unit",
+        "maxDuration": "Max duration",
+        "maxDurationValue": "Max duration",
+        "maxDurationUnit": "Duration unit",
+        "instruction": "Handling instruction"
+      }
+    },
+    "identifier": {
+      "help": "External or local identifier assigned to this specimen definition."
+    }
+  }
+}
+

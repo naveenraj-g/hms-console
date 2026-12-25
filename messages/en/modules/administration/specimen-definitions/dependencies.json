@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "titleDelete": "{name} cannot be deleted yet",
+    "descriptionDelete": "These tests still ask for this sample type. Remove it from them first, or deleting it would drop the sample guide from each test.",
+    "kinds": {
+      "activityDefinition": "Tests that use it ({count})"
+    }
+  }
+}
+

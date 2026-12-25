@@ -1,0 +1,15 @@
+{
+  "create": {
+    "meta": {
+      "title": "New specimen definition"
+    },
+    "title": "New specimen definition",
+    "intro": "Define a sample template with its collection method, container, and handling requirements.",
+    "submit": "Create specimen definition",
+    "submitting": "Creating…",
+    "cancel": "Cancel",
+    "saved": "Specimen definition created",
+    "savedDetail": "\"{name}\" has been saved."
+  }
+}
+

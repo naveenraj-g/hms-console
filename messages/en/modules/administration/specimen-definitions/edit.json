@@ -1,0 +1,15 @@
+{
+  "edit": {
+    "meta": {
+      "title": "Edit specimen definition"
+    },
+    "title": "Edit specimen definition",
+    "intro": "Update the sample type, collection details, containers, or rejection criteria.",
+    "submit": "Save changes",
+    "submitting": "Saving…",
+    "cancel": "Cancel",
+    "saved": "Specimen definition updated",
+    "savedDetail": "\"{name}\" has been updated."
+  }
+}
+
