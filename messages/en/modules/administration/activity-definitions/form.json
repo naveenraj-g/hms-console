@@ -1,0 +1,63 @@
+{
+  "form": {
+    "tabs": {
+      "label": "Activity definition sections",
+      "needsAttention": "Needs attention",
+      "basic": "Basic",
+      "requirements": "Requirements",
+      "metadata": "Metadata",
+      "identifiers": "Identifiers"
+    },
+    "basic": {
+      "title": "Title",
+      "titleHelp": "Human-friendly name of the test, scan, or procedure (for example Complete Blood Count).",
+      "status": "Status",
+      "name": "Computer name",
+      "nameHelp": "Optional machine-friendly identifier (letters, numbers, underscores).",
+      "subtitle": "Subtitle",
+      "code": "Test / procedure code",
+      "codeHelp": "The LOINC or SNOMED code identifying this test or scan.",
+      "kind": "Resource kind",
+      "intent": "Intent",
+      "priority": "Default priority",
+      "noneOption": "Not specified",
+      "doNotPerform": "Do not perform",
+      "doNotPerformHelp": "Turn on if this definition represents a contraindication or action not to be performed.",
+      "usage": "Clinical usage / preparation",
+      "usageHelp": "Instructions shown to staff or patients (for example fasting requirements).",
+      "description": "Description",
+      "purpose": "Purpose"
+    },
+    "requirements": {
+      "specimen": "Specimen requirements",
+      "specimenHelp": "References to SpecimenDefinition records (for example SpecimenDefinition/<id>).",
+      "addSpecimen": "Add specimen requirement",
+      "observation": "Observation result requirements",
+      "observationHelp": "References to ObservationDefinition records (for example ObservationDefinition/<id>).",
+      "addObservation": "Add observation requirement",
+      "reference": "Resource reference",
+      "display": "Display label",
+      "location": "Delivery location",
+      "locationHelp": "Optional clinic or lab location where this test or scan is performed.",
+      "bodySite": "Body sites",
+      "bodySiteHelp": "Anatomical sites associated with this procedure or scan.",
+      "addBodySite": "Add body site",
+      "topic": "Topics",
+      "topicHelp": "Clinical categories or topics for grouping.",
+      "addTopic": "Add topic"
+    },
+    "metadata": {
+      "url": "Canonical URL",
+      "version": "Version",
+      "publisher": "Publisher",
+      "experimental": "Experimental",
+      "experimentalHelp": "Turn on if this definition is for testing only and not yet for clinical use.",
+      "copyright": "Copyright"
+    },
+    "identifiers": {
+      "title": "Identifiers",
+      "help": "External or local codes assigned to this activity definition.",
+      "add": "Add identifier"
+    }
+  }
+}

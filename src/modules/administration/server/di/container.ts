@@ -10,6 +10,7 @@ import {
   registerPractitionersModule,
   registerPractitionerRolesModule,
   registerObservationDefinitionsModule,
+  registerActivityDefinitionsModule,
 } from "./modules";
 import type { AdministrationRegistry } from "./types";
 
@@ -29,6 +30,7 @@ registerEndpointsModule(container);
 registerPractitionersModule(container);
 registerPractitionerRolesModule(container);
 registerObservationDefinitionsModule(container);
+registerActivityDefinitionsModule(container);
 
 /**
  * Resolve a dependency of this module: `administration("ListOrganizations")`. The signature is the typed part (key in,

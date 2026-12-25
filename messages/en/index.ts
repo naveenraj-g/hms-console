@@ -21,6 +21,10 @@ import administrationHealthcareServicesCreate from "./modules/administration/hea
 import administrationHealthcareServicesEdit from "./modules/administration/healthcare-services/edit.json";
 import administrationObservationDefinitionsList from "./modules/administration/observation-definitions/list.json";
 import administrationObservationDefinitionsDependencies from "./modules/administration/observation-definitions/dependencies.json";
+import administrationActivityDefinitionsList from "./modules/administration/activity-definitions/list.json";
+import administrationActivityDefinitionsForm from "./modules/administration/activity-definitions/form.json";
+import administrationActivityDefinitionsCreate from "./modules/administration/activity-definitions/create.json";
+import administrationActivityDefinitionsEdit from "./modules/administration/activity-definitions/edit.json";
 import administrationObservationDefinitionsForm from "./modules/administration/observation-definitions/form.json";
 import administrationObservationDefinitionsCreate from "./modules/administration/observation-definitions/create.json";
 import administrationObservationDefinitionsEdit from "./modules/administration/observation-definitions/edit.json";
@@ -189,6 +193,12 @@ const messages = {
       ...administrationObservationDefinitionsForm,
       ...administrationObservationDefinitionsCreate,
       ...administrationObservationDefinitionsEdit,
+    },
+    activityDefinitions: {
+      ...administrationActivityDefinitionsList,
+      ...administrationActivityDefinitionsForm,
+      ...administrationActivityDefinitionsCreate,
+      ...administrationActivityDefinitionsEdit,
     },
     organizations: {
       ...administrationOrganizationsList,

@@ -85,6 +85,16 @@ import type {
   GetObservationDefinitionDependencies,
 } from "../application/observation-definitions";
 import type { ObservationDefinitionsService } from "../domain/observation-definitions.service";
+import type {
+  ListActivityDefinitions,
+  GetActivityDefinition,
+  ViewActivityDefinition,
+  CreateActivityDefinition,
+  CreateActivityDefinitionFromJson,
+  UpdateActivityDefinition,
+  DeleteActivityDefinition,
+} from "../application/activity-definitions";
+import type { ActivityDefinitionsService } from "../domain/activity-definitions.service";
 
 /**
  * Everything this module can resolve, by name. Typed: a wrong name or a wrong dependency is a compile
@@ -172,4 +182,13 @@ export interface AdministrationRegistry {
   UpdateObservationDefinition: UpdateObservationDefinition;
   DeleteObservationDefinition: DeleteObservationDefinition;
   GetObservationDefinitionDependencies: GetObservationDefinitionDependencies;
+  // ActivityDefinitions
+  ActivityDefinitionsService: ActivityDefinitionsService;
+  ListActivityDefinitions: ListActivityDefinitions;
+  GetActivityDefinition: GetActivityDefinition;
+  ViewActivityDefinition: ViewActivityDefinition;
+  CreateActivityDefinition: CreateActivityDefinition;
+  CreateActivityDefinitionFromJson: CreateActivityDefinitionFromJson;
+  UpdateActivityDefinition: UpdateActivityDefinition;
+  DeleteActivityDefinition: DeleteActivityDefinition;
 }
