@@ -85,6 +85,17 @@ import type {
   GetObservationDefinitionDependencies,
 } from "../application/observation-definitions";
 import type { ObservationDefinitionsService } from "../domain/observation-definitions.service";
+import type {
+  ListSpecimenDefinitions,
+  GetSpecimenDefinition,
+  ViewSpecimenDefinition,
+  CreateSpecimenDefinition,
+  CreateSpecimenDefinitionFromJson,
+  UpdateSpecimenDefinition,
+  DeleteSpecimenDefinition,
+  GetSpecimenDefinitionDependencies,
+} from "../application/specimen-definitions";
+import type { SpecimenDefinitionsService } from "../domain/specimen-definitions.service";
 
 /**
  * Everything this module can resolve, by name. Typed: a wrong name or a wrong dependency is a compile
@@ -172,4 +183,14 @@ export interface AdministrationRegistry {
   UpdateObservationDefinition: UpdateObservationDefinition;
   DeleteObservationDefinition: DeleteObservationDefinition;
   GetObservationDefinitionDependencies: GetObservationDefinitionDependencies;
+  // SpecimenDefinitions
+  SpecimenDefinitionsService: SpecimenDefinitionsService;
+  ListSpecimenDefinitions: ListSpecimenDefinitions;
+  GetSpecimenDefinition: GetSpecimenDefinition;
+  ViewSpecimenDefinition: ViewSpecimenDefinition;
+  CreateSpecimenDefinition: CreateSpecimenDefinition;
+  CreateSpecimenDefinitionFromJson: CreateSpecimenDefinitionFromJson;
+  UpdateSpecimenDefinition: UpdateSpecimenDefinition;
+  DeleteSpecimenDefinition: DeleteSpecimenDefinition;
+  GetSpecimenDefinitionDependencies: GetSpecimenDefinitionDependencies;
 }

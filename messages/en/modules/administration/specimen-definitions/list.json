@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "title": "Sample types"
+  },
+  "title": "Sample types",
+  "intro": "Templates that define specimen types, collection methods, containers, and handling instructions.",
+  "new": "New specimen definition",
+  "searchPlaceholder": "Search by sample type, collection, or container…",
+  "columns": {
+    "name": "Sample type",
+    "collection": "Collection",
+    "container": "Container",
+    "timeAspect": "Timing",
+    "tested": "Tested forms",
+    "updated": "Updated",
+    "actions": "Actions"
+  },
+  "delete": {
+    "title": "Delete specimen definition?",
+    "description": "This will permanently delete \"{name}\" from the server.",
+    "confirm": "Delete",
+    "deleting": "Deleting…",
+    "cancel": "Cancel",
+    "done": "Specimen definition deleted",
+    "doneDetail": "\"{name}\" has been deleted."
+  }
+}
+
