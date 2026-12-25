@@ -49,7 +49,27 @@
         "minVolumeText": "Minimum volume (text)",
         "minimumVolume": "Minimum volume",
         "capacity": "Capacity",
-        "description": "Container description"
+        "description": "Container description",
+        "preparation": "Container preparation",
+        "additive": "Container additives",
+        "additiveHelp": "Additives or preservatives inside the container (for example EDTA or heparin).",
+        "addAdditive": "Add additive",
+        "additiveConcept": "Additive"
+      },
+      "handling": {
+        "title": "Handling instructions",
+        "help": "Temperature range, storage duration, and handling steps.",
+        "add": "Add handling step",
+        "temperatureQualifier": "Temperature qualifier",
+        "temperatureRange": "Temperature range",
+        "tempLowValue": "Min temp",
+        "tempLowUnit": "Min temp unit",
+        "tempHighValue": "Max temp",
+        "tempHighUnit": "Max temp unit",
+        "maxDuration": "Max duration",
+        "maxDurationValue": "Max duration",
+        "maxDurationUnit": "Duration unit",
+        "instruction": "Handling instruction"
       }
     },
     "identifier": {

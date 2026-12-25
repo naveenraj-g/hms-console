@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { useFieldArray, type UseFormReturn } from "react-hook-form";
+import { useFieldArray, type Control, type UseFormReturn } from "react-hook-form";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ConceptListField, IdentifierFields, RowList } from "@/modules/shared/client/fhir";
@@ -16,6 +16,8 @@ import {
 } from "@/modules/shared/client/forms";
 import {
   SPECIMEN_PREFERENCES,
+  emptySpecimenAdditive,
+  emptySpecimenHandling,
   emptySpecimenTypeTested,
   type TSpecimenDefinitionForm,
 } from "../../../entities/specimen-definition";
@@ -30,6 +32,119 @@ const TAB_FIELDS: Record<TabId, (keyof TSpecimenDefinitionForm)[]> = {
   identifier: ["identifier"],
 };
 const TAB_ORDER = Object.keys(TAB_FIELDS) as TabId[];
+
+function ContainerAdditives({
+  control,
+  index,
+}: {
+  control: Control<TSpecimenDefinitionForm>;
+  index: number;
+}) {
+  const t = useTranslations("administration.specimenDefinitions.form.tested.container");
+  const additives = useFieldArray({ control, name: `typeTested.${index}.container.additive` });
+
+  return (
+    <div className="space-y-2">
+      <div className="space-y-0.5">
+        <h4 className="text-sm font-medium">{t("additive")}</h4>
+        <p className="text-xs text-muted-foreground">{t("additiveHelp")}</p>
+      </div>
+      <RowList
+        rows={additives.fields}
+        addLabel={t("addAdditive")}
+        onAdd={() => additives.append(emptySpecimenAdditive())}
+        onRemove={additives.remove}
+      >
+        {(aIndex) => (
+          <FormConcept
+            control={control}
+            name={`typeTested.${index}.container.additive.${aIndex}.additiveCodeableConcept`}
+            resource={RESOURCE}
+            field="typeTested.container.additive.additiveCodeableConcept"
+            label={t("additiveConcept")}
+          />
+        )}
+      </RowList>
+    </div>
+  );
+}
+
+function SpecimenHandlings({
+  control,
+  index,
+}: {
+  control: Control<TSpecimenDefinitionForm>;
+  index: number;
+}) {
+  const t = useTranslations("administration.specimenDefinitions.form.tested.handling");
+  const handlings = useFieldArray({ control, name: `typeTested.${index}.handling` });
+
+  return (
+    <div className="space-y-2">
+      <div className="space-y-0.5">
+        <h4 className="text-sm font-medium">{t("title")}</h4>
+        <p className="text-xs text-muted-foreground">{t("help")}</p>
+      </div>
+      <RowList
+        rows={handlings.fields}
+        addLabel={t("add")}
+        onAdd={() => handlings.append(emptySpecimenHandling())}
+        onRemove={handlings.remove}
+      >
+        {(hIndex) => (
+          <div className="space-y-4">
+            <FormConcept
+              control={control}
+              name={`typeTested.${index}.handling.${hIndex}.temperatureQualifier`}
+              resource={RESOURCE}
+              field="typeTested.handling.temperatureQualifier"
+              label={t("temperatureQualifier")}
+            />
+            <div className="grid gap-4 sm:grid-cols-4">
+              <FormInput
+                control={control}
+                name={`typeTested.${index}.handling.${hIndex}.temperatureRange.low.value`}
+                label={t("tempLowValue")}
+              />
+              <FormInput
+                control={control}
+                name={`typeTested.${index}.handling.${hIndex}.temperatureRange.low.unit`}
+                label={t("tempLowUnit")}
+              />
+              <FormInput
+                control={control}
+                name={`typeTested.${index}.handling.${hIndex}.temperatureRange.high.value`}
+                label={t("tempHighValue")}
+              />
+              <FormInput
+                control={control}
+                name={`typeTested.${index}.handling.${hIndex}.temperatureRange.high.unit`}
+                label={t("tempHighUnit")}
+              />
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <FormInput
+                control={control}
+                name={`typeTested.${index}.handling.${hIndex}.maxDuration.value`}
+                label={t("maxDurationValue")}
+              />
+              <FormInput
+                control={control}
+                name={`typeTested.${index}.handling.${hIndex}.maxDuration.unit`}
+                label={t("maxDurationUnit")}
+              />
+            </div>
+            <FormTextarea
+              control={control}
+              name={`typeTested.${index}.handling.${hIndex}.instruction`}
+              label={t("instruction")}
+            />
+          </div>
+        )}
+      </RowList>
+    </div>
+  );
+}
 
 /**
  * Every field of a SpecimenDefinition, in tabs, shared by the create and edit forms.
@@ -207,6 +322,14 @@ export function SpecimenDefinitionFormFields({
                 />
               </div>
 
+              <FormTextarea
+                control={control}
+                name={`typeTested.${index}.container.preparation`}
+                label={t("tested.container.preparation")}
+              />
+
+              <ContainerAdditives control={control} index={index} />
+
               <div className="grid gap-4 sm:grid-cols-2">
                 <FormInput
                   control={control}
@@ -235,6 +358,8 @@ export function SpecimenDefinitionFormFields({
                 help={t("tested.rejectionCriterionHelp")}
                 add={t("tested.addRejection")}
               />
+
+              <SpecimenHandlings control={control} index={index} />
             </div>
           )}
         </RowList>
@@ -247,4 +372,3 @@ export function SpecimenDefinitionFormFields({
     </Tabs>
   );
 }
-

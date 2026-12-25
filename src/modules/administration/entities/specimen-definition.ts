@@ -73,17 +73,29 @@ export const SpecimenHandlingSchema = z.object({
 });
 export type SpecimenHandling = z.infer<typeof SpecimenHandlingSchema>;
 
-export const SpecimenContainerSchema = z.object({
-  material: CodeableConceptSchema,
-  type: CodeableConceptSchema,
-  cap: CodeableConceptSchema,
-  description: z.string().trim().max(500),
-  capacity: SpecimenQuantityFormSchema,
-  minimumVolumeQuantity: SpecimenQuantityFormSchema,
-  minimumVolumeString: z.string().trim().max(120),
-  additive: z.array(SpecimenAdditiveSchema).max(10),
-  preparation: z.string().trim().max(500),
-});
+export const SpecimenContainerSchema = z
+  .object({
+    material: CodeableConceptSchema,
+    type: CodeableConceptSchema,
+    cap: CodeableConceptSchema,
+    description: z.string().trim().max(500),
+    capacity: SpecimenQuantityFormSchema,
+    minimumVolumeQuantity: SpecimenQuantityFormSchema,
+    minimumVolumeString: z.string().trim().max(120),
+    additive: z.array(SpecimenAdditiveSchema).max(10),
+    preparation: z.string().trim().max(500),
+  })
+  .refine(
+    (c) =>
+      !(
+        c.minimumVolumeString &&
+        (c.minimumVolumeQuantity.value ||
+          c.minimumVolumeQuantity.unit ||
+          c.minimumVolumeQuantity.system ||
+          c.minimumVolumeQuantity.code)
+      ),
+    { path: ["minimumVolumeString"], message: "validation.exclusiveMinimumVolume" },
+  );
 export type SpecimenContainer = z.infer<typeof SpecimenContainerSchema>;
 
 export const SpecimenTypeTestedSchema = z.object({

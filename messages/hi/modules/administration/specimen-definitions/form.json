@@ -49,7 +49,27 @@
         "minVolumeText": "न्यूनतम मात्रा (पाठ)",
         "minimumVolume": "न्यूनतम मात्रा",
         "capacity": "क्षमता",
-        "description": "कंटेनर विवरण"
+        "description": "कंटेनर विवरण",
+        "preparation": "कंटेनर तैयारी",
+        "additive": "कंटेनर एडिटिव्स",
+        "additiveHelp": "कंटेनर के अंदर मौजूद एडिटिव्स या प्रिजर्वेटिव्स (जैसे EDTA या हेपरिन)।",
+        "addAdditive": "एडिटिव जोड़ें",
+        "additiveConcept": "एडिटिव"
+      },
+      "handling": {
+        "title": "हैंडलिंग निर्देश",
+        "help": "तापमान सीमा, भंडारण अवधि और हैंडलिंग चरण।",
+        "add": "हैंडलिंग चरण जोड़ें",
+        "temperatureQualifier": "तापमान प्रकार",
+        "temperatureRange": "तापमान सीमा",
+        "tempLowValue": "न्यूनतम तापमान",
+        "tempLowUnit": "न्यूनतम इकाई",
+        "tempHighValue": "अधिकतम तापमान",
+        "tempHighUnit": "अधिकतम इकाई",
+        "maxDuration": "अधिकतम अवधि",
+        "maxDurationValue": "अधिकतम अवधि",
+        "maxDurationUnit": "अवधि इकाई",
+        "instruction": "हैंडलिंग निर्देश"
       }
     },
     "identifier": {

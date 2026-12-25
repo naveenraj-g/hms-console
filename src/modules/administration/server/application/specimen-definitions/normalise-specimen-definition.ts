@@ -57,6 +57,7 @@ export function normaliseSpecimenDefinition(command: SpecimenDefinitionCommand):
         (row) =>
           Boolean(
             row.isDerived ||
+              row.preference === "alternate" ||
               hasConcept(row.type) ||
               hasContainer(row.container) ||
               row.requirement ||

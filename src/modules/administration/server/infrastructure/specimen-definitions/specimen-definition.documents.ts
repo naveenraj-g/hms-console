@@ -16,6 +16,7 @@ const QUANTITY_RANGE = `low { ${SIMPLE_QUANTITY} } high { ${SIMPLE_QUANTITY} }`;
 const LIST_FIELDS = `
   id
   meta { lastUpdated }
+  identifier { ${IDENTIFIER} }
   typeCollected { ${CODEABLE_CONCEPT} }
   timeAspect
   collection { ${CODEABLE_CONCEPT} }

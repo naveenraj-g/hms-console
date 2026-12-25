@@ -49,7 +49,27 @@
         "minVolumeText": "குறைந்த அளவு (உரை)",
         "minimumVolume": "குறைந்த அளவு",
         "capacity": "கொள்ளளவு",
-        "description": "கொள்கலன் விளக்கம்"
+        "description": "கொள்கலன் விளக்கம்",
+        "preparation": "கொள்கலன் தயாரிப்பு",
+        "additive": "கொள்கலன் சேர்க்கைகள்",
+        "additiveHelp": "கொள்கலனுக்குள் உள்ள சேர்க்கைகள் அல்லது பாதுகாப்பிகள் (எ.கா. EDTA அல்லது ஹெப்பரின்).",
+        "addAdditive": "சேர்க்கையைச் சேர்",
+        "additiveConcept": "சேர்க்கை"
+      },
+      "handling": {
+        "title": "கையாளுதல் வழிமுறைகள்",
+        "help": "வெப்பநிலை வரம்பு, சேமிப்பு காலம் மற்றும் கையாளுதல் படிகள்.",
+        "add": "கையாளுதல் படியைச் சேர்",
+        "temperatureQualifier": "வெப்பநிலை வகை",
+        "temperatureRange": "வெப்பநிலை வரம்பு",
+        "tempLowValue": "குறைந்த வெப்பநிலை",
+        "tempLowUnit": "குறைந்த அலகு",
+        "tempHighValue": "அதிக வெப்பநிலை",
+        "tempHighUnit": "அதிக அலகு",
+        "maxDuration": "அதிகபட்ச காலம்",
+        "maxDurationValue": "அதிகபட்ச காலம்",
+        "maxDurationUnit": "கால அலகு",
+        "instruction": "கையாளுதல் வழிமுறை"
       }
     },
     "identifier": {
