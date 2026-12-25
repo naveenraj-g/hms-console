@@ -68,6 +68,8 @@ const matchesSearch = (item: SpecimenDefinition, q: string): boolean => {
 };
 
 const FETCH_BATCH = 200;
+/** The most pages a search reads, so a very large list can never keep a request busy (2000 definitions). */
+const SEARCH_BATCHES = 10;
 const MAX_BATCHES = 50;
 
 /** Services from the FHIR gateway over GraphQL for SpecimenDefinition. */
@@ -92,7 +94,7 @@ export class SpecimenDefinitionsGraphqlService implements SpecimenDefinitionsSer
 
     const items: SpecimenDefinition[] = [];
     let offset = 0;
-    while (true) {
+    for (let batchNumber = 0; batchNumber < SEARCH_BATCHES; batchNumber++) {
       const data = await this.gateway.execute(
         searchSpecimenDefinitions({ count: FETCH_BATCH, offset, sort }),
         actor,

@@ -121,6 +121,8 @@ const RequiredCodeableConceptSchema = CodeableConceptSchema.refine(
 
 /**
  * The create and edit form, shared by the browser form and the server action. Covers FHIR R4 `SpecimenDefinition`.
+ * Not covered (an edit would remove them, the update replaces `typeTested`): `typeTested.testingDestination` and
+ * `typeTested.container.additive.additiveReference`. Our own definitions use neither.
  */
 export const SpecimenDefinitionFormSchema = z.object({
   identifier: OptionalIdentifierSchema,
