@@ -1,0 +1,28 @@
+{
+  "medications": {
+    "placeholder": "Search a medicine…",
+    "search": "Type a name, a brand or what it is for…",
+    "empty": "No medicine matches. You can still use what you typed.",
+    "useTyped": "Use “{text}” as typed",
+    "loading": "Loading…",
+    "error": "Could not load the list. Try again.",
+    "more": "{count} more. Type more to narrow the list.",
+    "clear": "Clear",
+    "groups": {
+      "acidAndStomach": "Acid and stomach",
+      "nauseaAndMotility": "Nausea and motility",
+      "crampsAndSpasm": "Cramps and spasm",
+      "bowelAndStools": "Bowel and stools",
+      "liverAndBile": "Liver and bile",
+      "heartAndFluidBalance": "Heart and fluid balance",
+      "hepatitisBAndC": "Hepatitis B and C",
+      "infections": "Infections",
+      "inflammatoryBowelAndSteroids": "Inflammatory bowel and steroids",
+      "pancreasAndDigestion": "Pancreas and digestion",
+      "vitaminsAndMinerals": "Vitamins and minerals",
+      "painAndFever": "Pain and fever",
+      "diabetesAndCholesterol": "Diabetes and cholesterol",
+      "fluidsAndInjections": "Fluids and injections"
+    }
+  }
+}

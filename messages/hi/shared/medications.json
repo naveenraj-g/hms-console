@@ -1,0 +1,28 @@
+{
+  "medications": {
+    "placeholder": "दवा खोजें…",
+    "search": "नाम, ब्रांड या उपयोग लिखें…",
+    "empty": "कोई दवा नहीं मिली। आप जो लिखा है उसे वैसे ही उपयोग कर सकते हैं।",
+    "useTyped": "“{text}” को जैसा लिखा है वैसा ही उपयोग करें",
+    "loading": "लोड हो रहा है…",
+    "error": "सूची लोड नहीं हो सकी। फिर कोशिश करें।",
+    "more": "{count} और हैं। सूची छोटी करने के लिए और लिखें।",
+    "clear": "हटाएँ",
+    "groups": {
+      "acidAndStomach": "अम्लता और पेट",
+      "nauseaAndMotility": "मतली और पेट की गति",
+      "crampsAndSpasm": "ऐंठन और मरोड़",
+      "bowelAndStools": "आंत और मल",
+      "liverAndBile": "लिवर और पित्त",
+      "heartAndFluidBalance": "हृदय और शरीर में तरल संतुलन",
+      "hepatitisBAndC": "हेपेटाइटिस बी और सी",
+      "infections": "संक्रमण",
+      "inflammatoryBowelAndSteroids": "आंत की सूजन और स्टेरॉयड",
+      "pancreasAndDigestion": "अग्न्याशय और पाचन",
+      "vitaminsAndMinerals": "विटामिन और खनिज",
+      "painAndFever": "दर्द और बुखार",
+      "diabetesAndCholesterol": "मधुमेह और कोलेस्ट्रॉल",
+      "fluidsAndInjections": "तरल और इंजेक्शन"
+    }
+  }
+}

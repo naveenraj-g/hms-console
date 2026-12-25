@@ -3,6 +3,7 @@ import { z } from "zod";
 
 export { expandValueSet, type ValueSetPage, type ValueSetQuery } from "./value-sets";
 export { searchOrderableServices, type OrderableQuery } from "./orderable-services";
+export { searchMedications, type MedicationQuery } from "./medications";
 import type { Actor } from "@/modules/shared/entities/auth/actor";
 import type { TerminologyPage, TerminologyQuery } from "@/modules/shared/entities/terminology";
 import { graphQLClient, type GraphQLOperation } from "@/modules/shared/server/graphql";

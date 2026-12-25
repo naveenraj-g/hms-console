@@ -4,6 +4,8 @@ export const terminologyKeys = {
   field: (resource: string, field: string, q: string) => ["terminology", "field", resource, field, q] as const,
   /** The clinic's whole list of orderable tests and scans (small, so it is read once and filtered on screen). */
   orderable: () => ["terminology", "orderable"] as const,
+  /** The clinic's whole list of medicines (small, so it is read once and filtered on screen). */
+  medications: () => ["terminology", "medications"] as const,
 };
 
 export const referenceKeys = {

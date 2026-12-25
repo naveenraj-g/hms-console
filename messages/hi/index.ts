@@ -78,6 +78,7 @@ import diagnostics from "./shared/diagnostics.json";
 import lifestyle from "./shared/lifestyle.json";
 import vitals from "./shared/vitals.json";
 import orderable from "./shared/orderable.json";
+import medications from "./shared/medications.json";
 import categories from "./categories.json";
 import m_asset_management from "./modules/asset-management.json";
 import m_blood_bank from "./modules/blood-bank.json";
@@ -202,6 +203,7 @@ const messages = {
   ...diagnostics,
   ...vitals,
   ...orderable,
+  ...medications,
   ...lifestyle,
   ...files,
   ...notices,

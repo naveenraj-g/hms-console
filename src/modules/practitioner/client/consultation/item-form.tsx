@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { ConceptPicker } from "@/modules/shared/client/terminology/concept-picker";
+import { MedicationPicker } from "@/modules/shared/client/terminology/medication-picker";
 import { OrderablePicker } from "@/modules/shared/client/terminology/orderable-picker";
 import { orderableCategory } from "@/modules/shared/entities/terminology/orderable-services";
 import { ITEM_FIELDS, type ItemData, type NoteKind } from "../../entities/note";
@@ -98,6 +99,41 @@ export function ItemForm({
                         next.category = category.display;
                         next.category_code = category.code;
                       }
+                    } else {
+                      next.display = choice.text;
+                    }
+                    setValues(next);
+                  }}
+                />
+              </div>
+            );
+          }
+          // A medicine is found in the clinic's own list too (its code and code system are kept beside the name).
+          if (kind === "medication_request" && name === "display") {
+            return (
+              <div key={name} className="flex flex-col gap-1.5 sm:col-span-2">
+                <label htmlFor={id} className="text-sm font-medium">
+                  {t(`fields.${name as "display"}`)}
+                </label>
+                <MedicationPicker
+                  id={id}
+                  value={values.display ?? ""}
+                  invalid={error === t("required") ? true : undefined}
+                  onClear={() => {
+                    const next = { ...values };
+                    for (const key of ["display", "display_code", "display_system", "display_official"]) delete next[key];
+                    setValues(next);
+                  }}
+                  onPick={(choice) => {
+                    const next = { ...values };
+                    for (const key of ["display_code", "display_system", "display_official"]) delete next[key];
+                    if ("medicine" in choice) {
+                      const { medicine } = choice;
+                      next.display = medicine.name;
+                      next.display_code = medicine.code;
+                      next.display_system = medicine.system;
+                      // The code system's own wording goes on the coding; the clinic's name above stays the prescription's text.
+                      next.display_official = medicine.officialName;
                     } else {
                       next.display = choice.text;
                     }

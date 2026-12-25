@@ -8,7 +8,7 @@ import {
   type OrderableKind,
   type OrderablePage,
 } from "@/modules/shared/entities/terminology/orderable-services";
-import { expandValueSet } from "./value-sets";
+import { expandWholeValueSet } from "./value-sets";
 
 export interface OrderableQuery {
   /** Only pathology or only imaging; leave out for both. */
@@ -19,25 +19,21 @@ export interface OrderableQuery {
 }
 
 /** The value sets are small (tens of tests), so they are read whole; the terminology service's own text search only knows LOINC's names. */
-const PAGE = 100;
-
 const ORDER = new Map(ORDERABLE_CONFIG.groups.flatMap((g) => g.codes).map((e, i) => [e.code, i] as const));
 
 async function readWholeSet(actor: Actor, url: string): Promise<OrderableConcept[]> {
   const concepts: OrderableConcept[] = [];
-  for (let offset = 0; ; offset += PAGE) {
-    const page = await expandValueSet(actor, { url, offset, limit: PAGE });
-    for (const c of page.concepts) {
-      const place = orderablePlace(c.code);
-      concepts.push({
-        ...c,
-        officialName: c.display,
-        display: place?.name ?? c.display,
-        ...(place && { kind: place.kind, group: place.group }),
-      });
-    }
-    if (offset + PAGE >= page.total || page.concepts.length === 0) return concepts;
+  for (const { code, display, system } of await expandWholeValueSet(actor, url)) {
+    const place = orderablePlace(code);
+    concepts.push({
+      code,
+      system,
+      officialName: display,
+      display: place?.name ?? display,
+      ...(place && { kind: place.kind, group: place.group }),
+    });
   }
+  return concepts;
 }
 
 /**

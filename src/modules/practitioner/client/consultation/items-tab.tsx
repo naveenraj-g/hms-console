@@ -17,8 +17,8 @@ const AI_SURFACE = "bg-[color-mix(in_oklab,var(--primary)_14%,var(--card))]";
 /** The line under an entry's name: its other fields, in the order the form shows them. */
 const detailsOf = (data: ItemData): string =>
   Object.entries(data)
-    // Codes and the official (LOINC) name travel with an entry but are not shown on its line.
-    .filter(([name]) => name !== "display" && name !== "note" && !name.endsWith("_code") && name !== "display_official")
+    // Codes, the code system and the official name travel with an entry but are not shown on its line.
+    .filter(([name]) => name !== "display" && name !== "note" && !name.endsWith("_code") && name !== "display_official" && name !== "display_system")
     .map(([, value]) => value)
     .join(" · ");
 

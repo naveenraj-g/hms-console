@@ -1,7 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import type { Actor } from "@/modules/shared/entities/auth/actor";
-import type { TerminologyConcept } from "@/modules/shared/entities/terminology";
+import type { ValueSetConcept } from "@/modules/shared/entities/terminology";
 import { graphQLClient, type GraphQLOperation } from "@/modules/shared/server/graphql";
 
 /**
@@ -15,7 +15,15 @@ import { graphQLClient, type GraphQLOperation } from "@/modules/shared/server/gr
 const ExpandSchema = z.object({
   expandTerminologyValueSetByUrl: z.object({
     total: z.number(),
-    concepts: z.array(z.object({ code: z.string(), display: z.string(), system: z.string().nullish() })),
+    concepts: z.array(
+      z.object({
+        code: z.string(),
+        display: z.string(),
+        system: z.string().nullish(),
+        definition: z.string().nullish(),
+        synonyms: z.array(z.string()).nullish(),
+      }),
+    ),
   }),
 });
 
@@ -29,7 +37,7 @@ const expandOperation = (
   query: `query ExpandTerminologyValueSetByUrl($url: String!, $q: String, $limit: Int!, $offset: Int!) {
     expandTerminologyValueSetByUrl(url: $url, q: $q, limit: $limit, offset: $offset) {
       total
-      concepts { code display system }
+      concepts { code display system definition synonyms }
     }
   }`,
   variables: { url, q: q || undefined, limit, offset },
@@ -45,7 +53,7 @@ export interface ValueSetQuery {
 }
 
 export interface ValueSetPage {
-  concepts: TerminologyConcept[];
+  concepts: ValueSetConcept[];
   total: number;
 }
 
@@ -58,6 +66,27 @@ export async function expandValueSet(actor: Actor, query: ValueSetQuery): Promis
   );
   return {
     total: r.total,
-    concepts: r.concepts.map((c) => ({ code: c.code, display: c.display, system: c.system ?? "" })),
+    concepts: r.concepts.map((c) => ({
+      code: c.code,
+      display: c.display,
+      system: c.system ?? "",
+      ...(c.definition && { definition: c.definition }),
+      synonyms: c.synonyms ?? [],
+    })),
   };
+}
+
+const WHOLE_PAGE = 100;
+/** The most concepts read for one list, so a very large value set can never keep a request busy. */
+const WHOLE_LIMIT = 2000;
+
+/** Every concept of a SMALL value set (the clinic's own lists, tens to a few hundred), read page by page. */
+export async function expandWholeValueSet(actor: Actor, url: string): Promise<ValueSetConcept[]> {
+  const concepts: ValueSetConcept[] = [];
+  for (let offset = 0; offset < WHOLE_LIMIT; offset += WHOLE_PAGE) {
+    const page = await expandValueSet(actor, { url, offset, limit: WHOLE_PAGE });
+    concepts.push(...page.concepts);
+    if (offset + WHOLE_PAGE >= page.total || page.concepts.length === 0) break;
+  }
+  return concepts;
 }

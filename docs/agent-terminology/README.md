@@ -99,7 +99,7 @@ Variables: `{ "url": "<canonical url>", "q": "liver", "limit": 10, "offset": 0 }
 - `q` is an optional text filter inside the set. Leave it out (`null`) to read the whole list.
 - `total` is the number of matches, so `offset + concepts.length < total` means there is more.
 - Each concept: `code` + `system` identify it (always keep the pair), `display` is the official name,
-  `definition` is one sentence on what it is, `synonyms` are everyday names (for example "LFT", "sugar test").
+  `definition` is one sentence on what it is, `synonyms` are other names of the concept (for example "LFT", "sugar test"; for the clinic's medicines the clinic's own name, for example "Pantoprazole 40 mg tablet (delayed release)", and Indian brand names such as "Pantocid"), in the order they were stored. A SNOMED CT concept also carries SNOMED's own synonyms, so do not treat the first one as the clinic's name; use all of them as names to match.
   `definition` may be `null` and `synonyms` may be `[]`.
 - A concept with `definition: null` and `synonyms: []` is still valid. Rarely a concept comes back with an internal id of 0:
   that only means the terminology service has no extra data for it. Use its `code` and `system` as normal.

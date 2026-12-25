@@ -11,6 +11,14 @@ export interface TerminologyConcept {
   system: string;
 }
 
+/** A concept of a value set as the terminology service stores it: its description and its synonyms come with it. */
+export interface ValueSetConcept extends TerminologyConcept {
+  /** One sentence on what it is (set by the clinic's list), when there is one. */
+  definition?: string;
+  /** Other names, in the order the list gave them. For the clinic's medicines the first is the clinic's own name. */
+  synonyms: string[];
+}
+
 export interface TerminologyPage {
   concepts: TerminologyConcept[];
   total: number;
