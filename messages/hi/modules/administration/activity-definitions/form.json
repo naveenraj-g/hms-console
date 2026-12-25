@@ -30,10 +30,10 @@
     },
     "requirements": {
       "specimen": "नमूना आवश्यकताएँ",
-      "specimenHelp": "SpecimenDefinition रिकॉर्ड के संदर्भ (जैसे SpecimenDefinition/<id>)।",
+      "specimenHelp": "SpecimenDefinition रिकॉर्ड के संदर्भ (जैसे SpecimenDefinition/123)।",
       "addSpecimen": "नमूना आवश्यकता जोड़ें",
       "observation": "ऑब्ज़र्वेशन परिणाम आवश्यकताएँ",
-      "observationHelp": "ObservationDefinition रिकॉर्ड के संदर्भ (जैसे ObservationDefinition/<id>)।",
+      "observationHelp": "ObservationDefinition रिकॉर्ड के संदर्भ (जैसे ObservationDefinition/123)।",
       "addObservation": "ऑब्ज़र्वेशन आवश्यकता जोड़ें",
       "reference": "संसाधन संदर्भ",
       "display": "प्रदर्शन नाम",

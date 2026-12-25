@@ -30,10 +30,10 @@
     },
     "requirements": {
       "specimen": "மாதிரி தேவைகள்",
-      "specimenHelp": "SpecimenDefinition பதிவுகளுக்கான குறிப்புகள் (எ.கா. SpecimenDefinition/<id>).",
+      "specimenHelp": "SpecimenDefinition பதிவுகளுக்கான குறிப்புகள் (எ.கா. SpecimenDefinition/123).",
       "addSpecimen": "மாதிரி தேவையைச் சேர்",
       "observation": "கண்காணிப்பு முடிவு தேவைகள்",
-      "observationHelp": "ObservationDefinition பதிவுகளுக்கான குறிப்புகள் (எ.கா. ObservationDefinition/<id>).",
+      "observationHelp": "ObservationDefinition பதிவுகளுக்கான குறிப்புகள் (எ.கா. ObservationDefinition/123).",
       "addObservation": "கண்காணிப்பு தேவையைச் சேர்",
       "reference": "வள குறிப்பு",
       "display": "காட்சிப் பெயர்",

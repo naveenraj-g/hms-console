@@ -30,10 +30,10 @@
     },
     "requirements": {
       "specimen": "Specimen requirements",
-      "specimenHelp": "References to SpecimenDefinition records (for example SpecimenDefinition/<id>).",
+      "specimenHelp": "References to SpecimenDefinition records (for example SpecimenDefinition/123).",
       "addSpecimen": "Add specimen requirement",
       "observation": "Observation result requirements",
-      "observationHelp": "References to ObservationDefinition records (for example ObservationDefinition/<id>).",
+      "observationHelp": "References to ObservationDefinition records (for example ObservationDefinition/123).",
       "addObservation": "Add observation requirement",
       "reference": "Resource reference",
       "display": "Display label",
