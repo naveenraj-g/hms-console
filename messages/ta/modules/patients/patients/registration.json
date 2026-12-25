@@ -9,6 +9,8 @@
     "phoneCode": "குறியீடு",
     "phone": "தொடர்பு எண்",
     "phonePlaceholder": "10 இலக்க மொபைல் எண்",
+    "email": "மின்னஞ்சல் (விருப்பம்)",
+    "emailPlaceholder": "name@example.com",
     "address": "முகவரி",
     "addressLine": "முகவரி",
     "city": "நகரம் அல்லது கிராமம்",

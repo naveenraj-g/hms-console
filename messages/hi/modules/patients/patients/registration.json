@@ -9,6 +9,8 @@
     "phoneCode": "कोड",
     "phone": "संपर्क नंबर",
     "phonePlaceholder": "10 अंकों का मोबाइल नंबर",
+    "email": "ईमेल (वैकल्पिक)",
+    "emailPlaceholder": "name@example.com",
     "address": "पता",
     "addressLine": "पता",
     "city": "शहर या गाँव",

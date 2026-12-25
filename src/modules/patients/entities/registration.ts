@@ -28,6 +28,12 @@ export const PatientRegistrationSchema = z.object({
     .string()
     .trim()
     .regex(/^(\d{6,14})?$/, "validation.invalidFormat"),
+  /** Optional. Kept as an email contact point next to the mobile number. */
+  email: z
+    .string()
+    .trim()
+    .max(200)
+    .refine((value): boolean => value === "" || z.email().safeParse(value).success, "validation.invalidFormat"),
   addressLine: z.string().trim().max(300),
   city: z.string().trim().max(100),
   state: z.string().trim().max(100),
@@ -45,6 +51,7 @@ export const emptyRegistration = (): TPatientRegistration => ({
   age: "",
   phoneCode: "+91",
   phone: "",
+  email: "",
   addressLine: "",
   city: "",
   state: "",
@@ -69,7 +76,10 @@ export function registrationToPatient(input: TPatientRegistration, now = new Dat
     names: [{ ...emptyHumanName(), use: "official", text: input.name }],
     gender: input.gender as TPatientForm["gender"],
     birthDate: String(clinicYear(now) - Number(input.age)),
-    telecoms: input.phone ? [{ ...emptyContactPoint(), system: "phone", use: "mobile", value: `${input.phoneCode}${input.phone}` }] : [],
+    telecoms: [
+      ...(input.phone ? [{ ...emptyContactPoint(), system: "phone", use: "mobile", value: `${input.phoneCode}${input.phone}` }] : []),
+      ...(input.email ? [{ ...emptyContactPoint(), system: "email", value: input.email }] : []),
+    ],
     addresses: hasAddress
       ? [{ ...emptyAddress(), use: "home", type: "physical", line: input.addressLine, city: input.city, state: input.state, postalCode: input.postalCode, country: "India" }]
       : [],

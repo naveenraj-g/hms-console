@@ -47,6 +47,7 @@ export function PatientRegistrationForm({ action }: { action: typeof createPatie
           ))}
         </FormSelect>
         <FormInput control={control} name="phone" type="tel" label={t("phone")} placeholder={t("phonePlaceholder")} className="sm:col-span-2" />
+        <FormInput control={control} name="email" type="email" label={t("email")} placeholder={t("emailPlaceholder")} className="sm:col-span-6" />
         <FormTextarea control={control} name="addressLine" label={t("addressLine")} rows={2} className="sm:col-span-6" />
         <FormInput control={control} name="city" label={t("city")} className="sm:col-span-2" />
         <FormInput control={control} name="state" label={t("state")} className="sm:col-span-2" />
