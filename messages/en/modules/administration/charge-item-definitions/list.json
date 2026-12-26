@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "title": "Charge item definitions"
+  },
+  "title": "Charge item definitions",
+  "intro": "Pricing and tariff definitions (FHIR R5) for laboratory tests, scans, medications, and clinical services.",
+  "new": "New charge item definition",
+  "searchPlaceholder": "Search by title, name, code, or URL…",
+  "columns": {
+    "title": "Title",
+    "code": "Code",
+    "price": "Base price",
+    "instances": "Linked items",
+    "status": "Status",
+    "updated": "Updated",
+    "actions": "Actions"
+  },
+  "statuses": {
+    "draft": "Draft",
+    "active": "Active",
+    "retired": "Retired",
+    "unknown": "Unknown"
+  },
+  "delete": {
+    "title": "Delete charge item definition?",
+    "description": "This will permanently delete \"{name}\" from the server.",
+    "confirm": "Delete",
+    "deleting": "Deleting…",
+    "cancel": "Cancel",
+    "done": "Charge item definition deleted",
+    "doneDetail": "\"{name}\" has been deleted."
+  }
+}

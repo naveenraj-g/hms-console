@@ -10,6 +10,7 @@ import {
   registerPractitionersModule,
   registerPractitionerRolesModule,
   registerObservationDefinitionsModule,
+  registerChargeItemDefinitionsModule,
   registerSpecimenDefinitionsModule,
   registerActivityDefinitionsModule,
 } from "./modules";
@@ -31,6 +32,7 @@ registerEndpointsModule(container);
 registerPractitionersModule(container);
 registerPractitionerRolesModule(container);
 registerObservationDefinitionsModule(container);
+registerChargeItemDefinitionsModule(container);
 registerSpecimenDefinitionsModule(container);
 registerActivityDefinitionsModule(container);
 

@@ -1,0 +1,14 @@
+{
+  "edit": {
+    "meta": {
+      "title": "Edit charge item definition"
+    },
+    "title": "Edit charge item definition",
+    "intro": "Update the tariff URL, price components, applicability rules, or linked items.",
+    "submit": "Save changes",
+    "submitting": "Saving…",
+    "cancel": "Cancel",
+    "saved": "Charge item definition updated",
+    "savedDetail": "\"{name}\" has been updated."
+  }
+}

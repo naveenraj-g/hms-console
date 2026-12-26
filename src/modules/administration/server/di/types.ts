@@ -86,6 +86,16 @@ import type {
 } from "../application/observation-definitions";
 import type { ObservationDefinitionsService } from "../domain/observation-definitions.service";
 import type {
+  ListChargeItemDefinitions,
+  GetChargeItemDefinition,
+  ViewChargeItemDefinition,
+  CreateChargeItemDefinition,
+  CreateChargeItemDefinitionFromJson,
+  UpdateChargeItemDefinition,
+  DeleteChargeItemDefinition,
+} from "../application/charge-item-definitions";
+import type { ChargeItemDefinitionsService } from "../domain/charge-item-definitions.service";
+import type {
   ListSpecimenDefinitions,
   GetSpecimenDefinition,
   ViewSpecimenDefinition,
@@ -194,6 +204,15 @@ export interface AdministrationRegistry {
   UpdateObservationDefinition: UpdateObservationDefinition;
   DeleteObservationDefinition: DeleteObservationDefinition;
   GetObservationDefinitionDependencies: GetObservationDefinitionDependencies;
+  // ChargeItemDefinitions
+  ChargeItemDefinitionsService: ChargeItemDefinitionsService;
+  ListChargeItemDefinitions: ListChargeItemDefinitions;
+  GetChargeItemDefinition: GetChargeItemDefinition;
+  ViewChargeItemDefinition: ViewChargeItemDefinition;
+  CreateChargeItemDefinition: CreateChargeItemDefinition;
+  CreateChargeItemDefinitionFromJson: CreateChargeItemDefinitionFromJson;
+  UpdateChargeItemDefinition: UpdateChargeItemDefinition;
+  DeleteChargeItemDefinition: DeleteChargeItemDefinition;
   // SpecimenDefinitions
   SpecimenDefinitionsService: SpecimenDefinitionsService;
   ListSpecimenDefinitions: ListSpecimenDefinitions;
