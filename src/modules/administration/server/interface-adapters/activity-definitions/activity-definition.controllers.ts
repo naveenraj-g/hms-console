@@ -1,0 +1,51 @@
+import "server-only";
+
+import type { ResourceView } from "@/modules/shared/server/fhir/resource-service";
+import { getActor } from "@/modules/shared/server/auth/actor";
+import type {
+  ActivityDefinition,
+  TActivityDefinitionForm,
+  TActivityDefinitionUpdate,
+} from "../../../entities/activity-definition";
+import { administration } from "../../di";
+
+const nameOf = (item: ActivityDefinition) => item.title || item.name || item.id;
+
+/** Entry point for the create action: validated form in, `{ id, name }` out. */
+export async function createActivityDefinitionController(
+  form: TActivityDefinitionForm,
+): Promise<{ id: string; name: string }> {
+  const created = await administration("CreateActivityDefinition")(await getActor(), form);
+  return { id: created.id, name: nameOf(created) };
+}
+
+/** Entry point for the update action: the edited form (with the id) in, `{ id, name }` out. */
+export async function updateActivityDefinitionController({
+  id,
+  ...form
+}: TActivityDefinitionUpdate): Promise<{ id: string; name: string }> {
+  const updated = await administration("UpdateActivityDefinition")(await getActor(), id, form);
+  return { id: updated.id, name: nameOf(updated) };
+}
+
+/** Entry point for the delete action. */
+export async function deleteActivityDefinitionController(id: string): Promise<{ id: string }> {
+  await administration("DeleteActivityDefinition")(await getActor(), id);
+  return { id };
+}
+
+/** Entry point for the edit page: one activity definition, in the shape the form edits. */
+export async function getActivityDefinitionController(id: string): Promise<ActivityDefinition> {
+  return administration("GetActivityDefinition")(await getActor(), id);
+}
+
+/** Entry point for the quick-view drawer: one activity definition, and its FHIR JSON. */
+export async function viewActivityDefinitionController(id: string): Promise<ResourceView<ActivityDefinition>> {
+  return administration("ViewActivityDefinition")(await getActor(), id);
+}
+
+/** Entry point for the "create from FHIR JSON" action: the pasted text in, `{ id }` out. */
+export async function createActivityDefinitionFromJsonController(json: string): Promise<{ id: string }> {
+  const created = await administration("CreateActivityDefinitionFromJson")(await getActor(), json);
+  return { id: created.id };
+}

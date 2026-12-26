@@ -1,0 +1,14 @@
+{
+  "edit": {
+    "meta": {
+      "title": "Edit test or scan"
+    },
+    "title": "Edit test or scan",
+    "intro": "Update the test code, preparation instructions, or sample/result requirements.",
+    "submit": "Save changes",
+    "submitting": "Saving…",
+    "cancel": "Cancel",
+    "saved": "Test or scan updated",
+    "savedDetail": "\"{name}\" has been updated."
+  }
+}

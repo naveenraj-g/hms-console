@@ -25,6 +25,10 @@ import administrationSpecimenDefinitionsForm from "./modules/administration/spec
 import administrationSpecimenDefinitionsCreate from "./modules/administration/specimen-definitions/create.json";
 import administrationSpecimenDefinitionsEdit from "./modules/administration/specimen-definitions/edit.json";
 import administrationSpecimenDefinitionsDependencies from "./modules/administration/specimen-definitions/dependencies.json";
+import administrationActivityDefinitionsList from "./modules/administration/activity-definitions/list.json";
+import administrationActivityDefinitionsForm from "./modules/administration/activity-definitions/form.json";
+import administrationActivityDefinitionsCreate from "./modules/administration/activity-definitions/create.json";
+import administrationActivityDefinitionsEdit from "./modules/administration/activity-definitions/edit.json";
 import administrationObservationDefinitionsForm from "./modules/administration/observation-definitions/form.json";
 import administrationObservationDefinitionsCreate from "./modules/administration/observation-definitions/create.json";
 import administrationObservationDefinitionsEdit from "./modules/administration/observation-definitions/edit.json";
@@ -203,6 +207,12 @@ const messages = {
       ...administrationSpecimenDefinitionsCreate,
       ...administrationSpecimenDefinitionsEdit,
       ...administrationSpecimenDefinitionsDependencies,
+    },
+    activityDefinitions: {
+      ...administrationActivityDefinitionsList,
+      ...administrationActivityDefinitionsForm,
+      ...administrationActivityDefinitionsCreate,
+      ...administrationActivityDefinitionsEdit,
     },
     organizations: {
       ...administrationOrganizationsList,

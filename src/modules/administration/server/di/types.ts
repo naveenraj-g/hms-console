@@ -96,6 +96,16 @@ import type {
   GetSpecimenDefinitionDependencies,
 } from "../application/specimen-definitions";
 import type { SpecimenDefinitionsService } from "../domain/specimen-definitions.service";
+import type {
+  ListActivityDefinitions,
+  GetActivityDefinition,
+  ViewActivityDefinition,
+  CreateActivityDefinition,
+  CreateActivityDefinitionFromJson,
+  UpdateActivityDefinition,
+  DeleteActivityDefinition,
+} from "../application/activity-definitions";
+import type { ActivityDefinitionsService } from "../domain/activity-definitions.service";
 
 /**
  * Everything this module can resolve, by name. Typed: a wrong name or a wrong dependency is a compile
@@ -193,4 +203,13 @@ export interface AdministrationRegistry {
   UpdateSpecimenDefinition: UpdateSpecimenDefinition;
   DeleteSpecimenDefinition: DeleteSpecimenDefinition;
   GetSpecimenDefinitionDependencies: GetSpecimenDefinitionDependencies;
+  // ActivityDefinitions
+  ActivityDefinitionsService: ActivityDefinitionsService;
+  ListActivityDefinitions: ListActivityDefinitions;
+  GetActivityDefinition: GetActivityDefinition;
+  ViewActivityDefinition: ViewActivityDefinition;
+  CreateActivityDefinition: CreateActivityDefinition;
+  CreateActivityDefinitionFromJson: CreateActivityDefinitionFromJson;
+  UpdateActivityDefinition: UpdateActivityDefinition;
+  DeleteActivityDefinition: DeleteActivityDefinition;
 }

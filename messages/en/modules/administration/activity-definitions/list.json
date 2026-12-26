@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "title": "Tests and scans"
+  },
+  "title": "Tests and scans",
+  "intro": "Master templates for laboratory tests, imaging scans, and clinical procedures, linking required samples and result definitions.",
+  "new": "New test or scan",
+  "searchPlaceholder": "Search by title, name, or code…",
+  "columns": {
+    "title": "Title",
+    "code": "Code",
+    "kind": "Kind",
+    "specimens": "Samples",
+    "observations": "Results",
+    "status": "Status",
+    "updated": "Updated",
+    "actions": "Actions"
+  },
+  "statuses": {
+    "draft": "Draft",
+    "active": "Active",
+    "retired": "Retired",
+    "unknown": "Unknown"
+  },
+  "delete": {
+    "title": "Delete test or scan?",
+    "description": "This will permanently delete \"{name}\" from the server.",
+    "confirm": "Delete",
+    "deleting": "Deleting…",
+    "cancel": "Cancel",
+    "done": "Test or scan deleted",
+    "doneDetail": "\"{name}\" has been deleted."
+  }
+}
