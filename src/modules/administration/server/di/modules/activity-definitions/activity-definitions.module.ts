@@ -7,6 +7,7 @@ import {
   createActivityDefinitionFromJsonUseCase,
   updateActivityDefinitionUseCase,
   deleteActivityDefinitionUseCase,
+  getActivityDefinitionDependenciesUseCase,
 } from "../../../application/activity-definitions";
 import { ActivityDefinitionsGraphqlService } from "../../../infrastructure/activity-definitions";
 import type { AdministrationRegistry } from "../../types";
@@ -35,4 +36,7 @@ export function registerActivityDefinitionsModule(container: TypedContainer<Admi
   container
     .bind("DeleteActivityDefinition")
     .toHigherOrderFunction(deleteActivityDefinitionUseCase, ["ActivityDefinitionsService"]);
+  container
+    .bind("GetActivityDefinitionDependencies")
+    .toHigherOrderFunction(getActivityDefinitionDependenciesUseCase, ["ActivityDefinitionsService"]);
 }

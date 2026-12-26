@@ -30,13 +30,11 @@
     },
     "requirements": {
       "specimen": "Specimen requirements",
-      "specimenHelp": "References to SpecimenDefinition records (for example SpecimenDefinition/123).",
+      "specimenHelp": "Sample types this test needs. Choose from the sample types in Administration.",
       "addSpecimen": "Add specimen requirement",
       "observation": "Observation result requirements",
-      "observationHelp": "References to ObservationDefinition records (for example ObservationDefinition/123).",
+      "observationHelp": "Result fields this test reports. Choose from the result fields in Administration.",
       "addObservation": "Add observation requirement",
-      "reference": "Resource reference",
-      "display": "Display label",
       "location": "Delivery location",
       "locationHelp": "Optional clinic or lab location where this test or scan is performed.",
       "bodySite": "Body sites",
@@ -44,7 +42,9 @@
       "addBodySite": "Add body site",
       "topic": "Topics",
       "topicHelp": "Clinical categories or topics for grouping.",
-      "addTopic": "Add topic"
+      "addTopic": "Add topic",
+      "specimenItem": "Sample type",
+      "observationItem": "Result field"
     },
     "metadata": {
       "url": "Canonical URL",

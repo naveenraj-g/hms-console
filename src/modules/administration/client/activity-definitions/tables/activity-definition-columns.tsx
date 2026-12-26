@@ -10,7 +10,7 @@ import {
   multiSelectFilterFn,
 } from "@/modules/shared/client/table";
 import { statusTone } from "@/modules/shared/entities/status-tone";
-import { ACTIVITY_STATUSES, type ActivityDefinitionRow } from "../../../entities/activity-definition";
+import { ACTIVITY_STATUSES, type ActivityDefinitionRow, type ActivityKind } from "../../../entities/activity-definition";
 import type { deleteActivityDefinitionAction } from "../../../server/actions/activity-definitions";
 import {
   ActivityDefinitionRowActions,
@@ -51,7 +51,7 @@ export function useActivityDefinitionColumns(
         }),
         helper.accessor("kind", {
           header: t("columns.kind"),
-          cell: (info) => info.getValue() || dash,
+          cell: (info) => (info.getValue() ? t(`kinds.${info.getValue() as ActivityKind}`) : dash),
           enableSorting: false,
           meta: { label: t("columns.kind") },
         }),

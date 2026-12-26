@@ -58,3 +58,9 @@ export async function createObservationDefinitionFromJsonController(json: string
 export async function getObservationDefinitionDependenciesController(id: string, mode: DependencyMode): Promise<DependencyReport> {
   return administration("GetObservationDefinitionDependencies")(await getActor(), id, mode);
 }
+
+/** Entry point for the "result requirement" picker of a test: the first result fields whose name or code contains `text`. */
+export async function searchObservationDefinitionOptionsController(text: string): Promise<{ reference: string; name: string }[]> {
+  const page = await administration("ListObservationDefinitions")(await getActor(), { search: text, dataTypes: [], page: 1, pageSize: 10 });
+  return page.items.map((item) => ({ reference: `ObservationDefinition/${item.id}`, name: nameOf(item) }));
+}

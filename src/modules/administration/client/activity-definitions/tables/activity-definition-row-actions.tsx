@@ -22,6 +22,7 @@ export function ActivityDefinitionRowActions({
   deleteAction: typeof deleteActivityDefinitionAction;
 } & ActivityDefinitionRowPermissions) {
   const t = useTranslations("administration.activityDefinitions");
+  const d = useTranslations("administration.activityDefinitions.dependencies");
   const name = row.title;
 
   return (
@@ -31,6 +32,12 @@ export function ActivityDefinitionRowActions({
       editHref={canUpdate ? `/administration/activity-definitions/${row.id}` : undefined}
       canDelete={canDelete}
       action={deleteAction}
+      dependencies={{
+        endpoint: `/api/administration/activity-definitions/${row.id}/dependencies`,
+        title: d("titleDelete", { name }),
+        description: d("descriptionDelete"),
+        kindLabel: (kind, total) => d(`kinds.${kind as "price"}`, { count: total }),
+      }}
       quickView={{
         endpoint: `/api/administration/activity-definitions/${row.id}`,
         reference: `ActivityDefinition/${row.id}`,

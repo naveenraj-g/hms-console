@@ -1,8 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { viewActivityDefinitionController } from "@/modules/administration/server/interface-adapters/activity-definitions";
+import { ACTIVITY_DEFINITION_ID } from "@/modules/administration/entities/activity-definition";
 import { toActionError } from "@/modules/shared/server/errors";
 
-const ID = /^[A-Za-z0-9\-.]{1,64}$/;
 
 /**
  * GET /api/administration/activity-definitions/<id>: one activity definition for the quick-view drawer,
@@ -10,7 +10,7 @@ const ID = /^[A-Za-z0-9\-.]{1,64}$/;
  */
 export async function GET(_request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  if (!ID.test(id)) return NextResponse.json({ code: "NOT_FOUND" }, { status: 404 });
+  if (!ACTIVITY_DEFINITION_ID.test(id)) return NextResponse.json({ code: "NOT_FOUND" }, { status: 404 });
   try {
     return NextResponse.json(await viewActivityDefinitionController(id));
   } catch (error) {

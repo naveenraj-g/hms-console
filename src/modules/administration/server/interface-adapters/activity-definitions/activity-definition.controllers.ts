@@ -1,5 +1,6 @@
 import "server-only";
 
+import type { DependencyMode, DependencyReport } from "@/modules/shared/entities/hierarchy";
 import type { ResourceView } from "@/modules/shared/server/fhir/resource-service";
 import { getActor } from "@/modules/shared/server/auth/actor";
 import type {
@@ -48,4 +49,9 @@ export async function viewActivityDefinitionController(id: string): Promise<Reso
 export async function createActivityDefinitionFromJsonController(json: string): Promise<{ id: string }> {
   const created = await administration("CreateActivityDefinitionFromJson")(await getActor(), json);
   return { id: created.id };
+}
+
+/** Entry point for the dependency check before a delete: what still points at this test. */
+export async function getActivityDefinitionDependenciesController(id: string, mode: DependencyMode): Promise<DependencyReport> {
+  return administration("GetActivityDefinitionDependencies")(await getActor(), id, mode);
 }

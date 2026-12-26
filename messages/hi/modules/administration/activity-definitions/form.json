@@ -30,13 +30,11 @@
     },
     "requirements": {
       "specimen": "नमूना आवश्यकताएँ",
-      "specimenHelp": "SpecimenDefinition रिकॉर्ड के संदर्भ (जैसे SpecimenDefinition/123)।",
+      "specimenHelp": "इस परीक्षण के लिए आवश्यक नमूना प्रकार। प्रशासन में बने नमूना प्रकारों में से चुनें।",
       "addSpecimen": "नमूना आवश्यकता जोड़ें",
       "observation": "ऑब्ज़र्वेशन परिणाम आवश्यकताएँ",
-      "observationHelp": "ObservationDefinition रिकॉर्ड के संदर्भ (जैसे ObservationDefinition/123)।",
+      "observationHelp": "इस परीक्षण में दर्ज होने वाले परिणाम क्षेत्र। प्रशासन में बने परिणाम क्षेत्रों में से चुनें।",
       "addObservation": "ऑब्ज़र्वेशन आवश्यकता जोड़ें",
-      "reference": "संसाधन संदर्भ",
-      "display": "प्रदर्शन नाम",
       "location": "निष्पादन स्थान",
       "locationHelp": "वैकल्पिक क्लिनिक या लैब स्थान जहाँ यह परीक्षण किया जाता है।",
       "bodySite": "शरीर के अंग",
@@ -44,7 +42,9 @@
       "addBodySite": "अंग जोड़ें",
       "topic": "विषय",
       "topicHelp": "समूहन के लिए क्लिनिकल श्रेणियाँ।",
-      "addTopic": "विषय जोड़ें"
+      "addTopic": "विषय जोड़ें",
+      "specimenItem": "नमूना प्रकार",
+      "observationItem": "परिणाम क्षेत्र"
     },
     "metadata": {
       "url": "कैननिकल URL",

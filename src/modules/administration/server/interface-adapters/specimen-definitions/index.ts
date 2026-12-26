@@ -5,6 +5,7 @@ export {
   updateSpecimenDefinitionController,
   deleteSpecimenDefinitionController,
   getSpecimenDefinitionDependenciesController,
+  searchSpecimenDefinitionOptionsController,
   getSpecimenDefinitionController,
   viewSpecimenDefinitionController,
 } from "./specimen-definition.controllers";

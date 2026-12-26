@@ -1,4 +1,5 @@
 import type { Actor } from "@/modules/shared/entities/auth/actor";
+import type { DependencyCheckable } from "@/modules/shared/server/fhir/hierarchy";
 import type { ResourceView } from "@/modules/shared/server/fhir/resource-service";
 import type {
   ActivityDefinition,
@@ -21,7 +22,7 @@ export interface ListActivityDefinitionsQuery {
 export type ActivityDefinitionCommand = TActivityDefinitionForm;
 
 /** What the application needs from ActivityDefinition data (the "port"); tenant comes from the actor's token. */
-export interface ActivityDefinitionsService {
+export interface ActivityDefinitionsService extends DependencyCheckable {
   list(actor: Actor, query: ListActivityDefinitionsQuery): Promise<Page<ActivityDefinition>>;
   get(actor: Actor, id: string): Promise<ActivityDefinition>;
   /** One record for the quick-view drawer: the entity and its FHIR JSON, from one read. */

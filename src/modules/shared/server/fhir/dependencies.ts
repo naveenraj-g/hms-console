@@ -17,6 +17,7 @@ export async function assertNoDependencies(service: DependencyCheckable, actor: 
 const NodeSchema = z.object({
   id: z.string(),
   name: z.string().nullish(),
+  url: z.string().nullish(),
   comment: z.string().nullish(),
   practitioner: z.object({ display: z.string().nullish() }).nullish(),
 });

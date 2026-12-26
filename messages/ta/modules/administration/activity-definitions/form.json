@@ -30,13 +30,11 @@
     },
     "requirements": {
       "specimen": "மாதிரி தேவைகள்",
-      "specimenHelp": "SpecimenDefinition பதிவுகளுக்கான குறிப்புகள் (எ.கா. SpecimenDefinition/123).",
+      "specimenHelp": "இந்தப் பரிசோதனைக்குத் தேவையான மாதிரி வகைகள். நிர்வாகத்தில் உள்ள மாதிரி வகைகளிலிருந்து தேர்ந்தெடுக்கவும்.",
       "addSpecimen": "மாதிரி தேவையைச் சேர்",
       "observation": "கண்காணிப்பு முடிவு தேவைகள்",
-      "observationHelp": "ObservationDefinition பதிவுகளுக்கான குறிப்புகள் (எ.கா. ObservationDefinition/123).",
+      "observationHelp": "இந்தப் பரிசோதனை பதிவு செய்யும் முடிவு புலங்கள். நிர்வாகத்தில் உள்ள முடிவு புலங்களிலிருந்து தேர்ந்தெடுக்கவும்.",
       "addObservation": "கண்காணிப்பு தேவையைச் சேர்",
-      "reference": "வள குறிப்பு",
-      "display": "காட்சிப் பெயர்",
       "location": "வழங்கும் இடம்",
       "locationHelp": "இந்த சோதனை அல்லது ஸ்கேன் செய்யப்படும் இடம்.",
       "bodySite": "உடல் பாகங்கள்",
@@ -44,7 +42,9 @@
       "addBodySite": "உடல் பாகத்தைச் சேர்",
       "topic": "தலைப்புகள்",
       "topicHelp": "குழுவாக்கத்திற்கான மருத்துவ வகைகள்.",
-      "addTopic": "தலைப்பைச் சேர்"
+      "addTopic": "தலைப்பைச் சேர்",
+      "specimenItem": "மாதிரி வகை",
+      "observationItem": "முடிவு புலம்"
     },
     "metadata": {
       "url": "நியமன URL",

@@ -30,6 +30,7 @@ import administrationActivityDefinitionsList from "./modules/administration/acti
 import administrationActivityDefinitionsForm from "./modules/administration/activity-definitions/form.json";
 import administrationActivityDefinitionsCreate from "./modules/administration/activity-definitions/create.json";
 import administrationActivityDefinitionsEdit from "./modules/administration/activity-definitions/edit.json";
+import administrationActivityDefinitionsDependencies from "./modules/administration/activity-definitions/dependencies.json";
 import administrationObservationDefinitionsForm from "./modules/administration/observation-definitions/form.json";
 import administrationObservationDefinitionsCreate from "./modules/administration/observation-definitions/create.json";
 import administrationObservationDefinitionsEdit from "./modules/administration/observation-definitions/edit.json";
@@ -214,6 +215,7 @@ const messages = {
       ...administrationActivityDefinitionsForm,
       ...administrationActivityDefinitionsCreate,
       ...administrationActivityDefinitionsEdit,
+      ...administrationActivityDefinitionsDependencies,
     },
     organizations: {
       ...administrationOrganizationsList,

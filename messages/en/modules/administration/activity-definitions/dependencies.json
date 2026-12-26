@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "titleDelete": "{name} cannot be deleted yet",
+    "descriptionDelete": "Prices are still set for this test. Delete or move them first, or orders for this test would have no price at billing.",
+    "kinds": {
+      "price": "Prices set for it ({count})"
+    }
+  }
+}

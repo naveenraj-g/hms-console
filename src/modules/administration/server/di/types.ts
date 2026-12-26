@@ -104,6 +104,7 @@ import type {
   CreateActivityDefinitionFromJson,
   UpdateActivityDefinition,
   DeleteActivityDefinition,
+  GetActivityDefinitionDependencies,
 } from "../application/activity-definitions";
 import type { ActivityDefinitionsService } from "../domain/activity-definitions.service";
 
@@ -212,4 +213,5 @@ export interface AdministrationRegistry {
   CreateActivityDefinitionFromJson: CreateActivityDefinitionFromJson;
   UpdateActivityDefinition: UpdateActivityDefinition;
   DeleteActivityDefinition: DeleteActivityDefinition;
+  GetActivityDefinitionDependencies: GetActivityDefinitionDependencies;
 }

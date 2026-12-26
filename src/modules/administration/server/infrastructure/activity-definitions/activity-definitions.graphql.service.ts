@@ -1,5 +1,7 @@
 import type { Actor } from "@/modules/shared/entities/auth/actor";
+import type { DependencyReport } from "@/modules/shared/entities/hierarchy";
 import { NotFoundError } from "@/modules/shared/server/errors";
+import { findDependencies, type DependencyProbe } from "@/modules/shared/server/fhir/dependencies";
 import { IDENTIFIER_KEYS, elements } from "@/modules/shared/server/fhir/field-map";
 import { toFhirJson } from "@/modules/shared/server/fhir/fhir-json";
 import type { ResourceView } from "@/modules/shared/server/fhir/resource-service";
@@ -165,5 +167,24 @@ export class ActivityDefinitionsGraphqlService implements ActivityDefinitionsSer
 
   async delete(actor: Actor, id: string): Promise<void> {
     await this.gateway.execute(deleteActivityDefinition(id), actor);
+  }
+
+  /**
+   * What still depends on this test: the price definitions (ChargeItemDefinition) that point at it, which the billing
+   * desk reads to price an order. Deleting the test would leave those orders with no price. Only a delete is checked
+   * (a retired test keeps its prices); a user who may not read price definitions gets a check without them.
+   */
+  async dependencies(actor: Actor, id: string): Promise<DependencyReport> {
+    const probes: DependencyProbe[] = [
+      {
+        kind: "price",
+        searchField: "searchFhirChargeItemDefinitions",
+        listField: "chargeItemDefinitions",
+        selection: "id url",
+        params: [{ name: "instance", value: `ActivityDefinition/${id}` }],
+        toItem: (node) => ({ id: node.id, name: node.url ?? node.id }),
+      },
+    ];
+    return { groups: await findDependencies(this.gateway, actor, probes) };
   }
 }

@@ -30,5 +30,31 @@
     "cancel": "रद्द करें",
     "done": "परीक्षण या स्कैन हटाया गया",
     "doneDetail": "\"{name}\" को हटा दिया गया है।"
+  },
+  "kinds": {
+    "ServiceRequest": "सेवा अनुरोध",
+    "MedicationRequest": "दवा अनुरोध",
+    "Appointment": "अपॉइंटमेंट",
+    "Task": "कार्य",
+    "SupplyRequest": "आपूर्ति अनुरोध",
+    "NutritionOrder": "पोषण आदेश",
+    "CommunicationRequest": "संचार अनुरोध"
+  },
+  "intents": {
+    "proposal": "प्रस्ताव",
+    "plan": "योजना",
+    "directive": "निर्देश",
+    "order": "आदेश",
+    "original-order": "मूल आदेश",
+    "reflex-order": "रिफ्लेक्स आदेश",
+    "filler-order": "फिलर आदेश",
+    "instance-order": "इंस्टेंस आदेश",
+    "option": "विकल्प"
+  },
+  "priorities": {
+    "routine": "सामान्य",
+    "urgent": "अत्यावश्यक",
+    "asap": "यथाशीघ्र",
+    "stat": "तुरंत (स्टैट)"
   }
 }

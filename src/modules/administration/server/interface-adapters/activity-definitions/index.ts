@@ -6,4 +6,5 @@ export {
   deleteActivityDefinitionController,
   getActivityDefinitionController,
   viewActivityDefinitionController,
+  getActivityDefinitionDependenciesController,
 } from "./activity-definition.controllers";

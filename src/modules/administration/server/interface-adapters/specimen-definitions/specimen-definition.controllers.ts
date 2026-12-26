@@ -64,3 +64,8 @@ export async function createSpecimenDefinitionFromJsonController(json: string): 
   return { id: created.id };
 }
 
+/** Entry point for the "specimen requirement" picker of a test: the first sample types whose name contains `text`. */
+export async function searchSpecimenDefinitionOptionsController(text: string): Promise<{ reference: string; name: string }[]> {
+  const page = await administration("ListSpecimenDefinitions")(await getActor(), { search: text, page: 1, pageSize: 10 });
+  return page.items.map((item) => ({ reference: `SpecimenDefinition/${item.id}`, name: nameOf(item) }));
+}

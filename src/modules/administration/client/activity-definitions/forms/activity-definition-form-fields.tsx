@@ -126,7 +126,7 @@ export function ActivityDefinitionFormFields({
             <option value="">{f("basic.noneOption")}</option>
             {ACTIVITY_KINDS.map((k) => (
               <option key={k} value={k}>
-                {k}
+                {t(`kinds.${k}`)}
               </option>
             ))}
           </FormSelect>
@@ -134,7 +134,7 @@ export function ActivityDefinitionFormFields({
             <option value="">{f("basic.noneOption")}</option>
             {ACTIVITY_INTENTS.map((i) => (
               <option key={i} value={i}>
-                {i}
+                {t(`intents.${i}`)}
               </option>
             ))}
           </FormSelect>
@@ -142,7 +142,7 @@ export function ActivityDefinitionFormFields({
             <option value="">{f("basic.noneOption")}</option>
             {ACTIVITY_PRIORITIES.map((p) => (
               <option key={p} value={p}>
-                {p}
+                {t(`priorities.${p}`)}
               </option>
             ))}
           </FormSelect>
@@ -178,18 +178,12 @@ export function ActivityDefinitionFormFields({
             onRemove={specimens.remove}
           >
             {(index) => (
-              <div className="grid gap-4 sm:grid-cols-2">
-                <FormInput
-                  control={control}
-                  name={`specimenRequirement.${index}.reference`}
-                  label={f("requirements.reference")}
-                />
-                <FormInput
-                  control={control}
-                  name={`specimenRequirement.${index}.display`}
-                  label={f("requirements.display")}
-                />
-              </div>
+              <ReferenceField
+                control={control}
+                name={`specimenRequirement.${index}`}
+                label={f("requirements.specimenItem")}
+                endpoint="/api/administration/specimen-definitions/search"
+              />
             )}
           </RowList>
         </div>
@@ -206,18 +200,12 @@ export function ActivityDefinitionFormFields({
             onRemove={observations.remove}
           >
             {(index) => (
-              <div className="grid gap-4 sm:grid-cols-2">
-                <FormInput
-                  control={control}
-                  name={`observationResultRequirement.${index}.reference`}
-                  label={f("requirements.reference")}
-                />
-                <FormInput
-                  control={control}
-                  name={`observationResultRequirement.${index}.display`}
-                  label={f("requirements.display")}
-                />
-              </div>
+              <ReferenceField
+                control={control}
+                name={`observationResultRequirement.${index}`}
+                label={f("requirements.observationItem")}
+                endpoint="/api/administration/observation-definitions/search"
+              />
             )}
           </RowList>
         </div>

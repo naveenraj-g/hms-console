@@ -30,5 +30,31 @@
     "cancel": "ரத்து செய்",
     "done": "சோதனை அல்லது ஸ்கேன் நீக்கப்பட்டது",
     "doneDetail": "\"{name}\" நீக்கப்பட்டது."
+  },
+  "kinds": {
+    "ServiceRequest": "சேவை கோரிக்கை",
+    "MedicationRequest": "மருந்து கோரிக்கை",
+    "Appointment": "சந்திப்பு",
+    "Task": "பணி",
+    "SupplyRequest": "விநியோக கோரிக்கை",
+    "NutritionOrder": "ஊட்டச்சத்து ஆணை",
+    "CommunicationRequest": "தகவல் தொடர்பு கோரிக்கை"
+  },
+  "intents": {
+    "proposal": "முன்மொழிவு",
+    "plan": "திட்டம்",
+    "directive": "வழிகாட்டுதல்",
+    "order": "ஆணை",
+    "original-order": "அசல் ஆணை",
+    "reflex-order": "ரிஃப்ளெக்ஸ் ஆணை",
+    "filler-order": "நிரப்பு ஆணை",
+    "instance-order": "நிகழ்வு ஆணை",
+    "option": "விருப்பம்"
+  },
+  "priorities": {
+    "routine": "வழக்கமான",
+    "urgent": "அவசரம்",
+    "asap": "விரைவில்",
+    "stat": "உடனடி (ஸ்டாட்)"
   }
 }

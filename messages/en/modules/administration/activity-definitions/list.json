@@ -30,5 +30,31 @@
     "cancel": "Cancel",
     "done": "Test or scan deleted",
     "doneDetail": "\"{name}\" has been deleted."
+  },
+  "kinds": {
+    "ServiceRequest": "Service request",
+    "MedicationRequest": "Medication request",
+    "Appointment": "Appointment",
+    "Task": "Task",
+    "SupplyRequest": "Supply request",
+    "NutritionOrder": "Nutrition order",
+    "CommunicationRequest": "Communication request"
+  },
+  "intents": {
+    "proposal": "Proposal",
+    "plan": "Plan",
+    "directive": "Directive",
+    "order": "Order",
+    "original-order": "Original order",
+    "reflex-order": "Reflex order",
+    "filler-order": "Filler order",
+    "instance-order": "Instance order",
+    "option": "Option"
+  },
+  "priorities": {
+    "routine": "Routine",
+    "urgent": "Urgent",
+    "asap": "As soon as possible",
+    "stat": "Immediately (stat)"
   }
 }

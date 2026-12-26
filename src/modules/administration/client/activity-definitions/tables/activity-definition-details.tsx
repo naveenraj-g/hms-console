@@ -36,9 +36,9 @@ export function ActivityDefinitionDetails({ definition }: { definition: Activity
           <ViewField label={f("basic.code")} wide>
             <ViewConcept value={definition.code} />
           </ViewField>
-          <ViewField label={f("basic.kind")}>{definition.kind}</ViewField>
-          <ViewField label={f("basic.intent")}>{definition.intent}</ViewField>
-          <ViewField label={f("basic.priority")}>{definition.priority}</ViewField>
+          <ViewField label={f("basic.kind")}>{definition.kind ? t(`kinds.${definition.kind}`) : null}</ViewField>
+          <ViewField label={f("basic.intent")}>{definition.intent ? t(`intents.${definition.intent}`) : null}</ViewField>
+          <ViewField label={f("basic.priority")}>{definition.priority ? t(`priorities.${definition.priority}`) : null}</ViewField>
           <ViewField label={f("basic.doNotPerform")}>
             <ViewYesNo value={definition.doNotPerform} />
           </ViewField>
