@@ -1,0 +1,72 @@
+{
+  "form": {
+    "tabs": {
+      "label": "Charge item definition sections",
+      "needsAttention": "Needs attention",
+      "basic": "Basic",
+      "pricing": "Pricing",
+      "instances": "Linked items",
+      "applicability": "Applicability",
+      "identifiers": "Identifiers"
+    },
+    "basic": {
+      "title": "Title",
+      "titleHelp": "Human-friendly name for this tariff or charge definition (for example CBC Tariff).",
+      "status": "Status",
+      "url": "Canonical URL",
+      "urlHelp": "Unique canonical URL referenced by ChargeItem records during billing.",
+      "name": "Computer name",
+      "nameHelp": "Optional machine-friendly identifier (letters, numbers, underscores).",
+      "code": "Billing / clinical code",
+      "codeHelp": "The LOINC, SNOMED, or billing code for this charge item.",
+      "version": "Version",
+      "publisher": "Publisher",
+      "experimental": "Experimental",
+      "experimentalHelp": "Turn on if this tariff is for testing only and not yet for live billing.",
+      "description": "Description",
+      "purpose": "Purpose",
+      "copyright": "Copyright"
+    },
+    "pricing": {
+      "title": "Property groups and price components",
+      "help": "Define base price, surcharges, discounts, or taxes for this item.",
+      "addGroup": "Add price group",
+      "addComponent": "Add price component",
+      "type": "Component type",
+      "amount": "Amount",
+      "currency": "Currency",
+      "factor": "Factor",
+      "code": "Component code",
+      "types": {
+        "base": "Base",
+        "surcharge": "Surcharge",
+        "deduction": "Deduction",
+        "discount": "Discount",
+        "tax": "Tax",
+        "informational": "Informational"
+      }
+    },
+    "instances": {
+      "title": "Linked resources (instances)",
+      "help": "Resources this tariff applies to, such as ActivityDefinition/123 or Medication/456.",
+      "add": "Add linked resource",
+      "reference": "Resource reference",
+      "display": "Display label"
+    },
+    "applicability": {
+      "title": "Applicability rules",
+      "help": "Conditions or effective dates controlling when this price applies.",
+      "add": "Add applicability rule",
+      "description": "Condition description",
+      "language": "Expression language",
+      "expression": "Expression",
+      "start": "Effective from",
+      "end": "Effective to"
+    },
+    "identifiers": {
+      "title": "Identifiers",
+      "help": "External or local tariff codes assigned to this charge item definition.",
+      "add": "Add identifier"
+    }
+  }
+}

@@ -85,6 +85,16 @@ import type {
   GetObservationDefinitionDependencies,
 } from "../application/observation-definitions";
 import type { ObservationDefinitionsService } from "../domain/observation-definitions.service";
+import type {
+  ListChargeItemDefinitions,
+  GetChargeItemDefinition,
+  ViewChargeItemDefinition,
+  CreateChargeItemDefinition,
+  CreateChargeItemDefinitionFromJson,
+  UpdateChargeItemDefinition,
+  DeleteChargeItemDefinition,
+} from "../application/charge-item-definitions";
+import type { ChargeItemDefinitionsService } from "../domain/charge-item-definitions.service";
 
 /**
  * Everything this module can resolve, by name. Typed: a wrong name or a wrong dependency is a compile
@@ -172,4 +182,13 @@ export interface AdministrationRegistry {
   UpdateObservationDefinition: UpdateObservationDefinition;
   DeleteObservationDefinition: DeleteObservationDefinition;
   GetObservationDefinitionDependencies: GetObservationDefinitionDependencies;
+  // ChargeItemDefinitions
+  ChargeItemDefinitionsService: ChargeItemDefinitionsService;
+  ListChargeItemDefinitions: ListChargeItemDefinitions;
+  GetChargeItemDefinition: GetChargeItemDefinition;
+  ViewChargeItemDefinition: ViewChargeItemDefinition;
+  CreateChargeItemDefinition: CreateChargeItemDefinition;
+  CreateChargeItemDefinitionFromJson: CreateChargeItemDefinitionFromJson;
+  UpdateChargeItemDefinition: UpdateChargeItemDefinition;
+  DeleteChargeItemDefinition: DeleteChargeItemDefinition;
 }
