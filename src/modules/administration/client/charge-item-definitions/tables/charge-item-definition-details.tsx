@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { statusTone } from "@/modules/shared/entities/status-tone";
 import {
@@ -19,6 +19,7 @@ import type { ChargeItemDefinition } from "../../../entities/charge-item-definit
 export function ChargeItemDefinitionDetails({ definition }: { definition: ChargeItemDefinition }) {
   const t = useTranslations("administration.chargeItemDefinitions");
   const f = useTranslations("administration.chargeItemDefinitions.form");
+  const format = useFormatter();
 
   return (
     <div>
@@ -61,7 +62,7 @@ export function ChargeItemDefinitionDetails({ definition }: { definition: Charge
                   <Badge variant="outline">{f(`pricing.types.${pc.type}`)}</Badge>
                   {pc.amountValue ? (
                     <span className="font-medium">
-                      {pc.amountCurrency || "INR"} {pc.amountValue}
+                      {format.number(Number(pc.amountValue), { style: "currency", currency: pc.amountCurrency || "INR" })}
                     </span>
                   ) : null}
                   {pc.factor ? <span className="text-muted-foreground">× {pc.factor}</span> : null}

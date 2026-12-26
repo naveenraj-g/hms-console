@@ -1,5 +1,6 @@
 import "server-only";
 
+import type { DependencyMode, DependencyReport } from "@/modules/shared/entities/hierarchy";
 import type { ResourceView } from "@/modules/shared/server/fhir/resource-service";
 import { getActor } from "@/modules/shared/server/auth/actor";
 import type {
@@ -52,3 +53,7 @@ export async function createChargeItemDefinitionFromJsonController(json: string)
   return { id: created.id };
 }
 
+/** Entry point for the check before a delete: an active price has to be retired first. */
+export async function getChargeItemDefinitionDependenciesController(id: string, mode: DependencyMode): Promise<DependencyReport> {
+  return administration("GetChargeItemDefinitionDependencies")(await getActor(), id, mode);
+}

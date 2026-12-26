@@ -9,5 +9,6 @@ export {
   deleteChargeItemDefinitionController,
   getChargeItemDefinitionController,
   viewChargeItemDefinitionController,
+  getChargeItemDefinitionDependenciesController,
 } from "./charge-item-definition.controllers";
 

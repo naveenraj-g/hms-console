@@ -25,6 +25,7 @@ import administrationChargeItemDefinitionsList from "./modules/administration/ch
 import administrationChargeItemDefinitionsForm from "./modules/administration/charge-item-definitions/form.json";
 import administrationChargeItemDefinitionsCreate from "./modules/administration/charge-item-definitions/create.json";
 import administrationChargeItemDefinitionsEdit from "./modules/administration/charge-item-definitions/edit.json";
+import administrationChargeItemDefinitionsDependencies from "./modules/administration/charge-item-definitions/dependencies.json";
 import administrationSpecimenDefinitionsList from "./modules/administration/specimen-definitions/list.json";
 import administrationSpecimenDefinitionsForm from "./modules/administration/specimen-definitions/form.json";
 import administrationSpecimenDefinitionsCreate from "./modules/administration/specimen-definitions/create.json";
@@ -212,6 +213,7 @@ const messages = {
       ...administrationChargeItemDefinitionsForm,
       ...administrationChargeItemDefinitionsCreate,
       ...administrationChargeItemDefinitionsEdit,
+      ...administrationChargeItemDefinitionsDependencies,
     },
     specimenDefinitions: {
       ...administrationSpecimenDefinitionsList,

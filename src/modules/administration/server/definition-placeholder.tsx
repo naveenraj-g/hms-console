@@ -2,14 +2,13 @@ import { Suspense, type ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import { requirePermission } from "@/modules/shared/server/auth/require-permission";
 
-export type DefinitionKind = "activity" | "specimen" | "observation" | "charge" | "plan";
+export type DefinitionKind = "activity" | "specimen" | "observation" | "plan";
 
 /** The menu key of each page: the same keys `bezs-iam/scripts/seed-administration-menu.ts` creates. */
 const PERMISSION: Record<DefinitionKind, string> = {
   activity: "administration-activity-definitions:read",
   specimen: "administration-specimen-definitions:read",
   observation: "administration-observation-definitions:read",
-  charge: "administration-charge-item-definitions:read",
   plan: "administration-plan-definitions:read",
 };
 

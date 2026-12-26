@@ -22,6 +22,7 @@ export function ChargeItemDefinitionRowActions({
   deleteAction: typeof deleteChargeItemDefinitionAction;
 } & ChargeItemDefinitionRowPermissions) {
   const t = useTranslations("administration.chargeItemDefinitions");
+  const d = useTranslations("administration.chargeItemDefinitions.dependencies");
   const name = row.title;
 
   return (
@@ -31,6 +32,12 @@ export function ChargeItemDefinitionRowActions({
       editHref={canUpdate ? `/administration/charge-item-definitions/${row.id}` : undefined}
       canDelete={canDelete}
       action={deleteAction}
+      dependencies={{
+        endpoint: `/api/administration/charge-item-definitions/${row.id}/dependencies`,
+        title: d("titleDelete", { name }),
+        description: d("descriptionDelete"),
+        kindLabel: (kind, total) => d(`kinds.${kind as "active"}`, { count: total }),
+      }}
       quickView={{
         endpoint: `/api/administration/charge-item-definitions/${row.id}`,
         reference: `ChargeItemDefinition/${row.id}`,

@@ -1,6 +1,7 @@
 import { z } from "zod";
 import {
   CodeableConceptSchema,
+  FHIR_ID,
   IdentifierSchema,
   ReferenceSchema,
   emptyCodeableConcept,
@@ -103,11 +104,8 @@ export const ActivityDefinitionFormSchema = z.object({
 });
 export type TActivityDefinitionForm = z.infer<typeof ActivityDefinitionFormSchema>;
 
-/** What an ActivityDefinition id looks like (FHIR `id`); checked before an id is put in a request or a page. */
-export const ACTIVITY_DEFINITION_ID = /^[A-Za-z0-9\-.]{1,64}$/;
-
 export const ActivityDefinitionUpdateSchema = ActivityDefinitionFormSchema.extend({
-  id: z.string().regex(ACTIVITY_DEFINITION_ID),
+  id: z.string().regex(FHIR_ID),
 });
 export type TActivityDefinitionUpdate = z.infer<typeof ActivityDefinitionUpdateSchema>;
 

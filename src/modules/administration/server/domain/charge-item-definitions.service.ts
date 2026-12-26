@@ -1,4 +1,5 @@
 import type { Actor } from "@/modules/shared/entities/auth/actor";
+import type { DependencyCheckable } from "@/modules/shared/server/fhir/hierarchy";
 import type { ResourceView } from "@/modules/shared/server/fhir/resource-service";
 import type {
   ChargeItemDefinition,
@@ -21,7 +22,7 @@ export interface ListChargeItemDefinitionsQuery {
 export type ChargeItemDefinitionCommand = TChargeItemDefinitionForm;
 
 /** What the application needs from ChargeItemDefinition data (the "port"); tenant comes from the actor's token. */
-export interface ChargeItemDefinitionsService {
+export interface ChargeItemDefinitionsService extends DependencyCheckable {
   list(actor: Actor, query: ListChargeItemDefinitionsQuery): Promise<Page<ChargeItemDefinition>>;
   get(actor: Actor, id: string): Promise<ChargeItemDefinition>;
   /** One record for the quick-view drawer: the entity and its FHIR JSON, from one read. */

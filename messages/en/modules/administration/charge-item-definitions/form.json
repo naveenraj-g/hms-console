@@ -36,7 +36,7 @@
       "amount": "Amount",
       "currency": "Currency",
       "factor": "Factor",
-      "code": "Component code",
+      "code": "Price line name",
       "types": {
         "base": "Base",
         "surcharge": "Surcharge",
@@ -44,14 +44,14 @@
         "discount": "Discount",
         "tax": "Tax",
         "informational": "Informational"
-      }
+      },
+      "codeHelp": "What this amount is for, for example \"Test charge\" or \"Price per tablet\". The billing desk reads the unit from this text."
     },
     "instances": {
       "title": "Linked resources (instances)",
-      "help": "Resources this tariff applies to, such as ActivityDefinition/123 or Medication/456.",
+      "help": "The tests and scans this price applies to. Choose them from the tests and scans in Administration.",
       "add": "Add linked resource",
-      "reference": "Resource reference",
-      "display": "Display label"
+      "item": "Linked test or scan"
     },
     "applicability": {
       "title": "Applicability rules",

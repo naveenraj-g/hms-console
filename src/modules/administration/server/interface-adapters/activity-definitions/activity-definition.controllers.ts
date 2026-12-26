@@ -55,3 +55,9 @@ export async function createActivityDefinitionFromJsonController(json: string): 
 export async function getActivityDefinitionDependenciesController(id: string, mode: DependencyMode): Promise<DependencyReport> {
   return administration("GetActivityDefinitionDependencies")(await getActor(), id, mode);
 }
+
+/** Entry point for the "linked tests" picker of a price definition: the first tests whose title, name or code contains `text`. */
+export async function searchActivityDefinitionOptionsController(text: string): Promise<{ reference: string; name: string }[]> {
+  const page = await administration("ListActivityDefinitions")(await getActor(), { search: text, statuses: [], page: 1, pageSize: 10 });
+  return page.items.map((item) => ({ reference: `ActivityDefinition/${item.id}`, name: nameOf(item) }));
+}

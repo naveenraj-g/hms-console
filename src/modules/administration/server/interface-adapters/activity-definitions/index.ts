@@ -7,4 +7,5 @@ export {
   getActivityDefinitionController,
   viewActivityDefinitionController,
   getActivityDefinitionDependenciesController,
+  searchActivityDefinitionOptionsController,
 } from "./activity-definition.controllers";

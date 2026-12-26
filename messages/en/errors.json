@@ -61,7 +61,8 @@
       "partOfNotFound": "The chosen parent does not exist.",
       "partOfInactive": "An active record cannot be placed inside one that is not active.",
       "partOfCannotContain": "Nothing can be placed inside a bed.",
-      "partOfTypeNotAllowed": "This kind of place cannot be placed inside the chosen parent."
+      "partOfTypeNotAllowed": "This kind of place cannot be placed inside the chosen parent.",
+      "baseAmountRequired": "An active price needs a base amount."
     },
     "form": {
       "reference": "Reference {reference}"

@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ACTIVITY_DEFINITION_ID } from "@/modules/administration/entities/activity-definition";
+import { FHIR_ID } from "@/modules/shared/entities/fhir";
 import { EditActivityDefinitionForm } from "@/modules/administration/client/activity-definitions/forms/edit-activity-definition-form";
 import { updateActivityDefinitionAction } from "@/modules/administration/server/actions/activity-definitions";
 import { getActivityDefinitionController } from "@/modules/administration/server/interface-adapters/activity-definitions";
@@ -36,7 +36,7 @@ export default async function EditActivityDefinitionPage({ params }: Props) {
 
 async function Form({ params }: { params: Props["params"] }) {
   const { id } = await params;
-  if (!ACTIVITY_DEFINITION_ID.test(id)) notFound();
+  if (!FHIR_ID.test(id)) notFound();
 
   await requirePermission("activity_definition:update");
   const result = await loadForPage(() => getActivityDefinitionController(id));

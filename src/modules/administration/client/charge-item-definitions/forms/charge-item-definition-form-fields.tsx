@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useFieldArray, type Control, type UseFormReturn } from "react-hook-form";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { IdentifierFields, RowList } from "@/modules/shared/client/fhir";
+import { IdentifierFields, PeriodFields, ReferenceField, RowList } from "@/modules/shared/client/fhir";
 import {
   FormConcept,
   FormInput,
@@ -84,12 +84,11 @@ function GroupPriceComponents({
               label={f("factor")}
             />
           </div>
-          <FormConcept
+          <FormInput
             control={control}
-            name={`propertyGroup.${groupIndex}.priceComponent.${cIndex}.code`}
-            resource={RESOURCE}
-            field="propertyGroup.priceComponent.code"
+            name={`propertyGroup.${groupIndex}.priceComponent.${cIndex}.code.text`}
             label={f("code")}
+            description={f("codeHelp")}
           />
         </div>
       )}
@@ -212,10 +211,12 @@ export function ChargeItemDefinitionFormFields({
           onRemove={instances.remove}
         >
           {(index) => (
-            <div className="grid gap-4 sm:grid-cols-2">
-              <FormInput control={control} name={`instance.${index}.reference`} label={f("instances.reference")} />
-              <FormInput control={control} name={`instance.${index}.display`} label={f("instances.display")} />
-            </div>
+            <ReferenceField
+              control={control}
+              name={`instance.${index}`}
+              label={f("instances.item")}
+              endpoint="/api/administration/activity-definitions/search"
+            />
           )}
         </RowList>
       </TabsContent>
@@ -250,18 +251,7 @@ export function ChargeItemDefinitionFormFields({
                   label={f("applicability.expression")}
                 />
               </div>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <FormInput
-                  control={control}
-                  name={`applicability.${index}.effectivePeriod.start`}
-                  label={f("applicability.start")}
-                />
-                <FormInput
-                  control={control}
-                  name={`applicability.${index}.effectivePeriod.end`}
-                  label={f("applicability.end")}
-                />
-              </div>
+              <PeriodFields control={control} base={`applicability.${index}.effectivePeriod`} />
             </div>
           )}
         </RowList>

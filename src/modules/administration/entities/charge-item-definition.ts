@@ -1,6 +1,7 @@
 import { z } from "zod";
 import {
   CodeableConceptSchema,
+  FHIR_ID,
   IdentifierSchema,
   PeriodSchema,
   ReferenceSchema,
@@ -24,7 +25,9 @@ export interface ChargeItemDefinitionRow {
   id: string;
   title: string;
   code: string;
+  /** The base amount as plain digits ("150"), shown as money by the screen in the user's language; empty when there is none. */
   basePrice: string;
+  currency: string;
   instanceCount: number;
   status: ChargeItemDefinitionStatus;
   lastUpdated: string;
@@ -84,7 +87,7 @@ export type ApplicabilityForm = z.infer<typeof ApplicabilitySchema>;
 /**
  * The create and edit form, shared by the browser form and the server action. Covers FHIR R5 `ChargeItemDefinition`.
  */
-export const ChargeItemDefinitionFormSchema = z.object({
+const ChargeItemDefinitionFields = z.object({
   title: z.string().trim().min(1).max(200),
   name: z.string().trim().max(120),
   status: z.enum(CHARGE_ITEM_DEFINITION_STATUSES),
@@ -101,11 +104,29 @@ export const ChargeItemDefinitionFormSchema = z.object({
   propertyGroup: z.array(PropertyGroupSchema).max(20),
   identifiers: z.array(IdentifierSchema).max(20),
 });
-export type TChargeItemDefinitionForm = z.infer<typeof ChargeItemDefinitionFormSchema>;
 
-export const ChargeItemDefinitionUpdateSchema = ChargeItemDefinitionFormSchema.extend({
-  id: z.string().regex(/^[A-Za-z0-9\-.]{1,64}$/),
-});
+/**
+ * An ACTIVE price must say what it costs: the billing desk reads the first `base` amount, and a price without
+ * one shows as "No price set". The error lands on that amount's box (the first base row, or the first row).
+ */
+function requireBaseAmount(form: z.infer<typeof ChargeItemDefinitionFields>, ctx: z.RefinementCtx) {
+  if (form.status !== "active") return;
+  const rows = form.propertyGroup.flatMap((group, g) => group.priceComponent.map((component, c) => ({ g, c, component })));
+  if (rows.some(({ component }) => component.type === "base" && component.amountValue)) return;
+  const target = rows.find(({ component }) => component.type === "base") ?? rows[0];
+  ctx.addIssue({
+    code: "custom",
+    message: "validation.baseAmountRequired",
+    path: target ? ["propertyGroup", target.g, "priceComponent", target.c, "amountValue"] : ["propertyGroup"],
+  });
+}
+
+export const ChargeItemDefinitionFormSchema = ChargeItemDefinitionFields.superRefine(requireBaseAmount);
+export type TChargeItemDefinitionForm = z.infer<typeof ChargeItemDefinitionFields>;
+
+export const ChargeItemDefinitionUpdateSchema = ChargeItemDefinitionFields.extend({
+  id: z.string().regex(FHIR_ID),
+}).superRefine(requireBaseAmount);
 export type TChargeItemDefinitionUpdate = z.infer<typeof ChargeItemDefinitionUpdateSchema>;
 
 export const emptyPriceComponent = (): PriceComponentForm => ({

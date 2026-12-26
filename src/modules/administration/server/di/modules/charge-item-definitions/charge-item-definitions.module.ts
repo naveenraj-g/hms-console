@@ -7,6 +7,7 @@ import {
   createChargeItemDefinitionFromJsonUseCase,
   updateChargeItemDefinitionUseCase,
   deleteChargeItemDefinitionUseCase,
+  getChargeItemDefinitionDependenciesUseCase,
 } from "../../../application/charge-item-definitions";
 import { ChargeItemDefinitionsGraphqlService } from "../../../infrastructure/charge-item-definitions";
 import type { AdministrationRegistry } from "../../types";
@@ -35,5 +36,7 @@ export function registerChargeItemDefinitionsModule(container: TypedContainer<Ad
   container
     .bind("DeleteChargeItemDefinition")
     .toHigherOrderFunction(deleteChargeItemDefinitionUseCase, ["ChargeItemDefinitionsService"]);
+  container
+    .bind("GetChargeItemDefinitionDependencies")
+    .toHigherOrderFunction(getChargeItemDefinitionDependenciesUseCase, ["ChargeItemDefinitionsService"]);
 }
-

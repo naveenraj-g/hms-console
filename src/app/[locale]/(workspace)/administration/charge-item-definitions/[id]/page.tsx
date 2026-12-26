@@ -6,6 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { EditChargeItemDefinitionForm } from "@/modules/administration/client/charge-item-definitions/forms/edit-charge-item-definition-form";
 import { updateChargeItemDefinitionAction } from "@/modules/administration/server/actions/charge-item-definitions";
 import { getChargeItemDefinitionController } from "@/modules/administration/server/interface-adapters/charge-item-definitions";
+import { FHIR_ID } from "@/modules/shared/entities/fhir";
 import { FormServerError, FreshOnNavigation } from "@/modules/shared/client/forms";
 import { requirePermission } from "@/modules/shared/server/auth/require-permission";
 import { loadForPage } from "@/modules/shared/server/errors";
@@ -35,7 +36,7 @@ export default async function EditChargeItemDefinitionPage({ params }: Props) {
 
 async function Form({ params }: { params: Props["params"] }) {
   const { id } = await params;
-  if (!/^[A-Za-z0-9\-.]{1,64}$/.test(id)) notFound();
+  if (!FHIR_ID.test(id)) notFound();
 
   await requirePermission("charge_item_definition:update");
   const result = await loadForPage(() => getChargeItemDefinitionController(id));

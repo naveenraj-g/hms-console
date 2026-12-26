@@ -8,4 +8,8 @@ export {
 } from "./create-charge-item-definition-from-json.usecase";
 export { updateChargeItemDefinitionUseCase, type UpdateChargeItemDefinition } from "./update-charge-item-definition.usecase";
 export { deleteChargeItemDefinitionUseCase, type DeleteChargeItemDefinition } from "./delete-charge-item-definition.usecase";
+export {
+  getChargeItemDefinitionDependenciesUseCase,
+  type GetChargeItemDefinitionDependencies,
+} from "./get-charge-item-definition-dependencies.usecase";
 

@@ -1,4 +1,5 @@
 import type { Actor } from "@/modules/shared/entities/auth/actor";
+import type { DependencyReport } from "@/modules/shared/entities/hierarchy";
 import { NotFoundError } from "@/modules/shared/server/errors";
 import { IDENTIFIER_KEYS, PERIOD_KEYS, elements } from "@/modules/shared/server/fhir/field-map";
 import { toFhirJson } from "@/modules/shared/server/fhir/fhir-json";
@@ -155,5 +156,18 @@ export class ChargeItemDefinitionsGraphqlService implements ChargeItemDefinition
 
   async delete(actor: Actor, id: string): Promise<void> {
     await this.gateway.execute(deleteChargeItemDefinition(id), actor);
+  }
+
+  /**
+   * A price that is still ACTIVE is what billing prices orders with, so deleting it would leave them with "No price set".
+   * It is reported as "still active" (one item, itself) and must be set to Retired first; a retired or draft price may go.
+   */
+  async dependencies(actor: Actor, id: string): Promise<DependencyReport> {
+    const data = await this.gateway.execute(getChargeItemDefinition(id), actor);
+    const node = data.getFhirChargeItemDefinition;
+    if (!node) throw new NotFoundError();
+    if (node.status !== "active") return { groups: [] };
+    const item = toChargeItemDefinition(node);
+    return { groups: [{ kind: "active", total: 1, items: [{ id, name: item.title || item.name || id, href: `/administration/charge-item-definitions/${id}` }] }] };
   }
 }

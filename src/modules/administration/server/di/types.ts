@@ -93,6 +93,7 @@ import type {
   CreateChargeItemDefinitionFromJson,
   UpdateChargeItemDefinition,
   DeleteChargeItemDefinition,
+  GetChargeItemDefinitionDependencies,
 } from "../application/charge-item-definitions";
 import type { ChargeItemDefinitionsService } from "../domain/charge-item-definitions.service";
 import type {
@@ -213,6 +214,7 @@ export interface AdministrationRegistry {
   CreateChargeItemDefinitionFromJson: CreateChargeItemDefinitionFromJson;
   UpdateChargeItemDefinition: UpdateChargeItemDefinition;
   DeleteChargeItemDefinition: DeleteChargeItemDefinition;
+  GetChargeItemDefinitionDependencies: GetChargeItemDefinitionDependencies;
   // SpecimenDefinitions
   SpecimenDefinitionsService: SpecimenDefinitionsService;
   ListSpecimenDefinitions: ListSpecimenDefinitions;

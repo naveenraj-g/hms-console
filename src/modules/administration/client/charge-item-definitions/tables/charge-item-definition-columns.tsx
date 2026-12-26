@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { useDateTime } from "@/modules/shared/client/datetime/use-date-time";
 import {
@@ -36,6 +36,7 @@ export function useChargeItemDefinitionColumns(
   permissions: ChargeItemDefinitionRowPermissions,
 ) {
   const t = useTranslations("administration.chargeItemDefinitions");
+  const format = useFormatter();
   const { canUpdate, canDelete } = permissions;
 
   return useMemo(
@@ -54,7 +55,8 @@ export function useChargeItemDefinitionColumns(
         }),
         helper.accessor("basePrice", {
           header: t("columns.price"),
-          cell: (info) => info.getValue() || dash,
+          cell: (info) =>
+            info.getValue() ? format.number(Number(info.getValue()), { style: "currency", currency: info.row.original.currency }) : dash,
           enableSorting: false,
           meta: { label: t("columns.price") },
         }),
@@ -108,6 +110,6 @@ export function useChargeItemDefinitionColumns(
             ]
           : []),
       ]),
-    [t, deleteAction, canUpdate, canDelete],
+    [t, format, deleteAction, canUpdate, canDelete],
   );
 }

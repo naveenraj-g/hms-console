@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { viewActivityDefinitionController } from "@/modules/administration/server/interface-adapters/activity-definitions";
-import { ACTIVITY_DEFINITION_ID } from "@/modules/administration/entities/activity-definition";
+import { FHIR_ID } from "@/modules/shared/entities/fhir";
 import { toActionError } from "@/modules/shared/server/errors";
 
 
@@ -10,7 +10,7 @@ import { toActionError } from "@/modules/shared/server/errors";
  */
 export async function GET(_request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  if (!ACTIVITY_DEFINITION_ID.test(id)) return NextResponse.json({ code: "NOT_FOUND" }, { status: 404 });
+  if (!FHIR_ID.test(id)) return NextResponse.json({ code: "NOT_FOUND" }, { status: 404 });
   try {
     return NextResponse.json(await viewActivityDefinitionController(id));
   } catch (error) {

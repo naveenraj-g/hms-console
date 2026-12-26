@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "titleDelete": "{name} cannot be deleted yet",
+    "descriptionDelete": "This price is still active, so billing uses it for the tests it is linked to. Set its status to Retired first, then delete it.",
+    "kinds": {
+      "active": "Still active ({count})"
+    }
+  }
+}

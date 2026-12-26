@@ -1,8 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { viewChargeItemDefinitionController } from "@/modules/administration/server/interface-adapters/charge-item-definitions";
+import { FHIR_ID } from "@/modules/shared/entities/fhir";
 import { toActionError } from "@/modules/shared/server/errors";
 
-const ID = /^[A-Za-z0-9\-.]{1,64}$/;
 
 /**
  * GET /api/administration/charge-item-definitions/<id>: one charge item definition for the quick-view drawer,
@@ -10,7 +10,7 @@ const ID = /^[A-Za-z0-9\-.]{1,64}$/;
  */
 export async function GET(_request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  if (!ID.test(id)) return NextResponse.json({ code: "NOT_FOUND" }, { status: 404 });
+  if (!FHIR_ID.test(id)) return NextResponse.json({ code: "NOT_FOUND" }, { status: 404 });
   try {
     return NextResponse.json(await viewChargeItemDefinitionController(id));
   } catch (error) {
