@@ -95,6 +95,28 @@ import type {
   DeleteChargeItemDefinition,
 } from "../application/charge-item-definitions";
 import type { ChargeItemDefinitionsService } from "../domain/charge-item-definitions.service";
+import type {
+  ListSpecimenDefinitions,
+  GetSpecimenDefinition,
+  ViewSpecimenDefinition,
+  CreateSpecimenDefinition,
+  CreateSpecimenDefinitionFromJson,
+  UpdateSpecimenDefinition,
+  DeleteSpecimenDefinition,
+  GetSpecimenDefinitionDependencies,
+} from "../application/specimen-definitions";
+import type { SpecimenDefinitionsService } from "../domain/specimen-definitions.service";
+import type {
+  ListActivityDefinitions,
+  GetActivityDefinition,
+  ViewActivityDefinition,
+  CreateActivityDefinition,
+  CreateActivityDefinitionFromJson,
+  UpdateActivityDefinition,
+  DeleteActivityDefinition,
+  GetActivityDefinitionDependencies,
+} from "../application/activity-definitions";
+import type { ActivityDefinitionsService } from "../domain/activity-definitions.service";
 
 /**
  * Everything this module can resolve, by name. Typed: a wrong name or a wrong dependency is a compile
@@ -191,4 +213,24 @@ export interface AdministrationRegistry {
   CreateChargeItemDefinitionFromJson: CreateChargeItemDefinitionFromJson;
   UpdateChargeItemDefinition: UpdateChargeItemDefinition;
   DeleteChargeItemDefinition: DeleteChargeItemDefinition;
+  // SpecimenDefinitions
+  SpecimenDefinitionsService: SpecimenDefinitionsService;
+  ListSpecimenDefinitions: ListSpecimenDefinitions;
+  GetSpecimenDefinition: GetSpecimenDefinition;
+  ViewSpecimenDefinition: ViewSpecimenDefinition;
+  CreateSpecimenDefinition: CreateSpecimenDefinition;
+  CreateSpecimenDefinitionFromJson: CreateSpecimenDefinitionFromJson;
+  UpdateSpecimenDefinition: UpdateSpecimenDefinition;
+  DeleteSpecimenDefinition: DeleteSpecimenDefinition;
+  GetSpecimenDefinitionDependencies: GetSpecimenDefinitionDependencies;
+  // ActivityDefinitions
+  ActivityDefinitionsService: ActivityDefinitionsService;
+  ListActivityDefinitions: ListActivityDefinitions;
+  GetActivityDefinition: GetActivityDefinition;
+  ViewActivityDefinition: ViewActivityDefinition;
+  CreateActivityDefinition: CreateActivityDefinition;
+  CreateActivityDefinitionFromJson: CreateActivityDefinitionFromJson;
+  UpdateActivityDefinition: UpdateActivityDefinition;
+  DeleteActivityDefinition: DeleteActivityDefinition;
+  GetActivityDefinitionDependencies: GetActivityDefinitionDependencies;
 }

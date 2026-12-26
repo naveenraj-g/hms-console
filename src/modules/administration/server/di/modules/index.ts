@@ -6,3 +6,5 @@ export { registerPractitionersModule } from "./practitioners/practitioners.modul
 export { registerPractitionerRolesModule } from "./practitioner-roles/practitioner-roles.module";
 export { registerObservationDefinitionsModule } from "./observation-definitions/observation-definitions.module";
 export { registerChargeItemDefinitionsModule } from "./charge-item-definitions/charge-item-definitions.module";
+export { registerSpecimenDefinitionsModule } from "./specimen-definitions/specimen-definitions.module";
+export { registerActivityDefinitionsModule } from "./activity-definitions/activity-definitions.module";

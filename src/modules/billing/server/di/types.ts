@@ -1,5 +1,5 @@
 import type { GraphQLClient } from "@/modules/shared/server/graphql";
-import type { AddToBill, GenerateInvoice, GetPatientBilling, MarkPaid, RemoveCharge, SetPrice } from "../application/billing";
+import type { AddMedicinesToBill, AddToBill, GenerateInvoice, GetPatientBilling, MarkPaid, RemoveCharge, SetPrice } from "../application/billing";
 import type { GetBillingPatient, GetMe, ListBillingPatients } from "../application/patients";
 import type { BillingService } from "../domain/billing.service";
 import type { BillingPatientsService } from "../domain/patients.service";
@@ -14,6 +14,7 @@ export interface BillingRegistry {
   BillingService: BillingService;
   GetPatientBilling: GetPatientBilling;
   AddToBill: AddToBill;
+  AddMedicinesToBill: AddMedicinesToBill;
   SetPrice: SetPrice;
   RemoveCharge: RemoveCharge;
   GenerateInvoice: GenerateInvoice;

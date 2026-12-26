@@ -1,6 +1,6 @@
 import { asList, asRecord, conceptText, humanName, keyOf, type Raw } from "@/modules/shared/server/fhir/fhir-json";
-import { CHARGE_SYSTEM, CURRENCY, isImagingCategory, type BillOrder, type BillState, type Charge, type Invoice, type OrderPrice } from "../../../entities/billing";
-import type { ChargeNode, DefinitionNode, InvoiceNode, RequestNode } from "./billing.documents";
+import { CHARGE_SYSTEM, CURRENCY, MEDICINE_CHARGE_SYSTEM, isImagingCategory, type BillMedicine, type BillOrder, type BillState, type Charge, type Invoice, type OrderPrice } from "../../../entities/billing";
+import type { ChargeNode, DefinitionNode, InvoiceNode, MedicineNode, RequestNode } from "./billing.documents";
 
 const LOINC = "http://loinc.org";
 const number = (value: number | string | null | undefined): number => {
@@ -17,21 +17,42 @@ export function basePrice(definition: DefinitionNode | undefined): OrderPrice | 
   return base && amount > 0 && definition.url ? { amount, definitionUrl: definition.url } : null;
 }
 
+/** The price of ONE unit of a medicine and what a unit is: the price line is written "Price per tablet" (see the fhir-server's price files). */
+export function medicinePrice(definition: DefinitionNode | undefined): (OrderPrice & { unit: string }) | null {
+  const base = basePrice(definition);
+  if (!base || !definition) return null;
+  const component = (definition.propertyGroup ?? []).flatMap((group) => group.priceComponent ?? []).find((item) => item.type === "base");
+  const unit = /\bper\s+(.+)$/i.exec(component?.code?.text ?? "")?.[1]?.trim() ?? "";
+  return { ...base, unit };
+}
+
 const idOf = (reference: string | null | undefined): string => reference?.split("/")[1] ?? "";
 
-export function toCharges(nodes: ChargeNode[], listAmountOf: (orderId: string) => number | undefined): Charge[] {
+/**
+ * The charges of one patient, a test's or a medicine's (told apart by the identifier's system). `listAmountOf` gives what the
+ * price definition says for that record: the price of a test, or the price of one unit times the quantity for a medicine.
+ */
+export function toCharges(nodes: ChargeNode[], listAmountOf: (kind: Charge["kind"], orderId: string, quantity: number) => number | undefined): Charge[] {
   return nodes.flatMap((node) => {
-    const orderId = node.identifier?.find((item) => item.system === CHARGE_SYSTEM)?.value;
+    const testId = node.identifier?.find((item) => item.system === CHARGE_SYSTEM)?.value;
+    const medicineId = node.identifier?.find((item) => item.system === MEDICINE_CHARGE_SYSTEM)?.value;
+    const orderId = testId ?? medicineId;
     if (!orderId) return [];
+    const kind: Charge["kind"] = testId ? "order" : "medicine";
+    const quantity = kind === "medicine" ? number(node.quantity?.value) || 1 : 1;
+    const listed = listAmountOf(kind, orderId, quantity);
     const override = node.priceOverride?.value;
-    const amount = override === null || override === undefined ? (listAmountOf(orderId) ?? 0) : number(override);
+    const amount = override === null || override === undefined ? (listed ?? 0) : number(override);
     return [
       {
         id: node.id,
+        kind,
         orderId,
         test: conceptText(node.code),
+        quantity,
+        unit: kind === "medicine" ? (node.quantity?.unit ?? "") : "",
         status: node.status,
-        listAmount: listAmountOf(orderId) ?? amount,
+        listAmount: listed ?? amount,
         amount,
         reason: node.overrideReason ?? "",
         enteredAt: node.enteredDate ?? "",
@@ -58,19 +79,53 @@ export function toInvoices(nodes: InvoiceNode[]): Invoice[] {
   }));
 }
 
+/** Where a record is in the billing, from its live charge (none, on the bill being made, on an invoice, or paid). */
+function stateOf(charge: Charge | undefined, invoices: Invoice[]): BillState {
+  if (!charge) return "not-charged";
+  if (charge.status === "planned") return "charged";
+  const invoice = invoices.find((item) => item.lines.some((line) => line.chargeId === charge.id) && item.status !== "cancelled" && item.status !== "entered-in-error");
+  return invoice?.status === "balanced" ? "paid" : "invoiced";
+}
+
+const MEDICINE_SYSTEMS = ["http://www.nlm.nih.gov/research/umls/rxnorm", "http://snomed.info/sct"];
+
+/** The code a prescription carries for its medicine (RxNorm or SNOMED CT), the key its price is found with. */
+export const medicineCoding = (node: MedicineNode): { system: string; code: string } | null => {
+  const coding = node.medicationCodeableConcept?.coding?.find((item) => item.system && item.code && MEDICINE_SYSTEMS.includes(item.system));
+  return coding?.system && coding.code ? { system: coding.system, code: coding.code } : null;
+};
+
+/** The prescriptions with the price of one unit and where each is in the billing. */
+export function toMedicines(requests: MedicineNode[], included: unknown, prices: Map<string, (OrderPrice & { unit: string }) | null>, charges: Charge[], invoices: Invoice[]): BillMedicine[] {
+  const people = new Map(asList(included).map((item) => [keyOf(asRecord(item)), asRecord(item) as Raw]));
+  return requests.map((request) => {
+    const coding = medicineCoding(request);
+    const charge = charges.find((item) => item.kind === "medicine" && item.orderId === request.id && item.status !== "entered-in-error" && item.status !== "aborted");
+    const doctor = people.get(request.requester?.reference ?? "") ?? {};
+    const dosage = request.dosageInstruction?.[0];
+    return {
+      id: request.id,
+      name: conceptText(request.medicationCodeableConcept) || request.id,
+      code: coding?.code ?? "",
+      system: coding?.system ?? "",
+      dosage: [dosage?.text, dosage?.patientInstruction].filter(Boolean).join(". "),
+      orderedAt: request.authoredOn ?? "",
+      doctor: humanName(doctor.name) || request.requester?.display || "",
+      price: coding ? (prices.get(`${coding.system}|${coding.code}`) ?? null) : null,
+      state: stateOf(charge, invoices),
+      encounterId: request.encounter?.reference?.startsWith("Encounter/") ? idOf(request.encounter.reference) : "",
+    };
+  });
+}
+
 /** The orders with their price and where each is in the billing. Orders without a LOINC code cannot be priced and are left out. */
 export function toOrders(requests: RequestNode[], included: unknown, prices: Map<string, OrderPrice | null>, charges: Charge[], invoices: Invoice[]): BillOrder[] {
   const people = new Map(asList(included).map((item) => [keyOf(asRecord(item)), asRecord(item) as Raw]));
   return requests.flatMap((request) => {
     const testCode = request.code?.coding?.find((coding) => coding.system === LOINC)?.code ?? "";
     if (!testCode) return [];
-    const charge = charges.find((item) => item.orderId === request.id && item.status !== "entered-in-error" && item.status !== "aborted");
-    let state: BillState = "not-charged";
-    if (charge?.status === "planned") state = "charged";
-    else if (charge) {
-      const invoice = invoices.find((item) => item.lines.some((line) => line.chargeId === charge.id) && item.status !== "cancelled" && item.status !== "entered-in-error");
-      state = invoice?.status === "balanced" ? "paid" : "invoiced";
-    }
+    const charge = charges.find((item) => item.kind === "order" && item.orderId === request.id && item.status !== "entered-in-error" && item.status !== "aborted");
+    const state = stateOf(charge, invoices);
     const doctor = people.get(request.requester?.reference ?? "") ?? {};
     return [
       {

@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "title": "Activity definitions"
+  },
+  "title": "Activity definitions",
+  "intro": "Master templates for laboratory tests, imaging scans, and clinical procedures, linking required samples and result definitions.",
+  "new": "New activity definition",
+  "searchPlaceholder": "Search by title, name, or code…",
+  "columns": {
+    "title": "Title",
+    "code": "Code",
+    "kind": "Kind",
+    "specimens": "Samples",
+    "observations": "Results",
+    "status": "Status",
+    "updated": "Updated",
+    "actions": "Actions"
+  },
+  "statuses": {
+    "draft": "Draft",
+    "active": "Active",
+    "retired": "Retired",
+    "unknown": "Unknown"
+  },
+  "delete": {
+    "title": "Delete activity definition?",
+    "description": "This will permanently delete \"{name}\" from the server.",
+    "confirm": "Delete",
+    "deleting": "Deleting…",
+    "cancel": "Cancel",
+    "done": "Activity definition deleted",
+    "doneDetail": "\"{name}\" has been deleted."
+  },
+  "kinds": {
+    "ServiceRequest": "Service request",
+    "MedicationRequest": "Medication request",
+    "Appointment": "Appointment",
+    "Task": "Task",
+    "SupplyRequest": "Supply request",
+    "NutritionOrder": "Nutrition order",
+    "CommunicationRequest": "Communication request"
+  },
+  "intents": {
+    "proposal": "Proposal",
+    "plan": "Plan",
+    "directive": "Directive",
+    "order": "Order",
+    "original-order": "Original order",
+    "reflex-order": "Reflex order",
+    "filler-order": "Filler order",
+    "instance-order": "Instance order",
+    "option": "Option"
+  },
+  "priorities": {
+    "routine": "Routine",
+    "urgent": "Urgent",
+    "asap": "As soon as possible",
+    "stat": "Immediately (stat)"
+  }
+}

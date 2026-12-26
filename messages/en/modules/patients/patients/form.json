@@ -37,7 +37,8 @@
     },
     "telecom": {
       "help": "Phone numbers, email addresses and other ways to reach the patient.",
-      "add": "Add contact detail"
+      "add": "Add contact detail",
+      "addEmail": "Add email"
     },
     "addresses": {
       "help": "Home, work or other addresses.",

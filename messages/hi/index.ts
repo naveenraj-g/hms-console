@@ -24,6 +24,16 @@ import administrationChargeItemDefinitionsList from "./modules/administration/ch
 import administrationChargeItemDefinitionsForm from "./modules/administration/charge-item-definitions/form.json";
 import administrationChargeItemDefinitionsCreate from "./modules/administration/charge-item-definitions/create.json";
 import administrationChargeItemDefinitionsEdit from "./modules/administration/charge-item-definitions/edit.json";
+import administrationSpecimenDefinitionsList from "./modules/administration/specimen-definitions/list.json";
+import administrationSpecimenDefinitionsForm from "./modules/administration/specimen-definitions/form.json";
+import administrationSpecimenDefinitionsCreate from "./modules/administration/specimen-definitions/create.json";
+import administrationSpecimenDefinitionsEdit from "./modules/administration/specimen-definitions/edit.json";
+import administrationSpecimenDefinitionsDependencies from "./modules/administration/specimen-definitions/dependencies.json";
+import administrationActivityDefinitionsList from "./modules/administration/activity-definitions/list.json";
+import administrationActivityDefinitionsForm from "./modules/administration/activity-definitions/form.json";
+import administrationActivityDefinitionsCreate from "./modules/administration/activity-definitions/create.json";
+import administrationActivityDefinitionsEdit from "./modules/administration/activity-definitions/edit.json";
+import administrationActivityDefinitionsDependencies from "./modules/administration/activity-definitions/dependencies.json";
 import administrationObservationDefinitionsForm from "./modules/administration/observation-definitions/form.json";
 import administrationObservationDefinitionsCreate from "./modules/administration/observation-definitions/create.json";
 import administrationObservationDefinitionsEdit from "./modules/administration/observation-definitions/edit.json";
@@ -57,6 +67,8 @@ import laboratoryBench from "./modules/laboratory/bench.json";
 import laboratoryOrders from "./modules/laboratory/orders.json";
 import billingPatients from "./modules/billing/patients.json";
 import billingBill from "./modules/billing/bill.json";
+import pharmacyPatients from "./modules/pharmacy/patients.json";
+import pharmacyPrescriptions from "./modules/pharmacy/prescriptions.json";
 import admissionsBoard from "./modules/admissions/board.json";
 import admissionsAdmit from "./modules/admissions/admit.json";
 import schedulingAppointmentsList from "./modules/scheduling/appointments/list.json";
@@ -130,6 +142,7 @@ const messages = {
   // Pathology and radiology.
   laboratory: { ...laboratoryWorklist, ...laboratoryBench, ...laboratoryOrders },
   billing: { ...billingPatients, ...billingBill },
+  pharmacy: { ...pharmacyPatients, ...pharmacyPrescriptions },
   // Inpatient admissions (front office).
   admissions: { ...admissionsBoard, ...admissionsAdmit },
   // Scheduling module (front office): appointment booking.
@@ -198,6 +211,20 @@ const messages = {
       ...administrationChargeItemDefinitionsForm,
       ...administrationChargeItemDefinitionsCreate,
       ...administrationChargeItemDefinitionsEdit,
+    },
+    specimenDefinitions: {
+      ...administrationSpecimenDefinitionsList,
+      ...administrationSpecimenDefinitionsForm,
+      ...administrationSpecimenDefinitionsCreate,
+      ...administrationSpecimenDefinitionsEdit,
+      ...administrationSpecimenDefinitionsDependencies,
+    },
+    activityDefinitions: {
+      ...administrationActivityDefinitionsList,
+      ...administrationActivityDefinitionsForm,
+      ...administrationActivityDefinitionsCreate,
+      ...administrationActivityDefinitionsEdit,
+      ...administrationActivityDefinitionsDependencies,
     },
     organizations: {
       ...administrationOrganizationsList,

@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "title": "गतिविधि परिभाषाएँ"
+  },
+  "title": "गतिविधि परिभाषाएँ",
+  "intro": "प्रयोगशाला परीक्षणों, इमेजिंग स्कैन और क्लिनिकल प्रक्रियाओं के लिए मास्टर टेम्पलेट।",
+  "new": "नई गतिविधि परिभाषा",
+  "searchPlaceholder": "शीर्षक, नाम या कोड से खोजें…",
+  "columns": {
+    "title": "शीर्षक",
+    "code": "कोड",
+    "kind": "प्रकार",
+    "specimens": "नमूने",
+    "observations": "परिणाम",
+    "status": "स्थिति",
+    "updated": "अद्यतन",
+    "actions": "क्रियाएँ"
+  },
+  "statuses": {
+    "draft": "ड्राफ्ट",
+    "active": "सक्रिय",
+    "retired": "सेवानिवृत्त",
+    "unknown": "अज्ञात"
+  },
+  "delete": {
+    "title": "गतिविधि परिभाषा हटाएँ?",
+    "description": "यह \"{name}\" को सर्वर से स्थायी रूप से हटा देगा।",
+    "confirm": "हटाएँ",
+    "deleting": "हटाया जा रहा है…",
+    "cancel": "रद्द करें",
+    "done": "गतिविधि परिभाषा हटाई गई",
+    "doneDetail": "\"{name}\" को हटा दिया गया है।"
+  },
+  "kinds": {
+    "ServiceRequest": "सेवा अनुरोध",
+    "MedicationRequest": "दवा अनुरोध",
+    "Appointment": "अपॉइंटमेंट",
+    "Task": "कार्य",
+    "SupplyRequest": "आपूर्ति अनुरोध",
+    "NutritionOrder": "पोषण आदेश",
+    "CommunicationRequest": "संचार अनुरोध"
+  },
+  "intents": {
+    "proposal": "प्रस्ताव",
+    "plan": "योजना",
+    "directive": "निर्देश",
+    "order": "आदेश",
+    "original-order": "मूल आदेश",
+    "reflex-order": "रिफ्लेक्स आदेश",
+    "filler-order": "फिलर आदेश",
+    "instance-order": "इंस्टेंस आदेश",
+    "option": "विकल्प"
+  },
+  "priorities": {
+    "routine": "सामान्य",
+    "urgent": "अत्यावश्यक",
+    "asap": "यथाशीघ्र",
+    "stat": "तुरंत (स्टैट)"
+  }
+}

@@ -3,7 +3,9 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useFieldArray, useWatch, type Control, type UseFormReturn } from "react-hook-form";
+import { MailIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { NativeSelectOption } from "@/components/ui/native-select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AddressFields, ConceptListField, ContactPointFields, HumanNameFields, IdentifierFields, PeriodFields, ReferenceField, ReferenceListField, RowList } from "@/modules/shared/client/fhir";
@@ -110,6 +112,11 @@ export function PatientFormFields({ form, serverError }: { form: UseFormReturn<T
         <RowList rows={telecoms.fields} addLabel={t("telecom.add")} onAdd={() => telecoms.append(emptyContactPoint())} onRemove={telecoms.remove}>
           {(index) => <ContactPointFields control={control} base={`telecoms.${index}`} resource={RESOURCE} element="telecom" />}
         </RowList>
+        {/* A shortcut for the commonest second detail: a row already set to the email system. */}
+        <Button type="button" variant="outline" size="sm" onClick={() => telecoms.append({ ...emptyContactPoint(), system: "email" })}>
+          <MailIcon aria-hidden="true" />
+          {t("telecom.addEmail")}
+        </Button>
       </TabsContent>
 
       <TabsContent value="addresses" keepMounted className="space-y-4 pt-4">

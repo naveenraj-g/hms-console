@@ -1,8 +1,8 @@
 import type { Actor } from "@/modules/shared/entities/auth/actor";
 import type { GraphQLClient } from "@/modules/shared/server/graphql";
 import type { OrderPrice } from "../../../entities/billing";
-import { findActivityDefinitions, findChargeDefinitions } from "./billing.documents";
-import { basePrice } from "./billing.mapper";
+import { findActivityDefinitions, findChargeDefinitions, findMedicineChargeDefinitions } from "./billing.documents";
+import { basePrice, medicinePrice } from "./billing.mapper";
 
 /**
  * The price of each test, by the test's LOINC code: the code finds the test's ActivityDefinition (identifier
@@ -25,5 +25,19 @@ export async function readPrices(gateway: GraphQLClient, actor: Actor, codes: st
     const activityId = activityOf[index];
     if (activityId) prices.set(code, basePrice(byActivity.get(activityId)));
   });
+  return prices;
+}
+
+/**
+ * The price of ONE unit of each medicine, by the medicine's code: the clinic's price file for a medicine carries the medicine's
+ * code (`<system>|<code>`) as an identifier, so one request with a search per code finds them all. The key of the map is
+ * `<system>|<code>`; a medicine with no price file, or no usable price, maps to null.
+ */
+export async function readMedicinePrices(gateway: GraphQLClient, actor: Actor, codings: { system: string; code: string }[]): Promise<Map<string, (OrderPrice & { unit: string }) | null>> {
+  const unique = [...new Map(codings.map((coding) => [`${coding.system}|${coding.code}`, coding])).values()];
+  const prices = new Map<string, (OrderPrice & { unit: string }) | null>(unique.map((coding) => [`${coding.system}|${coding.code}`, null]));
+  if (unique.length === 0) return prices;
+  const found = await gateway.execute(findMedicineChargeDefinitions(unique), actor);
+  unique.forEach((coding, index) => prices.set(`${coding.system}|${coding.code}`, medicinePrice(found[`a${index}`]?.chargeItemDefinitions[0])));
   return prices;
 }

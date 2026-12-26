@@ -4,6 +4,8 @@ import { isFhirId } from "./billing-patient";
 export const CURRENCY = "INR";
 /** A charge names the order it was made for by this identifier (system, then the ServiceRequest id as the value). */
 export const CHARGE_SYSTEM = "urn:hms:charge";
+/** The same for a medicine: the value is the MedicationRequest id (a different system, so two kinds of id never meet). */
+export const MEDICINE_CHARGE_SYSTEM = "urn:hms:charge-medicine";
 
 /** SNOMED code of the order category "Imaging": those orders belong to Radiology. */
 const IMAGING_CODE = "363679005";
@@ -34,14 +36,39 @@ export interface BillOrder {
   encounterId: string;
 }
 
+/** One medicine the doctor prescribed (a MedicationRequest), with its price per unit and where it is in the billing. */
+export interface BillMedicine {
+  id: string;
+  name: string;
+  /** The coding the prescription carries (RxNorm or SNOMED CT); empty when the doctor typed the name. The price is found with it. */
+  code: string;
+  system: string;
+  /** The doctor's dose and instructions as written, to help decide how many units to give. */
+  dosage: string;
+  orderedAt: string;
+  doctor: string;
+  /** What the clinic charges for ONE unit (a tablet, a vial ...). Null when the clinic has no price for it. */
+  price: (OrderPrice & { unit: string }) | null;
+  state: BillState;
+  /** The Encounter the prescription belongs to, when it says so (saved as the charge's context). */
+  encounterId: string;
+}
+
 export const isImagingCategory = (category: { code: string; text: string }): boolean =>
   category.code ? category.code === IMAGING_CODE : /\b(imaging|radiolog)/i.test(category.text);
 
 /** One line of the bill being made (a ChargeItem that is `planned`) or already billed. */
 export interface Charge {
   id: string;
+  /** What kind of record the charge is for: a test or scan (a ServiceRequest) or a medicine (a MedicationRequest). */
+  kind: "order" | "medicine";
+  /** The id of that ServiceRequest or MedicationRequest. */
   orderId: string;
+  /** The test, scan or medicine name. */
   test: string;
+  /** How many units of a medicine are charged (1 for a test), and what a unit is ("tablet"); the unit is empty for a test. */
+  quantity: number;
+  unit: string;
   status: string;
   /** What the price definition says. */
   listAmount: number;
@@ -75,6 +102,7 @@ export interface Invoice {
 /** Everything the billing page of one patient shows. */
 export interface PatientBilling {
   orders: BillOrder[];
+  medicines: BillMedicine[];
   charges: Charge[];
   invoices: Invoice[];
 }
@@ -90,6 +118,15 @@ export const AddToBillSchema = z.object({
   orderIds: z.array(id).min(1, "validation.required").max(30),
 });
 export type AddToBillInput = z.infer<typeof AddToBillSchema>;
+
+export const AddMedicinesToBillSchema = z.object({
+  patientId: id,
+  items: z
+    .array(z.object({ requestId: id, quantity: z.number().int("validation.invalidType").min(1, "validation.invalidType").max(1000, "validation.invalidType") }))
+    .min(1, "validation.required")
+    .max(30),
+});
+export type AddMedicinesToBillInput = z.infer<typeof AddMedicinesToBillSchema>;
 
 export const SetPriceSchema = z.object({
   patientId: id,

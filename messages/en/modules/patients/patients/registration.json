@@ -9,6 +9,8 @@
     "phoneCode": "Code",
     "phone": "Contact number",
     "phonePlaceholder": "10-digit mobile number",
+    "email": "Email (optional)",
+    "emailPlaceholder": "name@example.com",
     "address": "Address",
     "addressLine": "Address",
     "city": "City or village",

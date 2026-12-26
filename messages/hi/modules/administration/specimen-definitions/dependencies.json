@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "titleDelete": "{name} को अभी हटाया नहीं जा सकता",
+    "descriptionDelete": "ये परीक्षण अभी भी इस नमूना प्रकार का उपयोग करते हैं। पहले उन्हें हटाएँ।",
+    "kinds": {
+      "activityDefinition": "इसका उपयोग करने वाले परीक्षण ({count})"
+    }
+  }
+}
+

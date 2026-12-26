@@ -2,17 +2,19 @@ import { Suspense, type ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import { requirePermission } from "@/modules/shared/server/auth/require-permission";
 
-export type DefinitionKind = "activity" | "specimen" | "observation";
+export type DefinitionKind = "activity" | "specimen" | "observation" | "charge" | "plan";
 
 /** The menu key of each page: the same keys `bezs-iam/scripts/seed-administration-menu.ts` creates. */
 const PERMISSION: Record<DefinitionKind, string> = {
   activity: "administration-activity-definitions:read",
   specimen: "administration-specimen-definitions:read",
   observation: "administration-observation-definitions:read",
+  charge: "administration-charge-item-definitions:read",
+  plan: "administration-plan-definitions:read",
 };
 
 /**
- * Stand-in page for a definitions screen (tests and scans, sample types, result fields) until its list and
+ * Stand-in page for a definitions screen (prices, care protocols, ...) until its list and
  * forms are built. It already checks the page's menu permission, so the route is private like the final one.
  */
 export function DefinitionPlaceholder({ kind }: { kind: DefinitionKind }) {

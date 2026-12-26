@@ -4,6 +4,7 @@ import { cache } from "react";
 import { randomUUID } from "node:crypto";
 import type { Actor } from "@/modules/shared/entities/auth/actor";
 import { UnauthenticatedError } from "../errors/app-error";
+import { logger } from "../logging";
 import { getGatewayToken } from "./gateway-token";
 import { getSession } from "./get-session";
 
@@ -14,6 +15,9 @@ import { getSession } from "./get-session";
  */
 export const getActor = cache(async (): Promise<Actor> => {
   const session = await getSession();
-  if (!session) throw new UnauthenticatedError();
+  if (!session) {
+    logger.warn("no console session, sign-in needed", { reason: "no-session" });
+    throw new UnauthenticatedError();
+  }
   return { userId: session.user.id, token: await getGatewayToken(), requestId: randomUUID() };
 });

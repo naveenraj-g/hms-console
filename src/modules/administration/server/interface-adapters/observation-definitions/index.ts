@@ -7,4 +7,5 @@ export {
   getObservationDefinitionController,
   viewObservationDefinitionController,
   getObservationDefinitionDependenciesController,
+  searchObservationDefinitionOptionsController,
 } from "./observation-definition.controllers";

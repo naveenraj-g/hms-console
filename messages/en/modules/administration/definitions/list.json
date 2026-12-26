@@ -15,6 +15,16 @@
       "meta": "Result fields | DrGodly HMS",
       "title": "Result fields",
       "intro": "The values a test reports, with their units, decimals and reference ranges. They are stored on the FHIR server as observation definitions."
+    },
+    "charge": {
+      "meta": "Charge item definitions | DrGodly HMS",
+      "title": "Charge item definitions",
+      "intro": "The prices of tests, scans and medicines that the billing desk charges. They are stored on the FHIR server as charge item definitions."
+    },
+    "plan": {
+      "meta": "Plan definitions | DrGodly HMS",
+      "title": "Plan definitions",
+      "intro": "Ready-made sets of orders and steps for a condition or a visit. They are stored on the FHIR server as plan definitions."
     }
   }
 }

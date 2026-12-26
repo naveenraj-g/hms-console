@@ -1,0 +1,14 @@
+{
+  "create": {
+    "meta": {
+      "title": "New activity definition"
+    },
+    "title": "New activity definition",
+    "intro": "Define a test, scan, or procedure with its code, preparation instructions, and sample/result templates.",
+    "submit": "Create test or scan",
+    "submitting": "Creating…",
+    "cancel": "Cancel",
+    "saved": "Test or scan created",
+    "savedDetail": "\"{name}\" has been saved."
+  }
+}

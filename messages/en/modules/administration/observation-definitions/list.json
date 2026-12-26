@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "Result findings"
+    "title": "Observation definitions"
   },
-  "title": "Result findings",
+  "title": "Observation definitions",
   "intro": "Templates that define observation codes, units, data types, and reference ranges for clinical and laboratory results.",
   "new": "New observation definition",
   "searchPlaceholder": "Search by report name, code, or category…",

@@ -1,0 +1,1 @@
+export { pharmacy } from "./container";
