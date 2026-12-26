@@ -19,27 +19,28 @@ export function normalisePlanDefinition(command: PlanDefinitionCommand): PlanDef
     purpose: command.purpose.trim(),
     copyright: command.copyright.trim(),
     goal: command.goal.filter(
-      (g) => Boolean(hasConcept(g.description) || hasConcept(g.category) || hasConcept(g.priority)),
+      (g) => Boolean(hasConcept(g.description) || hasConcept(g.category) || hasConcept(g.priority) || Object.keys(g.extra).length > 0),
     ),
     action: command.action
       .map((a) => ({
         ...a,
         title: a.title.trim(),
         description: a.description.trim(),
-        definitionCanonical: a.definitionCanonical.trim(),
+        definition: { reference: a.definition.reference.trim(), display: a.definition.display.trim() },
       }))
       .filter((a) =>
         Boolean(
           a.title ||
             a.description ||
             a.code.some(hasConcept) ||
-            a.definitionCanonical ||
+            a.definition.reference ||
             a.priority ||
             a.groupingBehavior ||
             a.selectionBehavior ||
             a.requiredBehavior ||
             a.precheckBehavior ||
-            a.cardinalityBehavior,
+            a.cardinalityBehavior ||
+            Object.keys(a.extra).length > 0,
         ),
       ),
   };

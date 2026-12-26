@@ -16,6 +16,7 @@ const LIST_FIELDS = `
   meta { lastUpdated }
   title
   name
+  url
   status
   kind
   code { ${CODEABLE_CONCEPT} }

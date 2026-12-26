@@ -2,7 +2,9 @@ import { z } from "zod";
 import {
   CodeableConceptSchema,
   IdentifierSchema,
+  ReferenceSchema,
   emptyCodeableConcept,
+  emptyReference,
 } from "@/modules/shared/entities/fhir";
 import type { TableQueryConfig } from "@/modules/shared/entities/table/search-params";
 
@@ -64,11 +66,18 @@ export const planDefinitionsQueryConfig = {
 const hasConcept = (c: z.infer<typeof CodeableConceptSchema>): boolean =>
   Boolean(c.text.trim() || c.coding.some((item) => Boolean(item.code || item.display || item.system)));
 
+/**
+ * Elements of an action or goal that the form does not show (timing, conditions, sub-actions, targets...). They travel
+ * with the row, untouched, so that saving never removes them (a merge-patch replaces the whole list).
+ */
+const ExtraSchema = z.record(z.string(), z.unknown());
+
 export const PlanGoalSchema = z
   .object({
     category: CodeableConceptSchema,
     description: CodeableConceptSchema,
     priority: CodeableConceptSchema,
+    extra: ExtraSchema,
   })
   .refine((g) => !(hasConcept(g.category) || hasConcept(g.priority)) || hasConcept(g.description), {
     message: "Goal description is required when category or priority is set",
@@ -86,7 +95,9 @@ export const PlanActionSchema = z.object({
   requiredBehavior: z.enum(["", ...PLAN_REQUIRED_BEHAVIORS]),
   precheckBehavior: z.enum(["", ...PLAN_PRECHECK_BEHAVIORS]),
   cardinalityBehavior: z.enum(["", ...PLAN_CARDINALITY_BEHAVIORS]),
-  definitionCanonical: z.string().trim().max(300),
+  /** The test or scan the action orders: `reference` is the activity definition's canonical URL (FHIR `definitionCanonical`). */
+  definition: ReferenceSchema,
+  extra: ExtraSchema,
 });
 export type PlanActionForm = z.infer<typeof PlanActionSchema>;
 
@@ -95,11 +106,13 @@ export type PlanActionForm = z.infer<typeof PlanActionSchema>;
  */
 export const PlanDefinitionFormSchema = z.object({
   title: z.string().trim().min(1).max(200),
-  name: z.string().trim().max(120),
+  /** A machine-friendly name (FHIR: usable as an identifier): letters, digits and underscores, starting with a letter. */
+  name: z.string().trim().max(120).regex(/^$|^[A-Za-z][A-Za-z0-9_]*$/, "validation.invalidFormat"),
   subtitle: z.string().trim().max(200),
   status: z.enum(PLAN_STATUSES),
   type: z.enum(["", ...PLAN_TYPES]),
-  url: z.string().trim().max(300),
+  /** The address that names this plan: an absolute URL or URN, such as `https://clinic.example/plan/fever-workup`. */
+  url: z.string().trim().max(300).regex(/^$|^[A-Za-z][A-Za-z0-9+.-]*:\S+$/, "validation.invalidFormat"),
   version: z.string().trim().max(50),
   publisher: z.string().trim().max(200),
   experimental: z.boolean(),
@@ -123,6 +136,7 @@ export const emptyPlanGoal = (): PlanGoalForm => ({
   category: emptyCodeableConcept(),
   description: emptyCodeableConcept(),
   priority: emptyCodeableConcept(),
+  extra: {},
 });
 
 export const emptyPlanAction = (): PlanActionForm => ({
@@ -135,7 +149,8 @@ export const emptyPlanAction = (): PlanActionForm => ({
   requiredBehavior: "",
   precheckBehavior: "",
   cardinalityBehavior: "",
-  definitionCanonical: "",
+  definition: emptyReference(),
+  extra: {},
 });
 
 /** A new PlanDefinition: active order-set by default, fresh arrays. */

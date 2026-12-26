@@ -6,6 +6,7 @@ import {
   MetaNodeSchema,
 } from "@/modules/shared/server/fhir/nodes";
 import type { GraphQLOperation } from "@/modules/shared/server/graphql";
+import { ACTION_SELECTION, GOAL_SELECTION } from "./plan-definition.selection";
 
 /**
  * GraphQL documents for PlanDefinition on the FHIR gateway.
@@ -39,23 +40,8 @@ const FIELDS = `
   purpose
   copyright
   topic { ${CODEABLE_CONCEPT} }
-  goal {
-    category { ${CODEABLE_CONCEPT} }
-    description { ${CODEABLE_CONCEPT} }
-    priority { ${CODEABLE_CONCEPT} }
-  }
-  action {
-    title
-    description
-    code { ${CODEABLE_CONCEPT} }
-    priority
-    groupingBehavior
-    selectionBehavior
-    requiredBehavior
-    precheckBehavior
-    cardinalityBehavior
-    definitionCanonical
-  }
+  goal { ${GOAL_SELECTION} }
+  action { ${ACTION_SELECTION} }
 `;
 
 export const PlanDefinitionNodeSchema = z.object({
@@ -78,7 +64,7 @@ export const PlanDefinitionNodeSchema = z.object({
   topic: z.array(CodeableConceptNodeSchema).nullish(),
   goal: z
     .array(
-      z.object({
+      z.looseObject({
         category: CodeableConceptNodeSchema.nullish(),
         description: CodeableConceptNodeSchema.nullish(),
         priority: CodeableConceptNodeSchema.nullish(),
@@ -87,7 +73,7 @@ export const PlanDefinitionNodeSchema = z.object({
     .nullish(),
   action: z
     .array(
-      z.object({
+      z.looseObject({
         title: z.string().nullish(),
         description: z.string().nullish(),
         code: z.array(CodeableConceptNodeSchema).nullish(),

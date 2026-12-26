@@ -50,7 +50,7 @@ const FIELD_MAP: Record<string, string> = {
   ...conceptList("goal.*.priority", "goal.*.priority"),
   "action.*.title": "action.*.title",
   "action.*.description": "action.*.description",
-  "action.*.definitionCanonical": "action.*.definitionCanonical",
+  "action.*.definitionCanonical": "action.*.definition.reference",
   "action.*.priority": "action.*.priority",
   "action.*.requiredBehavior": "action.*.requiredBehavior",
   "action.*.selectionBehavior": "action.*.selectionBehavior",

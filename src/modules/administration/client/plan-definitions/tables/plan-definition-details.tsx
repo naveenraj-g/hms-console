@@ -55,15 +55,15 @@ export function PlanDefinitionDetails({ definition }: { definition: PlanDefiniti
           items={definition.action.map((a, index) => (
             <div key={index} className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-medium">{a.title || a.definitionCanonical || `#${index + 1}`}</span>
+                <span className="font-medium">{a.title || a.definition.display || a.definition.reference || `#${index + 1}`}</span>
                 {a.priority ? <Badge variant="outline">{f(`actions.priorities.${a.priority}`)}</Badge> : null}
                 {a.requiredBehavior ? (
                   <Badge variant="secondary">{f(`actions.requiredBehaviors.${a.requiredBehavior}`)}</Badge>
                 ) : null}
               </div>
               {a.description ? <p className="text-xs text-muted-foreground">{a.description}</p> : null}
-              {a.definitionCanonical ? (
-                <p className="font-mono text-xs text-muted-foreground">{a.definitionCanonical}</p>
+              {a.definition.reference ? (
+                <p className="font-mono text-xs text-muted-foreground">{a.definition.reference}</p>
               ) : null}
               <ViewConcepts values={a.code} />
             </div>

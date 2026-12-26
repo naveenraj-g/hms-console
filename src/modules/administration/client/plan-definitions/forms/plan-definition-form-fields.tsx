@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useFieldArray, type UseFormReturn } from "react-hook-form";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ConceptListField, IdentifierFields, RowList } from "@/modules/shared/client/fhir";
+import { ConceptListField, IdentifierFields, ReferenceField, RowList } from "@/modules/shared/client/fhir";
 import {
   FormConcept,
   FormInput,
@@ -142,10 +142,13 @@ export function PlanDefinitionFormFields({
             <div className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <FormInput control={control} name={`action.${index}.title`} label={f("actions.actionTitle")} />
-                <FormInput
+                <ReferenceField
                   control={control}
-                  name={`action.${index}.definitionCanonical`}
+                  name={`action.${index}.definition`}
                   label={f("actions.definitionCanonical")}
+                  description={f("actions.definitionHelp")}
+                  endpoint="/api/administration/activity-definitions/search"
+                  params={{ as: "canonical" }}
                 />
               </div>
               <FormTextarea control={control} name={`action.${index}.description`} label={f("actions.description")} />

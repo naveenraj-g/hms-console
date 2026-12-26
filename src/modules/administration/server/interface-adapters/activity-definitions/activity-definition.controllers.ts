@@ -57,7 +57,9 @@ export async function getActivityDefinitionDependenciesController(id: string, mo
 }
 
 /** Entry point for the "linked tests" picker of a price definition: the first tests whose title, name or code contains `text`. */
-export async function searchActivityDefinitionOptionsController(text: string): Promise<{ reference: string; name: string }[]> {
+export async function searchActivityDefinitionOptionsController(text: string, as: "reference" | "canonical" = "reference"): Promise<{ reference: string; name: string }[]> {
   const page = await administration("ListActivityDefinitions")(await getActor(), { search: text, statuses: [], page: 1, pageSize: 10 });
+  // `canonical` is for a plan definition's action, which points at a test by its canonical URL. The FHIR server accepts only an ABSOLUTE URL there (not `ActivityDefinition/<id>`), so a test without a URL cannot be chosen: give it one on its own page first.
+  if (as === "canonical") return page.items.filter((item) => item.url).map((item) => ({ reference: item.url, name: nameOf(item) }));
   return page.items.map((item) => ({ reference: `ActivityDefinition/${item.id}`, name: nameOf(item) }));
 }

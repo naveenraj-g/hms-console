@@ -26,6 +26,24 @@ import type { PlanDefinitionNode } from "./plan-definition.documents";
 
 const PLAN_TYPE_SYSTEM = "http://terminology.hl7.org/CodeSystem/plan-definition-type";
 
+/** What a row keeps besides the elements the form shows: everything else the gateway returned for it. */
+const extraOf = (row: Record<string, unknown>, shown: readonly string[]): Record<string, unknown> =>
+  Object.fromEntries(Object.entries(row).filter(([key, value]) => !shown.includes(key) && value !== undefined && value !== null));
+
+const GOAL_SHOWN = ["category", "description", "priority"] as const;
+const ACTION_SHOWN = [
+  "title",
+  "description",
+  "code",
+  "priority",
+  "groupingBehavior",
+  "selectionBehavior",
+  "requiredBehavior",
+  "precheckBehavior",
+  "cardinalityBehavior",
+  "definitionCanonical",
+] as const;
+
 const isStatus = (v?: string | null): v is PlanDefinitionStatus =>
   Boolean(v && (PLAN_STATUSES as readonly string[]).includes(v));
 const isType = (v?: string | null): v is PlanDefinitionType =>
@@ -45,7 +63,8 @@ export function toPlanDefinition(raw: PlanDefinitionNode): PlanDefinition {
     title: node.title ?? "",
     name: node.name ?? "",
     subtitle: node.subtitle ?? "",
-    status: isStatus(node.status) ? node.status : "active",
+    // A status this form does not know is shown as "unknown", never silently as "active".
+    status: isStatus(node.status) ? node.status : "unknown",
     type: isType(typeCode) ? typeCode : "",
     url: node.url ?? "",
     version: node.version ?? "",
@@ -60,6 +79,7 @@ export function toPlanDefinition(raw: PlanDefinitionNode): PlanDefinition {
       category: codeableConceptFromFhir(g.category),
       description: codeableConceptFromFhir(g.description),
       priority: codeableConceptFromFhir(g.priority),
+      extra: extraOf(g, GOAL_SHOWN),
     })),
     action: (node.action ?? []).map((a) => ({
       title: a.title ?? "",
@@ -71,7 +91,8 @@ export function toPlanDefinition(raw: PlanDefinitionNode): PlanDefinition {
       requiredBehavior: inList(PLAN_REQUIRED_BEHAVIORS, a.requiredBehavior),
       precheckBehavior: inList(PLAN_PRECHECK_BEHAVIORS, a.precheckBehavior),
       cardinalityBehavior: inList(PLAN_CARDINALITY_BEHAVIORS, a.cardinalityBehavior),
-      definitionCanonical: a.definitionCanonical ?? "",
+      definition: { reference: a.definitionCanonical ?? "", display: "" },
+      extra: extraOf(a, ACTION_SHOWN),
     })),
     identifiers: (node.identifier ?? []).map(identifierFromFhir),
   };
@@ -98,6 +119,7 @@ function toFhirElements(form: TPlanDefinitionForm): Record<string, unknown> {
     topic: listToFhir(form.topic, codeableConceptToFhir),
     goal: listToFhir(form.goal, (g) =>
       compact({
+        ...g.extra,
         category: codeableConceptToFhir(g.category),
         description: codeableConceptToFhir(g.description),
         priority: codeableConceptToFhir(g.priority),
@@ -105,6 +127,7 @@ function toFhirElements(form: TPlanDefinitionForm): Record<string, unknown> {
     ),
     action: listToFhir(form.action, (a) =>
       compact({
+        ...a.extra,
         title: a.title,
         description: a.description,
         code: listToFhir(a.code, codeableConceptToFhir),
@@ -114,7 +137,7 @@ function toFhirElements(form: TPlanDefinitionForm): Record<string, unknown> {
         requiredBehavior: a.requiredBehavior || undefined,
         precheckBehavior: a.precheckBehavior || undefined,
         cardinalityBehavior: a.cardinalityBehavior || undefined,
-        definitionCanonical: a.definitionCanonical,
+        definitionCanonical: a.definition.reference
       }),
     ),
     identifier: listToFhir(form.identifiers, identifierToFhir),
