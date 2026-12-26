@@ -8,12 +8,19 @@ import { searchDoctors, type RoleNode } from "./doctor.documents";
 
 const idOf = (reference?: string | null) => reference?.split("/")[1];
 
+/**
+ * Only roles whose code is `doctor` can be booked: the clinic's other staff (laboratory, billing, nurse, pharmacy) also have
+ * PractitionerRoles, and none of them sees patients at the desk. A token search, so it matches the code in any code system.
+ * It applies to the booking list AND to the re-read of the chosen doctor, so a hand-made request cannot book anyone else.
+ */
+const DOCTOR_ROLE_CODE = "doctor";
+
 /** Doctors from the gateway: PractitionerRoles, with the practitioner, service and place read through `_include`. */
 export class DoctorsGraphqlService implements DoctorsService {
   constructor(private readonly gateway: GraphQLClient) {}
 
   async list(actor: Actor, query: { id?: string; count: number }): Promise<DoctorOption[]> {
-    const params = query.id ? [{ name: "_id", value: query.id }] : [{ name: "active", value: "true" }];
+    const params = [{ name: "role", value: DOCTOR_ROLE_CODE }, ...(query.id ? [{ name: "_id", value: query.id }] : [{ name: "active", value: "true" }])];
     const data = await this.gateway.execute(searchDoctors({ params, count: query.count }), actor);
     const result = data.searchFhirPractitionerRoles;
     const included = new Map((result.included ?? []).map((resource) => [keyOf(resource), resource]));
