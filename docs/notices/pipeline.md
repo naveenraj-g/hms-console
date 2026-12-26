@@ -289,17 +289,21 @@ query RecipientContact($id: String!) {
 The consumer gets the id from the event, runs the first query, takes the Patient id from `recipient[0].reference`, runs
 the second, and then follows sections 4 and 5. The polling query in section 3 is the same two reads in one request.
 
-## 7. WhatsApp (not agreed yet)
+## 7. WhatsApp
 
-The app creates only email notices today. WhatsApp will follow the same pattern: a second Communication for the same
-booking, created only when the patient has a mobile number. To agree with this team before it is built:
+The app creates a WhatsApp Communication for a booking when the patient has a mobile number (at least ten digits), next to
+the email one when there is an email. Same outbox idea, tracked on its own:
 
-- **`medium`:** WhatsApp has no standard code, and a made-up code system makes the FHIR server time out on save. Proposal:
-  `medium.text = "WhatsApp"` with no coding, and the pipeline reads the text.
-- **Template:** WhatsApp lets a business start a conversation only with a message template approved in advance at the
-  provider. So `payload` would carry the **template name, its language and the values** (a small JSON string), not free
-  text; the rendered text can sit beside it for the record. The exact format is for this team and the provider to set.
-- Which provider (Meta Cloud API, Twilio, other) decides the template format and the sending limits.
+- **`medium`:** `[{ "text": "WhatsApp" }]`, no coding (WhatsApp has no standard code, and a made-up code system makes the FHIR
+  server time out on save). Read the text.
+- **`payload[0].contentString`:** the finished message as plain text, already in the patient's language with their name:
+  greeting, the details (doctor, service, place, date, time), how to reach the clinic, and the closing. No HTML.
+- **`identifier[0].value`:** `appointment-booked|Appointment/<id>|whatsapp`. Use it as the idempotency key.
+- **Number:** read it from the Patient's `telecom` at send time (section 4).
+- **Still to agree with the provider (Meta Cloud API, Twilio, other):** WhatsApp lets a business start a conversation only
+  with a message template approved in advance. The record carries the finished text, not template values, so the sender
+  either sends this text where the provider allows free text, or maps it to an approved template. If a template with
+  named values is needed, tell the app team: the values (doctor, date, time ...) can be added to the payload as JSON.
 
 ## 8. Errors
 
@@ -386,5 +390,5 @@ and the outcome, never the address, the message or the token.)
 
 - The pipeline's identity and how it gets a token (section 2).
 - Assumed country code for a number without `+` (section 4).
-- The WhatsApp format (section 7).
+- The WhatsApp provider and whether an approved template is needed (section 7).
 - A higher write limit for the pipeline's user if the volume grows (section 5).
