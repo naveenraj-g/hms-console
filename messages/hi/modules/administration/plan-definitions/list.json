@@ -21,6 +21,12 @@
     "retired": "सेवानिवृत्त",
     "unknown": "अज्ञात"
   },
+  "types": {
+    "order-set": "ऑर्डर सेट",
+    "clinical-protocol": "क्लिनिकल प्रोटोकॉल",
+    "eca-rule": "ECA नियम",
+    "workflow-definition": "वर्कफ़्लो परिभाषा"
+  },
   "delete": {
     "title": "योजना परिभाषा हटाएँ?",
     "description": "यह \"{name}\" को सर्वर से स्थायी रूप से हटा देगा।",

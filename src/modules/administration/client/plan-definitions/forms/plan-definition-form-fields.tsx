@@ -149,19 +149,21 @@ export function PlanDefinitionFormFields({
                 />
               </div>
               <FormTextarea control={control} name={`action.${index}.description`} label={f("actions.description")} />
-              <FormConcept
+              <ConceptListField
                 control={control}
                 name={`action.${index}.code`}
                 resource={RESOURCE}
                 field="action.code"
-                label={f("actions.code")}
+                title={f("actions.code")}
+                help={f("actions.codeHelp")}
+                add={f("actions.addCode")}
               />
               <div className="grid gap-4 sm:grid-cols-3">
                 <FormSelect control={control} name={`action.${index}.priority`} label={f("actions.priority")}>
                   <option value="">{f("basic.noneOption")}</option>
                   {PLAN_PRIORITIES.map((p) => (
                     <option key={p} value={p}>
-                      {p}
+                      {f(`actions.priorities.${p}`)}
                     </option>
                   ))}
                 </FormSelect>
@@ -173,7 +175,7 @@ export function PlanDefinitionFormFields({
                   <option value="">{f("basic.noneOption")}</option>
                   {PLAN_REQUIRED_BEHAVIORS.map((rb) => (
                     <option key={rb} value={rb}>
-                      {rb}
+                      {f(`actions.requiredBehaviors.${rb}`)}
                     </option>
                   ))}
                 </FormSelect>
@@ -185,7 +187,7 @@ export function PlanDefinitionFormFields({
                   <option value="">{f("basic.noneOption")}</option>
                   {PLAN_SELECTION_BEHAVIORS.map((sb) => (
                     <option key={sb} value={sb}>
-                      {sb}
+                      {f(`actions.selectionBehaviors.${sb}`)}
                     </option>
                   ))}
                 </FormSelect>
@@ -199,7 +201,7 @@ export function PlanDefinitionFormFields({
                   <option value="">{f("basic.noneOption")}</option>
                   {PLAN_GROUPING_BEHAVIORS.map((gb) => (
                     <option key={gb} value={gb}>
-                      {gb}
+                      {f(`actions.groupingBehaviors.${gb}`)}
                     </option>
                   ))}
                 </FormSelect>
@@ -211,7 +213,7 @@ export function PlanDefinitionFormFields({
                   <option value="">{f("basic.noneOption")}</option>
                   {PLAN_PRECHECK_BEHAVIORS.map((pb) => (
                     <option key={pb} value={pb}>
-                      {pb}
+                      {f(`actions.precheckBehaviors.${pb}`)}
                     </option>
                   ))}
                 </FormSelect>
@@ -223,7 +225,7 @@ export function PlanDefinitionFormFields({
                   <option value="">{f("basic.noneOption")}</option>
                   {PLAN_CARDINALITY_BEHAVIORS.map((cb) => (
                     <option key={cb} value={cb}>
-                      {cb}
+                      {f(`actions.cardinalityBehaviors.${cb}`)}
                     </option>
                   ))}
                 </FormSelect>

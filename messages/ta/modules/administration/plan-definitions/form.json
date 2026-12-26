@@ -40,12 +40,46 @@
       "definitionCanonical": "வரையறை கேனானிக்கல் / குறிப்பு",
       "description": "செயல் விளக்கம்",
       "code": "செயல் குறியீடு",
+      "codeHelp": "இந்தச் செயலுடன் தொடர்புடைய மருத்துவ அல்லது செயல்முறைக் குறியீடுகள்.",
+      "addCode": "குறியீடு சேர்",
       "priority": "முன்னுரிமை",
+      "priorities": {
+        "routine": "வழக்கமானது",
+        "urgent": "அவசரம்",
+        "asap": "விரைவில்",
+        "stat": "உடனடி (STAT)"
+      },
       "requiredBehavior": "தேவையான நடத்தை",
+      "requiredBehaviors": {
+        "must": "கட்டாயம்",
+        "could": "விருப்பம்",
+        "must-unless-documented": "ஆவணப்படுத்தப்படாவிட்டால் கட்டாயம்"
+      },
       "selectionBehavior": "தேர்வு நடத்தை",
+      "selectionBehaviors": {
+        "any": "ஏதேனும்",
+        "all": "அனைத்தும்",
+        "all-or-none": "அனைத்தும் அல்லது எதுவுமில்லை",
+        "exactly-one": "சரியாக ஒன்று",
+        "at-most-one": "அதிகபட்சம் ஒன்று",
+        "one-or-more": "ஒன்று அல்லது அதற்கு மேற்பட்டவை"
+      },
       "groupingBehavior": "குழுவாக்கல் நடத்தை",
+      "groupingBehaviors": {
+        "visual-group": "காட்சி குழு",
+        "logical-group": "தர்க்க குழு",
+        "sentence-group": "வாக்கிய குழு"
+      },
       "precheckBehavior": "முன்-சரிபார்ப்பு நடத்தை",
-      "cardinalityBehavior": "கார்டினாலிட்டி நடத்தை"
+      "precheckBehaviors": {
+        "yes": "ஆம்",
+        "no": "இல்லை"
+      },
+      "cardinalityBehavior": "கார்டினாலிட்டி நடத்தை",
+      "cardinalityBehaviors": {
+        "single": "ஒற்றை",
+        "multiple": "பல"
+      }
     },
     "goals": {
       "title": "மருத்துவ இலக்குகள்",

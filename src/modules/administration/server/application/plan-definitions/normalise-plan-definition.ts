@@ -32,7 +32,7 @@ export function normalisePlanDefinition(command: PlanDefinitionCommand): PlanDef
         Boolean(
           a.title ||
             a.description ||
-            hasConcept(a.code) ||
+            a.code.some(hasConcept) ||
             a.definitionCanonical ||
             a.priority ||
             a.groupingBehavior ||

@@ -40,12 +40,46 @@
       "definitionCanonical": "परिभाषा कैनोनिकल / संदर्भ",
       "description": "क्रिया विवरण",
       "code": "क्रिया कोड",
+      "codeHelp": "इस क्रिया से जुड़े क्लिनिकल या प्रक्रिया कोड।",
+      "addCode": "कोड जोड़ें",
       "priority": "प्राथमिकता",
+      "priorities": {
+        "routine": "नियमित",
+        "urgent": "तत्काल",
+        "asap": "जितनी जल्दी हो सके",
+        "stat": "अति तत्काल (STAT)"
+      },
       "requiredBehavior": "आवश्यक व्यवहार",
+      "requiredBehaviors": {
+        "must": "अनिवार्य",
+        "could": "वैकल्पिक",
+        "must-unless-documented": "दस्तावेज़ित न होने पर अनिवार्य"
+      },
       "selectionBehavior": "चयन व्यवहार",
+      "selectionBehaviors": {
+        "any": "कोई भी",
+        "all": "सभी",
+        "all-or-none": "सभी या कोई नहीं",
+        "exactly-one": "ठीक एक",
+        "at-most-one": "अधिकतम एक",
+        "one-or-more": "एक या अधिक"
+      },
       "groupingBehavior": "समूहीकरण व्यवहार",
+      "groupingBehaviors": {
+        "visual-group": "दृश्य समूह",
+        "logical-group": "तार्किक समूह",
+        "sentence-group": "वाक्य समूह"
+      },
       "precheckBehavior": "प्रीचेक व्यवहार",
-      "cardinalityBehavior": "कार्डिनैलिटी व्यवहार"
+      "precheckBehaviors": {
+        "yes": "हाँ",
+        "no": "नहीं"
+      },
+      "cardinalityBehavior": "कार्डिनैलिटी व्यवहार",
+      "cardinalityBehaviors": {
+        "single": "एकल",
+        "multiple": "एकाधिक"
+      }
     },
     "goals": {
       "title": "क्लिनिकल लक्ष्य",

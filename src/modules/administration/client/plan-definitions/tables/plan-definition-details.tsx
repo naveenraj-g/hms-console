@@ -56,14 +56,16 @@ export function PlanDefinitionDetails({ definition }: { definition: PlanDefiniti
             <div key={index} className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-medium">{a.title || a.definitionCanonical || `#${index + 1}`}</span>
-                {a.priority ? <Badge variant="outline">{a.priority}</Badge> : null}
-                {a.requiredBehavior ? <Badge variant="secondary">{a.requiredBehavior}</Badge> : null}
+                {a.priority ? <Badge variant="outline">{f(`actions.priorities.${a.priority}`)}</Badge> : null}
+                {a.requiredBehavior ? (
+                  <Badge variant="secondary">{f(`actions.requiredBehaviors.${a.requiredBehavior}`)}</Badge>
+                ) : null}
               </div>
               {a.description ? <p className="text-xs text-muted-foreground">{a.description}</p> : null}
               {a.definitionCanonical ? (
                 <p className="font-mono text-xs text-muted-foreground">{a.definitionCanonical}</p>
               ) : null}
-              <ViewConcept value={a.code} />
+              <ViewConcepts values={a.code} />
             </div>
           ))}
         />

@@ -40,12 +40,46 @@
       "definitionCanonical": "Definition canonical / reference",
       "description": "Action description",
       "code": "Action code",
+      "codeHelp": "Clinical or procedure codes associated with this action.",
+      "addCode": "Add code",
       "priority": "Priority",
+      "priorities": {
+        "routine": "Routine",
+        "urgent": "Urgent",
+        "asap": "ASAP",
+        "stat": "STAT"
+      },
       "requiredBehavior": "Required behavior",
+      "requiredBehaviors": {
+        "must": "Must",
+        "could": "Could",
+        "must-unless-documented": "Must unless documented"
+      },
       "selectionBehavior": "Selection behavior",
+      "selectionBehaviors": {
+        "any": "Any",
+        "all": "All",
+        "all-or-none": "All or none",
+        "exactly-one": "Exactly one",
+        "at-most-one": "At most one",
+        "one-or-more": "One or more"
+      },
       "groupingBehavior": "Grouping behavior",
+      "groupingBehaviors": {
+        "visual-group": "Visual group",
+        "logical-group": "Logical group",
+        "sentence-group": "Sentence group"
+      },
       "precheckBehavior": "Precheck behavior",
-      "cardinalityBehavior": "Cardinality behavior"
+      "precheckBehaviors": {
+        "yes": "Yes",
+        "no": "No"
+      },
+      "cardinalityBehavior": "Cardinality behavior",
+      "cardinalityBehaviors": {
+        "single": "Single",
+        "multiple": "Multiple"
+      }
     },
     "goals": {
       "title": "Clinical goals",

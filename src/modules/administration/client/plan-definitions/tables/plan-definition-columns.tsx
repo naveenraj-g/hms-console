@@ -10,7 +10,7 @@ import {
   multiSelectFilterFn,
 } from "@/modules/shared/client/table";
 import { statusTone } from "@/modules/shared/entities/status-tone";
-import { PLAN_STATUSES, type PlanDefinitionRow } from "../../../entities/plan-definition";
+import { PLAN_STATUSES, PLAN_TYPES, type PlanDefinitionRow, type PlanDefinitionType } from "../../../entities/plan-definition";
 import type { deletePlanDefinitionAction } from "../../../server/actions/plan-definitions";
 import { PlanDefinitionRowActions, type PlanDefinitionRowPermissions } from "./plan-definition-row-actions";
 
@@ -42,7 +42,11 @@ export function usePlanDefinitionColumns(
         }),
         helper.accessor("type", {
           header: t("columns.type"),
-          cell: (info) => info.getValue() || dash,
+          cell: (info) => {
+            const val = info.getValue();
+            if (!val) return dash;
+            return (PLAN_TYPES as readonly string[]).includes(val) ? t(`types.${val as PlanDefinitionType}`) : val;
+          },
           enableSorting: false,
           meta: { label: t("columns.type") },
         }),
@@ -80,24 +84,20 @@ export function usePlanDefinitionColumns(
           cell: (info) => <UpdatedAt iso={info.getValue()} />,
           meta: { label: t("columns.updated") },
         }),
-        ...(canUpdate || canDelete
-          ? [
-              helper.display({
-                id: "actions",
-                header: () => <span className="sr-only">{t("columns.actions")}</span>,
-                cell: (info) => (
-                  <PlanDefinitionRowActions
-                    row={info.row.original}
-                    canUpdate={canUpdate}
-                    canDelete={canDelete}
-                    deleteAction={deleteAction}
-                  />
-                ),
-                enableSorting: false,
-                meta: { label: t("columns.actions") },
-              }),
-            ]
-          : []),
+        helper.display({
+          id: "actions",
+          header: () => <span className="sr-only">{t("columns.actions")}</span>,
+          cell: (info) => (
+            <PlanDefinitionRowActions
+              row={info.row.original}
+              canUpdate={canUpdate}
+              canDelete={canDelete}
+              deleteAction={deleteAction}
+            />
+          ),
+          enableSorting: false,
+          meta: { label: t("columns.actions") },
+        }),
       ]),
     [t, deleteAction, canUpdate, canDelete],
   );

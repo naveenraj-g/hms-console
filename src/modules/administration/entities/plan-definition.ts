@@ -61,17 +61,25 @@ export const planDefinitionsQueryConfig = {
   maxSearchLength: 80,
 } as const satisfies TableQueryConfig;
 
-export const PlanGoalSchema = z.object({
-  category: CodeableConceptSchema,
-  description: CodeableConceptSchema,
-  priority: CodeableConceptSchema,
-});
+const hasConcept = (c: z.infer<typeof CodeableConceptSchema>): boolean =>
+  Boolean(c.text.trim() || c.coding.some((item) => Boolean(item.code || item.display || item.system)));
+
+export const PlanGoalSchema = z
+  .object({
+    category: CodeableConceptSchema,
+    description: CodeableConceptSchema,
+    priority: CodeableConceptSchema,
+  })
+  .refine((g) => !(hasConcept(g.category) || hasConcept(g.priority)) || hasConcept(g.description), {
+    message: "Goal description is required when category or priority is set",
+    path: ["description"],
+  });
 export type PlanGoalForm = z.infer<typeof PlanGoalSchema>;
 
 export const PlanActionSchema = z.object({
   title: z.string().trim().max(200),
   description: z.string().trim().max(1000),
-  code: CodeableConceptSchema,
+  code: z.array(CodeableConceptSchema).max(20),
   priority: z.enum(["", ...PLAN_PRIORITIES]),
   groupingBehavior: z.enum(["", ...PLAN_GROUPING_BEHAVIORS]),
   selectionBehavior: z.enum(["", ...PLAN_SELECTION_BEHAVIORS]),
@@ -120,7 +128,7 @@ export const emptyPlanGoal = (): PlanGoalForm => ({
 export const emptyPlanAction = (): PlanActionForm => ({
   title: "",
   description: "",
-  code: emptyCodeableConcept(),
+  code: [],
   priority: "",
   groupingBehavior: "",
   selectionBehavior: "",

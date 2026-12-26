@@ -64,7 +64,7 @@ export function toPlanDefinition(raw: PlanDefinitionNode): PlanDefinition {
     action: (node.action ?? []).map((a) => ({
       title: a.title ?? "",
       description: a.description ?? "",
-      code: codeableConceptFromFhir(a.code?.[0]),
+      code: (a.code ?? []).map(codeableConceptFromFhir),
       priority: isPriority(a.priority) ? a.priority : "",
       groupingBehavior: inList(PLAN_GROUPING_BEHAVIORS, a.groupingBehavior),
       selectionBehavior: inList(PLAN_SELECTION_BEHAVIORS, a.selectionBehavior),
@@ -103,12 +103,11 @@ function toFhirElements(form: TPlanDefinitionForm): Record<string, unknown> {
         priority: codeableConceptToFhir(g.priority),
       }),
     ),
-    action: listToFhir(form.action, (a) => {
-      const code = codeableConceptToFhir(a.code);
-      return compact({
+    action: listToFhir(form.action, (a) =>
+      compact({
         title: a.title,
         description: a.description,
-        code: code ? [code] : undefined,
+        code: listToFhir(a.code, codeableConceptToFhir),
         priority: a.priority || undefined,
         groupingBehavior: a.groupingBehavior || undefined,
         selectionBehavior: a.selectionBehavior || undefined,
@@ -116,8 +115,8 @@ function toFhirElements(form: TPlanDefinitionForm): Record<string, unknown> {
         precheckBehavior: a.precheckBehavior || undefined,
         cardinalityBehavior: a.cardinalityBehavior || undefined,
         definitionCanonical: a.definitionCanonical,
-      });
-    }),
+      }),
+    ),
     identifier: listToFhir(form.identifiers, identifierToFhir),
   }) as Record<string, unknown>;
 }

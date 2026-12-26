@@ -21,6 +21,12 @@
     "retired": "Retired",
     "unknown": "Unknown"
   },
+  "types": {
+    "order-set": "Order set",
+    "clinical-protocol": "Clinical protocol",
+    "eca-rule": "ECA rule",
+    "workflow-definition": "Workflow definition"
+  },
   "delete": {
     "title": "Delete plan definition?",
     "description": "This will permanently delete \"{name}\" from the server.",

@@ -21,6 +21,12 @@
     "retired": "ஓய்வு பெற்றது",
     "unknown": "தெரியாதது"
   },
+  "types": {
+    "order-set": "ஆர்டர் தொகுப்பு",
+    "clinical-protocol": "மருத்துவ நெறிமுறை",
+    "eca-rule": "ECA விதி",
+    "workflow-definition": "பணிப்பாய்வு வரையறை"
+  },
   "delete": {
     "title": "திட்ட வரையறையை நீக்கவா?",
     "description": "இது சேவையகத்திலிருந்து \"{name}\" ஐ நிரந்தரமாக நீக்கும்.",
