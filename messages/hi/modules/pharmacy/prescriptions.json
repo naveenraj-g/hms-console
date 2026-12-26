@@ -1,5 +1,7 @@
 {
   "prescriptions": {
+    "title": "पर्चे",
+    "searchPlaceholder": "दवा या डॉक्टर खोजें",
     "back": "सभी मरीज़",
     "years": "{age} वर्ष",
     "empty": "इस मरीज़ का कोई चालू पर्चा नहीं है।",

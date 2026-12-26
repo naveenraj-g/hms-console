@@ -1,67 +1,112 @@
 "use client";
+// The table object is stable while its rows change: opt out of the React Compiler's caching.
+"use no memo";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { ChevronRightIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { useDateTime } from "@/modules/shared/client/datetime/use-date-time";
+import { DataTable, DataTableColumnHeader, DataTableToolbar, createDataTableColumnHelper, useDataTable } from "@/modules/shared/client/table";
 import { humanizeCode } from "@/modules/shared/entities/humanize";
 import { statusTone } from "@/modules/shared/entities/status-tone";
 import { nursePaths } from "../entities/paths";
 import type { NurseVisit } from "../entities/visit";
 
+interface Row {
+  id: string;
+  start: string;
+  patient: string;
+  about: string;
+  doctor: string;
+  reason: string;
+  status: string;
+}
+
+const helper = createDataTableColumnHelper<Row>();
+const getRowId = (row: Row) => row.id;
+
 function VisitRows({ visits, done }: { visits: NurseVisit[]; done: boolean }) {
   const t = useTranslations("nurse.outpatient");
   const clock = useDateTime();
 
-  if (visits.length === 0) return <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">{t(done ? "empty.seen" : "empty.waiting")}</p>;
+  const rows = useMemo(
+    () =>
+      visits.map(
+        (visit): Row => ({
+          id: visit.id,
+          start: visit.start,
+          patient: visit.patient.name,
+          about: [visit.patient.identifier, visit.patient.gender ? humanizeCode(visit.patient.gender) : "", visit.patient.age === undefined ? "" : t("age", { age: visit.patient.age })].filter(Boolean).join(", "),
+          doctor: visit.doctor,
+          reason: visit.reason,
+          status: visit.status,
+        }),
+      ),
+    [visits, t],
+  );
+
+  const columns = useMemo(
+    () =>
+      helper.columns([
+        helper.accessor("start", {
+          header: ({ column }) => <DataTableColumnHeader column={column} title={t("columns.time")} />,
+          cell: (info) => <span className="whitespace-nowrap tabular-nums">{clock.time(info.getValue())}</span>,
+          sortFn: "basic",
+          meta: { label: t("columns.time") },
+        }),
+        helper.accessor("patient", {
+          header: ({ column }) => <DataTableColumnHeader column={column} title={t("columns.patient")} />,
+          cell: (info) => (
+            <span className="flex flex-col">
+              <span className="font-medium">{info.getValue()}</span>
+              <span className="text-xs text-muted-foreground">{info.row.original.about}</span>
+            </span>
+          ),
+          meta: { label: t("columns.patient"), card: "title" },
+        }),
+        helper.accessor("doctor", { header: t("columns.doctor"), cell: (info) => info.getValue() || "-", enableSorting: false, meta: { label: t("columns.doctor") } }),
+        helper.accessor("reason", { header: t("columns.reason"), cell: (info) => <span className="block max-w-64 truncate">{info.getValue() || "-"}</span>, enableSorting: false, meta: { label: t("columns.reason") } }),
+        helper.accessor("status", {
+          header: t("columns.status"),
+          cell: (info) => <Badge variant={statusTone(info.getValue())}>{humanizeCode(info.getValue())}</Badge>,
+          enableSorting: false,
+          meta: { label: t("columns.status") },
+        }),
+        helper.display({
+          id: "actions",
+          header: () => <span className="sr-only">{t("columns.actions")}</span>,
+          cell: (info) => (
+            <Link
+              href={nursePaths.visit(info.row.original.id)}
+              aria-label={`${t(done ? "view" : "record")}: ${info.row.original.patient}`}
+              className={cn(buttonVariants({ variant: done ? "outline" : "default", size: "sm" }), "whitespace-nowrap")}
+            >
+              {t(done ? "view" : "record")}
+              <ChevronRightIcon className="size-4" aria-hidden="true" />
+            </Link>
+          ),
+          enableSorting: false,
+          meta: { label: t("columns.actions"), card: "footer" },
+        }),
+      ]),
+    [t, clock, done],
+  );
+
+  const table = useDataTable({ columns, data: rows, getRowId });
 
   return (
-    <div className="rounded-xl border bg-card">
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>{t("columns.time")}</TableHead>
-            <TableHead>{t("columns.patient")}</TableHead>
-            <TableHead>{t("columns.doctor")}</TableHead>
-            <TableHead>{t("columns.reason")}</TableHead>
-            <TableHead>{t("columns.status")}</TableHead>
-            <TableHead className="w-0">
-              <span className="sr-only">{t("columns.actions")}</span>
-            </TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {visits.map((visit) => (
-            <TableRow key={visit.id}>
-              <TableCell className="whitespace-nowrap tabular-nums">{clock.time(visit.start)}</TableCell>
-              <TableCell>
-                <span className="flex flex-col">
-                  <span className="font-medium">{visit.patient.name}</span>
-                  <span className="text-xs text-muted-foreground">
-                    {[visit.patient.identifier, visit.patient.gender ? humanizeCode(visit.patient.gender) : "", visit.patient.age === undefined ? "" : t("age", { age: visit.patient.age })].filter(Boolean).join(", ")}
-                  </span>
-                </span>
-              </TableCell>
-              <TableCell>{visit.doctor || "-"}</TableCell>
-              <TableCell className="max-w-64 truncate">{visit.reason || "-"}</TableCell>
-              <TableCell>
-                <Badge variant={statusTone(visit.status)}>{humanizeCode(visit.status)}</Badge>
-              </TableCell>
-              <TableCell>
-                <Link href={nursePaths.visit(visit.id)} className={cn(buttonVariants({ variant: done ? "outline" : "default", size: "sm" }), "whitespace-nowrap")}>
-                  {t(done ? "view" : "record")}
-                </Link>
-              </TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </div>
+    <DataTable
+      table={table}
+      label={t("title")}
+      grid
+      emptyState={rows.length === 0 ? <p className="p-8 text-center text-sm text-muted-foreground">{t(done ? "empty.seen" : "empty.waiting")}</p> : undefined}
+      toolbar={<DataTableToolbar table={table} searchPlaceholder={t("searchPlaceholder")} />}
+    />
   );
 }
 

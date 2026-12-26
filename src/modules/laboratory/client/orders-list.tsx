@@ -1,16 +1,18 @@
 "use client";
+// The table object is stable while its rows change: opt out of the React Compiler's caching.
+"use no memo";
 
-import { useState, useTransition } from "react";
+import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Link } from "@/i18n/navigation";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { useDateTime } from "@/modules/shared/client/datetime/use-date-time";
+import { DataTable, DataTableColumnHeader, DataTableToolbar, createDataTableColumnHelper, useDataTable } from "@/modules/shared/client/table";
 import { humanizeCode } from "@/modules/shared/entities/humanize";
 import type { ActionError } from "@/modules/shared/entities/errors";
 import { statusTone } from "@/modules/shared/entities/status-tone";
@@ -20,6 +22,9 @@ import { ViewReportButton } from "./report-view";
 import type { LabOrder, RespondToOrderInput } from "../entities/lab-order";
 
 type ActionResult = { serverError?: ActionError; validationErrors?: unknown } | undefined;
+const helper = createDataTableColumnHelper<LabOrder>();
+const getRowId = (order: LabOrder) => order.id;
+
 export type RespondAction = (input: RespondToOrderInput) => Promise<ActionResult>;
 
 /** The sentence to show for a failed action: the reason the server gave, else the translated error code. */
@@ -105,7 +110,102 @@ function Rows({ orders, mode, respond, onDecline, hidePatient, discipline }: { o
     });
   };
 
-  if (orders.length === 0) return <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">{t(`empty.${mode}`)}</p>;
+  const columns = useMemo(() => {
+    const patient = helper.accessor((order) => order.patient.name, {
+      id: "patient",
+      header: t("columns.patient"),
+      cell: (info) => (
+        <span className="flex flex-col">
+          <span className="font-medium">{info.getValue()}</span>
+          <span className="text-xs text-muted-foreground">{info.row.original.patient.identifier}</span>
+        </span>
+      ),
+      enableSorting: false,
+      meta: { label: t("columns.patient"), card: "title" },
+    });
+    const test = helper.accessor("test", {
+      header: ({ column }) => <DataTableColumnHeader column={column} title={t("columns.test")} />,
+      cell: (info) => (
+        <span className="flex flex-col">
+          <span>{info.getValue()}</span>
+          {info.row.original.reason ? <span className="text-xs text-muted-foreground">{info.row.original.reason}</span> : null}
+        </span>
+      ),
+      meta: { label: t("columns.test"), card: hidePatient ? "title" : "field" },
+    });
+    return helper.columns([
+      ...(hidePatient ? [] : [patient]),
+      test,
+      helper.accessor((order) => (order.priority ? humanizeCode(order.priority) : ""), { id: "priority", header: t("columns.priority"), cell: (info) => info.getValue() || "-", enableSorting: false, meta: { label: t("columns.priority") } }),
+      helper.accessor((order) => order.doctor, { id: "doctor", header: t("columns.doctor"), cell: (info) => info.getValue() || "-", enableSorting: false, meta: { label: t("columns.doctor") } }),
+      helper.accessor("orderedAt", {
+        header: ({ column }) => <DataTableColumnHeader column={column} title={t("columns.ordered")} />,
+        cell: (info) => <span className="whitespace-nowrap">{clock.shortDateTime(info.getValue())}</span>,
+        sortFn: "basic",
+        meta: { label: t("columns.ordered") },
+      }),
+      helper.accessor("payment", {
+        header: t("columns.payment"),
+        cell: (info) => <Badge variant={info.getValue() === "paid" ? "success" : info.getValue() === "awaiting" ? "warning" : "outline"}>{t(`payment.${info.getValue()}`)}</Badge>,
+        enableSorting: false,
+        meta: { label: t("columns.payment"), card: "field" },
+      }),
+      helper.display({
+        id: "status",
+        header: t("columns.status"),
+        cell: (info) => {
+          const order = info.row.original;
+          return order.response ? (
+            <span className="flex flex-col gap-0.5">
+              {/* A finished order shows "Completed"; the lab's answer (Accepted) is what it was before. */}
+              <Badge variant={statusTone(order.completed ? "completed" : order.response.status)} className="w-fit">
+                {humanizeCode(order.completed ? "completed" : order.response.status)}
+              </Badge>
+              {order.response.reason ? <span className="text-xs text-muted-foreground">{order.response.reason}</span> : null}
+              {order.response.by ? <span className="text-xs text-muted-foreground">{t("by", { name: order.response.by })}</span> : null}
+            </span>
+          ) : (
+            <Badge variant="outline">{t("waiting")}</Badge>
+          );
+        },
+        enableSorting: false,
+        meta: { label: t("columns.status"), card: "field" },
+      }),
+      helper.display({
+        id: "actions",
+        header: () => <span className="sr-only">{t("columns.actions")}</span>,
+        cell: (info) => {
+          const order = info.row.original;
+          if (mode === "new")
+            return (
+              <span className="flex gap-2">
+                {/* Strict prepay: accepted only when paid (the server checks again). */}
+                <Button type="button" size="sm" disabled={busyId === order.id || order.payment !== "paid"} title={order.payment !== "paid" ? t("acceptAfterPayment") : undefined} onClick={() => accept(order)}>
+                  {t("accept")}
+                </Button>
+                <Button type="button" size="sm" variant="outline" disabled={busyId === order.id} onClick={() => onDecline(order)}>
+                  {t("decline.open")}
+                </Button>
+              </span>
+            );
+          if (mode === "rejected") return null;
+          return (
+            <span className="flex gap-2">
+              {mode === "completed" ? <ViewReportButton orderId={order.id} test={order.test} /> : null}
+              <Link href={laboratoryPaths.order(discipline, order.id)} className={buttonVariants({ size: "sm", variant: "outline" })}>
+                {t("open")}
+              </Link>
+            </span>
+          );
+        },
+        enableSorting: false,
+        meta: { label: t("columns.actions"), card: "footer" },
+      }),
+    ]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [t, clock, hidePatient, mode, busyId, discipline]);
+
+  const table = useDataTable({ columns, data: orders, getRowId });
 
   return (
     <div className="flex flex-col gap-3">
@@ -114,82 +214,14 @@ function Rows({ orders, mode, respond, onDecline, hidePatient, discipline }: { o
           {problem}
         </p>
       ) : null}
-      <div className="rounded-xl border bg-card">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              {hidePatient ? null : <TableHead>{t("columns.patient")}</TableHead>}
-              <TableHead>{t("columns.test")}</TableHead>
-              <TableHead>{t("columns.priority")}</TableHead>
-              <TableHead>{t("columns.doctor")}</TableHead>
-              <TableHead>{t("columns.ordered")}</TableHead>
-              <TableHead>{t("columns.payment")}</TableHead>
-              <TableHead>{t("columns.status")}</TableHead>
-              <TableHead className="w-0">
-                <span className="sr-only">{t("columns.actions")}</span>
-              </TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {orders.map((order) => (
-              <TableRow key={order.id}>
-                {hidePatient ? null : (
-                  <TableCell>
-                    <span className="flex flex-col">
-                      <span className="font-medium">{order.patient.name}</span>
-                      <span className="text-xs text-muted-foreground">{order.patient.identifier}</span>
-                    </span>
-                  </TableCell>
-                )}
-                <TableCell>
-                  <span className="flex flex-col">
-                    <span>{order.test}</span>
-                    {order.reason ? <span className="text-xs text-muted-foreground">{order.reason}</span> : null}
-                  </span>
-                </TableCell>
-                <TableCell>{order.priority ? humanizeCode(order.priority) : "-"}</TableCell>
-                <TableCell>{order.doctor || "-"}</TableCell>
-                <TableCell className="whitespace-nowrap">{clock.shortDateTime(order.orderedAt)}</TableCell>
-                <TableCell>
-                  <Badge variant={order.payment === "paid" ? "success" : order.payment === "awaiting" ? "warning" : "outline"}>{t(`payment.${order.payment}`)}</Badge>
-                </TableCell>
-                <TableCell>
-                  {order.response ? (
-                    <span className="flex flex-col gap-0.5">
-                      {/* A finished order shows "Completed"; the lab's answer (Accepted) is what it was before. */}
-                      <Badge variant={statusTone(order.completed ? "completed" : order.response.status)}>{humanizeCode(order.completed ? "completed" : order.response.status)}</Badge>
-                      {order.response.reason ? <span className="text-xs text-muted-foreground">{order.response.reason}</span> : null}
-                      {order.response.by ? <span className="text-xs text-muted-foreground">{t("by", { name: order.response.by })}</span> : null}
-                    </span>
-                  ) : (
-                    <Badge variant="outline">{t("waiting")}</Badge>
-                  )}
-                </TableCell>
-                <TableCell>
-                  {mode === "new" ? (
-                    <span className="flex gap-2">
-                      {/* Strict prepay: accepted only when paid (the server checks again). */}
-                      <Button type="button" size="sm" disabled={busyId === order.id || order.payment !== "paid"} title={order.payment !== "paid" ? t("acceptAfterPayment") : undefined} onClick={() => accept(order)}>
-                        {t("accept")}
-                      </Button>
-                      <Button type="button" size="sm" variant="outline" disabled={busyId === order.id} onClick={() => onDecline(order)}>
-                        {t("decline.open")}
-                      </Button>
-                    </span>
-                  ) : mode === "rejected" ? null : (
-                    <span className="flex gap-2">
-                      {mode === "completed" ? <ViewReportButton orderId={order.id} test={order.test} /> : null}
-                      <Link href={laboratoryPaths.order(discipline, order.id)} className={buttonVariants({ size: "sm", variant: "outline" })}>
-                        {t("open")}
-                      </Link>
-                    </span>
-                  )}
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
+      <DataTable
+        table={table}
+        label={t(`tabs.${mode}`, { count: orders.length })}
+        grid
+        layoutKey={`layout-${mode}`}
+        emptyState={orders.length === 0 ? <p className="p-8 text-center text-sm text-muted-foreground">{t(`empty.${mode}`)}</p> : undefined}
+        toolbar={<DataTableToolbar table={table} searchPlaceholder={t("searchPlaceholder")} />}
+      />
     </div>
   );
 }

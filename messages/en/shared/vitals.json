@@ -19,6 +19,7 @@
       "comment": "Comments"
     },
     "columns": {
+      "title": "Vitals readings",
       "taken": "Taken",
       "temperature": "Temp",
       "pulse": "Pulse",

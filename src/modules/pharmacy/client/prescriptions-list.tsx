@@ -1,16 +1,21 @@
 "use client";
+// The table object is stable while its rows change: opt out of the React Compiler's caching.
+"use no memo";
 
-import { useState, useTransition } from "react";
+import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { toast } from "@/components/ui/toast";
 import { useDateTime } from "@/modules/shared/client/datetime/use-date-time";
+import { DataTable, DataTableColumnHeader, DataTableToolbar, createDataTableColumnHelper, useDataTable } from "@/modules/shared/client/table";
 import type { ActionError } from "@/modules/shared/entities/errors";
 import type { DispenseInput, Prescription } from "../entities/pharmacy";
+
+const helper = createDataTableColumnHelper<Prescription>();
+const getRowId = (row: Prescription) => row.id;
 
 type Result = { serverError?: ActionError; validationErrors?: unknown } | undefined;
 export interface PharmacyActions {
@@ -43,6 +48,65 @@ export function PrescriptionsList({ patientId, prescriptions, actions }: { patie
       router.refresh();
     });
 
+  const columns = useMemo(
+    () =>
+      helper.columns([
+        helper.accessor("name", {
+          header: ({ column }) => <DataTableColumnHeader column={column} title={t("columns.medicine")} />,
+          cell: (info) => (
+            <span className="block max-w-72">
+              <span className="font-medium">{info.getValue()}</span>
+              {info.row.original.dosage ? <span className="block text-xs text-muted-foreground">{info.row.original.dosage}</span> : null}
+            </span>
+          ),
+          meta: { label: t("columns.medicine"), card: "title" },
+        }),
+        helper.accessor((row) => row.doctor, { id: "doctor", header: t("columns.doctor"), cell: (info) => info.getValue() || "-", enableSorting: false, meta: { label: t("columns.doctor") } }),
+        helper.accessor("orderedAt", {
+          header: ({ column }) => <DataTableColumnHeader column={column} title={t("columns.prescribed")} />,
+          cell: (info) => <span className="whitespace-nowrap">{clock.shortDateTime(info.getValue())}</span>,
+          sortFn: "basic",
+          meta: { label: t("columns.prescribed") },
+        }),
+        helper.accessor("quantity", {
+          header: t("columns.units"),
+          cell: (info) => <span className="whitespace-nowrap">{info.getValue() > 0 ? t("units", { count: info.getValue(), unit: info.row.original.unit }) : <span className="text-muted-foreground">-</span>}</span>,
+          enableSorting: false,
+          meta: { label: t("columns.units") },
+        }),
+        helper.accessor("payment", {
+          header: t("columns.payment"),
+          cell: (info) => <Badge variant={info.getValue() === "paid" ? "success" : info.getValue() === "awaiting" ? "warning" : "outline"}>{t(`payment.${info.getValue()}`)}</Badge>,
+          enableSorting: false,
+          meta: { label: t("columns.payment"), card: "field" },
+        }),
+        helper.display({
+          id: "actions",
+          header: t("columns.status"),
+          cell: (info) => {
+            const prescription = info.row.original;
+            const paid = prescription.payment === "paid";
+            return prescription.dispensed ? (
+              <span className="flex flex-col gap-0.5">
+                <Badge variant="success" className="w-fit">
+                  {t("handedOver")}
+                </Badge>
+                <span className="text-xs text-muted-foreground">{[prescription.dispensed.by, clock.shortDateTime(prescription.dispensed.at)].filter(Boolean).join(", ")}</span>
+              </span>
+            ) : (
+              <Button type="button" size="sm" disabled={busy || !paid} title={!paid ? t("afterPayment") : undefined} onClick={() => setConfirming(prescription)}>
+                {t("handOver")}
+              </Button>
+            );
+          },
+          enableSorting: false,
+          meta: { label: t("columns.status"), card: "footer" },
+        }),
+      ]),
+    [t, clock, busy],
+  );
+  const table = useDataTable({ columns, data: prescriptions, getRowId });
+
   if (prescriptions.length === 0) return <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">{t("empty")}</p>;
 
   return (
@@ -53,55 +117,12 @@ export function PrescriptionsList({ patientId, prescriptions, actions }: { patie
           {problem}
         </p>
       ) : null}
-      <div className="rounded-xl border bg-card">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>{t("columns.medicine")}</TableHead>
-              <TableHead>{t("columns.doctor")}</TableHead>
-              <TableHead>{t("columns.prescribed")}</TableHead>
-              <TableHead>{t("columns.units")}</TableHead>
-              <TableHead>{t("columns.payment")}</TableHead>
-              <TableHead>{t("columns.status")}</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {prescriptions.map((prescription) => {
-              const paid = prescription.payment === "paid";
-              return (
-                <TableRow key={prescription.id}>
-                  <TableCell className="max-w-72">
-                    <span className="font-medium">{prescription.name}</span>
-                    {prescription.dosage ? <span className="block text-xs text-muted-foreground">{prescription.dosage}</span> : null}
-                  </TableCell>
-                  <TableCell>{prescription.doctor || "-"}</TableCell>
-                  <TableCell className="whitespace-nowrap">{clock.shortDateTime(prescription.orderedAt)}</TableCell>
-                  <TableCell className="whitespace-nowrap">{prescription.quantity > 0 ? t("units", { count: prescription.quantity, unit: prescription.unit }) : <span className="text-muted-foreground">-</span>}</TableCell>
-                  <TableCell>
-                    <Badge variant={paid ? "success" : prescription.payment === "awaiting" ? "warning" : "outline"}>{t(`payment.${prescription.payment}`)}</Badge>
-                  </TableCell>
-                  <TableCell>
-                    {prescription.dispensed ? (
-                      <span className="flex flex-col gap-0.5">
-                        <Badge variant="success" className="w-fit">
-                          {t("handedOver")}
-                        </Badge>
-                        <span className="text-xs text-muted-foreground">
-                          {[prescription.dispensed.by, clock.shortDateTime(prescription.dispensed.at)].filter(Boolean).join(", ")}
-                        </span>
-                      </span>
-                    ) : (
-                      <Button type="button" size="sm" disabled={busy || !paid} title={!paid ? t("afterPayment") : undefined} onClick={() => setConfirming(prescription)}>
-                        {t("handOver")}
-                      </Button>
-                    )}
-                  </TableCell>
-                </TableRow>
-              );
-            })}
-          </TableBody>
-        </Table>
-      </div>
+      <DataTable
+        table={table}
+        label={t("title")}
+        grid
+        toolbar={<DataTableToolbar table={table} searchPlaceholder={t("searchPlaceholder")} />}
+      />
       {confirming ? (
         <Dialog open onOpenChange={(open) => (!open && !busy ? setConfirming(null) : undefined)}>
           <DialogContent>

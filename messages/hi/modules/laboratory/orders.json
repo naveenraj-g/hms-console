@@ -1,5 +1,6 @@
 {
   "orders": {
+    "searchPlaceholder": "जाँच, मरीज़ या डॉक्टर खोजें",
     "tabs": {
       "new": "स्वीकार करने हैं ({count})",
       "accepted": "स्वीकृत ({count})",

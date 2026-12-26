@@ -1,9 +1,11 @@
 "use client";
+// The table object is stable while its rows change: opt out of the React Compiler's caching.
+"use no memo";
 
-import type { ReactNode } from "react";
+import { useMemo, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useDateTime } from "@/modules/shared/client/datetime/use-date-time";
+import { DataTable, DataTableColumnHeader, DataTableToolbar, createDataTableColumnHelper, useDataTable } from "@/modules/shared/client/table";
 import { VITAL_FIELDS, bodyMassIndex, type VitalName, type VitalsReading } from "@/modules/shared/entities/vitals";
 
 type ColumnId = "temperature" | "pulse" | "respiratoryRate" | "spo2" | "weight" | "height" | "bloodPressure" | "bmi";
@@ -27,46 +29,51 @@ function valueOf(reading: VitalsReading, id: ColumnId): string {
   return reading.values[id];
 }
 
-/** Every reading, as the rows it is given (newest first). `actions` puts a button or two at the end of each row. */
+const helper = createDataTableColumnHelper<VitalsReading>();
+const getRowId = (reading: VitalsReading) => reading.id;
+
+/** Every reading, as the rows it is given (newest first), as a table or cards. `actions` puts a button or two at the end of each row. */
 export function VitalsTable({ readings, actions }: { readings: VitalsReading[]; actions?: (reading: VitalsReading) => ReactNode }) {
   const t = useTranslations("vitals.columns");
   const clock = useDateTime();
 
-  return (
-    <div className="overflow-x-auto rounded-xl border bg-card">
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead className="whitespace-nowrap">{t("taken")}</TableHead>
-            {COLUMNS.map((column) => (
-              <TableHead key={column.id} className="whitespace-nowrap">
+  const columns = useMemo(
+    () =>
+      helper.columns([
+        helper.accessor("recordedAt", {
+          header: ({ column }) => <DataTableColumnHeader column={column} title={t("taken")} />,
+          cell: (info) => <span className="whitespace-nowrap tabular-nums">{clock.dateTime(info.getValue())}</span>,
+          sortFn: "basic",
+          meta: { label: t("taken"), card: "title" },
+        }),
+        ...COLUMNS.map((column) =>
+          helper.accessor((reading) => valueOf(reading, column.id), {
+            id: column.id,
+            header: () => (
+              <span className="whitespace-nowrap">
                 {t(column.id)} {column.unit ? <span className="font-normal text-muted-foreground">{column.unit}</span> : null}
-              </TableHead>
-            ))}
-            {actions ? (
-              <TableHead className="w-0">
-                <span className="sr-only">{t("actions")}</span>
-              </TableHead>
-            ) : null}
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {readings.map((reading) => (
-            <TableRow key={reading.id}>
-              <TableCell className="whitespace-nowrap tabular-nums">{clock.dateTime(reading.recordedAt)}</TableCell>
-              {COLUMNS.map((column) => {
-                const value = valueOf(reading, column.id);
-                return (
-                  <TableCell key={column.id} className="whitespace-nowrap tabular-nums">
-                    {value === "" ? <span className="text-muted-foreground">-</span> : value}
-                  </TableCell>
-                );
-              })}
-              {actions ? <TableCell>{actions(reading)}</TableCell> : null}
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </div>
+              </span>
+            ),
+            cell: (info) => <span className="whitespace-nowrap tabular-nums">{info.getValue() === "" ? <span className="text-muted-foreground">-</span> : info.getValue()}</span>,
+            enableSorting: false,
+            meta: { label: column.unit ? `${t(column.id)} (${column.unit})` : t(column.id) },
+          }),
+        ),
+        ...(actions
+          ? [
+              helper.display({
+                id: "actions",
+                header: () => <span className="sr-only">{t("actions")}</span>,
+                cell: (info) => actions(info.row.original),
+                enableSorting: false,
+                meta: { label: t("actions") },
+              }),
+            ]
+          : []),
+      ]),
+    [t, clock, actions],
   );
+  const table = useDataTable({ columns, data: readings, getRowId });
+
+  return <DataTable table={table} label={t("title")} grid layoutKey="vitals-layout" toolbar={<DataTableToolbar table={table} search={false} />} />;
 }

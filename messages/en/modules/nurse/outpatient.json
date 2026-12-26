@@ -2,6 +2,7 @@
   "outpatient": {
     "title": "Outpatient",
     "intro": "Today's appointments. Open one to record the patient's vitals before the doctor sees them.",
+    "searchPlaceholder": "Search patient, doctor or reason",
     "tabs": {
       "waiting": "To see ({count})",
       "seen": "Seen ({count})"

@@ -1,5 +1,6 @@
 {
   "orders": {
+    "searchPlaceholder": "Search test, patient or doctor",
     "tabs": {
       "new": "To accept ({count})",
       "accepted": "Accepted ({count})",

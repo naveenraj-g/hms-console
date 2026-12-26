@@ -46,7 +46,7 @@ export function PatientsTable({ rows, rowCount }: { rows: PharmacyPatient[]; row
             </Link>
           ),
           enableSorting: false,
-          meta: { label: t("columns.actions") },
+          meta: { label: t("columns.actions"), card: "footer" },
         }),
       ]),
     [t],
@@ -58,6 +58,7 @@ export function PatientsTable({ rows, rowCount }: { rows: PharmacyPatient[]; row
       table={table}
       label={t("title")}
       isPending={isPending}
+      grid
       pageSizes={pharmacyPatientsQueryConfig.pageSizes}
       toolbar={<DataTableToolbar table={table} searchPlaceholder={t("searchPlaceholder")} isPending={isPending} onReset={reset} />}
     />

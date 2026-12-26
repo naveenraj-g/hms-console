@@ -1,5 +1,6 @@
 {
   "orders": {
+    "searchPlaceholder": "பரிசோதனை, நோயாளி அல்லது மருத்துவரைத் தேடு",
     "tabs": {
       "new": "ஏற்க வேண்டியவை ({count})",
       "accepted": "ஏற்றவை ({count})",

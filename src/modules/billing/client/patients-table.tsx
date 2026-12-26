@@ -46,7 +46,7 @@ export function BillingPatientsTable({ rows, rowCount }: { rows: BillingPatient[
             </Link>
           ),
           enableSorting: false,
-          meta: { label: t("columns.actions") },
+          meta: { label: t("columns.actions"), card: "footer" },
         }),
       ]),
     [t],
@@ -58,6 +58,7 @@ export function BillingPatientsTable({ rows, rowCount }: { rows: BillingPatient[
       table={table}
       label={t("title")}
       isPending={isPending}
+      grid
       pageSizes={billingPatientsQueryConfig.pageSizes}
       toolbar={<DataTableToolbar table={table} searchPlaceholder={t("searchPlaceholder")} isPending={isPending} onReset={reset} />}
     />

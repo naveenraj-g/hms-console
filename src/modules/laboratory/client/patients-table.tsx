@@ -47,7 +47,7 @@ export function LabPatientsTable({ rows, rowCount, discipline }: { rows: LabPati
             </Link>
           ),
           enableSorting: false,
-          meta: { label: t("columns.actions") },
+          meta: { label: t("columns.actions"), card: "footer" },
         }),
       ]),
     [t, discipline],
@@ -59,6 +59,7 @@ export function LabPatientsTable({ rows, rowCount, discipline }: { rows: LabPati
       table={table}
       label={t("title")}
       isPending={isPending}
+      grid
       pageSizes={labPatientsQueryConfig.pageSizes}
       toolbar={<DataTableToolbar table={table} searchPlaceholder={t("searchPlaceholder")} isPending={isPending} onReset={reset} />}
     />

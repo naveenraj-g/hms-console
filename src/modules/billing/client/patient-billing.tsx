@@ -1,6 +1,8 @@
 "use client";
+// The table objects are stable while their rows change: opt out of the React Compiler's caching.
+"use no memo";
 
-import { useState, useTransition } from "react";
+import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
@@ -9,10 +11,10 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "@/components/ui/toast";
 import { useDateTime } from "@/modules/shared/client/datetime/use-date-time";
+import { DataTable, DataTableColumnHeader, DataTableToolbar, createDataTableColumnHelper, useDataTable } from "@/modules/shared/client/table";
 import type { ActionError } from "@/modules/shared/entities/errors";
 import { humanizeCode } from "@/modules/shared/entities/humanize";
 import { statusTone } from "@/modules/shared/entities/status-tone";
@@ -32,6 +34,14 @@ import {
   type RemoveChargeInput,
   type SetPriceInput,
 } from "../entities/billing";
+
+const orderHelper = createDataTableColumnHelper<BillOrder>();
+const medicineHelper = createDataTableColumnHelper<BillMedicine>();
+const chargeHelper = createDataTableColumnHelper<Charge>();
+const invoiceHelper = createDataTableColumnHelper<Invoice>();
+
+const orderId = (row: { id: string }) => row.id;
+const right = "text-right whitespace-nowrap";
 
 type Result = { serverError?: ActionError; validationErrors?: unknown } | undefined;
 export interface BillingActions {
@@ -91,8 +101,6 @@ function OrdersTab({ patientId, orders, actions, onAdded }: { patientId: string;
   const [chosen, setChosen] = useState<Set<string>>(new Set());
   const canCharge = (order: BillOrder) => order.state === "not-charged" && order.price !== null;
 
-  if (orders.length === 0) return <Empty text={t("empty")} />;
-
   const toggle = (id: string, on: boolean) =>
     setChosen((current) => {
       const next = new Set(current);
@@ -101,44 +109,54 @@ function OrdersTab({ patientId, orders, actions, onAdded }: { patientId: string;
       return next;
     });
 
+  const columns = useMemo(
+    () =>
+      orderHelper.columns([
+        orderHelper.display({
+          id: "select",
+          header: () => <span className="sr-only">{t("columns.select")}</span>,
+          cell: (info) => <Checkbox aria-label={info.row.original.test} disabled={!canCharge(info.row.original) || busy} checked={chosen.has(info.row.original.id)} onCheckedChange={(on) => toggle(info.row.original.id, on === true)} />,
+          enableSorting: false,
+          meta: { label: t("columns.select"), card: "field" },
+        }),
+        orderHelper.accessor("test", {
+          header: ({ column }) => <DataTableColumnHeader column={column} title={t("columns.test")} />,
+          cell: (info) => <span className="font-medium">{info.getValue()}</span>,
+          meta: { label: t("columns.test"), card: "title" },
+        }),
+        orderHelper.accessor((order) => t(`kind.${order.kind}`), { id: "kind", header: t("columns.kind"), enableSorting: false, meta: { label: t("columns.kind") } }),
+        orderHelper.accessor((order) => order.doctor, { id: "doctor", header: t("columns.doctor"), cell: (info) => info.getValue() || "-", enableSorting: false, meta: { label: t("columns.doctor") } }),
+        orderHelper.accessor("orderedAt", {
+          header: ({ column }) => <DataTableColumnHeader column={column} title={t("columns.ordered")} />,
+          cell: (info) => <span className="whitespace-nowrap">{clock.shortDateTime(info.getValue())}</span>,
+          sortFn: "basic",
+          meta: { label: t("columns.ordered") },
+        }),
+        orderHelper.display({
+          id: "price",
+          header: () => <span className="block text-right">{t("columns.price")}</span>,
+          cell: (info) => <span className={right}>{info.row.original.price ? money(info.row.original.price.amount) : <span className="text-muted-foreground">{t("noPrice")}</span>}</span>,
+          enableSorting: false,
+          meta: { label: t("columns.price") },
+        }),
+        orderHelper.accessor("state", {
+          header: t("columns.state"),
+          cell: (info) => <Badge variant={info.getValue() === "paid" ? "success" : info.getValue() === "not-charged" ? "outline" : "info"}>{t(`state.${info.getValue() satisfies BillState}`)}</Badge>,
+          enableSorting: false,
+          meta: { label: t("columns.state"), card: "field" },
+        }),
+      ]),
+    [t, clock, money, busy, chosen],
+  );
+  const table = useDataTable({ columns, data: orders, getRowId: orderId });
+
+  if (orders.length === 0) return <Empty text={t("empty")} />;
+
   return (
     <div className="flex flex-col gap-3">
       <p className="text-sm text-muted-foreground">{t("hint")}</p>
       <Problem text={problem} />
-      <div className="rounded-xl border bg-card">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead className="w-10">
-                <span className="sr-only">{t("columns.select")}</span>
-              </TableHead>
-              <TableHead>{t("columns.test")}</TableHead>
-              <TableHead>{t("columns.kind")}</TableHead>
-              <TableHead>{t("columns.doctor")}</TableHead>
-              <TableHead>{t("columns.ordered")}</TableHead>
-              <TableHead className="text-right">{t("columns.price")}</TableHead>
-              <TableHead>{t("columns.state")}</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {orders.map((order) => (
-              <TableRow key={order.id}>
-                <TableCell>
-                  <Checkbox aria-label={order.test} disabled={!canCharge(order) || busy} checked={chosen.has(order.id)} onCheckedChange={(on) => toggle(order.id, on === true)} />
-                </TableCell>
-                <TableCell className="font-medium">{order.test}</TableCell>
-                <TableCell>{t(`kind.${order.kind}`)}</TableCell>
-                <TableCell>{order.doctor || "-"}</TableCell>
-                <TableCell className="whitespace-nowrap">{clock.shortDateTime(order.orderedAt)}</TableCell>
-                <TableCell className="text-right whitespace-nowrap">{order.price ? money(order.price.amount) : <span className="text-muted-foreground">{t("noPrice")}</span>}</TableCell>
-                <TableCell>
-                  <Badge variant={order.state === "paid" ? "success" : order.state === "not-charged" ? "outline" : "info"}>{t(`state.${order.state satisfies BillState}`)}</Badge>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
+      <DataTable table={table} label={t("title")} grid layoutKey="bill-orders-layout" toolbar={<DataTableToolbar table={table} searchPlaceholder={t("searchPlaceholder")} />} />
       <div>
         <Button type="button" disabled={busy || chosen.size === 0} onClick={() => run(() => actions.addToBill({ patientId, orderIds: [...chosen] }), t("added"), () => {
           setChosen(new Set());
@@ -164,8 +182,6 @@ function MedicinesTab({ patientId, medicines, actions, onAdded }: { patientId: s
   const [missing, setMissing] = useState(false);
   const canCharge = (medicine: BillMedicine) => medicine.state === "not-charged" && medicine.price !== null;
 
-  if (medicines.length === 0) return <Empty text={t("empty")} />;
-
   const toggle = (id: string, on: boolean) =>
     setChosen((current) => {
       const next = { ...current };
@@ -174,6 +190,72 @@ function MedicinesTab({ patientId, medicines, actions, onAdded }: { patientId: s
       return next;
     });
   const ids = Object.keys(chosen);
+
+  const columns = useMemo(
+    () =>
+      medicineHelper.columns([
+        medicineHelper.display({
+          id: "select",
+          header: () => <span className="sr-only">{t("columns.select")}</span>,
+          cell: (info) => <Checkbox aria-label={info.row.original.name} disabled={!canCharge(info.row.original) || busy} checked={info.row.original.id in chosen} onCheckedChange={(on) => toggle(info.row.original.id, on === true)} />,
+          enableSorting: false,
+          meta: { label: t("columns.select"), card: "field" },
+        }),
+        medicineHelper.accessor("name", {
+          header: ({ column }) => <DataTableColumnHeader column={column} title={t("columns.medicine")} />,
+          cell: (info) => <span className="font-medium">{info.getValue()}</span>,
+          meta: { label: t("columns.medicine"), card: "title" },
+        }),
+        medicineHelper.accessor((medicine) => medicine.dosage, { id: "dosage", header: t("columns.dosage"), cell: (info) => <span className="block max-w-64 text-sm text-muted-foreground">{info.getValue() || "-"}</span>, enableSorting: false, meta: { label: t("columns.dosage") } }),
+        medicineHelper.accessor((medicine) => medicine.doctor, { id: "doctor", header: t("columns.doctor"), cell: (info) => info.getValue() || "-", enableSorting: false, meta: { label: t("columns.doctor") } }),
+        medicineHelper.accessor("orderedAt", {
+          header: ({ column }) => <DataTableColumnHeader column={column} title={t("columns.ordered")} />,
+          cell: (info) => <span className="whitespace-nowrap">{clock.shortDateTime(info.getValue())}</span>,
+          sortFn: "basic",
+          meta: { label: t("columns.ordered") },
+        }),
+        medicineHelper.display({
+          id: "price",
+          header: () => <span className="block text-right">{t("columns.price")}</span>,
+          cell: (info) => {
+            const medicine = info.row.original;
+            return <span className={right}>{medicine.price ? t("perUnit", { price: money(medicine.price.amount), unit: medicine.price.unit || t("unit") }) : <span className="text-muted-foreground">{t("noPrice")}</span>}</span>;
+          },
+          enableSorting: false,
+          meta: { label: t("columns.price") },
+        }),
+        medicineHelper.display({
+          id: "units",
+          header: t("columns.units"),
+          cell: (info) => {
+            const medicine = info.row.original;
+            return medicine.id in chosen ? (
+              <Input
+                aria-label={t("unitsLabel", { medicine: medicine.name })}
+                className="w-20"
+                inputMode="numeric"
+                value={chosen[medicine.id]}
+                disabled={busy}
+                onChange={(event) => setChosen((current) => ({ ...current, [medicine.id]: event.target.value.replace(/\D/g, "").slice(0, 4) }))}
+              />
+            ) : (
+              <span className="text-muted-foreground">-</span>
+            );
+          },
+          enableSorting: false,
+          meta: { label: t("columns.units") },
+        }),
+        medicineHelper.accessor("state", {
+          header: t("columns.state"),
+          cell: (info) => <Badge variant={info.getValue() === "paid" ? "success" : info.getValue() === "not-charged" ? "outline" : "info"}>{t(`state.${info.getValue() satisfies BillState}`)}</Badge>,
+          enableSorting: false,
+          meta: { label: t("columns.state"), card: "field" },
+        }),
+      ]),
+    [t, clock, money, busy, chosen],
+  );
+  const table = useDataTable({ columns, data: medicines, getRowId: orderId });
+
   const add = () => {
     const items = ids.map((requestId) => ({ requestId, quantity: Number(chosen[requestId]) }));
     if (items.some((item) => !Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > 1000)) return setMissing(true);
@@ -184,61 +266,13 @@ function MedicinesTab({ patientId, medicines, actions, onAdded }: { patientId: s
     });
   };
 
+  if (medicines.length === 0) return <Empty text={t("empty")} />;
+
   return (
     <div className="flex flex-col gap-3">
       <p className="text-sm text-muted-foreground">{t("hint")}</p>
       <Problem text={missing ? t("quantityRequired") : problem} />
-      <div className="rounded-xl border bg-card">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead className="w-10">
-                <span className="sr-only">{t("columns.select")}</span>
-              </TableHead>
-              <TableHead>{t("columns.medicine")}</TableHead>
-              <TableHead>{t("columns.dosage")}</TableHead>
-              <TableHead>{t("columns.doctor")}</TableHead>
-              <TableHead>{t("columns.ordered")}</TableHead>
-              <TableHead className="text-right">{t("columns.price")}</TableHead>
-              <TableHead>{t("columns.units")}</TableHead>
-              <TableHead>{t("columns.state")}</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {medicines.map((medicine) => (
-              <TableRow key={medicine.id}>
-                <TableCell>
-                  <Checkbox aria-label={medicine.name} disabled={!canCharge(medicine) || busy} checked={medicine.id in chosen} onCheckedChange={(on) => toggle(medicine.id, on === true)} />
-                </TableCell>
-                <TableCell className="font-medium">{medicine.name}</TableCell>
-                <TableCell className="max-w-64 text-sm text-muted-foreground">{medicine.dosage || "-"}</TableCell>
-                <TableCell>{medicine.doctor || "-"}</TableCell>
-                <TableCell className="whitespace-nowrap">{clock.shortDateTime(medicine.orderedAt)}</TableCell>
-                <TableCell className="text-right whitespace-nowrap">
-                  {medicine.price ? t("perUnit", { price: money(medicine.price.amount), unit: medicine.price.unit || t("unit") }) : <span className="text-muted-foreground">{t("noPrice")}</span>}
-                </TableCell>
-                <TableCell>
-                  {medicine.id in chosen ? (
-                    <Input
-                      aria-label={t("unitsLabel", { medicine: medicine.name })}
-                      className="w-20"
-                      inputMode="numeric"
-                      value={chosen[medicine.id]}
-                      disabled={busy}
-                      onChange={(event) => setChosen((current) => ({ ...current, [medicine.id]: event.target.value.replace(/\D/g, "").slice(0, 4) }))}
-                    />
-                  ) : (
-                    <span className="text-muted-foreground">-</span>
-                  )}
-                </TableCell>
-                <TableCell>
-                  <Badge variant={medicine.state === "paid" ? "success" : medicine.state === "not-charged" ? "outline" : "info"}>{t(`state.${medicine.state satisfies BillState}`)}</Badge>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
+      <DataTable table={table} label={t("title")} grid layoutKey="bill-medicines-layout" toolbar={<DataTableToolbar table={table} searchPlaceholder={t("searchPlaceholder")} />} />
       <div>
         <Button type="button" disabled={busy || ids.length === 0} onClick={add}>
           {busy ? saving : t("add", { count: ids.length })}
@@ -301,7 +335,55 @@ function ChargesTab({ patientId, charges, actions, onIssued }: { patientId: stri
   const money = useMoney();
   const { run, busy, problem, saving } = useRun();
   const [editing, setEditing] = useState<Charge | null>(null);
-  const open = charges.filter((charge) => charge.status === "planned");
+  const open = useMemo(() => charges.filter((charge) => charge.status === "planned"), [charges]);
+
+  const columns = useMemo(
+    () =>
+      chargeHelper.columns([
+        chargeHelper.accessor("test", {
+          header: ({ column }) => <DataTableColumnHeader column={column} title={t("columns.test")} />,
+          cell: (info) => (
+            <span className="font-medium">
+              {info.getValue()}
+              {info.row.original.kind === "medicine" ? <span className="block text-xs font-normal text-muted-foreground">{t("quantity", { count: info.row.original.quantity, unit: info.row.original.unit })}</span> : null}
+            </span>
+          ),
+          meta: { label: t("columns.test"), card: "title" },
+        }),
+        chargeHelper.accessor("listAmount", {
+          header: () => <span className="block text-right">{t("columns.listPrice")}</span>,
+          cell: (info) => <span className={`${right} text-muted-foreground`}>{money(info.getValue())}</span>,
+          enableSorting: false,
+          meta: { label: t("columns.listPrice") },
+        }),
+        chargeHelper.accessor("amount", {
+          header: () => <span className="block text-right">{t("columns.amount")}</span>,
+          cell: (info) => <span className={`${right} font-medium`}>{money(info.getValue())}</span>,
+          enableSorting: false,
+          meta: { label: t("columns.amount") },
+        }),
+        chargeHelper.accessor((charge) => charge.reason, { id: "reason", header: t("columns.reason"), cell: (info) => <span className="text-sm text-muted-foreground">{info.getValue() || "-"}</span>, enableSorting: false, meta: { label: t("columns.reason") } }),
+        chargeHelper.display({
+          id: "actions",
+          header: () => <span className="sr-only">{t("columns.actions")}</span>,
+          cell: (info) => (
+            <span className="flex gap-2">
+              <Button type="button" size="sm" variant="outline" disabled={busy} onClick={() => setEditing(info.row.original)}>
+                {t("edit")}
+              </Button>
+              <Button type="button" size="sm" variant="ghost" disabled={busy} onClick={() => run(() => actions.removeCharge({ patientId, chargeId: info.row.original.id }), t("removed"))}>
+                {t("remove")}
+              </Button>
+            </span>
+          ),
+          enableSorting: false,
+          meta: { label: t("columns.actions"), card: "footer" },
+        }),
+      ]),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [t, money, busy, patientId, actions],
+  );
+  const table = useDataTable({ columns, data: open, getRowId: orderId });
 
   if (open.length === 0) return <Empty text={t("empty")} />;
   const total = open.reduce((sum, charge) => sum + charge.amount, 0);
@@ -309,50 +391,11 @@ function ChargesTab({ patientId, charges, actions, onIssued }: { patientId: stri
   return (
     <div className="flex flex-col gap-3">
       <Problem text={problem} />
-      <div className="rounded-xl border bg-card">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>{t("columns.test")}</TableHead>
-              <TableHead className="text-right">{t("columns.listPrice")}</TableHead>
-              <TableHead className="text-right">{t("columns.amount")}</TableHead>
-              <TableHead>{t("columns.reason")}</TableHead>
-              <TableHead className="w-0">
-                <span className="sr-only">{t("columns.actions")}</span>
-              </TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {open.map((charge) => (
-              <TableRow key={charge.id}>
-                <TableCell className="font-medium">
-                  {charge.test}
-                  {charge.kind === "medicine" ? <span className="block text-xs font-normal text-muted-foreground">{t("quantity", { count: charge.quantity, unit: charge.unit })}</span> : null}
-                </TableCell>
-                <TableCell className="text-right whitespace-nowrap text-muted-foreground">{money(charge.listAmount)}</TableCell>
-                <TableCell className="text-right whitespace-nowrap font-medium">{money(charge.amount)}</TableCell>
-                <TableCell className="text-sm text-muted-foreground">{charge.reason || "-"}</TableCell>
-                <TableCell>
-                  <span className="flex gap-2">
-                    <Button type="button" size="sm" variant="outline" disabled={busy} onClick={() => setEditing(charge)}>
-                      {t("edit")}
-                    </Button>
-                    <Button type="button" size="sm" variant="ghost" disabled={busy} onClick={() => run(() => actions.removeCharge({ patientId, chargeId: charge.id }), t("removed"))}>
-                      {t("remove")}
-                    </Button>
-                  </span>
-                </TableCell>
-              </TableRow>
-            ))}
-            <TableRow>
-              <TableCell className="font-semibold">{t("total")}</TableCell>
-              <TableCell />
-              <TableCell className="text-right text-base font-semibold whitespace-nowrap">{money(total)}</TableCell>
-              <TableCell colSpan={2} />
-            </TableRow>
-          </TableBody>
-        </Table>
-      </div>
+      <DataTable table={table} label={t("title")} grid layoutKey="bill-charges-layout" toolbar={<DataTableToolbar table={table} searchPlaceholder={t("searchPlaceholder")} />} />
+      <p className="flex items-center justify-between rounded-xl border bg-card px-4 py-3">
+        <span className="font-semibold">{t("total")}</span>
+        <span className="text-base font-semibold whitespace-nowrap">{money(total)}</span>
+      </p>
       <div>
         <Button type="button" disabled={busy} onClick={() => run(() => actions.generateInvoice({ patientId }), t("generated"), onIssued)}>
           {busy ? saving : t("generate")}
@@ -412,57 +455,79 @@ function InvoicesTab({ patientId, invoices, actions }: { patientId: string; invo
   const money = useMoney();
   const [paying, setPaying] = useState<Invoice | null>(null);
 
+  const columns = useMemo(
+    () =>
+      invoiceHelper.columns([
+        invoiceHelper.accessor("number", {
+          header: ({ column }) => <DataTableColumnHeader column={column} title={t("columns.number")} />,
+          cell: (info) => <span className="font-medium whitespace-nowrap">{info.getValue()}</span>,
+          meta: { label: t("columns.number"), card: "title" },
+        }),
+        invoiceHelper.accessor("date", {
+          header: ({ column }) => <DataTableColumnHeader column={column} title={t("columns.date")} />,
+          cell: (info) => <span className="whitespace-nowrap">{clock.shortDateTime(info.getValue())}</span>,
+          sortFn: "basic",
+          meta: { label: t("columns.date") },
+        }),
+        invoiceHelper.accessor((invoice) => invoice.lines.map((line) => line.test).join(", "), {
+          id: "items",
+          header: t("columns.items"),
+          cell: (info) => (
+            <ul className="flex flex-col text-sm">
+              {info.row.original.lines.map((line) => (
+                <li key={line.chargeId}>
+                  {line.test} <span className="text-muted-foreground">{money(line.amount)}</span>
+                </li>
+              ))}
+            </ul>
+          ),
+          enableSorting: false,
+          meta: { label: t("columns.items") },
+        }),
+        invoiceHelper.accessor("total", {
+          header: () => <span className="block text-right">{t("columns.total")}</span>,
+          cell: (info) => <span className={`${right} font-medium`}>{money(info.getValue())}</span>,
+          enableSorting: false,
+          meta: { label: t("columns.total") },
+        }),
+        invoiceHelper.accessor("status", {
+          header: t("columns.status"),
+          cell: (info) => {
+            const invoice = info.row.original;
+            return (
+              <span className="flex flex-col gap-0.5">
+                <Badge variant={statusTone(invoice.status === "balanced" ? "completed" : invoice.status === "issued" ? "pending" : invoice.status)} className="w-fit">
+                  {isKnownStatus(invoice.status) ? t(`status.${invoice.status}`) : humanizeCode(invoice.status)}
+                </Badge>
+                {invoice.payment ? <span className="text-xs text-muted-foreground">{t("paidLine", { payment: invoice.payment, time: clock.shortDateTime(invoice.paidAt) })}</span> : null}
+              </span>
+            );
+          },
+          enableSorting: false,
+          meta: { label: t("columns.status"), card: "field" },
+        }),
+        invoiceHelper.display({
+          id: "actions",
+          header: () => <span className="sr-only">{t("columns.actions")}</span>,
+          cell: (info) =>
+            info.row.original.status === "issued" ? (
+              <Button type="button" size="sm" onClick={() => setPaying(info.row.original)}>
+                {t("markPaid")}
+              </Button>
+            ) : null,
+          enableSorting: false,
+          meta: { label: t("columns.actions"), card: "footer" },
+        }),
+      ]),
+    [t, clock, money],
+  );
+  const table = useDataTable({ columns, data: invoices, getRowId: orderId });
+
   if (invoices.length === 0) return <Empty text={t("empty")} />;
 
   return (
-    <div className="rounded-xl border bg-card">
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>{t("columns.number")}</TableHead>
-            <TableHead>{t("columns.date")}</TableHead>
-            <TableHead>{t("columns.items")}</TableHead>
-            <TableHead className="text-right">{t("columns.total")}</TableHead>
-            <TableHead>{t("columns.status")}</TableHead>
-            <TableHead className="w-0">
-              <span className="sr-only">{t("columns.actions")}</span>
-            </TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {invoices.map((invoice) => (
-            <TableRow key={invoice.id}>
-              <TableCell className="font-medium whitespace-nowrap">{invoice.number}</TableCell>
-              <TableCell className="whitespace-nowrap">{clock.shortDateTime(invoice.date)}</TableCell>
-              <TableCell>
-                <ul className="flex flex-col text-sm">
-                  {invoice.lines.map((line) => (
-                    <li key={line.chargeId}>
-                      {line.test} <span className="text-muted-foreground">{money(line.amount)}</span>
-                    </li>
-                  ))}
-                </ul>
-              </TableCell>
-              <TableCell className="text-right font-medium whitespace-nowrap">{money(invoice.total)}</TableCell>
-              <TableCell>
-                <span className="flex flex-col gap-0.5">
-                  <Badge variant={statusTone(invoice.status === "balanced" ? "completed" : invoice.status === "issued" ? "pending" : invoice.status)}>
-                    {isKnownStatus(invoice.status) ? t(`status.${invoice.status}`) : humanizeCode(invoice.status)}
-                  </Badge>
-                  {invoice.payment ? <span className="text-xs text-muted-foreground">{t("paidLine", { payment: invoice.payment, time: clock.shortDateTime(invoice.paidAt) })}</span> : null}
-                </span>
-              </TableCell>
-              <TableCell>
-                {invoice.status === "issued" ? (
-                  <Button type="button" size="sm" onClick={() => setPaying(invoice)}>
-                    {t("markPaid")}
-                  </Button>
-                ) : null}
-              </TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
+    <div className="flex flex-col gap-3">
+      <DataTable table={table} label={t("title")} grid layoutKey="bill-invoices-layout" toolbar={<DataTableToolbar table={table} searchPlaceholder={t("searchPlaceholder")} />} />
       {paying ? <PayDialog key={paying.id} patientId={patientId} invoice={paying} actions={actions} onClose={() => setPaying(null)} /> : null}
     </div>
   );

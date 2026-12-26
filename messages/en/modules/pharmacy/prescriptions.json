@@ -1,5 +1,7 @@
 {
   "prescriptions": {
+    "title": "Prescriptions",
+    "searchPlaceholder": "Search medicine or doctor",
     "back": "All patients",
     "years": "{age} years",
     "empty": "This patient has no active prescriptions.",

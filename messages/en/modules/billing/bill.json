@@ -11,6 +11,8 @@
       "invoices": "Invoices ({count})"
     },
     "orders": {
+      "title": "Orders to charge",
+      "searchPlaceholder": "Search test or doctor",
       "empty": "No priced tests have been ordered for this patient.",
       "hint": "Select the tests to charge, then add them to the bill.",
       "noPrice": "No price set",
@@ -37,6 +39,8 @@
       }
     },
     "medicines": {
+      "title": "Medicines to charge",
+      "searchPlaceholder": "Search medicine or doctor",
       "empty": "No active prescriptions for this patient.",
       "hint": "Select the medicines to charge and type how many units of each (tablets, vials ...). The price is per unit.",
       "noPrice": "No price set",
@@ -64,6 +68,8 @@
       }
     },
     "charges": {
+      "title": "Bill being made",
+      "searchPlaceholder": "Search charges",
       "empty": "Nothing is on the bill yet. Add tests or medicines from the Orders and Medicines tabs.",
       "columns": {
         "test": "Item",
@@ -91,6 +97,8 @@
       "quantity": "× {count} {unit}"
     },
     "invoices": {
+      "title": "Invoices",
+      "searchPlaceholder": "Search invoice or item",
       "empty": "No invoices yet.",
       "columns": {
         "number": "Invoice",
