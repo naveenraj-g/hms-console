@@ -1,9 +1,9 @@
 {
   "create": {
     "meta": {
-      "title": "New test or scan"
+      "title": "New activity definition"
     },
-    "title": "New test or scan",
+    "title": "New activity definition",
     "intro": "Define a test, scan, or procedure with its code, preparation instructions, and sample/result templates.",
     "submit": "Create test or scan",
     "submitting": "Creating…",

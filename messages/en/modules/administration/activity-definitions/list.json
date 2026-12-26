@@ -1,10 +1,10 @@
 {
   "meta": {
-    "title": "Tests and scans"
+    "title": "Activity definitions"
   },
-  "title": "Tests and scans",
+  "title": "Activity definitions",
   "intro": "Master templates for laboratory tests, imaging scans, and clinical procedures, linking required samples and result definitions.",
-  "new": "New test or scan",
+  "new": "New activity definition",
   "searchPlaceholder": "Search by title, name, or code…",
   "columns": {
     "title": "Title",
@@ -23,12 +23,12 @@
     "unknown": "Unknown"
   },
   "delete": {
-    "title": "Delete test or scan?",
+    "title": "Delete activity definition?",
     "description": "This will permanently delete \"{name}\" from the server.",
     "confirm": "Delete",
     "deleting": "Deleting…",
     "cancel": "Cancel",
-    "done": "Test or scan deleted",
+    "done": "Activity definition deleted",
     "doneDetail": "\"{name}\" has been deleted."
   },
   "kinds": {

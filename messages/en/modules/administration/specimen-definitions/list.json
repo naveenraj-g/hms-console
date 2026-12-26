@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "Sample types"
+    "title": "Specimen definitions"
   },
-  "title": "Sample types",
+  "title": "Specimen definitions",
   "intro": "Templates that define specimen types, collection methods, containers, and handling instructions.",
   "new": "New specimen definition",
   "searchPlaceholder": "Search by sample type, collection, or container…",
@@ -25,4 +25,3 @@
     "doneDetail": "\"{name}\" has been deleted."
   }
 }
-

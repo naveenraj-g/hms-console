@@ -1,9 +1,9 @@
 {
   "edit": {
     "meta": {
-      "title": "Edit test or scan"
+      "title": "Edit activity definition"
     },
-    "title": "Edit test or scan",
+    "title": "Edit activity definition",
     "intro": "Update the test code, preparation instructions, or sample/result requirements.",
     "submit": "Save changes",
     "submitting": "Saving…",
