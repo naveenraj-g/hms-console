@@ -1,0 +1,106 @@
+{
+  "form": {
+    "tabs": {
+      "label": "योजना परिभाषा अनुभाग",
+      "needsAttention": "ध्यान देने योग्य",
+      "basic": "मूल",
+      "actions": "क्रियाएँ",
+      "goals": "लक्ष्य",
+      "metadata": "मेटाडेटा",
+      "identifiers": "पहचानकर्ता"
+    },
+    "basic": {
+      "title": "शीर्षक",
+      "titleHelp": "प्रोटोकॉल या ऑर्डर सेट का मानव-पठनीय नाम (उदाहरण के लिए Fever Workup Protocol)।",
+      "status": "स्थिति",
+      "type": "योजना प्रकार",
+      "noneOption": "निर्दिष्ट नहीं",
+      "types": {
+        "order-set": "ऑर्डर सेट",
+        "clinical-protocol": "क्लिनिकल प्रोटोकॉल",
+        "eca-rule": "ECA नियम",
+        "workflow-definition": "वर्कफ़्लो परिभाषा"
+      },
+      "name": "कंप्यूटर नाम",
+      "nameHelp": "वैकल्पिक मशीन-पठनीय पहचानकर्ता (अक्षर, संख्याएँ, अंडरस्कोर)।",
+      "subtitle": "उपशीर्षक",
+      "topic": "विषय",
+      "topicHelp": "क्लिनिकल विषय या विशेषज्ञताएँ जिन पर यह योजना लागू होती है।",
+      "addTopic": "विषय जोड़ें",
+      "usage": "क्लिनिकल उपयोग",
+      "usageHelp": "चिकित्सकों को यह योजना कब और कैसे लागू करनी चाहिए, इस पर मार्गदर्शन।",
+      "description": "विवरण",
+      "purpose": "उद्देश्य"
+    },
+    "actions": {
+      "title": "योजना क्रियाएँ और ऑर्डर चरण",
+      "help": "इस योजना में शामिल चरण या लिंक किए गए ActivityDefinitions (उदाहरण के लिए ActivityDefinition/123)।",
+      "add": "क्रिया जोड़ें",
+      "actionTitle": "क्रिया शीर्षक",
+      "definitionCanonical": "परिभाषा कैनोनिकल / संदर्भ",
+      "description": "क्रिया विवरण",
+      "code": "क्रिया कोड",
+      "codeHelp": "इस क्रिया से जुड़े क्लिनिकल या प्रक्रिया कोड।",
+      "addCode": "कोड जोड़ें",
+      "priority": "प्राथमिकता",
+      "priorities": {
+        "routine": "नियमित",
+        "urgent": "तत्काल",
+        "asap": "जितनी जल्दी हो सके",
+        "stat": "अति तत्काल (STAT)"
+      },
+      "requiredBehavior": "आवश्यक व्यवहार",
+      "requiredBehaviors": {
+        "must": "अनिवार्य",
+        "could": "वैकल्पिक",
+        "must-unless-documented": "दस्तावेज़ित न होने पर अनिवार्य"
+      },
+      "selectionBehavior": "चयन व्यवहार",
+      "selectionBehaviors": {
+        "any": "कोई भी",
+        "all": "सभी",
+        "all-or-none": "सभी या कोई नहीं",
+        "exactly-one": "ठीक एक",
+        "at-most-one": "अधिकतम एक",
+        "one-or-more": "एक या अधिक"
+      },
+      "groupingBehavior": "समूहीकरण व्यवहार",
+      "groupingBehaviors": {
+        "visual-group": "दृश्य समूह",
+        "logical-group": "तार्किक समूह",
+        "sentence-group": "वाक्य समूह"
+      },
+      "precheckBehavior": "प्रीचेक व्यवहार",
+      "precheckBehaviors": {
+        "yes": "हाँ",
+        "no": "नहीं"
+      },
+      "cardinalityBehavior": "कार्डिनैलिटी व्यवहार",
+      "cardinalityBehaviors": {
+        "single": "एकल",
+        "multiple": "एकाधिक"
+      }
+    },
+    "goals": {
+      "title": "क्लिनिकल लक्ष्य",
+      "help": "इस योजना से अपेक्षित लक्षित क्लिनिकल परिणाम।",
+      "add": "लक्ष्य जोड़ें",
+      "description": "लक्ष्य विवरण",
+      "category": "श्रेणी",
+      "priority": "प्राथमिकता"
+    },
+    "metadata": {
+      "url": "कैनोनिकल URL",
+      "version": "संस्करण",
+      "publisher": "प्रकाशक",
+      "experimental": "प्रायोगिक",
+      "experimentalHelp": "यदि यह योजना केवल परीक्षण के लिए है और अभी क्लिनिकल उपयोग के लिए नहीं है, तो इसे चालू करें।",
+      "copyright": "कॉपीराइट"
+    },
+    "identifiers": {
+      "title": "पहचानकर्ता",
+      "help": "इस योजना परिभाषा को सौंपे गए बाहरी या स्थानीय कोड।",
+      "add": "पहचानकर्ता जोड़ें"
+    }
+  }
+}

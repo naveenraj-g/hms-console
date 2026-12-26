@@ -1,0 +1,106 @@
+{
+  "form": {
+    "tabs": {
+      "label": "Plan definition sections",
+      "needsAttention": "Needs attention",
+      "basic": "Basic",
+      "actions": "Actions",
+      "goals": "Goals",
+      "metadata": "Metadata",
+      "identifiers": "Identifiers"
+    },
+    "basic": {
+      "title": "Title",
+      "titleHelp": "Human-friendly name of the protocol or order set (for example Fever Workup Protocol).",
+      "status": "Status",
+      "type": "Plan type",
+      "noneOption": "Not specified",
+      "types": {
+        "order-set": "Order set",
+        "clinical-protocol": "Clinical protocol",
+        "eca-rule": "ECA rule",
+        "workflow-definition": "Workflow definition"
+      },
+      "name": "Computer name",
+      "nameHelp": "Optional machine-friendly identifier (letters, numbers, underscores).",
+      "subtitle": "Subtitle",
+      "topic": "Topics",
+      "topicHelp": "Clinical topics or specialties this plan applies to.",
+      "addTopic": "Add topic",
+      "usage": "Clinical usage",
+      "usageHelp": "Guidance on when and how clinicians should apply this plan.",
+      "description": "Description",
+      "purpose": "Purpose"
+    },
+    "actions": {
+      "title": "Plan actions and order steps",
+      "help": "Steps or linked ActivityDefinitions (for example ActivityDefinition/123) included in this plan.",
+      "add": "Add action",
+      "actionTitle": "Action title",
+      "definitionCanonical": "Definition canonical / reference",
+      "description": "Action description",
+      "code": "Action code",
+      "codeHelp": "Clinical or procedure codes associated with this action.",
+      "addCode": "Add code",
+      "priority": "Priority",
+      "priorities": {
+        "routine": "Routine",
+        "urgent": "Urgent",
+        "asap": "ASAP",
+        "stat": "STAT"
+      },
+      "requiredBehavior": "Required behavior",
+      "requiredBehaviors": {
+        "must": "Must",
+        "could": "Could",
+        "must-unless-documented": "Must unless documented"
+      },
+      "selectionBehavior": "Selection behavior",
+      "selectionBehaviors": {
+        "any": "Any",
+        "all": "All",
+        "all-or-none": "All or none",
+        "exactly-one": "Exactly one",
+        "at-most-one": "At most one",
+        "one-or-more": "One or more"
+      },
+      "groupingBehavior": "Grouping behavior",
+      "groupingBehaviors": {
+        "visual-group": "Visual group",
+        "logical-group": "Logical group",
+        "sentence-group": "Sentence group"
+      },
+      "precheckBehavior": "Precheck behavior",
+      "precheckBehaviors": {
+        "yes": "Yes",
+        "no": "No"
+      },
+      "cardinalityBehavior": "Cardinality behavior",
+      "cardinalityBehaviors": {
+        "single": "Single",
+        "multiple": "Multiple"
+      }
+    },
+    "goals": {
+      "title": "Clinical goals",
+      "help": "Target clinical outcomes expected from this plan.",
+      "add": "Add goal",
+      "description": "Goal description",
+      "category": "Category",
+      "priority": "Priority"
+    },
+    "metadata": {
+      "url": "Canonical URL",
+      "version": "Version",
+      "publisher": "Publisher",
+      "experimental": "Experimental",
+      "experimentalHelp": "Turn on if this plan is for testing only and not yet for clinical use.",
+      "copyright": "Copyright"
+    },
+    "identifiers": {
+      "title": "Identifiers",
+      "help": "External or local codes assigned to this plan definition.",
+      "add": "Add identifier"
+    }
+  }
+}

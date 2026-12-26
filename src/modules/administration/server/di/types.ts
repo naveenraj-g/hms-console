@@ -118,6 +118,16 @@ import type {
   GetActivityDefinitionDependencies,
 } from "../application/activity-definitions";
 import type { ActivityDefinitionsService } from "../domain/activity-definitions.service";
+import type {
+  ListPlanDefinitions,
+  GetPlanDefinition,
+  ViewPlanDefinition,
+  CreatePlanDefinition,
+  CreatePlanDefinitionFromJson,
+  UpdatePlanDefinition,
+  DeletePlanDefinition,
+} from "../application/plan-definitions";
+import type { PlanDefinitionsService } from "../domain/plan-definitions.service";
 
 /**
  * Everything this module can resolve, by name. Typed: a wrong name or a wrong dependency is a compile
@@ -235,4 +245,13 @@ export interface AdministrationRegistry {
   UpdateActivityDefinition: UpdateActivityDefinition;
   DeleteActivityDefinition: DeleteActivityDefinition;
   GetActivityDefinitionDependencies: GetActivityDefinitionDependencies;
+  // PlanDefinitions
+  PlanDefinitionsService: PlanDefinitionsService;
+  ListPlanDefinitions: ListPlanDefinitions;
+  GetPlanDefinition: GetPlanDefinition;
+  ViewPlanDefinition: ViewPlanDefinition;
+  CreatePlanDefinition: CreatePlanDefinition;
+  CreatePlanDefinitionFromJson: CreatePlanDefinitionFromJson;
+  UpdatePlanDefinition: UpdatePlanDefinition;
+  DeletePlanDefinition: DeletePlanDefinition;
 }

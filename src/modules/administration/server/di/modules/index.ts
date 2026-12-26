@@ -8,3 +8,4 @@ export { registerObservationDefinitionsModule } from "./observation-definitions/
 export { registerChargeItemDefinitionsModule } from "./charge-item-definitions/charge-item-definitions.module";
 export { registerSpecimenDefinitionsModule } from "./specimen-definitions/specimen-definitions.module";
 export { registerActivityDefinitionsModule } from "./activity-definitions/activity-definitions.module";
+export { registerPlanDefinitionsModule } from "./plan-definitions/plan-definitions.module";
