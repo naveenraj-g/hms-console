@@ -1,0 +1,54 @@
+"use client";
+
+import { useState } from "react";
+import { useTranslations } from "next-intl";
+import { toast } from "@/components/ui/toast";
+import { useRouter } from "@/i18n/navigation";
+import { FormActions, FormServerError, useActionForm } from "@/modules/shared/client/forms";
+import { PlanDefinitionUpdateSchema, type PlanDefinition } from "../../../entities/plan-definition";
+import type { updatePlanDefinitionAction } from "../../../server/actions/plan-definitions";
+import { PlanDefinitionFormFields } from "./plan-definition-form-fields";
+
+/** Edit form: the same fields as create, filled with the stored plan definition. */
+export function EditPlanDefinitionForm({
+  action,
+  definition,
+}: {
+  action: typeof updatePlanDefinitionAction;
+  definition: PlanDefinition;
+}) {
+  const t = useTranslations("administration.planDefinitions.edit");
+  const router = useRouter();
+  const [values] = useState(() => ({ ...definition, lastUpdated: undefined }));
+
+  const { form, handleSubmitWithAction, serverError, isPending } = useActionForm(
+    action,
+    PlanDefinitionUpdateSchema,
+    {
+      defaultValues: values,
+      onSuccess: (saved) => {
+        toast.add({
+          type: "success",
+          title: t("saved"),
+          description: t("savedDetail", { name: saved.name }),
+        });
+        router.push("/administration/plan-definitions");
+        router.refresh();
+      },
+    },
+  );
+
+  return (
+    <form onSubmit={handleSubmitWithAction} noValidate className="flex flex-col gap-6" aria-busy={isPending}>
+      <FormServerError error={serverError} />
+      <PlanDefinitionFormFields form={form as never} serverError={serverError} />
+      <FormActions
+        isPending={isPending}
+        submit={t("submit")}
+        submitting={t("submitting")}
+        cancel={t("cancel")}
+        cancelHref="/administration/plan-definitions"
+      />
+    </form>
+  );
+}

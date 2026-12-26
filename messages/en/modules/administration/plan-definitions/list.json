@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "title": "Plan definitions"
+  },
+  "title": "Plan definitions",
+  "intro": "Ready-made clinical protocols, order sets, and care plan templates.",
+  "new": "New plan definition",
+  "searchPlaceholder": "Search by title, name, type, or action…",
+  "columns": {
+    "title": "Title",
+    "type": "Type",
+    "actionsCount": "Actions",
+    "goals": "Goals",
+    "status": "Status",
+    "updated": "Updated",
+    "actions": "Actions"
+  },
+  "statuses": {
+    "draft": "Draft",
+    "active": "Active",
+    "retired": "Retired",
+    "unknown": "Unknown"
+  },
+  "delete": {
+    "title": "Delete plan definition?",
+    "description": "This will permanently delete \"{name}\" from the server.",
+    "confirm": "Delete",
+    "deleting": "Deleting…",
+    "cancel": "Cancel",
+    "done": "Plan definition deleted",
+    "doneDetail": "\"{name}\" has been deleted."
+  }
+}

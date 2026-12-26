@@ -1,0 +1,14 @@
+{
+  "edit": {
+    "meta": {
+      "title": "Edit plan definition"
+    },
+    "title": "Edit plan definition",
+    "intro": "Update the protocol details, actions, goals, or metadata.",
+    "submit": "Save changes",
+    "submitting": "Saving…",
+    "cancel": "Cancel",
+    "saved": "Plan definition updated",
+    "savedDetail": "\"{name}\" has been updated."
+  }
+}
