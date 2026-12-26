@@ -1,0 +1,23 @@
+{
+  "list": {
+    "title": "Pharmacy",
+    "intro": "Find the patient, then hand over their paid medicines."
+  },
+  "notLinked": {
+    "title": "Your account is not linked to a practitioner record",
+    "description": "Every dispense names who handed the medicines over. Ask an administrator to link your account to a practitioner, then sign in again."
+  },
+  "patients": {
+    "title": "Patients",
+    "searchPlaceholder": "Search by name or full ID",
+    "columns": {
+      "name": "Name",
+      "identifier": "ID",
+      "gender": "Gender",
+      "age": "Age",
+      "actions": "Actions"
+    },
+    "open": "Open",
+    "openLabel": "Open the prescriptions of {name}"
+  }
+}

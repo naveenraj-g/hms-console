@@ -19,7 +19,9 @@ import { statusTone } from "@/modules/shared/entities/status-tone";
 import {
   CURRENCY,
   PAYMENT_METHODS,
+  type AddMedicinesToBillInput,
   type AddToBillInput,
+  type BillMedicine,
   type BillOrder,
   type BillState,
   type Charge,
@@ -34,6 +36,7 @@ import {
 type Result = { serverError?: ActionError; validationErrors?: unknown } | undefined;
 export interface BillingActions {
   addToBill: (input: AddToBillInput) => Promise<Result>;
+  addMedicinesToBill: (input: AddMedicinesToBillInput) => Promise<Result>;
   setPrice: (input: SetPriceInput) => Promise<Result>;
   removeCharge: (input: RemoveChargeInput) => Promise<Result>;
   generateInvoice: (input: GenerateInvoiceInput) => Promise<Result>;
@@ -148,6 +151,103 @@ function OrdersTab({ patientId, orders, actions, onAdded }: { patientId: string;
   );
 }
 
+// -- Medicines -----------------------------------------------------------------------------------------------------
+
+/** The prescribed medicines: choose them, say how many units each, and add them to the bill (price per unit from the clinic's price file). */
+function MedicinesTab({ patientId, medicines, actions, onAdded }: { patientId: string; medicines: BillMedicine[]; actions: BillingActions; onAdded: () => void }) {
+  const t = useTranslations("billing.bill.medicines");
+  const clock = useDateTime();
+  const money = useMoney();
+  const { run, busy, problem, saving } = useRun();
+  // The units typed for each chosen medicine; a medicine is chosen when it has an entry.
+  const [chosen, setChosen] = useState<Record<string, string>>({});
+  const [missing, setMissing] = useState(false);
+  const canCharge = (medicine: BillMedicine) => medicine.state === "not-charged" && medicine.price !== null;
+
+  if (medicines.length === 0) return <Empty text={t("empty")} />;
+
+  const toggle = (id: string, on: boolean) =>
+    setChosen((current) => {
+      const next = { ...current };
+      if (on) next[id] = "1";
+      else delete next[id];
+      return next;
+    });
+  const ids = Object.keys(chosen);
+  const add = () => {
+    const items = ids.map((requestId) => ({ requestId, quantity: Number(chosen[requestId]) }));
+    if (items.some((item) => !Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > 1000)) return setMissing(true);
+    setMissing(false);
+    run(() => actions.addMedicinesToBill({ patientId, items }), t("added"), () => {
+      setChosen({});
+      onAdded();
+    });
+  };
+
+  return (
+    <div className="flex flex-col gap-3">
+      <p className="text-sm text-muted-foreground">{t("hint")}</p>
+      <Problem text={missing ? t("quantityRequired") : problem} />
+      <div className="rounded-xl border bg-card">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead className="w-10">
+                <span className="sr-only">{t("columns.select")}</span>
+              </TableHead>
+              <TableHead>{t("columns.medicine")}</TableHead>
+              <TableHead>{t("columns.dosage")}</TableHead>
+              <TableHead>{t("columns.doctor")}</TableHead>
+              <TableHead>{t("columns.ordered")}</TableHead>
+              <TableHead className="text-right">{t("columns.price")}</TableHead>
+              <TableHead>{t("columns.units")}</TableHead>
+              <TableHead>{t("columns.state")}</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {medicines.map((medicine) => (
+              <TableRow key={medicine.id}>
+                <TableCell>
+                  <Checkbox aria-label={medicine.name} disabled={!canCharge(medicine) || busy} checked={medicine.id in chosen} onCheckedChange={(on) => toggle(medicine.id, on === true)} />
+                </TableCell>
+                <TableCell className="font-medium">{medicine.name}</TableCell>
+                <TableCell className="max-w-64 text-sm text-muted-foreground">{medicine.dosage || "-"}</TableCell>
+                <TableCell>{medicine.doctor || "-"}</TableCell>
+                <TableCell className="whitespace-nowrap">{clock.shortDateTime(medicine.orderedAt)}</TableCell>
+                <TableCell className="text-right whitespace-nowrap">
+                  {medicine.price ? t("perUnit", { price: money(medicine.price.amount), unit: medicine.price.unit || t("unit") }) : <span className="text-muted-foreground">{t("noPrice")}</span>}
+                </TableCell>
+                <TableCell>
+                  {medicine.id in chosen ? (
+                    <Input
+                      aria-label={t("unitsLabel", { medicine: medicine.name })}
+                      className="w-20"
+                      inputMode="numeric"
+                      value={chosen[medicine.id]}
+                      disabled={busy}
+                      onChange={(event) => setChosen((current) => ({ ...current, [medicine.id]: event.target.value.replace(/\D/g, "").slice(0, 4) }))}
+                    />
+                  ) : (
+                    <span className="text-muted-foreground">-</span>
+                  )}
+                </TableCell>
+                <TableCell>
+                  <Badge variant={medicine.state === "paid" ? "success" : medicine.state === "not-charged" ? "outline" : "info"}>{t(`state.${medicine.state satisfies BillState}`)}</Badge>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+      <div>
+        <Button type="button" disabled={busy || ids.length === 0} onClick={add}>
+          {busy ? saving : t("add", { count: ids.length })}
+        </Button>
+      </div>
+    </div>
+  );
+}
+
 // -- The bill being made -------------------------------------------------------------------------------------------
 
 function PriceDialog({ patientId, charge, actions, onClose }: { patientId: string; charge: Charge | null; actions: BillingActions; onClose: () => void }) {
@@ -225,7 +325,10 @@ function ChargesTab({ patientId, charges, actions, onIssued }: { patientId: stri
           <TableBody>
             {open.map((charge) => (
               <TableRow key={charge.id}>
-                <TableCell className="font-medium">{charge.test}</TableCell>
+                <TableCell className="font-medium">
+                  {charge.test}
+                  {charge.kind === "medicine" ? <span className="block text-xs font-normal text-muted-foreground">{t("quantity", { count: charge.quantity, unit: charge.unit })}</span> : null}
+                </TableCell>
                 <TableCell className="text-right whitespace-nowrap text-muted-foreground">{money(charge.listAmount)}</TableCell>
                 <TableCell className="text-right whitespace-nowrap font-medium">{money(charge.amount)}</TableCell>
                 <TableCell className="text-sm text-muted-foreground">{charge.reason || "-"}</TableCell>
@@ -375,11 +478,15 @@ export function PatientBilling({ patientId, data, actions }: { patientId: string
     <Tabs value={tab} onValueChange={setTab}>
       <TabsList>
         <TabsTrigger value="orders">{t("orders", { count: data.orders.length })}</TabsTrigger>
+        <TabsTrigger value="medicines">{t("medicines", { count: data.medicines.length })}</TabsTrigger>
         <TabsTrigger value="charges">{t("charges", { count: onTheBill })}</TabsTrigger>
         <TabsTrigger value="invoices">{t("invoices", { count: data.invoices.length })}</TabsTrigger>
       </TabsList>
       <TabsContent value="orders">
         <OrdersTab patientId={patientId} orders={data.orders} actions={actions} onAdded={() => setTab("charges")} />
+      </TabsContent>
+      <TabsContent value="medicines">
+        <MedicinesTab patientId={patientId} medicines={data.medicines} actions={actions} onAdded={() => setTab("charges")} />
       </TabsContent>
       <TabsContent value="charges">
         <ChargesTab patientId={patientId} charges={data.charges} actions={actions} onIssued={() => setTab("invoices")} />

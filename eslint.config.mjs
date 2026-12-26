@@ -24,7 +24,7 @@ const restrict = (files, patterns) => ({
 });
 
 // Every feature module. Add a new one here (its folder is src/modules/<name>).
-const FEATURES = ["marketing", "console", "administration", "patients", "scheduling", "admissions", "practitioner", "laboratory", "nurse", "billing"];
+const FEATURES = ["marketing", "console", "administration", "patients", "scheduling", "admissions", "practitioner", "laboratory", "nurse", "billing", "pharmacy"];
 const others = (name) => FEATURES.filter((other) => other !== name).map(feature);
 
 const eslintConfig = defineConfig([

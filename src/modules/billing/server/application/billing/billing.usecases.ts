@@ -1,6 +1,6 @@
 import type { Actor } from "@/modules/shared/entities/auth/actor";
 import { ConflictError, NotFoundError, ValidationError } from "@/modules/shared/server/errors";
-import { isFhirId, type AddToBillInput, type GenerateInvoiceInput, type MarkPaidInput, type PatientBilling, type RemoveChargeInput, type SetPriceInput } from "../../../entities/billing";
+import { isFhirId, type AddMedicinesToBillInput, type AddToBillInput, type GenerateInvoiceInput, type MarkPaidInput, type PatientBilling, type RemoveChargeInput, type SetPriceInput } from "../../../entities/billing";
 import type { BillingService } from "../../domain/billing.service";
 
 /** The patient's orders with prices, their charges and their invoices. */
@@ -24,6 +24,24 @@ export const addToBillUseCase =
       return order;
     });
     await service.addToBill(actor, input.patientId, chosen);
+  };
+
+/** Puts the chosen medicines on the bill: one `planned` charge each, for the units the cashier gave, priced per unit from the clinic's price file. */
+export const addMedicinesToBillUseCase =
+  (service: BillingService) =>
+  async (actor: Actor, input: AddMedicinesToBillInput): Promise<void> => {
+    const { medicines } = await service.read(actor, input.patientId);
+    const seen = new Set<string>();
+    const chosen = input.items.map((item) => {
+      if (seen.has(item.requestId)) throw new ConflictError("A medicine is listed twice");
+      seen.add(item.requestId);
+      const medicine = medicines.find((candidate) => candidate.id === item.requestId);
+      if (!medicine) throw new NotFoundError("One of the medicines was not found for this patient");
+      if (medicine.state !== "not-charged") throw new ConflictError(`${medicine.name} is already on a bill`);
+      if (!medicine.price) throw new ConflictError(`${medicine.name} has no price set`);
+      return { medicine, quantity: item.quantity };
+    });
+    await service.addMedicinesToBill(actor, input.patientId, chosen);
   };
 
 /** Changes a charge's amount (a new price needs its reason), or back to the list price when the same amount is typed. */
@@ -77,6 +95,7 @@ export const markPaidUseCase =
 
 export type GetPatientBilling = ReturnType<typeof getPatientBillingUseCase>;
 export type AddToBill = ReturnType<typeof addToBillUseCase>;
+export type AddMedicinesToBill = ReturnType<typeof addMedicinesToBillUseCase>;
 export type SetPrice = ReturnType<typeof setPriceUseCase>;
 export type RemoveCharge = ReturnType<typeof removeChargeUseCase>;
 export type GenerateInvoice = ReturnType<typeof generateInvoiceUseCase>;

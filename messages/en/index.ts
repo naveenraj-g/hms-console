@@ -59,6 +59,8 @@ import laboratoryBench from "./modules/laboratory/bench.json";
 import laboratoryOrders from "./modules/laboratory/orders.json";
 import billingPatients from "./modules/billing/patients.json";
 import billingBill from "./modules/billing/bill.json";
+import pharmacyPatients from "./modules/pharmacy/patients.json";
+import pharmacyPrescriptions from "./modules/pharmacy/prescriptions.json";
 import admissionsBoard from "./modules/admissions/board.json";
 import admissionsAdmit from "./modules/admissions/admit.json";
 import schedulingAppointmentsList from "./modules/scheduling/appointments/list.json";
@@ -132,6 +134,7 @@ const messages = {
   // Pathology and radiology.
   laboratory: { ...laboratoryWorklist, ...laboratoryBench, ...laboratoryOrders },
   billing: { ...billingPatients, ...billingBill },
+  pharmacy: { ...pharmacyPatients, ...pharmacyPrescriptions },
   // Inpatient admissions (front office).
   admissions: { ...admissionsBoard, ...admissionsAdmit },
   // Scheduling module (front office): appointment booking.

@@ -1,0 +1,35 @@
+{
+  "prescriptions": {
+    "back": "All patients",
+    "years": "{age} years",
+    "empty": "This patient has no active prescriptions.",
+    "hint": "A medicine can be handed over only after the billing desk has charged it and the patient has paid.",
+    "failed": "Could not save. Try again.",
+    "done": "Marked as handed over",
+    "saving": "Saving...",
+    "afterPayment": "Hand over after the payment",
+    "handOver": "Hand over",
+    "handedOver": "Handed over",
+    "units": "{count} {unit}",
+    "columns": {
+      "medicine": "Medicine",
+      "doctor": "Prescribed by",
+      "prescribed": "Prescribed",
+      "units": "Units billed",
+      "payment": "Payment",
+      "status": "Handing over"
+    },
+    "payment": {
+      "not-billed": "Not billed",
+      "awaiting": "Awaiting payment",
+      "paid": "Paid",
+      "unknown": "Not known"
+    },
+    "confirm": {
+      "title": "Hand over {medicine}?",
+      "description": "This records that {count} {unit} were given to the patient. It cannot be undone.",
+      "cancel": "Cancel",
+      "confirm": "Hand over"
+    }
+  }
+}

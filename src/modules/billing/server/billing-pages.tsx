@@ -15,7 +15,7 @@ import { PatientBilling } from "../client/patient-billing";
 import { BillingPatientsTable } from "../client/patients-table";
 import { billingPaths } from "../entities/billing";
 import { billingPatientsQueryConfig } from "../entities/billing-patient";
-import { addToBillAction, generateInvoiceAction, markPaidAction, removeChargeAction, setPriceAction } from "./actions/billing";
+import { addMedicinesToBillAction, addToBillAction, generateInvoiceAction, markPaidAction, removeChargeAction, setPriceAction } from "./actions/billing";
 import { BillingGate } from "./billing-gate";
 import { getPatientBillingController } from "./interface-adapters/billing";
 import { listBillingPatientsController } from "./interface-adapters/patients";
@@ -89,7 +89,7 @@ async function PatientBillingPage({ params }: { params: Promise<{ patientId: str
             <PatientBilling
               patientId={patient.id}
               data={billing}
-              actions={{ addToBill: addToBillAction, setPrice: setPriceAction, removeCharge: removeChargeAction, generateInvoice: generateInvoiceAction, markPaid: markPaidAction }}
+              actions={{ addToBill: addToBillAction, addMedicinesToBill: addMedicinesToBillAction, setPrice: setPriceAction, removeCharge: removeChargeAction, generateInvoice: generateInvoiceAction, markPaid: markPaidAction }}
             />
           </div>
         );
