@@ -58,7 +58,7 @@ export class BillingGraphqlService implements BillingService {
       const unit = unitPrice.get(orderId);
       return unit === undefined ? undefined : Math.round(unit * quantity * 100) / 100;
     });
-    const invoices = toInvoices(invoiceData.searchFhirInvoices.invoices);
+    const invoices = toInvoices(invoiceData.searchFhirInvoices.invoices, charges);
     return {
       orders: toOrders(page.serviceRequests, page.included, prices, charges, invoices),
       medicines: toMedicines(medicinePage.medicationRequests, medicinePage.included, medicinePrices, charges, invoices, dispenses),

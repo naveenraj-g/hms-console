@@ -13,19 +13,18 @@ import { requirePermission } from "@/modules/shared/server/auth/require-permissi
 import { loadForPage } from "@/modules/shared/server/errors/page-query";
 import { PatientBilling } from "../client/patient-billing";
 import { BillingPatientsTable } from "../client/patients-table";
-import { billingPaths } from "../entities/billing";
+import { BILLING_MENU_KEY, BILLING_SOON, billingPaths, type BillingKind, type BillingSoonArea } from "../entities/billing";
 import { billingPatientsQueryConfig } from "../entities/billing-patient";
 import { addMedicinesToBillAction, addToBillAction, generateInvoiceAction, markPaidAction, removeChargeAction, setPriceAction } from "./actions/billing";
 import { BillingGate } from "./billing-gate";
 import { getPatientBillingController } from "./interface-adapters/billing";
 import { listBillingPatientsController } from "./interface-adapters/patients";
 
-const PERMISSION = "billing-patients:read";
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
-/** The billing desk's patient list. */
-export async function BillingListPage({ searchParams }: { searchParams: SearchParams }) {
-  const t = await getTranslations("billing.list");
+/** One billing desk's patient list (tests and scans, or medicines). */
+export async function BillingListPage({ kind, searchParams }: { kind: BillingKind; searchParams: SearchParams }) {
+  const t = await getTranslations(`billing.list.${kind}`);
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 p-6">
       <header className="flex flex-col gap-1">
@@ -33,40 +32,40 @@ export async function BillingListPage({ searchParams }: { searchParams: SearchPa
         <p className="max-w-2xl text-sm text-muted-foreground">{t("intro")}</p>
       </header>
       <Suspense fallback={<DataTableSkeleton columns={5} rows={8} />}>
-        <List searchParams={searchParams} />
+        <List kind={kind} searchParams={searchParams} />
       </Suspense>
     </div>
   );
 }
 
-async function List({ searchParams }: { searchParams: SearchParams }) {
-  await requirePermission(PERMISSION);
+async function List({ kind, searchParams }: { kind: BillingKind; searchParams: SearchParams }) {
+  await requirePermission(BILLING_MENU_KEY[kind]);
   const query = parseTableQuery(await searchParams, billingPatientsQueryConfig);
   return (
     <BillingGate>
       {async () => {
         const result = await loadForPage(() => listBillingPatientsController(query));
         if (result.error) return <FormServerError error={result.error} />;
-        return <BillingPatientsTable rows={result.data.rows} rowCount={result.data.rowCount} />;
+        return <BillingPatientsTable kind={kind} rows={result.data.rows} rowCount={result.data.rowCount} />;
       }}
     </BillingGate>
   );
 }
 
-/** One patient: their orders to charge, the bill being made and the invoices. */
-export function BillingPatientPage({ params }: { params: Promise<{ patientId: string }> }) {
+/** One patient at one desk: what to charge, the bill being made and the invoices. */
+export function BillingPatientPage({ kind, params }: { kind: BillingKind; params: Promise<{ patientId: string }> }) {
   return (
     <div className="mx-auto w-full max-w-7xl p-6">
       <Suspense fallback={<Skeleton className="h-96 w-full" />}>
-        <PatientBillingPage params={params} />
+        <PatientBillingPage kind={kind} params={params} />
       </Suspense>
     </div>
   );
 }
 
-async function PatientBillingPage({ params }: { params: Promise<{ patientId: string }> }) {
+async function PatientBillingPage({ kind, params }: { kind: BillingKind; params: Promise<{ patientId: string }> }) {
   const { patientId } = await params;
-  await requirePermission(PERMISSION);
+  await requirePermission(BILLING_MENU_KEY[kind]);
   const t = await getTranslations("billing.bill");
   return (
     <BillingGate>
@@ -77,7 +76,7 @@ async function PatientBillingPage({ params }: { params: Promise<{ patientId: str
         return (
           <div className="flex flex-col gap-6">
             <header className="flex flex-col gap-2">
-              <Link href={billingPaths.list} className="inline-flex w-fit items-center gap-1 text-sm text-muted-foreground underline-offset-4 hover:underline">
+              <Link href={billingPaths.list(kind)} className="inline-flex w-fit items-center gap-1 text-sm text-muted-foreground underline-offset-4 hover:underline">
                 <ArrowLeftIcon className="size-4" aria-hidden="true" />
                 {t("back")}
               </Link>
@@ -88,6 +87,7 @@ async function PatientBillingPage({ params }: { params: Promise<{ patientId: str
             </header>
             <PatientBilling
               patientId={patient.id}
+              kind={kind}
               patient={{ name: patient.name, identifier: patient.identifier ?? "", gender: patient.gender ?? "", age: patient.age ?? "" }}
               data={billing}
               actions={{ addToBill: addToBillAction, addMedicinesToBill: addMedicinesToBillAction, setPrice: setPriceAction, removeCharge: removeChargeAction, generateInvoice: generateInvoiceAction, markPaid: markPaidAction }}
@@ -96,5 +96,31 @@ async function PatientBillingPage({ params }: { params: Promise<{ patientId: str
         );
       }}
     </BillingGate>
+  );
+}
+
+/** A desk that is not built yet (consultation, discharge, advance payment): its menu item and page exist, the page says so. */
+export function BillingSoonPage({ area }: { area: BillingSoonArea }) {
+  return (
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 p-6">
+      <Suspense fallback={<Skeleton className="h-40 w-full" />}>
+        <SoonContent area={area} />
+      </Suspense>
+    </div>
+  );
+}
+
+async function SoonContent({ area }: { area: BillingSoonArea }) {
+  await requirePermission(BILLING_SOON[area].menuKey);
+  const t = await getTranslations(`billing.soon.${area}`);
+  const common = await getTranslations("billing.soon");
+  return (
+    <>
+      <header className="flex flex-col gap-1">
+        <h1 className="text-2xl font-semibold">{t("title")}</h1>
+        <p className="max-w-2xl text-sm text-muted-foreground">{t("intro")}</p>
+      </header>
+      <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">{common("notBuilt")}</p>
+    </>
   );
 }

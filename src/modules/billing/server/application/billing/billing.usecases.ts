@@ -76,12 +76,12 @@ export const removeChargeUseCase =
     await service.removeCharge(actor, charge);
   };
 
-/** Issues one invoice for every charge on the bill being made. */
+/** Issues one invoice for every charge of this desk (tests or medicines) on the bill being made. */
 export const generateInvoiceUseCase =
   (service: BillingService) =>
   async (actor: Actor, input: GenerateInvoiceInput): Promise<void> => {
     const { charges } = await service.read(actor, input.patientId);
-    const open = charges.filter((charge) => charge.status === "planned");
+    const open = charges.filter((charge) => charge.status === "planned" && charge.kind === input.kind);
     if (open.length === 0) throw new ConflictError("There is nothing on the bill yet");
     await service.createInvoice(actor, input.patientId, open);
   };

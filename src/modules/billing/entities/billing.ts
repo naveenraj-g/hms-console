@@ -108,6 +108,8 @@ export interface Invoice {
   date: string;
   total: number;
   lines: InvoiceLine[];
+  /** Which desk the invoice belongs to: the kind of every charge on it (older invoices may hold both). */
+  kinds: BillingKind[];
   /** How it was paid ("Paid by cash"), and when; empty until then. */
   payment: string;
   paidAt: string;
@@ -152,16 +154,34 @@ export type SetPriceInput = z.infer<typeof SetPriceSchema>;
 export const RemoveChargeSchema = z.object({ patientId: id, chargeId: id });
 export type RemoveChargeInput = z.infer<typeof RemoveChargeSchema>;
 
-export const GenerateInvoiceSchema = z.object({ patientId: id });
+/** The billing desks: tests and scans (ServiceRequests), and medicines (MedicationRequests). Each has its own pages, bill and invoices. */
+export const BILLING_KINDS = ["order", "medicine"] as const;
+export type BillingKind = (typeof BILLING_KINDS)[number];
+export const isBillingKind = (value: string): value is BillingKind => (BILLING_KINDS as readonly string[]).includes(value);
+
+/** One invoice covers the charges of one desk, so it is made for a kind. */
+export const GenerateInvoiceSchema = z.object({ patientId: id, kind: z.enum(BILLING_KINDS) });
 export type GenerateInvoiceInput = z.infer<typeof GenerateInvoiceSchema>;
 
 export const PAYMENT_METHODS = ["cash", "upi", "card"] as const;
 export const MarkPaidSchema = z.object({ patientId: id, invoiceId: id, method: z.enum(PAYMENT_METHODS) });
 export type MarkPaidInput = z.infer<typeof MarkPaidSchema>;
 
+/** The first URL segment of each desk after `/billing`. */
+const AREA: Record<BillingKind, string> = { order: "lab-orders", medicine: "medications" };
 export const billingPaths = {
-  list: "/billing/patients",
-  patient: (patientId: string) => `/billing/patients/${encodeURIComponent(patientId)}`,
+  list: (kind: BillingKind) => `/billing/${AREA[kind]}`,
+  patient: (kind: BillingKind, patientId: string) => `/billing/${AREA[kind]}/${encodeURIComponent(patientId)}`,
 };
+/** Desks that are only placeholders for now: the page says it is not built yet. */
+export const BILLING_SOON = {
+  consultation: { path: "consultation", menuKey: "billing-consultation:read" },
+  discharge: { path: "discharge", menuKey: "billing-discharge:read" },
+  advancePayment: { path: "advance-payment", menuKey: "billing-advance-payment:read" },
+} as const;
+export type BillingSoonArea = keyof typeof BILLING_SOON;
+
+/** The permission key that opens each desk (the menu item of the IAM billing app). */
+export const BILLING_MENU_KEY: Record<BillingKind, string> = { order: "billing-lab-orders:read", medicine: "billing-medications:read" };
 
 export { isFhirId };

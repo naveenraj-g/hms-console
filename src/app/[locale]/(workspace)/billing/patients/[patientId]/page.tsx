@@ -1,12 +1,9 @@
-import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
-import { BillingPatientPage } from "@/modules/billing/server/billing-pages";
+import { getLocale } from "next-intl/server";
+import { redirect } from "@/i18n/navigation";
+import { billingPaths } from "@/modules/billing/entities/billing";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("billing.list");
-  return { title: t("title") };
-}
-
-export default function BillingPatient({ params }: PageProps<"/[locale]/billing/patients/[patientId]">) {
-  return <BillingPatientPage params={params} />;
+/** The old address of one patient's bill: it went to the lab orders desk. */
+export default async function OldBillingPatientPage({ params }: PageProps<"/[locale]/billing/patients/[patientId]">) {
+  const { patientId } = await params;
+  redirect({ href: billingPaths.patient("order", patientId), locale: await getLocale() });
 }

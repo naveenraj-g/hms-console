@@ -28,7 +28,7 @@ export const FALLBACK_PATH_BY_ROLE: Readonly<Record<string, string>> = {
   "practitioner-doctor": "/practitioner/appointments",
   "laboratory-technician": "/laboratory/pathology",
   nurse: "/nurse/outpatient",
-  "billing-cashier": "/billing/patients",
+  "billing-cashier": "/billing/lab-orders",
   "pharmacy-pharmacist": "/pharmacy/patients",
   "front-office-outpatient": "/front-office/patients",
   "front-office-inpatient": "/front-office/patients",

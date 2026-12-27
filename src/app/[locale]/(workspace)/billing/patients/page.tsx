@@ -1,12 +1,8 @@
-import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
-import { BillingListPage } from "@/modules/billing/server/billing-pages";
+import { redirect } from "@/i18n/navigation";
+import { billingPaths } from "@/modules/billing/entities/billing";
+import { getLocale } from "next-intl/server";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("billing.list");
-  return { title: t("title") };
-}
-
-export default function BillingPatientsPage({ searchParams }: PageProps<"/[locale]/billing/patients">) {
-  return <BillingListPage searchParams={searchParams} />;
+/** The old address of the billing desk, before it was split into Lab orders and Medications. */
+export default async function OldBillingPatientsPage() {
+  redirect({ href: billingPaths.list("order"), locale: await getLocale() });
 }

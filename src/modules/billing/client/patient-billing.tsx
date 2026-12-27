@@ -28,6 +28,7 @@ import {
   type BillMedicine,
   type BillOrder,
   type BillState,
+  type BillingKind,
   type Charge,
   type GenerateInvoiceInput,
   type Invoice,
@@ -339,7 +340,7 @@ function PriceDialog({ patientId, charge, actions, onClose }: { patientId: strin
   );
 }
 
-function ChargesTab({ patientId, charges, actions, onIssued }: { patientId: string; charges: Charge[]; actions: BillingActions; onIssued: () => void }) {
+function ChargesTab({ patientId, kind, charges, actions, onIssued }: { patientId: string; kind: BillingKind; charges: Charge[]; actions: BillingActions; onIssued: () => void }) {
   const t = useTranslations("billing.bill.charges");
   const money = useMoney();
   const { run, busy, problem, saving } = useRun();
@@ -406,7 +407,7 @@ function ChargesTab({ patientId, charges, actions, onIssued }: { patientId: stri
         <span className="text-base font-semibold whitespace-nowrap">{money(total)}</span>
       </p>
       <div>
-        <Button type="button" disabled={busy} onClick={() => run(() => actions.generateInvoice({ patientId }), t("generated"), onIssued)}>
+        <Button type="button" disabled={busy} onClick={() => run(() => actions.generateInvoice({ patientId, kind }), t("generated"), onIssued)}>
           {busy ? saving : t("generate")}
         </Button>
       </div>
@@ -550,31 +551,34 @@ function InvoicesTab({ patientId, patient, invoices, actions }: { patientId: str
   );
 }
 
-/** One patient's billing: the orders to charge, the bill being made, and the invoices to collect. */
-export function PatientBilling({ patientId, patient, data, actions }: { patientId: string; patient: InvoicePatient; data: PatientBillingData; actions: BillingActions }) {
+/** One patient's billing at one desk: the orders or medicines to charge, the bill being made, and the invoices to collect. */
+export function PatientBilling({ patientId, kind, patient, data, actions }: { patientId: string; kind: BillingKind; patient: InvoicePatient; data: PatientBillingData; actions: BillingActions }) {
   const t = useTranslations("billing.bill.tabs");
-  const onTheBill = data.charges.filter((charge) => charge.status === "planned").length;
+  // Each desk sees only its own charges and invoices.
+  const charges = data.charges.filter((charge) => charge.kind === kind);
+  const invoices = data.invoices.filter((invoice) => invoice.kinds.includes(kind));
+  const onTheBill = charges.filter((charge) => charge.status === "planned").length;
   // Controlled, so the tab stays where the cashier is while the page is read again after each save.
-  const [tab, setTab] = useState(onTheBill > 0 ? "charges" : "orders");
+  const [tab, setTab] = useState(onTheBill > 0 ? "charges" : "records");
   return (
     <Tabs value={tab} onValueChange={setTab}>
       <TabsList>
-        <TabsTrigger value="orders">{t("orders", { count: data.orders.length })}</TabsTrigger>
-        <TabsTrigger value="medicines">{t("medicines", { count: data.medicines.length })}</TabsTrigger>
+        {kind === "order" ? <TabsTrigger value="records">{t("orders", { count: data.orders.length })}</TabsTrigger> : <TabsTrigger value="records">{t("medicines", { count: data.medicines.length })}</TabsTrigger>}
         <TabsTrigger value="charges">{t("charges", { count: onTheBill })}</TabsTrigger>
-        <TabsTrigger value="invoices">{t("invoices", { count: data.invoices.length })}</TabsTrigger>
+        <TabsTrigger value="invoices">{t("invoices", { count: invoices.length })}</TabsTrigger>
       </TabsList>
-      <TabsContent value="orders">
-        <OrdersTab patientId={patientId} orders={data.orders} actions={actions} onAdded={() => setTab("charges")} />
-      </TabsContent>
-      <TabsContent value="medicines">
-        <MedicinesTab patientId={patientId} medicines={data.medicines} actions={actions} onAdded={() => setTab("charges")} />
+      <TabsContent value="records">
+        {kind === "order" ? (
+          <OrdersTab patientId={patientId} orders={data.orders} actions={actions} onAdded={() => setTab("charges")} />
+        ) : (
+          <MedicinesTab patientId={patientId} medicines={data.medicines} actions={actions} onAdded={() => setTab("charges")} />
+        )}
       </TabsContent>
       <TabsContent value="charges">
-        <ChargesTab patientId={patientId} charges={data.charges} actions={actions} onIssued={() => setTab("invoices")} />
+        <ChargesTab patientId={patientId} kind={kind} charges={charges} actions={actions} onIssued={() => setTab("invoices")} />
       </TabsContent>
       <TabsContent value="invoices">
-        <InvoicesTab patientId={patientId} patient={patient} invoices={data.invoices} actions={actions} />
+        <InvoicesTab patientId={patientId} patient={patient} invoices={invoices} actions={actions} />
       </TabsContent>
     </Tabs>
   );

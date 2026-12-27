@@ -62,7 +62,8 @@ export function toCharges(nodes: ChargeNode[], listAmountOf: (kind: Charge["kind
   });
 }
 
-export function toInvoices(nodes: InvoiceNode[]): Invoice[] {
+export function toInvoices(nodes: InvoiceNode[], charges: Charge[]): Invoice[] {
+  const kindOf = new Map(charges.map((charge) => [charge.id, charge.kind]));
   return nodes.map((node) => ({
     id: node.id,
     number: `INV-${node.id}`,
@@ -74,6 +75,7 @@ export function toInvoices(nodes: InvoiceNode[]): Invoice[] {
       test: line.chargeItemReference?.display ?? "",
       amount: number(line.priceComponent?.find((component) => component.type === "base")?.amount?.value),
     })),
+    kinds: [...new Set((node.lineItem ?? []).map((line) => kindOf.get(idOf(line.chargeItemReference?.reference))).filter((kind): kind is "order" | "medicine" => Boolean(kind)))],
     payment: node.note?.[0]?.text ?? "",
     paidAt: node.note?.[0]?.time ?? "",
   }));

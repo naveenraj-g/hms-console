@@ -1,0 +1,12 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import { BillingSoonPage } from "@/modules/billing/server/billing-pages";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("billing.soon.discharge");
+  return { title: t("title") };
+}
+
+export default function BillingDischargePage() {
+  return <BillingSoonPage area="discharge" />;
+}

@@ -8,14 +8,14 @@ import { Link } from "@/i18n/navigation";
 import { humanizeCode } from "@/modules/shared/entities/humanize";
 import { DataTable, DataTableColumnHeader, DataTableToolbar, createDataTableColumnHelper, useServerDataTable } from "@/modules/shared/client/table";
 import { billingPatientsQueryConfig, type BillingPatient } from "../entities/billing-patient";
-import { billingPaths } from "../entities/billing";
+import { billingPaths, type BillingKind } from "../entities/billing";
 
 const helper = createDataTableColumnHelper<BillingPatient>();
 const getRowId = (row: BillingPatient) => row.id;
 const dash = <span className="text-muted-foreground">-</span>;
 
 /** Every patient of the clinic, searchable by name or full ID. Choosing one opens that patient's bill. */
-export function BillingPatientsTable({ rows, rowCount }: { rows: BillingPatient[]; rowCount: number }) {
+export function BillingPatientsTable({ kind, rows, rowCount }: { kind: BillingKind; rows: BillingPatient[]; rowCount: number }) {
   const t = useTranslations("billing.patients");
   const columns = useMemo(
     () =>
@@ -23,7 +23,7 @@ export function BillingPatientsTable({ rows, rowCount }: { rows: BillingPatient[
         helper.accessor("name", {
           header: ({ column }) => <DataTableColumnHeader column={column} title={t("columns.name")} />,
           cell: (info) => (
-            <Link href={billingPaths.patient(info.row.original.id)} className="font-medium underline-offset-4 hover:underline">
+            <Link href={billingPaths.patient(kind, info.row.original.id)} className="font-medium underline-offset-4 hover:underline">
               {info.getValue()}
             </Link>
           ),
@@ -37,7 +37,7 @@ export function BillingPatientsTable({ rows, rowCount }: { rows: BillingPatient[
           header: () => <span className="sr-only">{t("columns.actions")}</span>,
           cell: (info) => (
             <Link
-              href={billingPaths.patient(info.row.original.id)}
+              href={billingPaths.patient(kind, info.row.original.id)}
               aria-label={t("openLabel", { name: info.row.original.name })}
               className={buttonVariants({ variant: "outline", size: "sm" })}
             >
@@ -49,7 +49,7 @@ export function BillingPatientsTable({ rows, rowCount }: { rows: BillingPatient[
           meta: { label: t("columns.actions"), card: "footer" },
         }),
       ]),
-    [t],
+    [t, kind],
   );
   const { table, isPending, reset } = useServerDataTable({ columns, data: rows, rowCount, config: billingPatientsQueryConfig, getRowId });
 

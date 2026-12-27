@@ -1,7 +1,13 @@
 {
   "list": {
-    "title": "Billing",
-    "intro": "Find the patient, then bill their tests."
+    "order": {
+      "title": "Lab orders",
+      "intro": "Find the patient, then bill their tests and scans."
+    },
+    "medicine": {
+      "title": "Medications",
+      "intro": "Find the patient, then bill the medicines the pharmacy has prepared."
+    }
   },
   "notLinked": {
     "title": "Your account is not linked to a practitioner record",
@@ -19,5 +25,20 @@
     },
     "open": "Open",
     "openLabel": "Open the bill of {name}"
+  },
+  "soon": {
+    "notBuilt": "This page is not built yet.",
+    "consultation": {
+      "title": "Consultation",
+      "intro": "Bill the doctor's consultation fee."
+    },
+    "discharge": {
+      "title": "Discharge",
+      "intro": "Settle the bill when an inpatient is discharged."
+    },
+    "advancePayment": {
+      "title": "Advance payment",
+      "intro": "Take and track advance payments."
+    }
   }
 }

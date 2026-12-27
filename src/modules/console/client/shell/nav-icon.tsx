@@ -25,6 +25,7 @@ import {
   TestTubeIcon,
   UserCogIcon,
   UsersIcon,
+  WalletIcon,
   type LucideIcon,
 } from "lucide-react";
 
@@ -59,6 +60,7 @@ const ICONS: Record<string, LucideIcon> = {
   "test-tube": TestTubeIcon,
   "user-cog": UserCogIcon,
   users: UsersIcon,
+  wallet: WalletIcon,
 };
 
 export function NavIcon({ name, className }: { name?: string; className?: string }) {
