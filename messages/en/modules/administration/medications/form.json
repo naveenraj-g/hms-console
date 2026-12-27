@@ -1,0 +1,54 @@
+{
+  "form": {
+    "tabs": {
+      "label": "Medication sections",
+      "needsAttention": "Needs attention",
+      "basic": "Basic",
+      "ingredients": "Ingredients",
+      "batch": "Batch",
+      "identifiers": "Identifiers"
+    },
+    "basic": {
+      "code": "Medication code / name",
+      "codeHelp": "The drug product name or clinical code (RxNorm, SNOMED CT, or local formulary code).",
+      "status": "Status",
+      "noneOption": "Not specified",
+      "form": "Dosage form",
+      "formHelp": "Pharmaceutical form such as tablet, capsule, syrup, or injection.",
+      "manufacturerDisplay": "Manufacturer name",
+      "manufacturerHelp": "Organization that manufactures or supplies this medication.",
+      "manufacturerReference": "Manufacturer reference",
+      "manufacturerReferenceHelp": "Optional FHIR reference (for example Organization/123).",
+      "amount": "Package amount",
+      "amountHelp": "Specific amount of the drug in the packaged product (numerator / denominator).",
+      "numeratorValue": "Numerator value",
+      "numeratorUnit": "Numerator unit",
+      "denominatorValue": "Denominator value",
+      "denominatorUnit": "Denominator unit"
+    },
+    "ingredients": {
+      "title": "Active and inactive ingredients",
+      "help": "Substances contained in this medication and their strengths.",
+      "add": "Add ingredient",
+      "item": "Ingredient substance",
+      "itemReferenceDisplay": "Substance reference name",
+      "itemReference": "Substance reference (optional)",
+      "isActive": "Active ingredient",
+      "isActiveHelp": "Turn on if this substance is an active therapeutic ingredient.",
+      "strengthNumeratorValue": "Strength numerator",
+      "strengthNumeratorUnit": "Numerator unit",
+      "strengthDenominatorValue": "Strength denominator",
+      "strengthDenominatorUnit": "Denominator unit"
+    },
+    "batch": {
+      "lotNumber": "Lot number",
+      "expirationDate": "Expiry date",
+      "expirationDateHelp": "ISO date or date-time (for example 2027-12-31)."
+    },
+    "identifiers": {
+      "title": "Identifiers",
+      "help": "External or local codes assigned to this medication (NDC, SKU, or formulary code).",
+      "add": "Add identifier"
+    }
+  }
+}

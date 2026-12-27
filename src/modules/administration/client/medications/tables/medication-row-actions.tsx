@@ -1,42 +1,50 @@
 "use client";
 
-import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { EyeIcon, MoreHorizontalIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { QuickViewDrawer } from "@/modules/shared/client/quick-view";
+import { EntityRowActions } from "@/modules/shared/client/forms";
 import type { Medication, MedicationRow } from "../../../entities/medication";
+import type { deleteMedicationAction } from "../../../server/actions/medications";
 import { MedicationDetails } from "./medication-details";
 
-/**
- * The "⋯" menu of one medication row: Quick view only for now. When edit and delete are built, switch this to
- * `EntityRowActions` (see the specimen definitions' row actions) and pass `editHref`, `canDelete`, `action`, `labels`.
- */
-export function MedicationRowActions({ row }: { row: MedicationRow }) {
-  const t = useTranslations("fhirForm.rowActions");
-  const [open, setOpen] = useState(false);
+export interface MedicationRowPermissions {
+  canUpdate: boolean;
+  canDelete: boolean;
+}
+
+/** Quick view, edit and delete of one medication row. */
+export function MedicationRowActions({
+  row,
+  canUpdate,
+  canDelete,
+  deleteAction,
+}: {
+  row: MedicationRow;
+  deleteAction: typeof deleteMedicationAction;
+} & MedicationRowPermissions) {
+  const t = useTranslations("administration.medications");
+  const name = row.name;
 
   return (
-    <div className="flex justify-end">
-      <DropdownMenu>
-        <DropdownMenuTrigger render={<Button type="button" variant="ghost" size="icon-sm" aria-label={t("menu", { name: row.name })} />}>
-          <MoreHorizontalIcon />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="min-w-44">
-          <DropdownMenuItem onClick={() => setOpen(true)}>
-            <EyeIcon /> {t("quickView")}
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-      <QuickViewDrawer
-        open={open}
-        onOpenChange={setOpen}
-        endpoint={`/api/administration/medications/${row.id}`}
-        title={row.name}
-        reference={`Medication/${row.id}`}
-        render={(entity: Medication) => <MedicationDetails medication={entity} />}
-      />
-    </div>
+    <EntityRowActions
+      id={row.id}
+      name={name}
+      editHref={canUpdate ? `/administration/medications/${row.id}` : undefined}
+      canDelete={canDelete}
+      action={deleteAction}
+      quickView={{
+        endpoint: `/api/administration/medications/${row.id}`,
+        reference: `Medication/${row.id}`,
+        render: (entity: Medication) => <MedicationDetails medication={entity} />,
+      }}
+      labels={{
+        title: t("delete.title"),
+        description: t("delete.description", { name }),
+        confirm: t("delete.confirm"),
+        deleting: t("delete.deleting"),
+        cancel: t("delete.cancel"),
+        done: t("delete.done"),
+        doneDetail: t("delete.doneDetail", { name }),
+      }}
+    />
   );
 }

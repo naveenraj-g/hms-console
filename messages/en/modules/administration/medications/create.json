@@ -1,0 +1,14 @@
+{
+  "create": {
+    "meta": {
+      "title": "New medication"
+    },
+    "title": "New medication",
+    "intro": "Register a medication product with its code, dosage form, ingredients, and batch.",
+    "submit": "Create medication",
+    "submitting": "Creating…",
+    "cancel": "Cancel",
+    "saved": "Medication created",
+    "savedDetail": "\"{name}\" has been saved."
+  }
+}

@@ -128,7 +128,15 @@ import type {
   DeletePlanDefinition,
 } from "../application/plan-definitions";
 import type { PlanDefinitionsService } from "../domain/plan-definitions.service";
-import type { ListMedications, ViewMedication } from "../application/medications";
+import type {
+  CreateMedication,
+  CreateMedicationFromJson,
+  DeleteMedication,
+  GetMedication,
+  ListMedications,
+  UpdateMedication,
+  ViewMedication,
+} from "../application/medications";
 import type { MedicationsService } from "../domain/medications.service";
 import type { ListCareTeams, ViewCareTeam } from "../application/care-teams";
 import type { CareTeamsService } from "../domain/care-teams.service";
@@ -258,10 +266,15 @@ export interface AdministrationRegistry {
   CreatePlanDefinitionFromJson: CreatePlanDefinitionFromJson;
   UpdatePlanDefinition: UpdatePlanDefinition;
   DeletePlanDefinition: DeletePlanDefinition;
-  // Medications (read-only so far)
+  // Medications
   MedicationsService: MedicationsService;
   ListMedications: ListMedications;
+  GetMedication: GetMedication;
   ViewMedication: ViewMedication;
+  CreateMedication: CreateMedication;
+  CreateMedicationFromJson: CreateMedicationFromJson;
+  UpdateMedication: UpdateMedication;
+  DeleteMedication: DeleteMedication;
   // CareTeams (read-only so far)
   CareTeamsService: CareTeamsService;
   ListCareTeams: ListCareTeams;

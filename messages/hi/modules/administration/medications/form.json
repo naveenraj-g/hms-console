@@ -1,0 +1,54 @@
+{
+  "form": {
+    "tabs": {
+      "label": "दवा अनुभाग",
+      "needsAttention": "ध्यान देने योग्य",
+      "basic": "मूल",
+      "ingredients": "घटक",
+      "batch": "बैच",
+      "identifiers": "पहचानकर्ता"
+    },
+    "basic": {
+      "code": "दवा कोड / नाम",
+      "codeHelp": "दवा उत्पाद का नाम या क्लिनिकल कोड (RxNorm, SNOMED CT, या स्थानीय फ़ॉर्मूलरी कोड)।",
+      "status": "स्थिति",
+      "noneOption": "निर्दिष्ट नहीं",
+      "form": "खुराक का रूप",
+      "formHelp": "दवा का रूप जैसे टैबलेट, कैप्सूल, सिरप या इंजेक्शन।",
+      "manufacturerDisplay": "निर्माता का नाम",
+      "manufacturerHelp": "इस दवा का निर्माण या आपूर्ति करने वाला संगठन।",
+      "manufacturerReference": "निर्माता संदर्भ",
+      "manufacturerReferenceHelp": "वैकल्पिक FHIR संदर्भ (उदाहरण के लिए Organization/123)।",
+      "amount": "पैकेज मात्रा",
+      "amountHelp": "पैकेज किए गए उत्पाद में दवा की मात्रा (अंश / हर)।",
+      "numeratorValue": "अंश मान",
+      "numeratorUnit": "अंश इकाई",
+      "denominatorValue": "हर मान",
+      "denominatorUnit": "हर इकाई"
+    },
+    "ingredients": {
+      "title": "सक्रिय और निष्क्रिय घटक",
+      "help": "इस दवा में शामिल पदार्थ और उनकी क्षमता।",
+      "add": "घटक जोड़ें",
+      "item": "घटक पदार्थ",
+      "itemReferenceDisplay": "पदार्थ संदर्भ नाम",
+      "itemReference": "पदार्थ संदर्भ (वैकल्पिक)",
+      "isActive": "सक्रिय घटक",
+      "isActiveHelp": "यदि यह पदार्थ एक सक्रिय चिकित्सीय घटक है, तो इसे चालू करें।",
+      "strengthNumeratorValue": "क्षमता अंश",
+      "strengthNumeratorUnit": "अंश इकाई",
+      "strengthDenominatorValue": "क्षमता हर",
+      "strengthDenominatorUnit": "हर इकाई"
+    },
+    "batch": {
+      "lotNumber": "लॉट नंबर",
+      "expirationDate": "समाप्ति तिथि",
+      "expirationDateHelp": "ISO तिथि या तिथि-समय (उदाहरण के लिए 2027-12-31)।"
+    },
+    "identifiers": {
+      "title": "पहचानकर्ता",
+      "help": "इस दवा को सौंपे गए बाहरी या स्थानीय कोड (NDC, SKU, या फ़ॉर्मूलरी कोड)।",
+      "add": "पहचानकर्ता जोड़ें"
+    }
+  }
+}
