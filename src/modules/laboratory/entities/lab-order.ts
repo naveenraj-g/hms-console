@@ -41,7 +41,8 @@ export interface LabOrder {
   instruction: string;
   note: string;
   orderedAt: string;
-  patient: { id: string; name: string; identifier: string; gender: string };
+  /** `age` is the age in years, as text; empty when the patient has no birth date. */
+  patient: { id: string; name: string; identifier: string; gender: string; age: string };
   doctor: string;
   /** The order is finished: its report is final. */
   completed: boolean;

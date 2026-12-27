@@ -1,4 +1,5 @@
 import { asList, asRecord, asText, conceptText, humanName, keyOf, patientIdentifier, type Raw } from "@/modules/shared/server/fhir/fhir-json";
+import { ageInYears } from "@/modules/shared/entities/datetime";
 import type { LabOrder, LabResponse } from "../../../entities/lab-order";
 import type { RequestNode, RequestPage, TaskNode } from "./order.documents";
 
@@ -20,6 +21,12 @@ function toResponse(task: TaskNode): LabResponse {
     at: task.authoredOn ?? "",
   };
 }
+
+/** The patient's age in whole years as text ("" without a birth date). A year-only birth date works too. */
+const ageText = (birthDate: string): string => {
+  const years = birthDate ? ageInYears(birthDate, new Date()) : null;
+  return years === null ? "" : String(years);
+};
 
 export function toOrders(page: RequestPage, tasks: TaskNode[]): LabOrder[] {
   const included = new Map(asList(page.included).map((item) => [keyOf(asRecord(item)), asRecord(item) as Raw]));
@@ -47,7 +54,7 @@ export function toOrders(page: RequestPage, tasks: TaskNode[]): LabOrder[] {
         instruction: node.patientInstruction ?? "",
         note: node.note?.map((item) => item.text ?? "").filter(Boolean).join("\n") ?? "",
         orderedAt: node.authoredOn ?? "",
-        patient: { id: patientId, name: humanName(patient.name) || patientId, identifier: patientIdentifier(patient), gender: asText(patient.gender) },
+        patient: { id: patientId, name: humanName(patient.name) || patientId, identifier: patientIdentifier(patient), gender: asText(patient.gender), age: ageText(asText(patient.birthDate)) },
         doctor: humanName(doctor.name) || node.requester?.display || asText(asRecord(doctor).id),
         completed: node.status === "completed",
         response: answers.get(`ServiceRequest/${node.id}`) ?? null,

@@ -1,15 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { FileTextIcon } from "lucide-react";
+import { EyeIcon, FileTextIcon, MoreHorizontalIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { useDateTime } from "@/modules/shared/client/datetime/use-date-time";
 import { QuickViewDrawer, ViewField, ViewGrid, ViewSection } from "@/modules/shared/client/quick-view";
 import { humanizeCode } from "@/modules/shared/entities/humanize";
 import { statusTone } from "@/modules/shared/entities/status-tone";
 import type { LabReportView } from "../entities/lab-report-view";
+import { LabReportDialog } from "./lab-report-dialog";
 
 /** One released report, laid out to be read: who and what, the values with their flags, the sample, and the summary. */
 function ReportDetails({ report }: { report: LabReportView }) {
@@ -111,10 +113,7 @@ function ReportDetails({ report }: { report: LabReportView }) {
   );
 }
 
-/**
- * "View report": a button that opens the released report in a side drawer, laid out to be read, with a second tab holding the
- * FHIR resources behind it (the report, the sample, every value, the order and the task) as JSON.
- */
+/** "View report": a button that opens the released report as a page of paper in a dialog (print or save as a PDF). */
 export function ViewReportButton({ orderId, test, size = "sm" }: { orderId: string; test: string; size?: "sm" | "default" }) {
   const t = useTranslations("laboratory.report");
   const [open, setOpen] = useState(false);
@@ -124,14 +123,40 @@ export function ViewReportButton({ orderId, test, size = "sm" }: { orderId: stri
         <FileTextIcon aria-hidden="true" />
         {t("view")}
       </Button>
+      {open ? <LabReportDialog orderId={orderId} test={test} onClose={() => setOpen(false)} /> : null}
+    </>
+  );
+}
+
+/**
+ * The "⋯" menu of a finished order: Quick view opens the side drawer with the report laid out as data and a second tab holding
+ * the FHIR resources behind it (the report, the sample, every value, the order and the task) as JSON.
+ */
+export function ReportQuickViewMenu({ orderId, test }: { orderId: string; test: string }) {
+  const t = useTranslations("fhirForm.rowActions");
+  const report = useTranslations("laboratory.report");
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <DropdownMenu>
+        <DropdownMenuTrigger render={<Button type="button" variant="ghost" size="icon-sm" aria-label={t("menu", { name: test })} />}>
+          <MoreHorizontalIcon />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="min-w-44">
+          <DropdownMenuItem onClick={() => setOpen(true)}>
+            <EyeIcon /> {t("quickView")}
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      {/* The drawer lives outside the menu, which unmounts its items when it closes. */}
       {open ? (
         <QuickViewDrawer<LabReportView>
           open={open}
           onOpenChange={setOpen}
           endpoint={`/api/laboratory/orders/${encodeURIComponent(orderId)}/report`}
-          title={t("title", { test })}
+          title={report("title", { test })}
           reference={`ServiceRequest/${orderId}`}
-          render={(report) => <ReportDetails report={report} />}
+          render={(view) => <ReportDetails report={view} />}
         />
       ) : null}
     </>

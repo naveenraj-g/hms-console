@@ -18,7 +18,7 @@ import type { ActionError } from "@/modules/shared/entities/errors";
 import { statusTone } from "@/modules/shared/entities/status-tone";
 import type { Discipline } from "@/modules/shared/entities/diagnostics/order";
 import { laboratoryPaths } from "../entities/paths";
-import { ViewReportButton } from "./report-view";
+import { ReportQuickViewMenu, ViewReportButton } from "./report-view";
 import type { LabOrder, RespondToOrderInput } from "../entities/lab-order";
 
 type ActionResult = { serverError?: ActionError; validationErrors?: unknown } | undefined;
@@ -195,6 +195,7 @@ function Rows({ orders, mode, respond, onDecline, hidePatient, discipline }: { o
               <Link href={laboratoryPaths.order(discipline, order.id)} className={buttonVariants({ size: "sm", variant: "outline" })}>
                 {t("open")}
               </Link>
+              {mode === "completed" ? <ReportQuickViewMenu orderId={order.id} test={order.test} /> : null}
             </span>
           );
         },

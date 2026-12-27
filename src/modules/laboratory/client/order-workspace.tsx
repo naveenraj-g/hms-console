@@ -20,7 +20,7 @@ import { flagOf, rangeText, type LabSampleGuide } from "../entities/lab-template
 import { laboratoryPaths } from "../entities/paths";
 import { MODALITIES, modalityFor, type LabWork, type RecordSampleInput, type RecordScanInput, type ReleaseReportInput, type SaveResultsInput } from "../entities/lab-work";
 import { containerOf, testDefinition } from "../entities/tests";
-import { ViewReportButton } from "./report-view";
+import { ReportQuickViewMenu, ViewReportButton } from "./report-view";
 
 type Result = { serverError?: ActionError; validationErrors?: unknown } | undefined;
 export interface WorkActions {
@@ -354,8 +354,9 @@ function ReportSection({ work, actions }: { work: LabWork; actions: WorkActions 
           <span className="text-sm text-muted-foreground">{t("released", { time: clock.dateTime(report.issuedAt), name: report.by || "-" })}</span>
         </div>
         {report.conclusion ? <p className="whitespace-pre-wrap text-sm">{report.conclusion}</p> : null}
-        <div>
+        <div className="flex items-center gap-2">
           <ViewReportButton orderId={work.order.id} test={work.order.test} size="default" />
+          <ReportQuickViewMenu orderId={work.order.id} test={work.order.test} />
         </div>
       </Section>
     );
