@@ -22,7 +22,7 @@ const optionalNumberString = z
   });
 
 const hasConcept = (c: z.infer<typeof CodeableConceptSchema>): boolean =>
-  Boolean(c.text.trim() || c.coding.some((item) => Boolean(item.code || item.display || item.system)));
+  Boolean(c.text.trim() || c.coding.some((item) => Boolean(item.code.trim() || item.display.trim())));
 
 const RequiredCodeableConceptSchema = CodeableConceptSchema.refine(hasConcept, {
   message: "At least a text or code is required",
@@ -142,10 +142,13 @@ export const emptyMedicationForm = (): TMedicationForm => ({
 });
 
 export function medicationIngredientLabel(ingredient: MedicationIngredient): string {
+  const { coding, text } = ingredient.itemCodeableConcept;
+  const firstDisplay = coding.find((c) => c.display)?.display;
+  const firstCode = coding.find((c) => c.code)?.code;
   return (
-    ingredient.itemCodeableConcept.text ||
-    ingredient.itemCodeableConcept.coding[0]?.display ||
-    ingredient.itemCodeableConcept.coding[0]?.code ||
+    text ||
+    firstDisplay ||
+    firstCode ||
     ingredient.itemReference.display ||
     ingredient.itemReference.reference ||
     ""

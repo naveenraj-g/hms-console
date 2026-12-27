@@ -2,7 +2,7 @@ import type { CodeableConcept, Reference } from "@/modules/shared/entities/fhir"
 import type { MedicationCommand } from "../../domain/medications.service";
 
 const hasConcept = (c: CodeableConcept): boolean =>
-  Boolean(c.text.trim() || c.coding.some((item) => Boolean(item.code || item.display || item.system)));
+  Boolean(c.text.trim() || c.coding.some((item) => Boolean(item.code.trim() || item.display.trim())));
 
 const hasRef = (r: Reference): boolean => Boolean(r.reference.trim() || r.display.trim());
 
