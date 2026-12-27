@@ -9,3 +9,5 @@ export { registerChargeItemDefinitionsModule } from "./charge-item-definitions/c
 export { registerSpecimenDefinitionsModule } from "./specimen-definitions/specimen-definitions.module";
 export { registerActivityDefinitionsModule } from "./activity-definitions/activity-definitions.module";
 export { registerPlanDefinitionsModule } from "./plan-definitions/plan-definitions.module";
+export { registerMedicationsModule } from "./medications/medications.module";
+export { registerCareTeamsModule } from "./care-teams/care-teams.module";

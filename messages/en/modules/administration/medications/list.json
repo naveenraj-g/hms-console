@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "title": "Medication"
+  },
+  "title": "Medication",
+  "intro": "The drug products the clinic prescribes and dispenses: what each one is, its form and its ingredients.",
+  "searchPlaceholder": "Search by name, ingredient or maker…",
+  "columns": {
+    "name": "Medication",
+    "status": "Status",
+    "form": "Form",
+    "manufacturer": "Maker",
+    "ingredients": "Ingredients",
+    "updated": "Updated",
+    "actions": "Actions"
+  },
+  "statuses": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "entered-in-error": "Entered in error"
+  },
+  "details": {
+    "product": "Product",
+    "code": "Code",
+    "identifiers": "Identifiers",
+    "ingredients": "Ingredients",
+    "inactiveIngredient": "inactive",
+    "batch": "Batch",
+    "lotNumber": "Lot number",
+    "expirationDate": "Expiry date"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "title": "केयर टीम"
+  },
+  "title": "केयर टीम",
+  "intro": "वे लोग और संगठन जो किसी रोगी या रोगियों के समूह की देखभाल करते हैं, और हर एक की भूमिका।",
+  "searchPlaceholder": "टीम, रोगी, सदस्य या भूमिका से खोजें…",
+  "columns": {
+    "name": "केयर टीम",
+    "status": "स्थिति",
+    "category": "टीम का प्रकार",
+    "subject": "रोगी",
+    "participants": "सदस्य",
+    "updated": "अपडेट",
+    "actions": "कार्रवाइयाँ"
+  },
+  "statuses": {
+    "proposed": "प्रस्तावित",
+    "active": "सक्रिय",
+    "suspended": "निलंबित",
+    "inactive": "निष्क्रिय",
+    "entered-in-error": "गलती से दर्ज"
+  },
+  "details": {
+    "team": "टीम",
+    "period": "अवधि",
+    "reasons": "कारण",
+    "managingOrganization": "प्रबंधन करने वाला संगठन",
+    "identifiers": "पहचानकर्ता",
+    "participants": "सदस्य"
+  }
+}

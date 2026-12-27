@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "title": "दवा"
+  },
+  "title": "दवा",
+  "intro": "वे दवाइयाँ जो क्लिनिक लिखता और देता है: हर एक क्या है, उसका रूप और उसके घटक।",
+  "searchPlaceholder": "नाम, घटक या निर्माता से खोजें…",
+  "columns": {
+    "name": "दवा",
+    "status": "स्थिति",
+    "form": "रूप",
+    "manufacturer": "निर्माता",
+    "ingredients": "घटक",
+    "updated": "अपडेट",
+    "actions": "कार्रवाइयाँ"
+  },
+  "statuses": {
+    "active": "सक्रिय",
+    "inactive": "निष्क्रिय",
+    "entered-in-error": "गलती से दर्ज"
+  },
+  "details": {
+    "product": "उत्पाद",
+    "code": "कोड",
+    "identifiers": "पहचानकर्ता",
+    "ingredients": "घटक",
+    "inactiveIngredient": "निष्क्रिय",
+    "batch": "बैच",
+    "lotNumber": "लॉट नंबर",
+    "expirationDate": "समाप्ति तिथि"
+  }
+}

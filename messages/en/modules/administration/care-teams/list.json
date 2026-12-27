@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "title": "Care team"
+  },
+  "title": "Care team",
+  "intro": "The people and organisations who look after a patient or a group of patients, and the role each one plays.",
+  "searchPlaceholder": "Search by team, patient, member or role…",
+  "columns": {
+    "name": "Care team",
+    "status": "Status",
+    "category": "Kind of team",
+    "subject": "Patient",
+    "participants": "Members",
+    "updated": "Updated",
+    "actions": "Actions"
+  },
+  "statuses": {
+    "proposed": "Proposed",
+    "active": "Active",
+    "suspended": "Suspended",
+    "inactive": "Inactive",
+    "entered-in-error": "Entered in error"
+  },
+  "details": {
+    "team": "Team",
+    "period": "Period",
+    "reasons": "Reasons",
+    "managingOrganization": "Managing organisation",
+    "identifiers": "Identifiers",
+    "participants": "Members"
+  }
+}
