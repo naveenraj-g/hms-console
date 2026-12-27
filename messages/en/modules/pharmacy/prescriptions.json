@@ -5,7 +5,7 @@
     "back": "All patients",
     "years": "{age} years",
     "empty": "This patient has no active prescriptions.",
-    "hint": "A medicine can be handed over only after the billing desk has charged it and the patient has paid.",
+    "hint": "Decide for each medicine how many units can be given (or hold or decline it). The billing desk charges exactly that quantity. Hand it over after the patient has paid.",
     "failed": "Could not save. Try again.",
     "done": "Marked as handed over",
     "saving": "Saving...",
@@ -15,11 +15,14 @@
     "units": "{count} {unit}",
     "columns": {
       "medicine": "Medicine",
+      "dosage": "Dosage",
       "doctor": "Prescribed by",
       "prescribed": "Prescribed",
-      "units": "Units billed",
+      "asked": "Doctor's total",
       "payment": "Payment",
-      "status": "Handing over"
+      "status": "Handing over",
+      "decision": "Pharmacy decision",
+      "select": "Select"
     },
     "payment": {
       "not-billed": "Not billed",
@@ -32,6 +35,58 @@
       "description": "This records that {count} {unit} were given to the patient. It cannot be undone.",
       "cancel": "Cancel",
       "confirm": "Hand over"
+    },
+    "prepareButton": "Prepare",
+    "change": "Change",
+    "notPrepared": "Not prepared yet",
+    "dispenseStatus": {
+      "preparation": "Ready for billing",
+      "completed": "Handed over",
+      "on-hold": "On hold",
+      "declined": "Declined"
+    },
+    "prepare": {
+      "title": "Prepare {medicine}",
+      "asked": "The doctor wrote: {dosage}",
+      "description": "Say how many units you can give.",
+      "outcome": "Decision",
+      "outcomes": {
+        "prepare": "Give units",
+        "hold": "Put on hold",
+        "decline": "Decline"
+      },
+      "quantity": "Units to give",
+      "quantityRequired": "Type the number of units (1 to 1000).",
+      "noteOptional": "Note (for example, why less than asked)",
+      "reason": "Reason",
+      "reasonRequired": "Write the reason.",
+      "save": "Save decision",
+      "done": "Pharmacy decision saved"
+    },
+    "requested": "Asked for {count} {unit}",
+    "selectAll": "Select all medicines",
+    "viewPrescription": "View prescription ({count})",
+    "document": {
+      "title": "Prescription for {name}",
+      "description": "Only the medicines you selected are on it. Print it or save it as a PDF.",
+      "heading": "Prescription",
+      "phone": "Phone {phone}",
+      "patient": "Patient",
+      "date": "Date",
+      "prescribedBy": "Prescribed by",
+      "give": "{count} {unit}",
+      "givenOfAsked": "{given} of {asked} {unit}",
+      "total": "Total {count} {unit}",
+      "onHold": "On hold",
+      "declined": "Not given",
+      "note": "Doctor's note",
+      "reasonLine": "Pharmacy: {reason}",
+      "thanks": "Take the medicines as the doctor directed. Ask the pharmacist if you are unsure.",
+      "close": "Close",
+      "print": "Print",
+      "download": "Download PDF",
+      "downloadHint": "To save a PDF, choose Save as PDF as the printer in the print window.",
+      "fileName": "Prescription {name}"
     }
   }
 }

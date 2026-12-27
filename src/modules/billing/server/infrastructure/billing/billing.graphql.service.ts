@@ -1,9 +1,11 @@
+import { unstable_rethrow } from "next/navigation";
 import type { Actor } from "@/modules/shared/entities/auth/actor";
+import { logger } from "@/modules/shared/server/logging";
 import { findPerformer, inGroups, instant, WRITE } from "@/modules/shared/server/vitals/write-helpers";
 import type { GraphQLClient } from "@/modules/shared/server/graphql";
 import { CHARGE_SYSTEM, CURRENCY, MEDICINE_CHARGE_SYSTEM, type BillMedicine, type BillOrder, type Charge, type Invoice, type PatientBilling } from "../../../entities/billing";
 import type { BillingService } from "../../domain/billing.service";
-import { createCharge, createInvoice, searchCharges, searchInvoices, searchMedicines, searchOrders, updateCharge, updateInvoice } from "./billing.documents";
+import { createCharge, createInvoice, searchCharges, searchDispenses, searchInvoices, searchMedicines, searchOrders, updateCharge, updateInvoice } from "./billing.documents";
 import { medicineCoding, toCharges, toInvoices, toMedicines, toOrders } from "./billing.mapper";
 import { readMedicinePrices, readPrices } from "./prices.reader";
 
@@ -13,12 +15,24 @@ const money = (value: number) => ({ value, currency: CURRENCY });
 export class BillingGraphqlService implements BillingService {
   constructor(private readonly gateway: GraphQLClient) {}
 
+  /** The pharmacy's decisions. If they cannot be read (logged) no medicine can be charged: billing never guesses a quantity. */
+  private async readDispenses(actor: Actor, patientId: string) {
+    try {
+      return (await this.gateway.execute(searchDispenses(patientId), actor)).searchFhirMedicationDispenses.medicationDispenses;
+    } catch (error) {
+      unstable_rethrow(error);
+      logger.warn("Could not read the pharmacy's dispenses for billing", { requestId: actor.requestId, reason: error instanceof Error ? error.message.slice(0, 200) : "unknown" });
+      return [];
+    }
+  }
+
   async read(actor: Actor, patientId: string): Promise<PatientBilling> {
-    const [orderData, medicineData, chargeData, invoiceData] = await Promise.all([
+    const [orderData, medicineData, chargeData, invoiceData, dispenses] = await Promise.all([
       this.gateway.execute(searchOrders(patientId), actor),
       this.gateway.execute(searchMedicines(patientId), actor),
       this.gateway.execute(searchCharges(patientId), actor),
       this.gateway.execute(searchInvoices(patientId), actor),
+      this.readDispenses(actor, patientId),
     ]);
     const page = orderData.searchFhirServiceRequests;
     const codes = page.serviceRequests.flatMap((request) => request.code?.coding?.filter((coding) => coding.system === "http://loinc.org").map((coding) => coding.code ?? "") ?? []).filter(Boolean);
@@ -47,7 +61,7 @@ export class BillingGraphqlService implements BillingService {
     const invoices = toInvoices(invoiceData.searchFhirInvoices.invoices);
     return {
       orders: toOrders(page.serviceRequests, page.included, prices, charges, invoices),
-      medicines: toMedicines(medicinePage.medicationRequests, medicinePage.included, medicinePrices, charges, invoices),
+      medicines: toMedicines(medicinePage.medicationRequests, medicinePage.included, medicinePrices, charges, invoices, dispenses),
       charges,
       invoices,
     };
@@ -94,7 +108,7 @@ export class BillingGraphqlService implements BillingService {
             subject: { reference: `Patient/${patientId}` },
             ...(medicine.encounterId && { context: { reference: `Encounter/${medicine.encounterId}` } }),
             ...(medicine.price && { definitionCanonical: [medicine.price.definitionUrl] }),
-            // The units to give, and what a unit is: the pharmacy hands over this many.
+            // The units the pharmacist prepared (the dispense), and what a unit is: the pharmacy hands over exactly this many.
             quantity: { value: quantity, ...(medicine.price?.unit && { unit: medicine.price.unit }) },
             enterer,
             enteredDate: at,

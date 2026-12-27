@@ -18,10 +18,11 @@ const RequestNodeSchema = z.object({
   encounter: ReferenceNodeSchema.nullish(),
   subject: ReferenceNodeSchema.nullish(),
   authoredOn: z.string().nullish(),
+  dispenseRequest: z.object({ quantity: Quantity.nullish() }).nullish(),
 });
 export type RequestNode = z.infer<typeof RequestNodeSchema>;
 
-const FIELDS = `id status medicationCodeableConcept { ${CODEABLE_CONCEPT} } dosageInstruction { text patientInstruction } requester { ${REFERENCE} } encounter { ${REFERENCE} } subject { ${REFERENCE} } authoredOn`;
+const FIELDS = `id status medicationCodeableConcept { ${CODEABLE_CONCEPT} } dosageInstruction { text patientInstruction } requester { ${REFERENCE} } encounter { ${REFERENCE} } subject { ${REFERENCE} } authoredOn dispenseRequest { quantity { value unit } }`;
 
 const SearchSchema = z.object({
   searchFhirMedicationRequests: z.object({ medicationRequests: z.array(RequestNodeSchema), included: z.array(z.record(z.string(), z.unknown())).nullish() }),
@@ -78,6 +79,9 @@ const DispenseNodeSchema = z.object({
   identifier: z.array(Identifier).nullish(),
   quantity: Quantity.nullish(),
   whenHandedOver: z.string().nullish(),
+  whenPrepared: z.string().nullish(),
+  statusReasonCodeableConcept: z.object({ text: z.string().nullish() }).nullish(),
+  note: z.array(z.object({ text: z.string().nullish() })).nullish(),
   performer: z.array(z.object({ actor: ReferenceNodeSchema.nullish() })).nullish(),
 });
 export type DispenseNode = z.infer<typeof DispenseNodeSchema>;
@@ -87,7 +91,7 @@ export const searchDispenses = (patientId: string): GraphQLOperation<z.infer<typ
   name: "SearchPharmacyDispenses",
   query: `query SearchPharmacyDispenses($params: [FhirSearchParamInput!]) {
     searchFhirMedicationDispenses(params: $params, count: 100, offset: 0) {
-      medicationDispenses { id status identifier { system value } quantity { value unit } whenHandedOver performer { actor { ${REFERENCE} } } }
+      medicationDispenses { id status identifier { system value } quantity { value unit } whenHandedOver whenPrepared statusReasonCodeableConcept { text } note { text } performer { actor { ${REFERENCE} } } }
     }
   }`,
   variables: { params: [{ name: "patient", value: `Patient/${patientId}` }] satisfies Param[] } as never,
@@ -99,4 +103,11 @@ export const createDispense = (input: Record<string, unknown>): GraphQLOperation
   query: `mutation CreatePharmacyDispense($input: FhirMedicationDispenseInput!) { createFhirMedicationDispense(input: $input) { id } }`,
   variables: { input },
   schema: z.object({ createFhirMedicationDispense: z.object({ id: z.string() }) }),
+});
+
+export const updateDispense = (id: string, input: Record<string, unknown>): GraphQLOperation<{ updateFhirMedicationDispense: { id: string } }> => ({
+  name: "UpdatePharmacyDispense",
+  query: `mutation UpdatePharmacyDispense($id: String!, $input: FhirMedicationDispensePatchInput!) { updateFhirMedicationDispense(id: $id, input: $input) { id } }`,
+  variables: { id, input },
+  schema: z.object({ updateFhirMedicationDispense: z.object({ id: z.string() }) }),
 });

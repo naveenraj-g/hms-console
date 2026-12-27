@@ -46,6 +46,7 @@ const MedicineNodeSchema = z.object({
   requester: ReferenceNodeSchema.nullish(),
   encounter: ReferenceNodeSchema.nullish(),
   authoredOn: z.string().nullish(),
+  dispenseRequest: z.object({ quantity: z.object({ value: z.union([z.number(), z.string()]).nullish(), unit: z.string().nullish() }).nullish() }).nullish(),
 });
 export type MedicineNode = z.infer<typeof MedicineNodeSchema>;
 const MedicinesSchema = z.object({
@@ -57,7 +58,7 @@ export const searchMedicines = (patientId: string): GraphQLOperation<z.infer<typ
   name: "SearchBillingMedicines",
   query: `query SearchBillingMedicines($params: [FhirSearchParamInput!], $include: [String!]) {
     searchFhirMedicationRequests(params: $params, count: 100, offset: 0, sort: "-_lastUpdated", include: $include) {
-      medicationRequests { id status medicationCodeableConcept { ${CODEABLE_CONCEPT} } dosageInstruction { text patientInstruction } requester { ${REFERENCE} } encounter { ${REFERENCE} } authoredOn }
+      medicationRequests { id status medicationCodeableConcept { ${CODEABLE_CONCEPT} } dosageInstruction { text patientInstruction } requester { ${REFERENCE} } encounter { ${REFERENCE} } authoredOn dispenseRequest { quantity { value unit } } }
       included
     }
   }`,
@@ -198,3 +199,28 @@ export const findMedicineChargeDefinitions = (keys: { system: string; code: stri
     keys.map((key) => [{ name: "identifier", value: `${key.system}|${key.code}` }]),
     DefinitionHit,
   );
+
+// -- The pharmacy's decisions (MedicationDispense) -----------------------------------------------------------------
+
+const DispenseNodeSchema = z.object({
+  id: z.string(),
+  status: z.string(),
+  identifier: z.array(Identifier).nullish(),
+  quantity: z.object({ value: z.union([z.number(), z.string()]).nullish(), unit: z.string().nullish() }).nullish(),
+  statusReasonCodeableConcept: z.object({ text: z.string().nullish() }).nullish(),
+  note: z.array(z.object({ text: z.string().nullish() })).nullish(),
+});
+export type DispenseNode = z.infer<typeof DispenseNodeSchema>;
+const DispensesSchema = z.object({ searchFhirMedicationDispenses: z.object({ medicationDispenses: z.array(DispenseNodeSchema) }) });
+
+/** The patient's dispenses (the pharmacist's decision for each prescription, found by the identifier `urn:hms:dispense|<request id>`). */
+export const searchDispenses = (patientId: string): GraphQLOperation<z.infer<typeof DispensesSchema>> => ({
+  name: "SearchBillingDispenses",
+  query: `query SearchBillingDispenses($params: [FhirSearchParamInput!]) {
+    searchFhirMedicationDispenses(params: $params, count: 100, offset: 0) {
+      medicationDispenses { id status identifier { system value } quantity { value unit } statusReasonCodeableConcept { text } note { text } }
+    }
+  }`,
+  variables: { params: [{ name: "patient", value: `Patient/${patientId}` }] satisfies Param[] } as never,
+  schema: DispensesSchema,
+});

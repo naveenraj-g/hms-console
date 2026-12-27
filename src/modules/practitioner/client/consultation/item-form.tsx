@@ -10,14 +10,24 @@ import { MedicationPicker } from "@/modules/shared/client/terminology/medication
 import { OrderablePicker } from "@/modules/shared/client/terminology/orderable-picker";
 import { orderableCategory } from "@/modules/shared/entities/terminology/orderable-services";
 import { ITEM_FIELDS, type ItemData, type NoteKind } from "../../entities/note";
+import { MedicineFields } from "./medicine-fields";
 
 const LONG = new Set(["note", "patient_instruction"]);
 
 /** Fields chosen from the terminology search (the FHIR field they are searched in) instead of typed. */
-const PICKED: Record<string, { field: string; keepCode: boolean }> = {
-  // The category keeps its code too: the laboratory sends imaging to Radiology by it.
-  category: { field: "category", keepCode: true },
-  priority: { field: "priority", keepCode: false },
+type Picked = { resource: string; field: string; keepCode: boolean };
+const pickedFor = (kind: NoteKind, name: string): Picked | undefined => {
+  if (kind === "service_request") {
+    // The category keeps its code too: the laboratory sends imaging to Radiology by it.
+    if (name === "category") return { resource: "ServiceRequest", field: "category", keepCode: true };
+    if (name === "priority") return { resource: "ServiceRequest", field: "priority", keepCode: false };
+  }
+  if (kind === "medication_request") {
+    // HL7's own value sets for these elements, from the terminology service; the code is what is saved.
+    if (name === "priority") return { resource: "MedicationRequest", field: "priority", keepCode: false };
+    if (name === "course_of_therapy") return { resource: "MedicationRequest", field: "courseOfTherapyType", keepCode: false };
+  }
+  return undefined;
 };
 
 /**
@@ -64,7 +74,8 @@ export function ItemForm({
         {fields.map((name) => {
           const id = `${formId}-${name}`;
           const wide = name === "display" || LONG.has(name);
-          const picked = PICKED[name];
+          const picked = pickedFor(kind, name);
+          if (name === "dosage") return <MedicineFields key={name} values={values} onChange={setValues} disabled={busy} />;
           // A test is found in the clinic's own list (the LOINC code is kept beside the name); anything else can still be typed.
           if (kind === "service_request" && name === "display") {
             return (
@@ -152,7 +163,7 @@ export function ItemForm({
                 </label>
                 <ConceptPicker
                   id={id}
-                  resource="ServiceRequest"
+                  resource={picked.resource}
                   field={picked.field}
                   selected={shown ? { code: picked.keepCode ? (values[`${name}_code`] ?? shown) : shown, display: shown } : undefined}
                   onPick={(concept) => {

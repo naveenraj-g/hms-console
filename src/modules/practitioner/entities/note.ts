@@ -72,7 +72,8 @@ export interface Note {
 export const ITEM_FIELDS: Record<NoteKind, readonly string[]> = {
   condition: ["display", "severity", "onset", "note"],
   observation: ["display", "value", "unit", "note"],
-  medication_request: ["display", "dose", "frequency", "duration", "route", "patient_instruction", "note"],
+  // `dosage` is not a text field: the form draws the dosage as numbers and codes there (MedicineFields).
+  medication_request: ["display", "dosage", "priority", "course_of_therapy", "reason", "patient_instruction", "note"],
   service_request: ["display", "category", "priority", "reason", "patient_instruction", "note"],
 };
 

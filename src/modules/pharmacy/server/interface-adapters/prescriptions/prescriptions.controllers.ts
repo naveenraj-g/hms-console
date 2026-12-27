@@ -1,7 +1,7 @@
 import "server-only";
 
 import { getActor } from "@/modules/shared/server/auth/actor";
-import type { DispenseInput } from "../../../entities/pharmacy";
+import type { DispenseInput, PrepareInput } from "../../../entities/pharmacy";
 import { pharmacy } from "../../di";
 
 /** One patient with their active prescriptions. */
@@ -13,4 +13,8 @@ export async function getPatientPrescriptionsController(patientId: string) {
 
 export async function dispensePrescriptionController(input: DispenseInput) {
   return pharmacy("DispensePrescription")(await getActor(), input);
+}
+
+export async function preparePrescriptionController(input: PrepareInput) {
+  return pharmacy("PreparePrescription")(await getActor(), input);
 }

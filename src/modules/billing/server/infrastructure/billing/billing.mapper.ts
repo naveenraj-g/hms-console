@@ -1,6 +1,6 @@
 import { asList, asRecord, conceptText, humanName, keyOf, type Raw } from "@/modules/shared/server/fhir/fhir-json";
-import { CHARGE_SYSTEM, CURRENCY, MEDICINE_CHARGE_SYSTEM, isImagingCategory, type BillMedicine, type BillOrder, type BillState, type Charge, type Invoice, type OrderPrice } from "../../../entities/billing";
-import type { ChargeNode, DefinitionNode, InvoiceNode, MedicineNode, RequestNode } from "./billing.documents";
+import { CHARGE_SYSTEM, CURRENCY, MEDICINE_CHARGE_SYSTEM, isImagingCategory, type BillMedicine, type MedicineDispense, type BillOrder, type BillState, type Charge, type Invoice, type OrderPrice } from "../../../entities/billing";
+import type { ChargeNode, DefinitionNode, DispenseNode, InvoiceNode, MedicineNode, RequestNode } from "./billing.documents";
 
 const LOINC = "http://loinc.org";
 const number = (value: number | string | null | undefined): number => {
@@ -95,8 +95,18 @@ export const medicineCoding = (node: MedicineNode): { system: string; code: stri
   return coding?.system && coding.code ? { system: coding.system, code: coding.code } : null;
 };
 
-/** The prescriptions with the price of one unit and where each is in the billing. */
-export function toMedicines(requests: MedicineNode[], included: unknown, prices: Map<string, (OrderPrice & { unit: string }) | null>, charges: Charge[], invoices: Invoice[]): BillMedicine[] {
+const DISPENSE_SYSTEM = "urn:hms:dispense";
+const DISPENSE_STATUSES: readonly string[] = ["preparation", "completed", "on-hold", "declined"];
+
+/** The pharmacy's decision for a prescription, found by the identifier it was written with. A cancelled or mistaken one counts as none. */
+export function dispenseFor(requestId: string, dispenses: DispenseNode[]): MedicineDispense | null {
+  const node = dispenses.find((item) => DISPENSE_STATUSES.includes(item.status) && item.identifier?.some((id) => id.system === DISPENSE_SYSTEM && id.value === requestId));
+  if (!node) return null;
+  return { status: node.status as MedicineDispense["status"], quantity: number(node.quantity?.value), reason: node.statusReasonCodeableConcept?.text ?? node.note?.[0]?.text ?? "" };
+}
+
+/** The prescriptions with the price of one unit, the pharmacy's decision and where each is in the billing. */
+export function toMedicines(requests: MedicineNode[], included: unknown, prices: Map<string, (OrderPrice & { unit: string }) | null>, charges: Charge[], invoices: Invoice[], dispenses: DispenseNode[]): BillMedicine[] {
   const people = new Map(asList(included).map((item) => [keyOf(asRecord(item)), asRecord(item) as Raw]));
   return requests.map((request) => {
     const coding = medicineCoding(request);
@@ -114,6 +124,9 @@ export function toMedicines(requests: MedicineNode[], included: unknown, prices:
       price: coding ? (prices.get(`${coding.system}|${coding.code}`) ?? null) : null,
       state: stateOf(charge, invoices),
       encounterId: request.encounter?.reference?.startsWith("Encounter/") ? idOf(request.encounter.reference) : "",
+      requestedQuantity: number(request.dispenseRequest?.quantity?.value),
+      requestedUnit: request.dispenseRequest?.quantity?.unit ?? "",
+      dispense: dispenseFor(request.id, dispenses),
     };
   });
 }

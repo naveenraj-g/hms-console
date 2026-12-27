@@ -112,7 +112,125 @@
         "patient_instruction": "Instructions for the patient",
         "category": "Type of test",
         "priority": "Priority",
-        "reason": "Reason"
+        "reason": "Reason",
+        "course_of_therapy": "Type of treatment"
+      },
+      "medicine": {
+        "dose": "Dose",
+        "amount": "Amount",
+        "doseUnit": "Unit",
+        "units": {
+          "tablet": "tablet",
+          "capsule": "capsule",
+          "ml": "ml",
+          "mg": "mg",
+          "g": "g",
+          "drop": "drop",
+          "puff": "puff",
+          "sachet": "sachet",
+          "teaspoon": "teaspoon",
+          "unit": "unit"
+        },
+        "route": "How to take it",
+        "routePlaceholder": "Choose",
+        "routes": {
+          "oral": "By mouth",
+          "sublingual": "Under the tongue",
+          "intravenous": "Into a vein (IV)",
+          "intramuscular": "Into a muscle (IM)",
+          "subcutaneous": "Under the skin",
+          "topical": "On the skin",
+          "transdermal": "Skin patch",
+          "rectal": "Rectal",
+          "nasal": "In the nose",
+          "inhalation": "Inhaled",
+          "ophthalmic": "In the eye",
+          "otic": "In the ear",
+          "vaginal": "Vaginal"
+        },
+        "frequency": "Frequency",
+        "timesEvery": "times, every",
+        "period": "Every how many",
+        "periodUnit": "Hours, days, weeks or months",
+        "periodUnits": {
+          "h": "hour(s)",
+          "d": "day(s)",
+          "wk": "week(s)",
+          "mo": "month(s)"
+        },
+        "unitOne": {
+          "h": "hour",
+          "d": "day",
+          "wk": "week",
+          "mo": "month"
+        },
+        "duration": "For how long",
+        "durationUnit": "Days, weeks or months",
+        "durationUnits": {
+          "d": "day(s)",
+          "wk": "week(s)",
+          "mo": "month(s)"
+        },
+        "asNeeded": "Only when needed",
+        "quantity": "Total to give",
+        "quantityHint": "Worked out from the dose, how often and for how long. You can type your own.",
+        "quantityWorked": "Worked out from the dose, how often and for how long. You can change it.",
+        "quantityAsNeeded": "Type the total to give, since it is only taken when needed.",
+        "written": "Written earlier: {text}",
+        "summary": {
+          "perOne": "{count} per {unit}",
+          "perMany": "{count} per {period}",
+          "period": {
+            "h": "{value, plural, one {# hour} other {# hours}}",
+            "d": "{value, plural, one {# day} other {# days}}",
+            "wk": "{value, plural, one {# week} other {# weeks}}",
+            "mo": "{value, plural, one {# month} other {# months}}"
+          },
+          "duration": {
+            "d": "for {value, plural, one {# day} other {# days}}",
+            "wk": "for {value, plural, one {# week} other {# weeks}}",
+            "mo": "for {value, plural, one {# month} other {# months}}"
+          },
+          "asNeeded": "only when needed",
+          "total": "Total {count} {unit}"
+        },
+        "when": {
+          "MORN": "Morning",
+          "AFT": "Afternoon",
+          "EVE": "Evening",
+          "NIGHT": "Night",
+          "WAKE": "On waking",
+          "HS": "At bedtime",
+          "ACM": "Before breakfast",
+          "PCM": "After breakfast",
+          "CM": "With breakfast",
+          "ACD": "Before lunch",
+          "PCD": "After lunch",
+          "CD": "With lunch",
+          "ACV": "Before dinner",
+          "PCV": "After dinner",
+          "CV": "With dinner",
+          "AC": "Before food",
+          "PC": "After food",
+          "C": "With food"
+        },
+        "choose": "Choose",
+        "other": "Other (set the times)",
+        "customTimes": "Other times",
+        "asNeededShort": "If needed",
+        "food": "Food relation",
+        "foodNone": "Not specified",
+        "presets": {
+          "morning": "Morning",
+          "afternoon": "Afternoon",
+          "evening": "Evening",
+          "night": "Night",
+          "waking": "On waking",
+          "bedtime": "At bedtime",
+          "morningNight": "Morning and night",
+          "morningAfternoonNight": "Morning, afternoon and night",
+          "fourTimes": "Morning, afternoon, evening and night"
+        }
       }
     },
     "ai": {

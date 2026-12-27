@@ -26,7 +26,10 @@ export const addToBillUseCase =
     await service.addToBill(actor, input.patientId, chosen);
   };
 
-/** Puts the chosen medicines on the bill: one `planned` charge each, for the units the cashier gave, priced per unit from the clinic's price file. */
+/**
+ * Puts the chosen medicines on the bill: one `planned` charge each, for the units the PHARMACIST prepared (the dispense), priced
+ * per unit from the clinic's price file. A medicine the pharmacy has not prepared, or holds or declined, cannot be charged.
+ */
 export const addMedicinesToBillUseCase =
   (service: BillingService) =>
   async (actor: Actor, input: AddMedicinesToBillInput): Promise<void> => {
@@ -39,7 +42,10 @@ export const addMedicinesToBillUseCase =
       if (!medicine) throw new NotFoundError("One of the medicines was not found for this patient");
       if (medicine.state !== "not-charged") throw new ConflictError(`${medicine.name} is already on a bill`);
       if (!medicine.price) throw new ConflictError(`${medicine.name} has no price set`);
-      return { medicine, quantity: item.quantity };
+      const dispense = medicine.dispense;
+      if (!dispense) throw new ConflictError(`${medicine.name} is waiting for the pharmacy`);
+      if (dispense.status !== "preparation" || !(dispense.quantity > 0)) throw new ConflictError(`${medicine.name} cannot be charged: the pharmacy has not fixed a quantity`);
+      return { medicine, quantity: dispense.quantity };
     });
     await service.addMedicinesToBill(actor, input.patientId, chosen);
   };

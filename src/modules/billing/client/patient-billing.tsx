@@ -17,6 +17,8 @@ import { useDateTime } from "@/modules/shared/client/datetime/use-date-time";
 import { DataTable, DataTableColumnHeader, DataTableToolbar, createDataTableColumnHelper, useDataTable } from "@/modules/shared/client/table";
 import type { ActionError } from "@/modules/shared/entities/errors";
 import { humanizeCode } from "@/modules/shared/entities/humanize";
+import { InvoiceDialog } from "./invoice-dialog";
+import type { InvoicePatient } from "../entities/invoice-document";
 import { statusTone } from "@/modules/shared/entities/status-tone";
 import {
   CURRENCY,
@@ -171,25 +173,27 @@ function OrdersTab({ patientId, orders, actions, onAdded }: { patientId: string;
 
 // -- Medicines -----------------------------------------------------------------------------------------------------
 
-/** The prescribed medicines: choose them, say how many units each, and add them to the bill (price per unit from the clinic's price file). */
+/**
+ * The prescribed medicines: what the doctor asked for next to what the pharmacy will give. Only a medicine the pharmacy has
+ * prepared (a quantity fixed) can be charged, for exactly that quantity; the price is per unit from the clinic's price file.
+ */
 function MedicinesTab({ patientId, medicines, actions, onAdded }: { patientId: string; medicines: BillMedicine[]; actions: BillingActions; onAdded: () => void }) {
   const t = useTranslations("billing.bill.medicines");
   const clock = useDateTime();
   const money = useMoney();
   const { run, busy, problem, saving } = useRun();
-  // The units typed for each chosen medicine; a medicine is chosen when it has an entry.
-  const [chosen, setChosen] = useState<Record<string, string>>({});
-  const [missing, setMissing] = useState(false);
-  const canCharge = (medicine: BillMedicine) => medicine.state === "not-charged" && medicine.price !== null;
+  // The medicines chosen to charge.
+  const [chosen, setChosen] = useState<Set<string>>(new Set());
+  const canCharge = (medicine: BillMedicine) => medicine.state === "not-charged" && medicine.price !== null && medicine.dispense?.status === "preparation" && medicine.dispense.quantity > 0;
 
   const toggle = (id: string, on: boolean) =>
     setChosen((current) => {
-      const next = { ...current };
-      if (on) next[id] = "1";
-      else delete next[id];
+      const next = new Set(current);
+      if (on) next.add(id);
+      else next.delete(id);
       return next;
     });
-  const ids = Object.keys(chosen);
+  const ids = [...chosen];
 
   const columns = useMemo(
     () =>
@@ -197,7 +201,7 @@ function MedicinesTab({ patientId, medicines, actions, onAdded }: { patientId: s
         medicineHelper.display({
           id: "select",
           header: () => <span className="sr-only">{t("columns.select")}</span>,
-          cell: (info) => <Checkbox aria-label={info.row.original.name} disabled={!canCharge(info.row.original) || busy} checked={info.row.original.id in chosen} onCheckedChange={(on) => toggle(info.row.original.id, on === true)} />,
+          cell: (info) => <Checkbox aria-label={info.row.original.name} disabled={!canCharge(info.row.original) || busy} checked={chosen.has(info.row.original.id)} onCheckedChange={(on) => toggle(info.row.original.id, on === true)} />,
           enableSorting: false,
           meta: { label: t("columns.select"), card: "field" },
         }),
@@ -206,7 +210,19 @@ function MedicinesTab({ patientId, medicines, actions, onAdded }: { patientId: s
           cell: (info) => <span className="font-medium">{info.getValue()}</span>,
           meta: { label: t("columns.medicine"), card: "title" },
         }),
-        medicineHelper.accessor((medicine) => medicine.dosage, { id: "dosage", header: t("columns.dosage"), cell: (info) => <span className="block max-w-64 text-sm text-muted-foreground">{info.getValue() || "-"}</span>, enableSorting: false, meta: { label: t("columns.dosage") } }),
+        medicineHelper.accessor((medicine) => medicine.dosage, { id: "dosage", header: t("columns.dosage"), cell: (info) => (
+            <span className="block w-64 max-w-full whitespace-normal wrap-break-word text-sm text-muted-foreground">{info.getValue() || "-"}</span>
+          ), enableSorting: false, meta: { label: t("columns.dosage") } }),
+        medicineHelper.display({
+          id: "asked",
+          header: t("columns.asked"),
+          cell: (info) => {
+            const medicine = info.row.original;
+            return medicine.requestedQuantity > 0 ? <span className="whitespace-nowrap">{t("units", { count: medicine.requestedQuantity, unit: medicine.requestedUnit || medicine.price?.unit || t("unit") })}</span> : <span className="text-muted-foreground">-</span>;
+          },
+          enableSorting: false,
+          meta: { label: t("columns.asked"), card: "field" },
+        }),
         medicineHelper.accessor((medicine) => medicine.doctor, { id: "doctor", header: t("columns.doctor"), cell: (info) => info.getValue() || "-", enableSorting: false, meta: { label: t("columns.doctor") } }),
         medicineHelper.accessor("orderedAt", {
           header: ({ column }) => <DataTableColumnHeader column={column} title={t("columns.ordered")} />,
@@ -229,17 +245,13 @@ function MedicinesTab({ patientId, medicines, actions, onAdded }: { patientId: s
           header: t("columns.units"),
           cell: (info) => {
             const medicine = info.row.original;
-            return medicine.id in chosen ? (
-              <Input
-                aria-label={t("unitsLabel", { medicine: medicine.name })}
-                className="w-20"
-                inputMode="numeric"
-                value={chosen[medicine.id]}
-                disabled={busy}
-                onChange={(event) => setChosen((current) => ({ ...current, [medicine.id]: event.target.value.replace(/\D/g, "").slice(0, 4) }))}
-              />
-            ) : (
-              <span className="text-muted-foreground">-</span>
+            const dispense = medicine.dispense;
+            if (!dispense) return <span className="text-muted-foreground">{t("pharmacy.waiting")}</span>;
+            return (
+              <span className="flex flex-col gap-0.5">
+                {dispense.quantity > 0 ? <span className="whitespace-nowrap font-medium">{t("units", { count: dispense.quantity, unit: medicine.price?.unit || t("unit") })}</span> : <Badge variant={dispense.status === "on-hold" ? "warning" : "outline"} className="w-fit">{t(`pharmacy.${dispense.status}`)}</Badge>}
+                {dispense.reason ? <span className="block w-48 max-w-full whitespace-normal wrap-break-word text-xs text-muted-foreground">{dispense.reason}</span> : null}
+              </span>
             );
           },
           enableSorting: false,
@@ -254,14 +266,11 @@ function MedicinesTab({ patientId, medicines, actions, onAdded }: { patientId: s
       ]),
     [t, clock, money, busy, chosen],
   );
-  const table = useDataTable({ columns, data: medicines, getRowId: orderId });
+  const table = useDataTable({ columns, data: medicines, getRowId: orderId, initialColumnVisibility: { dosage: false } });
 
   const add = () => {
-    const items = ids.map((requestId) => ({ requestId, quantity: Number(chosen[requestId]) }));
-    if (items.some((item) => !Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > 1000)) return setMissing(true);
-    setMissing(false);
-    run(() => actions.addMedicinesToBill({ patientId, items }), t("added"), () => {
-      setChosen({});
+    run(() => actions.addMedicinesToBill({ patientId, items: ids.map((requestId) => ({ requestId })) }), t("added"), () => {
+      setChosen(new Set());
       onAdded();
     });
   };
@@ -271,7 +280,7 @@ function MedicinesTab({ patientId, medicines, actions, onAdded }: { patientId: s
   return (
     <div className="flex flex-col gap-3">
       <p className="text-sm text-muted-foreground">{t("hint")}</p>
-      <Problem text={missing ? t("quantityRequired") : problem} />
+      <Problem text={problem} />
       <DataTable table={table} label={t("title")} grid layoutKey="bill-medicines-layout" toolbar={<DataTableToolbar table={table} searchPlaceholder={t("searchPlaceholder")} />} />
       <div>
         <Button type="button" disabled={busy || ids.length === 0} onClick={add}>
@@ -449,11 +458,12 @@ function PayDialog({ patientId, invoice, actions, onClose }: { patientId: string
 const KNOWN_STATUSES = ["issued", "balanced", "cancelled", "draft"] as const;
 const isKnownStatus = (status: string): status is (typeof KNOWN_STATUSES)[number] => (KNOWN_STATUSES as readonly string[]).includes(status);
 
-function InvoicesTab({ patientId, invoices, actions }: { patientId: string; invoices: Invoice[]; actions: BillingActions }) {
+function InvoicesTab({ patientId, patient, invoices, actions }: { patientId: string; patient: InvoicePatient; invoices: Invoice[]; actions: BillingActions }) {
   const t = useTranslations("billing.bill.invoices");
   const clock = useDateTime();
   const money = useMoney();
   const [paying, setPaying] = useState<Invoice | null>(null);
+  const [viewing, setViewing] = useState<Invoice | null>(null);
 
   const columns = useMemo(
     () =>
@@ -509,12 +519,18 @@ function InvoicesTab({ patientId, invoices, actions }: { patientId: string; invo
         invoiceHelper.display({
           id: "actions",
           header: () => <span className="sr-only">{t("columns.actions")}</span>,
-          cell: (info) =>
-            info.row.original.status === "issued" ? (
-              <Button type="button" size="sm" onClick={() => setPaying(info.row.original)}>
-                {t("markPaid")}
+          cell: (info) => (
+            <span className="flex flex-wrap justify-end gap-2">
+              <Button type="button" size="sm" variant="outline" onClick={() => setViewing(info.row.original)}>
+                {t("view")}
               </Button>
-            ) : null,
+              {info.row.original.status === "issued" ? (
+                <Button type="button" size="sm" onClick={() => setPaying(info.row.original)}>
+                  {t("markPaid")}
+                </Button>
+              ) : null}
+            </span>
+          ),
           enableSorting: false,
           meta: { label: t("columns.actions"), card: "footer" },
         }),
@@ -528,13 +544,14 @@ function InvoicesTab({ patientId, invoices, actions }: { patientId: string; invo
   return (
     <div className="flex flex-col gap-3">
       <DataTable table={table} label={t("title")} grid layoutKey="bill-invoices-layout" toolbar={<DataTableToolbar table={table} searchPlaceholder={t("searchPlaceholder")} />} />
+      {viewing ? <InvoiceDialog key={viewing.id} invoice={viewing} patient={patient} money={money} onClose={() => setViewing(null)} /> : null}
       {paying ? <PayDialog key={paying.id} patientId={patientId} invoice={paying} actions={actions} onClose={() => setPaying(null)} /> : null}
     </div>
   );
 }
 
 /** One patient's billing: the orders to charge, the bill being made, and the invoices to collect. */
-export function PatientBilling({ patientId, data, actions }: { patientId: string; data: PatientBillingData; actions: BillingActions }) {
+export function PatientBilling({ patientId, patient, data, actions }: { patientId: string; patient: InvoicePatient; data: PatientBillingData; actions: BillingActions }) {
   const t = useTranslations("billing.bill.tabs");
   const onTheBill = data.charges.filter((charge) => charge.status === "planned").length;
   // Controlled, so the tab stays where the cashier is while the page is read again after each save.
@@ -557,7 +574,7 @@ export function PatientBilling({ patientId, data, actions }: { patientId: string
         <ChargesTab patientId={patientId} charges={data.charges} actions={actions} onIssued={() => setTab("invoices")} />
       </TabsContent>
       <TabsContent value="invoices">
-        <InvoicesTab patientId={patientId} invoices={data.invoices} actions={actions} />
+        <InvoicesTab patientId={patientId} patient={patient} invoices={data.invoices} actions={actions} />
       </TabsContent>
     </Tabs>
   );

@@ -88,6 +88,7 @@ async function PatientBillingPage({ params }: { params: Promise<{ patientId: str
             </header>
             <PatientBilling
               patientId={patient.id}
+              patient={{ name: patient.name, identifier: patient.identifier ?? "", gender: patient.gender ?? "", age: patient.age ?? "" }}
               data={billing}
               actions={{ addToBill: addToBillAction, addMedicinesToBill: addMedicinesToBillAction, setPrice: setPriceAction, removeCharge: removeChargeAction, generateInvoice: generateInvoiceAction, markPaid: markPaidAction }}
             />

@@ -42,22 +42,21 @@
       "title": "Medicines to charge",
       "searchPlaceholder": "Search medicine or doctor",
       "empty": "No active prescriptions for this patient.",
-      "hint": "Select the medicines to charge and type how many units of each (tablets, vials ...). The price is per unit.",
+      "hint": "The pharmacy decides how many units each patient gets. Select the medicines the pharmacy has prepared and add them to the bill; the price is per unit.",
       "noPrice": "No price set",
       "perUnit": "{price} per {unit}",
       "unit": "unit",
       "add": "Add to bill ({count})",
       "added": "Medicines added to the bill",
-      "quantityRequired": "Type the number of units (1 to 1000) for each chosen medicine.",
-      "unitsLabel": "Units of {medicine}",
       "columns": {
         "select": "Select",
         "medicine": "Medicine",
-        "dosage": "Doctor's instructions",
+        "dosage": "Dosage",
+        "asked": "Doctor's total",
         "doctor": "Prescribed by",
         "ordered": "Prescribed",
         "price": "Price",
-        "units": "Units",
+        "units": "Pharmacy gives",
         "state": "Billing"
       },
       "state": {
@@ -65,7 +64,16 @@
         "charged": "On the bill",
         "invoiced": "Invoiced",
         "paid": "Paid"
-      }
+      },
+      "units": "{count} {unit}",
+      "pharmacy": {
+        "waiting": "Waiting for the pharmacy",
+        "preparation": "Ready to bill",
+        "completed": "Handed over",
+        "on-hold": "On hold",
+        "declined": "Declined"
+      },
+      "requested": "Asked for {count} {unit}"
     },
     "charges": {
       "title": "Bill being made",
@@ -129,6 +137,29 @@
         "confirm": "Mark as paid",
         "cancel": "Cancel",
         "saved": "Invoice marked as paid"
+      },
+      "view": "View invoice",
+      "document": {
+        "title": "Invoice {number}",
+        "description": "Check it, then print it or save it as a PDF.",
+        "heading": "Invoice",
+        "phone": "Phone {phone}",
+        "billedTo": "Billed to",
+        "date": "Date",
+        "paid": "Paid",
+        "paidLine": "{payment}, {time}",
+        "waiting": "Waiting for payment",
+        "item": "Item",
+        "quantity": "Quantity",
+        "rate": "Rate",
+        "amount": "Amount",
+        "total": "Total",
+        "thanks": "Thank you. We wish you good health.",
+        "close": "Close",
+        "print": "Print",
+        "download": "Download PDF",
+        "downloadHint": "To save a PDF, choose Save as PDF as the printer in the print window.",
+        "fileName": "Bill {number}"
       }
     }
   }

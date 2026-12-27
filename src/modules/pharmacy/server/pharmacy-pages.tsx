@@ -15,7 +15,7 @@ import { PatientsTable } from "../client/patients-table";
 import { PrescriptionsList } from "../client/prescriptions-list";
 import { pharmacyPaths } from "../entities/pharmacy";
 import { pharmacyPatientsQueryConfig } from "../entities/pharmacy-patient";
-import { dispensePrescriptionAction } from "./actions/prescriptions";
+import { dispensePrescriptionAction, preparePrescriptionAction } from "./actions/prescriptions";
 import { getPatientPrescriptionsController } from "./interface-adapters/prescriptions";
 import { listPharmacyPatientsController } from "./interface-adapters/patients";
 import { PharmacyGate } from "./pharmacy-gate";
@@ -86,7 +86,10 @@ async function PatientPrescriptionsPage({ params }: { params: Promise<{ patientI
                 {[patient.identifier, patient.gender ? humanizeCode(patient.gender) : "", patient.age ? t("years", { age: patient.age }) : ""].filter(Boolean).join(" · ")}
               </p>
             </header>
-            <PrescriptionsList patientId={patient.id} prescriptions={prescriptions} actions={{ dispense: dispensePrescriptionAction }} />
+            <PrescriptionsList
+              patientId={patient.id}
+              patient={{ name: patient.name, details: [patient.identifier, patient.gender ? humanizeCode(patient.gender) : "", patient.age ? t("years", { age: patient.age }) : ""].filter(Boolean).join(" · ") }}
+              prescriptions={prescriptions} actions={{ dispense: dispensePrescriptionAction, prepare: preparePrescriptionAction }} />
           </div>
         );
       }}

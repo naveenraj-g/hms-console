@@ -10,12 +10,13 @@ import { OrderableBrowseDialog } from "@/modules/shared/client/terminology/order
 import { orderableCategory, type OrderableConcept } from "@/modules/shared/entities/terminology/orderable-services";
 import type { ItemData, NoteItem, NoteKind } from "../../entities/note";
 import { ItemForm } from "./item-form";
+import { useMedicineDetails } from "./medicine-fields";
 
 /** One solid tint for the AI button (when open), its panel and the notch between them, so they match exactly. */
 const AI_SURFACE = "bg-[color-mix(in_oklab,var(--primary)_14%,var(--card))]";
 
 /** The line under an entry's name: its other fields, in the order the form shows them. */
-const detailsOf = (data: ItemData): string =>
+const fieldsLine = (data: ItemData): string =>
   Object.entries(data)
     // Codes, the code system and the official name travel with an entry but are not shown on its line.
     .filter(([name]) => name !== "display" && name !== "note" && !name.endsWith("_code") && name !== "display_official" && name !== "display_system")
@@ -47,6 +48,9 @@ export function ItemsTab({
   const t = useTranslations("practitioner.consultation.items");
   const ai = useTranslations("practitioner.consultation.ai");
   const orderable = useTranslations("orderable");
+  const medicineDetails = useMedicineDetails();
+  // A medicine's line is built from its numbers; the other kinds list their fields.
+  const detailsOf = (data: ItemData) => (kind === "medication_request" ? medicineDetails(data) : fieldsLine(data));
   const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState<string | null>(null);
   const [problem, setProblem] = useState<string | null>(null);

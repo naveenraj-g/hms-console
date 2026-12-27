@@ -43,7 +43,7 @@ export interface BillMedicine {
   /** The coding the prescription carries (RxNorm or SNOMED CT); empty when the doctor typed the name. The price is found with it. */
   code: string;
   system: string;
-  /** The doctor's dose and instructions as written, to help decide how many units to give. */
+  /** The doctor's dose and instructions as written (what was asked for). */
   dosage: string;
   orderedAt: string;
   doctor: string;
@@ -52,6 +52,20 @@ export interface BillMedicine {
   state: BillState;
   /** The Encounter the prescription belongs to, when it says so (saved as the charge's context). */
   encounterId: string;
+  /** The total the doctor asked for (dose x times x days, worked out in the consultation form), and its unit; 0 when the doctor gave none. */
+  requestedQuantity: number;
+  requestedUnit: string;
+  /** What the pharmacy decided (its MedicationDispense); null while the pharmacy has not looked at it. The bill follows this quantity, never the doctor's text. */
+  dispense: MedicineDispense | null;
+}
+
+/** The pharmacy's decision for a prescription. Only `preparation` (a quantity fixed, waiting for the bill) or `completed` (handed over) can be charged. */
+export interface MedicineDispense {
+  status: "preparation" | "completed" | "on-hold" | "declined";
+  /** Units the pharmacy will give (0 when on hold or declined). */
+  quantity: number;
+  /** Why less than asked, or why held or declined. */
+  reason: string;
 }
 
 export const isImagingCategory = (category: { code: string; text: string }): boolean =>
@@ -121,10 +135,8 @@ export type AddToBillInput = z.infer<typeof AddToBillSchema>;
 
 export const AddMedicinesToBillSchema = z.object({
   patientId: id,
-  items: z
-    .array(z.object({ requestId: id, quantity: z.number().int("validation.invalidType").min(1, "validation.invalidType").max(1000, "validation.invalidType") }))
-    .min(1, "validation.required")
-    .max(30),
+  // The units are the pharmacy's: the use case takes them from the prepared dispense, never from the browser.
+  items: z.array(z.object({ requestId: id })).min(1, "validation.required").max(30),
 });
 export type AddMedicinesToBillInput = z.infer<typeof AddMedicinesToBillSchema>;
 
