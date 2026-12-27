@@ -9,7 +9,7 @@ import {
 import type { GraphQLOperation } from "@/modules/shared/server/graphql";
 
 /** GraphQL documents for Medication on the FHIR gateway (FHIR R4 element names). */
-const QUANTITY = "value unit";
+const QUANTITY = "value unit system code";
 const RATIO = `numerator { ${QUANTITY} } denominator { ${QUANTITY} }`;
 
 const LIST_FIELDS = `
@@ -41,7 +41,12 @@ const FIELDS = `
   batch { lotNumber expirationDate }
 `;
 
-const QuantityNodeSchema = z.object({ value: z.union([z.number(), z.string()]).nullish(), unit: z.string().nullish() });
+const QuantityNodeSchema = z.object({
+  value: z.union([z.number(), z.string()]).nullish(),
+  unit: z.string().nullish(),
+  system: z.string().nullish(),
+  code: z.string().nullish(),
+});
 const RatioNodeSchema = z.object({
   numerator: QuantityNodeSchema.nullish(),
   denominator: QuantityNodeSchema.nullish(),

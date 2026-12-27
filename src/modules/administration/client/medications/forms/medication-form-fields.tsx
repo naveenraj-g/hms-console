@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { useFieldArray, type UseFormReturn } from "react-hook-form";
+import { useFieldArray, useWatch, type UseFormReturn } from "react-hook-form";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { IdentifierFields, RowList } from "@/modules/shared/client/fhir";
@@ -21,6 +21,22 @@ import {
 } from "../../../entities/medication";
 
 const RESOURCE = "Medication";
+
+/**
+ * A unit's code (UCUM) is kept hidden so an edit does not strip it. It belongs to the unit the record had, so when the
+ * unit is typed over, the old code and its system are dropped.
+ */
+function UnitCodeSync({ form, unit, code, system }: { form: UseFormReturn<TMedicationForm>; unit: string; code: string; system: string }) {
+  const value = useWatch({ control: form.control, name: unit as never }) as unknown as string;
+  const original = useRef(value);
+  useEffect(() => {
+    if (value === original.current) return;
+    original.current = value;
+    form.setValue(code as never, "" as never);
+    form.setValue(system as never, "" as never);
+  }, [value, form, code, system]);
+  return null;
+}
 
 type TabId = "basic" | "ingredients" | "batch" | "identifiers";
 
@@ -128,6 +144,8 @@ export function MedicationFormFields({
             <FormInput control={control} name="amount.denominatorValue" label={f("basic.denominatorValue")} />
             <FormInput control={control} name="amount.denominatorUnit" label={f("basic.denominatorUnit")} />
           </div>
+          <UnitCodeSync form={form} unit="amount.numeratorUnit" code="amount.numeratorCode" system="amount.numeratorSystem" />
+          <UnitCodeSync form={form} unit="amount.denominatorUnit" code="amount.denominatorCode" system="amount.denominatorSystem" />
         </div>
       </TabsContent>
 
@@ -191,6 +209,8 @@ export function MedicationFormFields({
                   label={f("ingredients.strengthDenominatorUnit")}
                 />
               </div>
+              <UnitCodeSync form={form} unit={`ingredients.${index}.strengthNumeratorUnit`} code={`ingredients.${index}.strengthNumeratorCode`} system={`ingredients.${index}.strengthNumeratorSystem`} />
+              <UnitCodeSync form={form} unit={`ingredients.${index}.strengthDenominatorUnit`} code={`ingredients.${index}.strengthDenominatorCode`} system={`ingredients.${index}.strengthDenominatorSystem`} />
             </div>
           )}
         </RowList>

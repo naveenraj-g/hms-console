@@ -130,8 +130,8 @@ export class MedicationsGraphqlService implements MedicationsService {
     return toMedication(data.createFhirMedication);
   }
 
-  async createFromJson(actor: Actor, fhir: Record<string, unknown>): Promise<Medication> {
-    const data = await this.gateway.execute(createMedication(fhir), actor);
+  async createFromFhir(actor: Actor, resource: Record<string, unknown>): Promise<Medication> {
+    const data = await this.gateway.execute(createMedication(resource), actor);
     return toMedication(data.createFhirMedication);
   }
 

@@ -23,10 +23,9 @@ export async function createMedicationController(
   return { id: created.id, name: medicationName(created) };
 }
 
-export async function createMedicationFromJsonController(
-  fhir: Record<string, unknown>,
-): Promise<{ id: string; name: string }> {
-  const created = await administration("CreateMedicationFromJson")(await getActor(), fhir);
+/** Entry point for the "create from FHIR JSON" action: the pasted text in, `{ id, name }` out. */
+export async function createMedicationFromJsonController(json: string): Promise<{ id: string; name: string }> {
+  const created = await administration("CreateMedicationFromJson")(await getActor(), json);
   return { id: created.id, name: medicationName(created) };
 }
 

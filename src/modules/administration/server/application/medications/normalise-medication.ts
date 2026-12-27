@@ -1,8 +1,6 @@
-import type { CodeableConcept, Reference } from "@/modules/shared/entities/fhir";
+import type { Reference } from "@/modules/shared/entities/fhir";
+import { hasConcept } from "../../../entities/medication";
 import type { MedicationCommand } from "../../domain/medications.service";
-
-const hasConcept = (c: CodeableConcept): boolean =>
-  Boolean(c.text.trim() || c.coding.some((item) => Boolean(item.code.trim() || item.display.trim())));
 
 const hasRef = (r: Reference): boolean => Boolean(r.reference.trim() || r.display.trim());
 
@@ -15,6 +13,7 @@ export function normaliseMedication(command: MedicationCommand): MedicationComma
       display: command.manufacturer.display.trim(),
     },
     amount: {
+      ...command.amount,
       numeratorValue: command.amount.numeratorValue.trim(),
       numeratorUnit: command.amount.numeratorUnit.trim(),
       denominatorValue: command.amount.denominatorValue.trim(),

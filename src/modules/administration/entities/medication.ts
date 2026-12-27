@@ -18,14 +18,14 @@ const optionalNumberString = z
   .trim()
   .max(40)
   .refine((v) => v === "" || (!Number.isNaN(Number(v)) && Number.isFinite(Number(v))), {
-    message: "Must be a valid number",
+    message: "validation.invalidType",
   });
 
-const hasConcept = (c: z.infer<typeof CodeableConceptSchema>): boolean =>
+export const hasConcept = (c: z.infer<typeof CodeableConceptSchema>): boolean =>
   Boolean(c.text.trim() || c.coding.some((item) => Boolean(item.code.trim() || item.display.trim())));
 
 const RequiredCodeableConceptSchema = CodeableConceptSchema.refine(hasConcept, {
-  message: "At least a text or code is required",
+  message: "validation.required",
 });
 
 export const MedicationRatioSchema = z.object({
@@ -33,6 +33,12 @@ export const MedicationRatioSchema = z.object({
   numeratorUnit: z.string().trim().max(40),
   denominatorValue: optionalNumberString,
   denominatorUnit: z.string().trim().max(40),
+  // The code and code system of each unit (UCUM). The form does not show them: they are read and written back so an edit
+  // does not strip them, and the form drops them when the unit is typed over.
+  numeratorCode: z.string().trim().max(64),
+  numeratorSystem: z.string().trim().max(200),
+  denominatorCode: z.string().trim().max(64),
+  denominatorSystem: z.string().trim().max(200),
 });
 export type MedicationRatioForm = z.infer<typeof MedicationRatioSchema>;
 
@@ -45,6 +51,10 @@ export const MedicationIngredientSchema = z
     strengthNumeratorUnit: z.string().trim().max(40),
     strengthDenominatorValue: optionalNumberString,
     strengthDenominatorUnit: z.string().trim().max(40),
+    strengthNumeratorCode: z.string().trim().max(64),
+    strengthNumeratorSystem: z.string().trim().max(200),
+    strengthDenominatorCode: z.string().trim().max(64),
+    strengthDenominatorSystem: z.string().trim().max(200),
   })
   .refine(
     (ing) => {
@@ -56,7 +66,7 @@ export const MedicationIngredientSchema = z
       const hasItem = hasConcept(ing.itemCodeableConcept) || Boolean(ing.itemReference.reference || ing.itemReference.display);
       return !hasAnyField || hasItem;
     },
-    { message: "Ingredient item is required when strength is specified", path: ["itemCodeableConcept"] },
+    { message: "validation.required", path: ["itemCodeableConcept"] },
   );
 export type MedicationIngredient = z.infer<typeof MedicationIngredientSchema>;
 
@@ -117,6 +127,10 @@ export const emptyMedicationRatio = (): MedicationRatioForm => ({
   numeratorUnit: "",
   denominatorValue: "",
   denominatorUnit: "",
+  numeratorCode: "",
+  numeratorSystem: "",
+  denominatorCode: "",
+  denominatorSystem: "",
 });
 
 export const emptyMedicationIngredient = (): MedicationIngredient => ({
@@ -127,6 +141,10 @@ export const emptyMedicationIngredient = (): MedicationIngredient => ({
   strengthNumeratorUnit: "",
   strengthDenominatorValue: "",
   strengthDenominatorUnit: "",
+  strengthNumeratorCode: "",
+  strengthNumeratorSystem: "",
+  strengthDenominatorCode: "",
+  strengthDenominatorSystem: "",
 });
 
 /** A new Medication: active by default, fresh arrays. */

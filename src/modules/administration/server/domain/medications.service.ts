@@ -24,7 +24,7 @@ export interface MedicationsService {
   /** One record for the quick-view drawer: the entity and its FHIR JSON, from one read. */
   view(actor: Actor, id: string): Promise<ResourceView<Medication>>;
   create(actor: Actor, input: MedicationCommand): Promise<Medication>;
-  createFromJson(actor: Actor, fhir: Record<string, unknown>): Promise<Medication>;
+  createFromFhir(actor: Actor, resource: Record<string, unknown>): Promise<Medication>;
   update(actor: Actor, id: string, input: MedicationCommand): Promise<Medication>;
   delete(actor: Actor, id: string): Promise<void>;
 }

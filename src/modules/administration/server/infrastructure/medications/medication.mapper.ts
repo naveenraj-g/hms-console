@@ -17,37 +17,47 @@ import type { MedicationNode } from "./medication.documents";
 
 /** FHIR R4 Medication <-> our Medication. All FHIR knowledge lives here. */
 
-const quantityToFhir = (value: string, unit: string): Record<string, unknown> | undefined => {
+type QuantityNode = { value?: number | string | null; unit?: string | null; system?: string | null; code?: string | null } | null | undefined;
+
+const quantityToFhir = (value: string, unit: string, code: string, system: string): Record<string, unknown> | undefined => {
   const num = value !== "" ? Number(value) : undefined;
   return compact({
     value: num !== undefined && Number.isFinite(num) ? num : undefined,
     unit: unit || undefined,
+    // A code without its system is not valid FHIR, so both or neither are written.
+    system: code && system ? system : undefined,
+    code: code && system ? code : undefined,
   });
 };
 
-const ratioToFhir = (
-  numValue: string,
-  numUnit: string,
-  denValue: string,
-  denUnit: string,
-): Record<string, unknown> | undefined =>
+type RatioForm = {
+  numeratorValue: string;
+  numeratorUnit: string;
+  numeratorCode: string;
+  numeratorSystem: string;
+  denominatorValue: string;
+  denominatorUnit: string;
+  denominatorCode: string;
+  denominatorSystem: string;
+};
+
+const ratioToFhir = (r: RatioForm): Record<string, unknown> | undefined =>
   compact({
-    numerator: quantityToFhir(numValue, numUnit),
-    denominator: quantityToFhir(denValue, denUnit),
+    numerator: quantityToFhir(r.numeratorValue, r.numeratorUnit, r.numeratorCode, r.numeratorSystem),
+    denominator: quantityToFhir(r.denominatorValue, r.denominatorUnit, r.denominatorCode, r.denominatorSystem),
   });
 
-const ratioFromFhir = (
-  r?: {
-    numerator?: { value?: number | string | null; unit?: string | null } | null;
-    denominator?: { value?: number | string | null; unit?: string | null } | null;
-  } | null,
-): MedicationRatioForm => ({
-  numeratorValue:
-    r?.numerator?.value !== undefined && r?.numerator?.value !== null ? String(r.numerator.value) : "",
+const stringOf = (value: number | string | null | undefined): string => (value !== undefined && value !== null ? String(value) : "");
+
+const ratioFromFhir = (r?: { numerator?: QuantityNode; denominator?: QuantityNode } | null): MedicationRatioForm => ({
+  numeratorValue: stringOf(r?.numerator?.value),
   numeratorUnit: r?.numerator?.unit ?? "",
-  denominatorValue:
-    r?.denominator?.value !== undefined && r?.denominator?.value !== null ? String(r.denominator.value) : "",
+  numeratorCode: r?.numerator?.code ?? "",
+  numeratorSystem: r?.numerator?.system ?? "",
+  denominatorValue: stringOf(r?.denominator?.value),
   denominatorUnit: r?.denominator?.unit ?? "",
+  denominatorCode: r?.denominator?.code ?? "",
+  denominatorSystem: r?.denominator?.system ?? "",
 });
 
 export function toMedication(raw: MedicationNode): Medication {
@@ -75,6 +85,10 @@ export function toMedication(raw: MedicationNode): Medication {
         strengthNumeratorUnit: strength.numeratorUnit,
         strengthDenominatorValue: strength.denominatorValue,
         strengthDenominatorUnit: strength.denominatorUnit,
+        strengthNumeratorCode: strength.numeratorCode,
+        strengthNumeratorSystem: strength.numeratorSystem,
+        strengthDenominatorCode: strength.denominatorCode,
+        strengthDenominatorSystem: strength.denominatorSystem,
       };
     }),
     batch: { lotNumber: node.batch?.lotNumber ?? "", expirationDate: node.batch?.expirationDate ?? "" },
@@ -97,12 +111,7 @@ function toFhirElements(form: TMedicationForm): Record<string, unknown> {
     code: codeableConceptToFhir(form.code),
     form: codeableConceptToFhir(form.form),
     manufacturer,
-    amount: ratioToFhir(
-      form.amount.numeratorValue,
-      form.amount.numeratorUnit,
-      form.amount.denominatorValue,
-      form.amount.denominatorUnit,
-    ),
+    amount: ratioToFhir(form.amount),
     identifier: listToFhir(form.identifier, identifierToFhir),
     ingredient: listToFhir(form.ingredients, (ing) =>
       compact({
@@ -112,12 +121,16 @@ function toFhirElements(form: TMedicationForm): Record<string, unknown> {
           display: ing.itemReference.display || undefined,
         }),
         isActive: ing.isActive,
-        strength: ratioToFhir(
-          ing.strengthNumeratorValue,
-          ing.strengthNumeratorUnit,
-          ing.strengthDenominatorValue,
-          ing.strengthDenominatorUnit,
-        ),
+        strength: ratioToFhir({
+          numeratorValue: ing.strengthNumeratorValue,
+          numeratorUnit: ing.strengthNumeratorUnit,
+          numeratorCode: ing.strengthNumeratorCode,
+          numeratorSystem: ing.strengthNumeratorSystem,
+          denominatorValue: ing.strengthDenominatorValue,
+          denominatorUnit: ing.strengthDenominatorUnit,
+          denominatorCode: ing.strengthDenominatorCode,
+          denominatorSystem: ing.strengthDenominatorSystem,
+        }),
       }),
     ),
     batch,
