@@ -1,11 +1,8 @@
 import { Suspense } from "react";
+import { BackLink } from "@/modules/shared/client/navigation/back-link";
 import { notFound } from "next/navigation";
-import { ArrowLeftIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Link } from "@/i18n/navigation";
-import { cn } from "@/lib/utils";
 import { isPatientId } from "@/modules/patients/entities/paths";
 import { PatientSummary } from "@/modules/patients/server/patient-summary";
 import { appointmentPaths } from "@/modules/scheduling/entities/paths";
@@ -21,9 +18,7 @@ export default async function PatientAppointmentsLayout({ children, params }: Pr
     <div className="flex w-full flex-col gap-4 p-6">
       {/* One line, so the doctors and times get the height. */}
       <header className="flex items-center gap-3 border-b pb-3">
-        <Link href={appointmentPaths.list} aria-label={t("back")} title={t("back")} className={cn(buttonVariants({ variant: "ghost", size: "icon-sm" }))}>
-          <ArrowLeftIcon aria-hidden="true" />
-        </Link>
+        <BackLink fallbackHref={appointmentPaths.list} label={t("back")} />
         <Suspense fallback={<Skeleton className="h-7 w-96 max-w-full" />}>
           <Identity params={params} />
         </Suspense>

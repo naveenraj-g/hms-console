@@ -14,6 +14,8 @@ export const CHARGE_SYSTEM = "urn:hms:charge";
  * Where the order is in the billing, from the billing desk's charges and invoices: nothing charged yet, charged or invoiced
  * but not paid, or paid. `unknown` when the records could not be read: the desk then treats it as not paid.
  */
+/** The payment states a table can be filtered by (`unknown` is not offered: it only means the billing records could not be read). */
+export const PAYMENT_STATES = ["not-billed", "awaiting", "paid"] as const;
 export type PaymentState = "not-billed" | "awaiting" | "paid" | "unknown";
 
 /** The laboratory's answer to an order. */

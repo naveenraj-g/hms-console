@@ -74,7 +74,6 @@
     "bookedDetail": "{doctor}, {when}",
     "walkIn": {
       "title": "अपॉइंटमेंट बुक करें",
-      "intro": "डॉक्टर चुनें। मरीज़ पहले से चुना हुआ है।",
       "patient": "मरीज़",
       "doctor": "डॉक्टर",
       "status": "स्थिति",

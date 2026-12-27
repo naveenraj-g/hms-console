@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
+import { DataTableDateRangeFilter } from "./data-table-date-range-filter";
 import { DataTableFacetedFilter } from "./data-table-faceted-filter";
 import { DataTableLayoutToggle } from "./data-table-layout-toggle";
 import { DataTableViewOptions } from "./data-table-view-options";
@@ -43,7 +44,7 @@ export function DataTableToolbar<TData extends RowData>({
   // The input is bound straight to the table state. Server tables keep that state in the URL
   // (nuqs updates it instantly and debounces the server request), so no local draft is needed.
   const search = String(table.state.globalFilter ?? "");
-  const filterColumns = table.getAllLeafColumns().filter((c) => c.columnDef.meta?.filter?.variant === "multiSelect");
+  const filterColumns = table.getAllLeafColumns().filter((c) => c.columnDef.meta?.filter !== undefined);
   const hasActiveFilters = search !== "" || table.state.columnFilters.length > 0;
 
   function reset() {
@@ -71,15 +72,12 @@ export function DataTableToolbar<TData extends RowData>({
         </div>
       ) : null}
 
-      {filterColumns.map((column) => (
-        <DataTableFacetedFilter
-          key={column.id}
-          column={column}
-          title={column.columnDef.meta?.label ?? column.id}
-          options={column.columnDef.meta?.filter?.options ?? []}
-          display={column.columnDef.meta?.filter?.display}
-        />
-      ))}
+      {filterColumns.map((column) => {
+        const filter = column.columnDef.meta?.filter;
+        const title = column.columnDef.meta?.label ?? column.id;
+        if (filter?.variant === "dateRange") return <DataTableDateRangeFilter key={column.id} column={column} title={title} />;
+        return <DataTableFacetedFilter key={column.id} column={column} title={title} options={filter?.options ?? []} display={filter?.display} />;
+      })}
 
       {hasActiveFilters && (
         <Button variant="ghost" size="sm" onClick={reset}>

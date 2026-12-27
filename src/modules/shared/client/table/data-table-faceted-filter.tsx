@@ -22,28 +22,33 @@ import { cn } from "@/lib/utils";
 import type { DataTableFeatures } from "./features";
 import type { Option } from "./types";
 
-/** Multi-select filter for one column. The selection is a `string[]` in the column filter state. */
-export function DataTableFacetedFilter<TData extends RowData, TValue>({
-  column,
+/**
+ * The multi-select control: a button and a list of options. `selected` is the chosen values, `onChange` gets the new list
+ * (empty clears it). It owns no state, so the state can be a column filter (client tables) or the address (server pages).
+ */
+export function FacetedFilter({
   title,
   options,
   display = "labels",
+  selected: chosen,
+  onChange,
 }: {
-  column: Column<DataTableFeatures, TData, TValue>;
   /** Already translated, e.g. "Status". */
   title: string;
   options: Option[];
   /** "labels": show the chosen names. "count": show only how many are chosen. */
   display?: "labels" | "count";
+  selected: string[];
+  onChange: (next: string[]) => void;
 }) {
   const t = useTranslations("table.filter");
-  const selected = new Set((column.getFilterValue() as string[] | undefined) ?? []);
+  const selected = new Set(chosen);
 
   function toggle(value: string) {
     const next = new Set(selected);
     if (next.has(value)) next.delete(value);
     else next.add(value);
-    column.setFilterValue(next.size ? [...next] : undefined);
+    onChange([...next]);
   }
 
   return (
@@ -106,7 +111,7 @@ export function DataTableFacetedFilter<TData extends RowData, TValue>({
               <>
                 <CommandSeparator />
                 <CommandGroup>
-                  <CommandItem onSelect={() => column.setFilterValue(undefined)} className="justify-center">
+                  <CommandItem onSelect={() => onChange([])} className="justify-center">
                     {t("clear")}
                   </CommandItem>
                 </CommandGroup>
@@ -116,5 +121,28 @@ export function DataTableFacetedFilter<TData extends RowData, TValue>({
         </Command>
       </PopoverContent>
     </Popover>
+  );
+}
+
+/** The multi-select filter of a column whose state lives in the table: `string[]` in the column filter state. */
+export function DataTableFacetedFilter<TData extends RowData, TValue>({
+  column,
+  title,
+  options,
+  display,
+}: {
+  column: Column<DataTableFeatures, TData, TValue>;
+  title: string;
+  options: Option[];
+  display?: "labels" | "count";
+}) {
+  return (
+    <FacetedFilter
+      title={title}
+      options={options}
+      display={display}
+      selected={(column.getFilterValue() as string[] | undefined) ?? []}
+      onChange={(next) => column.setFilterValue(next.length ? next : undefined)}
+    />
   );
 }

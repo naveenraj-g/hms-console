@@ -7,6 +7,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("pathology.title") };
 }
 
-export default function PathologyPatientPage({ params }: PageProps<"/[locale]/laboratory/pathology/[patientId]">) {
-  return <LabBenchPage discipline="pathology" params={params} />;
+export default function PathologyPatientPage({ params, searchParams }: PageProps<"/[locale]/laboratory/pathology/[patientId]">) {
+  return <LabBenchPage discipline="pathology" params={params} searchParams={searchParams} />;
 }

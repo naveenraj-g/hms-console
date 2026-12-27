@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { inDateRange, matchesList } from "@/modules/shared/entities/table/url-filters";
 import { isFhirId } from "./pharmacy-patient";
 
 /** A medicine's charge names the prescription it was made for by this identifier (system, then the MedicationRequest id as the value). The billing desk writes it. */
@@ -96,4 +97,22 @@ export interface PrescriptionPatient {
   name: string;
   /** The patient's number, gender and age in one line. */
   details: string;
+}
+
+/** The payment states and pharmacy decisions a prescription table can be filtered by (`not-prepared` is no dispense yet). */
+export const PAYMENT_FILTER_STATES = ["not-billed", "awaiting", "paid"] as const;
+export const DECISION_FILTERS = ["not-prepared", ...DISPENSE_STATUSES] as const;
+
+/** The filters of the prescriptions table: read from the address by the server, which applies them before it sends the rows. */
+export interface PrescriptionFilters {
+  payment: string[];
+  decision: string[];
+  /** The "from~to" range the prescription was written in. */
+  prescribed: string;
+}
+
+export function filterPrescriptions(prescriptions: Prescription[], filters: PrescriptionFilters): Prescription[] {
+  return prescriptions.filter(
+    (item) => matchesList(item.payment, filters.payment) && matchesList(item.dispense?.status ?? "not-prepared", filters.decision) && inDateRange(item.orderedAt, filters.prescribed),
+  );
 }

@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
+import { BackLink } from "@/modules/shared/client/navigation/back-link";
 import { Suspense } from "react";
-import { ArrowLeftIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { buttonVariants } from "@/components/ui/button";
-import { Link } from "@/i18n/navigation";
-import { cn } from "@/lib/utils";
 import { PatientLookupTable } from "@/modules/patients/client/patients/tables/patient-lookup-table";
 import { patientsQueryConfig } from "@/modules/patients/entities/patient";
 import { listPatientsController } from "@/modules/patients/server/interface-adapters/patients";
@@ -29,9 +26,7 @@ export default async function ChoosePatientPage({ searchParams }: Props) {
   return (
     <div className="flex w-full flex-col gap-6 p-6">
       <header className="flex items-start gap-3">
-        <Link href={appointmentPaths.list} aria-label={t("back")} title={t("back")} className={cn(buttonVariants({ variant: "ghost", size: "icon-sm" }), "mt-1")}>
-          <ArrowLeftIcon aria-hidden="true" />
-        </Link>
+        <BackLink fallbackHref={appointmentPaths.list} label={t("back")} className="mt-1" />
         <div className="flex flex-col gap-1">
           <h1 className="text-2xl font-semibold">{t("choose.title")}</h1>
           <p className="max-w-2xl text-sm text-muted-foreground">{t("choose.intro")}</p>

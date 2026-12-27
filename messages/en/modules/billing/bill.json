@@ -102,7 +102,10 @@
         "hint": "List price: {price}. Typing the list price again takes the change away.",
         "reasonRequired": "Write why the price is changed."
       },
-      "quantity": "× {count} {unit}"
+      "quantity": "× {count} {unit}",
+      "filters": {
+        "added": "Added"
+      }
     },
     "invoices": {
       "title": "Invoices",

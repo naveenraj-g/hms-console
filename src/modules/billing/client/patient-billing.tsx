@@ -14,14 +14,16 @@ import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "@/components/ui/toast";
 import { useDateTime } from "@/modules/shared/client/datetime/use-date-time";
-import { DataTable, DataTableColumnHeader, DataTableToolbar, createDataTableColumnHelper, useDataTable } from "@/modules/shared/client/table";
+import { DataTable, DataTableColumnHeader, DataTableToolbar, DataTableUrlFilters, createDataTableColumnHelper, useDataTable } from "@/modules/shared/client/table";
 import type { ActionError } from "@/modules/shared/entities/errors";
 import { humanizeCode } from "@/modules/shared/entities/humanize";
 import { InvoiceDialog } from "./invoice-dialog";
 import type { InvoicePatient } from "../entities/invoice-document";
 import { statusTone } from "@/modules/shared/entities/status-tone";
 import {
+  BILL_STATES,
   CURRENCY,
+  INVOICE_STATUSES,
   PAYMENT_METHODS,
   type AddMedicinesToBillInput,
   type AddToBillInput,
@@ -159,7 +161,17 @@ function OrdersTab({ patientId, orders, actions, onAdded }: { patientId: string;
     <div className="flex flex-col gap-3">
       <p className="text-sm text-muted-foreground">{t("hint")}</p>
       <Problem text={problem} />
-      <DataTable table={table} label={t("title")} grid layoutKey="bill-orders-layout" toolbar={<DataTableToolbar table={table} searchPlaceholder={t("searchPlaceholder")} />} />
+      <DataTable table={table} label={t("title")} grid layoutKey="bill-orders-layout" toolbar={
+          <DataTableToolbar table={table} searchPlaceholder={t("searchPlaceholder")}>
+            {/* The filters are in the address: the server reads and sends only the matching rows. */}
+            <DataTableUrlFilters
+              filters={[
+                { kind: "range", param: "orderDate", title: t("columns.ordered") },
+                { kind: "list", param: "orderState", title: t("columns.state"), options: BILL_STATES.map((state) => ({ value: state, label: t(`state.${state}`) })) },
+              ]}
+            />
+          </DataTableToolbar>
+        } />
       <div>
         <Button type="button" disabled={busy || chosen.size === 0} onClick={() => run(() => actions.addToBill({ patientId, orderIds: [...chosen] }), t("added"), () => {
           setChosen(new Set());
@@ -282,7 +294,17 @@ function MedicinesTab({ patientId, medicines, actions, onAdded }: { patientId: s
     <div className="flex flex-col gap-3">
       <p className="text-sm text-muted-foreground">{t("hint")}</p>
       <Problem text={problem} />
-      <DataTable table={table} label={t("title")} grid layoutKey="bill-medicines-layout" toolbar={<DataTableToolbar table={table} searchPlaceholder={t("searchPlaceholder")} />} />
+      <DataTable table={table} label={t("title")} grid layoutKey="bill-medicines-layout" toolbar={
+          <DataTableToolbar table={table} searchPlaceholder={t("searchPlaceholder")}>
+            {/* The filters are in the address: the server reads and sends only the matching rows. */}
+            <DataTableUrlFilters
+              filters={[
+                { kind: "range", param: "medDate", title: t("columns.ordered") },
+                { kind: "list", param: "medState", title: t("columns.state"), options: BILL_STATES.map((state) => ({ value: state, label: t(`state.${state}`) })) },
+              ]}
+            />
+          </DataTableToolbar>
+        } />
       <div>
         <Button type="button" disabled={busy || ids.length === 0} onClick={add}>
           {busy ? saving : t("add", { count: ids.length })}
@@ -401,7 +423,16 @@ function ChargesTab({ patientId, kind, charges, actions, onIssued }: { patientId
   return (
     <div className="flex flex-col gap-3">
       <Problem text={problem} />
-      <DataTable table={table} label={t("title")} grid layoutKey="bill-charges-layout" toolbar={<DataTableToolbar table={table} searchPlaceholder={t("searchPlaceholder")} />} />
+      <DataTable table={table} label={t("title")} grid layoutKey="bill-charges-layout" toolbar={
+          <DataTableToolbar table={table} searchPlaceholder={t("searchPlaceholder")}>
+            {/* The filters are in the address: the server reads and sends only the matching rows. */}
+            <DataTableUrlFilters
+              filters={[
+                { kind: "range", param: "chargeDate", title: t("filters.added") },
+              ]}
+            />
+          </DataTableToolbar>
+        } />
       <p className="flex items-center justify-between rounded-xl border bg-card px-4 py-3">
         <span className="font-semibold">{t("total")}</span>
         <span className="text-base font-semibold whitespace-nowrap">{money(total)}</span>
@@ -544,7 +575,17 @@ function InvoicesTab({ patientId, patient, invoices, actions }: { patientId: str
 
   return (
     <div className="flex flex-col gap-3">
-      <DataTable table={table} label={t("title")} grid layoutKey="bill-invoices-layout" toolbar={<DataTableToolbar table={table} searchPlaceholder={t("searchPlaceholder")} />} />
+      <DataTable table={table} label={t("title")} grid layoutKey="bill-invoices-layout" toolbar={
+          <DataTableToolbar table={table} searchPlaceholder={t("searchPlaceholder")}>
+            {/* The filters are in the address: the server reads and sends only the matching rows. */}
+            <DataTableUrlFilters
+              filters={[
+                { kind: "range", param: "invoiceDate", title: t("columns.date") },
+                { kind: "list", param: "invoiceStatus", title: t("columns.status"), options: INVOICE_STATUSES.map((status) => ({ value: status, label: t(`status.${status}`) })) },
+              ]}
+            />
+          </DataTableToolbar>
+        } />
       {viewing ? <InvoiceDialog key={viewing.id} invoice={viewing} patient={patient} money={money} onClose={() => setViewing(null)} /> : null}
       {paying ? <PayDialog key={paying.id} patientId={patientId} invoice={paying} actions={actions} onClose={() => setPaying(null)} /> : null}
     </div>

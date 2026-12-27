@@ -7,6 +7,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("inpatients.title") };
 }
 
-export default function DoctorInpatientsPage() {
-  return <WorklistPage view="inpatients" />;
+export default function DoctorInpatientsPage({ searchParams }: PageProps<"/[locale]/practitioner/inpatients">) {
+  return <WorklistPage view="inpatients" searchParams={searchParams} />;
 }

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { inDateRange, matchesList } from "@/modules/shared/entities/table/url-filters";
 import { isFhirId } from "./billing-patient";
 
 export const CURRENCY = "INR";
@@ -18,7 +19,10 @@ export interface OrderPrice {
 }
 
 /** Where an order is in the billing: not yet charged, on the bill being made, on an issued invoice, or paid. */
-export type BillState = "not-charged" | "charged" | "invoiced" | "paid";
+export const BILL_STATES = ["not-charged", "charged", "invoiced", "paid"] as const;
+export type BillState = (typeof BILL_STATES)[number];
+/** The invoice statuses a table can be filtered by (the others are rare corrections). */
+export const INVOICE_STATUSES = ["issued", "balanced"] as const;
 
 /** One test or scan the doctor ordered, with its price and its billing state. */
 export interface BillOrder {
@@ -185,3 +189,24 @@ export type BillingSoonArea = keyof typeof BILLING_SOON;
 export const BILLING_MENU_KEY: Record<BillingKind, string> = { order: "billing-lab-orders:read", medicine: "billing-medications:read" };
 
 export { isFhirId };
+
+/** The filters of the billing tables: read from the address by the server, which applies them before it sends the rows. */
+export interface BillingFilters {
+  orderState: string[];
+  orderDate: string;
+  medState: string[];
+  medDate: string;
+  chargeDate: string;
+  invoiceStatus: string[];
+  invoiceDate: string;
+}
+
+/** Narrows one patient's billing by the page's filters (state or status lists, and date ranges). */
+export function filterBilling(billing: PatientBilling, filters: BillingFilters): PatientBilling {
+  return {
+    orders: billing.orders.filter((order) => matchesList(order.state, filters.orderState) && inDateRange(order.orderedAt, filters.orderDate)),
+    medicines: billing.medicines.filter((medicine) => matchesList(medicine.state, filters.medState) && inDateRange(medicine.orderedAt, filters.medDate)),
+    charges: billing.charges.filter((charge) => inDateRange(charge.enteredAt, filters.chargeDate)),
+    invoices: billing.invoices.filter((invoice) => matchesList(invoice.status, filters.invoiceStatus) && inDateRange(invoice.date, filters.invoiceDate)),
+  };
+}

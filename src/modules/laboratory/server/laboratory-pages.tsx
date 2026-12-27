@@ -2,6 +2,8 @@ import "server-only";
 
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
+import { readListFilter, readRangeFilter } from "@/modules/shared/entities/table/url-filters";
+import { PAYMENT_STATES } from "../entities/lab-order";
 import { Skeleton } from "@/components/ui/skeleton";
 import { DataTableSkeleton } from "@/modules/shared/client/table";
 import type { Discipline } from "@/modules/shared/entities/diagnostics/order";
@@ -53,30 +55,33 @@ async function List({ discipline, searchParams }: { discipline: Discipline; sear
 }
 
 /** One patient and their tests at one desk. */
-export function LabBenchPage({ discipline, params }: { discipline: Discipline; params: Promise<{ patientId: string }> }) {
+export function LabBenchPage({ discipline, params, searchParams }: { discipline: Discipline; params: Promise<{ patientId: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   return (
     <div className="mx-auto w-full max-w-7xl p-6">
       <Suspense fallback={<Skeleton className="h-96 w-full" />}>
-        <Patient discipline={discipline} params={params} />
+        <Patient discipline={discipline} params={params} searchParams={searchParams} />
       </Suspense>
     </div>
   );
 }
 
-async function Patient({ discipline, params }: { discipline: Discipline; params: Promise<{ patientId: string }> }) {
+async function Patient({ discipline, params, searchParams }: { discipline: Discipline; params: Promise<{ patientId: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { patientId } = await params;
   await requirePermission(`laboratory-${discipline}:read`);
+  // The filters are in the address; the server applies them before it sends the orders.
+  const query = await searchParams;
+  const filters = { ordered: readRangeFilter(query, "ordered"), payment: readListFilter(query, "payment", PAYMENT_STATES) };
 
-  return <PatientOrders discipline={discipline} patientId={patientId} />;
+  return <PatientOrders discipline={discipline} patientId={patientId} filters={filters} />;
 }
 
 /** One patient and every order of theirs at this desk (to accept, accepted, completed, declined). */
-async function PatientOrders({ discipline, patientId }: { discipline: Discipline; patientId: string }) {
+async function PatientOrders({ discipline, patientId, filters }: { discipline: Discipline; patientId: string; filters: { ordered: string; payment: string[] } }) {
   const t = await getTranslations("laboratory.patients");
   return (
     <LabGate>
       {async () => {
-        const result = await loadForPage(() => getPatientDeskController(discipline, patientId));
+        const result = await loadForPage(() => getPatientDeskController(discipline, patientId, filters));
         if (result.error) return <FormServerError error={result.error} />;
         const { patient, orders } = result.data;
         return (
@@ -91,7 +96,7 @@ async function PatientOrders({ discipline, patientId }: { discipline: Discipline
                 {[patient.identifier, patient.gender ? humanizeCode(patient.gender) : "", patient.age ? t("years", { age: patient.age }) : ""].filter(Boolean).join(" · ")}
               </p>
             </header>
-            <OrdersList orders={orders} respond={respondToOrderAction} hidePatient discipline={discipline} />
+            <OrdersList orders={orders} respond={respondToOrderAction} hidePatient discipline={discipline} dateFilter />
           </div>
         );
       }}

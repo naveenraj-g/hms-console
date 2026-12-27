@@ -1,3 +1,4 @@
+import { inDateRange, matchesList } from "@/modules/shared/entities/table/url-filters";
 /** Appointment statuses a nurse sees: waiting for the nurse or the doctor (booked, arrived) and already seen (fulfilled). */
 export const NURSE_VISIT_STATUSES = ["arrived", "booked", "fulfilled"] as const;
 export type NurseVisitStatus = (typeof NURSE_VISIT_STATUSES)[number];
@@ -28,3 +29,13 @@ export interface TodaysVisits {
   visits: NurseVisit[];
   today: string;
 }
+
+/** The statuses and the time range the nurse's table can be filtered by, read from the address by the server. */
+export interface NurseVisitFilters {
+  status: string[];
+  /** The "from~to" range of the appointment time (today's date and time). */
+  time: string;
+}
+
+export const filterVisits = (visits: NurseVisit[], filters: NurseVisitFilters): NurseVisit[] =>
+  visits.filter((visit) => matchesList(visit.status, filters.status) && inDateRange(visit.start, filters.time));

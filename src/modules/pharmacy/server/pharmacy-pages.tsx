@@ -13,7 +13,8 @@ import { requirePermission } from "@/modules/shared/server/auth/require-permissi
 import { loadForPage } from "@/modules/shared/server/errors/page-query";
 import { PatientsTable } from "../client/patients-table";
 import { PrescriptionsList } from "../client/prescriptions-list";
-import { pharmacyPaths } from "../entities/pharmacy";
+import { readListFilter, readRangeFilter } from "@/modules/shared/entities/table/url-filters";
+import { DECISION_FILTERS, PAYMENT_FILTER_STATES, filterPrescriptions, pharmacyPaths } from "../entities/pharmacy";
 import { pharmacyPatientsQueryConfig } from "../entities/pharmacy-patient";
 import { dispensePrescriptionAction, preparePrescriptionAction } from "./actions/prescriptions";
 import { getPatientPrescriptionsController } from "./interface-adapters/prescriptions";
@@ -54,26 +55,34 @@ async function List({ searchParams }: { searchParams: SearchParams }) {
 }
 
 /** One patient: their prescriptions, whether each is paid, and handing them over. */
-export function PharmacyPatientPage({ params }: { params: Promise<{ patientId: string }> }) {
+export function PharmacyPatientPage({ params, searchParams }: { params: Promise<{ patientId: string }>; searchParams: SearchParams }) {
   return (
     <div className="mx-auto w-full max-w-7xl p-6">
       <Suspense fallback={<Skeleton className="h-96 w-full" />}>
-        <PatientPrescriptionsPage params={params} />
+        <PatientPrescriptionsPage params={params} searchParams={searchParams} />
       </Suspense>
     </div>
   );
 }
 
-async function PatientPrescriptionsPage({ params }: { params: Promise<{ patientId: string }> }) {
+async function PatientPrescriptionsPage({ params, searchParams }: { params: Promise<{ patientId: string }>; searchParams: SearchParams }) {
   const { patientId } = await params;
   await requirePermission(PERMISSION);
+  // The filters are in the address; the server applies them before it sends the rows.
+  const query = await searchParams;
+  const filters = {
+    payment: readListFilter(query, "payment", PAYMENT_FILTER_STATES),
+    decision: readListFilter(query, "decision", DECISION_FILTERS),
+    prescribed: readRangeFilter(query, "prescribed"),
+  };
   const t = await getTranslations("pharmacy.prescriptions");
   return (
     <PharmacyGate>
       {async () => {
         const result = await loadForPage(() => getPatientPrescriptionsController(patientId));
         if (result.error) return <FormServerError error={result.error} />;
-        const { patient, prescriptions } = result.data;
+        const { patient } = result.data;
+        const prescriptions = filterPrescriptions(result.data.prescriptions, filters);
         return (
           <div className="flex flex-col gap-6">
             <header className="flex flex-col gap-2">

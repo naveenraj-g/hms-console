@@ -10,7 +10,18 @@
       "selected": "{count} selected",
       "none": "No options found.",
       "clear": "Clear filter",
-      "searchIn": "Filter {label}"
+      "searchIn": "Filter {label}",
+      "dateRange": {
+        "today": "Today",
+        "last7": "Last 7 days",
+        "last30": "Last 30 days",
+        "from": "From",
+        "to": "To",
+        "clear": "Clear dates",
+        "between": "{from} to {to}",
+        "since": "From {from}",
+        "until": "Until {to}"
+      }
     },
     "view": {
       "trigger": "View",

@@ -34,7 +34,6 @@ export default async function BookAppointmentPage({ params }: Props) {
     <section className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
         <h2 className="text-lg font-semibold">{t("walkIn.title")}</h2>
-        <p className="text-sm text-muted-foreground">{t("walkIn.intro")}</p>
       </div>
       <Suspense fallback={<Skeleton className="h-96 w-full" />}>
         <Content params={params} />

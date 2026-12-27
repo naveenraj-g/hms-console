@@ -74,7 +74,6 @@
     "bookedDetail": "{doctor}, {when}",
     "walkIn": {
       "title": "Book appointment",
-      "intro": "Choose the doctor. The patient is already selected.",
       "patient": "Patient",
       "doctor": "Doctor",
       "status": "Status",

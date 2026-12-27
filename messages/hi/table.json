@@ -10,7 +10,18 @@
       "selected": "{count} चुने गए",
       "none": "कोई विकल्प नहीं मिला।",
       "clear": "फ़िल्टर साफ़ करें",
-      "searchIn": "{label} फ़िल्टर करें"
+      "searchIn": "{label} फ़िल्टर करें",
+      "dateRange": {
+        "today": "आज",
+        "last7": "पिछले 7 दिन",
+        "last30": "पिछले 30 दिन",
+        "from": "से",
+        "to": "तक",
+        "clear": "तारीख़ें हटाएँ",
+        "between": "{from} से {to}",
+        "since": "{from} से",
+        "until": "{to} तक"
+      }
     },
     "view": {
       "trigger": "दृश्य",

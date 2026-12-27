@@ -19,8 +19,15 @@ export class LabOrdersGraphqlService implements LabOrdersService {
     return (await readOrders(this.gateway, actor, [{ name: "status", value: "active,completed" }], PAGE)).orders;
   }
 
-  async listForPatient(actor: Actor, patientId: string): Promise<LabOrder[]> {
-    return (await readOrders(this.gateway, actor, [{ name: "patient", value: `Patient/${patientId}` }, { name: "status", value: "active,completed" }], PAGE, { payment: true })).orders;
+  async listForPatient(actor: Actor, patientId: string, ordered?: { from?: string; to?: string }): Promise<LabOrder[]> {
+    // The date range is part of the FHIR search (ServiceRequest.authoredOn), so only the orders in it are read.
+    const params = [
+      { name: "patient", value: `Patient/${patientId}` },
+      { name: "status", value: "active,completed" },
+      ...(ordered?.from ? [{ name: "authored", value: `ge${ordered.from}` }] : []),
+      ...(ordered?.to ? [{ name: "authored", value: `le${ordered.to}` }] : []),
+    ];
+    return (await readOrders(this.gateway, actor, params, PAGE, { payment: true })).orders;
   }
 
   async find(actor: Actor, id: string): Promise<LabOrder | null> {

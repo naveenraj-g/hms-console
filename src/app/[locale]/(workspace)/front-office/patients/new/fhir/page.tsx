@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
+import { BackLink } from "@/modules/shared/client/navigation/back-link";
 import { Suspense } from "react";
-import { ArrowLeftIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Link } from "@/i18n/navigation";
-import { cn } from "@/lib/utils";
 import { CreatePatientForm } from "@/modules/patients/client/patients/forms/fhir/create-patient-form";
 import { patientPaths } from "@/modules/patients/entities/paths";
 import { createPatientAction, createPatientFromJsonAction } from "@/modules/patients/server/actions/patients";
@@ -32,9 +29,7 @@ export default async function NewPatientFhirPage() {
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 p-6">
       <header className="flex items-start gap-3">
-        <Link href={patientPaths.create} aria-label={t("backToRegistration")} title={t("backToRegistration")} className={cn(buttonVariants({ variant: "ghost", size: "icon-sm" }), "mt-1")}>
-          <ArrowLeftIcon aria-hidden="true" />
-        </Link>
+        <BackLink fallbackHref={patientPaths.create} label={t("backToRegistration")} className="mt-1" />
         <div className="flex flex-col gap-1">
           <h1 className="text-2xl font-semibold">{t("detailedTitle")}</h1>
           <p className="max-w-2xl text-sm text-muted-foreground">{t("detailedIntro")}</p>

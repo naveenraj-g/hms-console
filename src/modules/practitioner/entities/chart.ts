@@ -1,3 +1,4 @@
+import { inDateRange, matchesList } from "@/modules/shared/entities/table/url-filters";
 import { clinicClock } from "@/modules/shared/entities/datetime";
 import type { Condition, MedicationRequest, Observation, QuestionnaireResponse, ServiceRequest } from "./fhir";
 
@@ -52,6 +53,33 @@ export const periodOf = (start: string, today: string): Period => {
   const day = clinicDay(start);
   return day === today ? "today" : day > today ? "upcoming" : "past";
 };
+
+/** The filters of the doctor's appointments list, read from the address by the server: the period, the statuses and the time range. */
+export interface VisitFilters {
+  period: Period;
+  status: string[];
+  /** The "from~to" range of the appointment time. */
+  start: string;
+}
+
+/**
+ * The appointments of the chosen period that match the other filters, in the order the doctor works: the ones still waiting
+ * (planned, arrived, in progress) first, finished ones after, each group by time with whoever came first at the top. The past
+ * reads newest first.
+ */
+export function filterAppointments(visits: Visit[], today: string, filters: VisitFilters): Visit[] {
+  const done = (visit: Visit) => (visit.chart.status === "finished" ? 1 : 0);
+  return visits
+    .filter((visit) => periodOf(visit.start, today) === filters.period && matchesList(visit.chart.status, filters.status) && inDateRange(visit.start, filters.start))
+    .sort((a, b) => (filters.period === "past" ? b.start.localeCompare(a.start) : done(a) - done(b) || a.start.localeCompare(b.start)));
+}
+
+/** How many appointments fall in each period (before the other filters), for the period buttons. */
+export const countByPeriod = (visits: Visit[], today: string): Record<Period, number> => ({
+  today: visits.filter((visit) => periodOf(visit.start, today) === "today").length,
+  upcoming: visits.filter((visit) => periodOf(visit.start, today) === "upcoming").length,
+  past: visits.filter((visit) => periodOf(visit.start, today) === "past").length,
+});
 
 export const NOTE_PARTS = ["subjective", "objective", "assessment", "plan"] as const;
 export type NotePart = (typeof NOTE_PARTS)[number];

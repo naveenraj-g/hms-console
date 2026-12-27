@@ -13,9 +13,9 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/toast";
 import { useDateTime } from "@/modules/shared/client/datetime/use-date-time";
-import { DataTable, DataTableColumnHeader, DataTableToolbar, createDataTableColumnHelper, useDataTable } from "@/modules/shared/client/table";
+import { DataTable, DataTableColumnHeader, DataTableToolbar, DataTableUrlFilters, createDataTableColumnHelper, useDataTable } from "@/modules/shared/client/table";
 import type { ActionError } from "@/modules/shared/entities/errors";
-import type { DispenseInput, PrepareInput, PrepareOutcome, Prescription, PrescriptionPatient } from "../entities/pharmacy";
+import { DECISION_FILTERS, PAYMENT_FILTER_STATES, type DispenseInput, type PrepareInput, type PrepareOutcome, type Prescription, type PrescriptionPatient } from "../entities/pharmacy";
 import { PrescriptionDialog } from "./prescription-dialog";
 
 const helper = createDataTableColumnHelper<Prescription>();
@@ -223,7 +223,18 @@ export function PrescriptionsList({ patientId, patient, prescriptions, actions }
           {problem}
         </p>
       ) : null}
-      <DataTable table={table} label={t("title")} grid toolbar={<DataTableToolbar table={table} searchPlaceholder={t("searchPlaceholder")} />} />
+      <DataTable table={table} label={t("title")} grid toolbar={
+          <DataTableToolbar table={table} searchPlaceholder={t("searchPlaceholder")}>
+            {/* The filters are in the address: the server reads and sends only the matching prescriptions. */}
+            <DataTableUrlFilters
+              filters={[
+                { kind: "range", param: "prescribed", title: t("columns.prescribed") },
+                { kind: "list", param: "decision", title: t("columns.decision"), options: DECISION_FILTERS.map((value) => ({ value, label: value === "not-prepared" ? t("notPrepared") : t(`dispenseStatus.${value}`) })) },
+                { kind: "list", param: "payment", title: t("columns.payment"), options: PAYMENT_FILTER_STATES.map((value) => ({ value, label: t(`payment.${value}`) })) },
+              ]}
+            />
+          </DataTableToolbar>
+        } />
       <div>
         <Button type="button" disabled={chosen.size === 0} onClick={() => setViewing(true)}>
           {t("viewPrescription", { count: chosen.size })}

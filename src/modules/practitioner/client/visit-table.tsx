@@ -12,7 +12,7 @@ import { statusTone } from "@/modules/shared/entities/status-tone";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-import { DataTable, DataTableColumnHeader, DataTableToolbar, createDataTableColumnHelper, multiSelectFilterFn, useDataTable } from "@/modules/shared/client/table";
+import { DataTable, DataTableColumnHeader, DataTableToolbar, DataTableUrlFilters, createDataTableColumnHelper, multiSelectFilterFn, useDataTable } from "@/modules/shared/client/table";
 import { PERIODS, VISIT_STATUSES, certaintyOf, periodOf, type Period, type Visit, type VisitStatus } from "../entities/chart";
 import { practitionerPaths } from "../entities/paths";
 import { useChartStore } from "./chart-store";
@@ -39,20 +39,17 @@ const getRowId = (row: Row) => row.id;
  * The doctor's two lists: "appointments" (today, upcoming or past, chosen in the address) and "inpatients" (the ward
  * round). Booking, rescheduling and cancelling belong to the front desk, so a row only opens its chart.
  */
-export function VisitTable({ visits, view, today }: { visits: Visit[]; view: "appointments" | "inpatients"; today: string }) {
+export function VisitTable({ visits, view, today, period, counts }: { visits: Visit[]; view: "appointments" | "inpatients"; today: string; period: Period; counts: Record<Period, number> }) {
   const t = useTranslations("practitioner.worklist");
   const format = useChartFormat();
   const charts = useChartStore((state) => state.charts);
-  const [period, setPeriod] = useQueryState("when", parseAsStringLiteral(PERIODS).withDefault("today"));
-  const inPeriod = (visit: Visit, value: Period) => periodOf(visit.start, today) === value;
+  // The period is in the address and the SERVER filters by it (and by status and time), so a change renders the page again.
+  const [, setPeriod] = useQueryState("when", parseAsStringLiteral(PERIODS).withDefault("today").withOptions({ shallow: false }));
 
   const rows = useMemo(
     () =>
-      visits
-        .filter((visit) => view === "inpatients" || periodOf(visit.start, today) === period)
-        // The past reads newest first; today and what is coming read in the order they happen.
-        .sort((a, b) => (view === "appointments" && period === "past" ? b.start.localeCompare(a.start) : a.start.localeCompare(b.start)))
-        .map((visit): Row => {
+      // The appointments arrive filtered and in order from the server.
+      visits.map((visit): Row => {
           const chart = charts[visit.id] ?? visit.chart;
           return {
             id: visit.id,
@@ -68,7 +65,7 @@ export function VisitTable({ visits, view, today }: { visits: Visit[]; view: "ap
             ward: visit.ward ?? "",
           };
         }),
-    [visits, charts, view, format, period, today],
+    [visits, charts, format, today],
   );
 
   const columns = useMemo(() => {
@@ -100,7 +97,8 @@ export function VisitTable({ visits, view, today }: { visits: Visit[]; view: "ap
       cell: (info) => <Badge variant={statusTone(info.getValue())}>{humanizeCode(info.getValue())}</Badge>,
       enableSorting: false,
       filterFn: multiSelectFilterFn,
-      meta: { label: t("columns.status"), filter: { variant: "multiSelect", options: VISIT_STATUSES.map((value) => ({ value, label: humanizeCode(value) })) } },
+      // The appointments' status filter is read by the server (the toolbar below); the inpatient demo list keeps its own.
+      meta: { label: t("columns.status"), ...(view === "inpatients" ? { filter: { variant: "multiSelect" as const, options: VISIT_STATUSES.map((value) => ({ value, label: humanizeCode(value) })) } } : {}) },
     });
     const actions = helper.display({
       id: "actions",
@@ -142,7 +140,7 @@ export function VisitTable({ visits, view, today }: { visits: Visit[]; view: "ap
           {PERIODS.map((value) => (
             <Button key={value} type="button" size="sm" variant={value === period ? "outline" : "ghost"} aria-pressed={value === period} onClick={() => void setPeriod(value)}>
               {t(`period.${value}`)}
-              <span className="text-xs text-muted-foreground tabular-nums">{visits.filter((visit) => inPeriod(visit, value)).length}</span>
+              <span className="text-xs text-muted-foreground tabular-nums">{counts[value]}</span>
             </Button>
           ))}
         </div>
@@ -153,7 +151,18 @@ export function VisitTable({ visits, view, today }: { visits: Visit[]; view: "ap
         grid
         defaultLayout={view === "inpatients" ? "grid" : undefined}
         emptyState={rows.length === 0 ? <p className="p-8 text-center text-sm text-muted-foreground">{emptyText}</p> : undefined}
-        toolbar={<DataTableToolbar table={table} searchPlaceholder={t("searchPlaceholder")} />}
+        toolbar={
+          <DataTableToolbar table={table} searchPlaceholder={t("searchPlaceholder")}>
+            {view === "appointments" ? (
+              <DataTableUrlFilters
+                filters={[
+                  { kind: "range", param: "start", title: t("columns.time") },
+                  { kind: "list", param: "status", title: t("columns.status"), options: VISIT_STATUSES.map((value) => ({ value, label: humanizeCode(value) })) },
+                ]}
+              />
+            ) : null}
+          </DataTableToolbar>
+        }
       />
     </div>
   );

@@ -102,7 +102,10 @@
         "hint": "सूची कीमत: {price}। सूची कीमत दोबारा लिखने से बदलाव हट जाता है।",
         "reasonRequired": "कीमत क्यों बदली गई, यह लिखें।"
       },
-      "quantity": "× {count} {unit}"
+      "quantity": "× {count} {unit}",
+      "filters": {
+        "added": "जोड़ा गया"
+      }
     },
     "invoices": {
       "title": "चालान",

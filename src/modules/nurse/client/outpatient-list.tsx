@@ -11,11 +11,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { useDateTime } from "@/modules/shared/client/datetime/use-date-time";
-import { DataTable, DataTableColumnHeader, DataTableToolbar, createDataTableColumnHelper, useDataTable } from "@/modules/shared/client/table";
+import { DataTable, DataTableColumnHeader, DataTableToolbar, DataTableUrlFilters, createDataTableColumnHelper, useDataTable } from "@/modules/shared/client/table";
 import { humanizeCode } from "@/modules/shared/entities/humanize";
 import { statusTone } from "@/modules/shared/entities/status-tone";
 import { nursePaths } from "../entities/paths";
-import type { NurseVisit } from "../entities/visit";
+import { NURSE_VISIT_STATUSES, type NurseVisit } from "../entities/visit";
 
 interface Row {
   id: string;
@@ -105,7 +105,17 @@ function VisitRows({ visits, done }: { visits: NurseVisit[]; done: boolean }) {
       label={t("title")}
       grid
       emptyState={rows.length === 0 ? <p className="p-8 text-center text-sm text-muted-foreground">{t(done ? "empty.seen" : "empty.waiting")}</p> : undefined}
-      toolbar={<DataTableToolbar table={table} searchPlaceholder={t("searchPlaceholder")} />}
+      toolbar={
+        <DataTableToolbar table={table} searchPlaceholder={t("searchPlaceholder")}>
+          {/* The filters are in the address: the server reads and sends only the matching appointments. */}
+          <DataTableUrlFilters
+            filters={[
+              { kind: "range", param: "time", title: t("columns.time") },
+              { kind: "list", param: "status", title: t("columns.status"), options: NURSE_VISIT_STATUSES.map((value) => ({ value, label: humanizeCode(value) })) },
+            ]}
+          />
+        </DataTableToolbar>
+      }
     />
   );
 }

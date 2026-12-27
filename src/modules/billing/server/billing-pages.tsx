@@ -13,7 +13,8 @@ import { requirePermission } from "@/modules/shared/server/auth/require-permissi
 import { loadForPage } from "@/modules/shared/server/errors/page-query";
 import { PatientBilling } from "../client/patient-billing";
 import { BillingPatientsTable } from "../client/patients-table";
-import { BILLING_MENU_KEY, BILLING_SOON, billingPaths, type BillingKind, type BillingSoonArea } from "../entities/billing";
+import { readListFilter, readRangeFilter } from "@/modules/shared/entities/table/url-filters";
+import { BILLING_MENU_KEY, BILLING_SOON, BILL_STATES, INVOICE_STATUSES, billingPaths, filterBilling, type BillingKind, type BillingSoonArea } from "../entities/billing";
 import { billingPatientsQueryConfig } from "../entities/billing-patient";
 import { addMedicinesToBillAction, addToBillAction, generateInvoiceAction, markPaidAction, removeChargeAction, setPriceAction } from "./actions/billing";
 import { BillingGate } from "./billing-gate";
@@ -53,26 +54,38 @@ async function List({ kind, searchParams }: { kind: BillingKind; searchParams: S
 }
 
 /** One patient at one desk: what to charge, the bill being made and the invoices. */
-export function BillingPatientPage({ kind, params }: { kind: BillingKind; params: Promise<{ patientId: string }> }) {
+export function BillingPatientPage({ kind, params, searchParams }: { kind: BillingKind; params: Promise<{ patientId: string }>; searchParams: SearchParams }) {
   return (
     <div className="mx-auto w-full max-w-7xl p-6">
       <Suspense fallback={<Skeleton className="h-96 w-full" />}>
-        <PatientBillingPage kind={kind} params={params} />
+        <PatientBillingPage kind={kind} params={params} searchParams={searchParams} />
       </Suspense>
     </div>
   );
 }
 
-async function PatientBillingPage({ kind, params }: { kind: BillingKind; params: Promise<{ patientId: string }> }) {
+async function PatientBillingPage({ kind, params, searchParams }: { kind: BillingKind; params: Promise<{ patientId: string }>; searchParams: SearchParams }) {
   const { patientId } = await params;
   await requirePermission(BILLING_MENU_KEY[kind]);
+  // The filters of every tab are in the address; the server applies them before it sends the rows.
+  const query = await searchParams;
+  const filters = {
+    orderState: readListFilter(query, "orderState", BILL_STATES),
+    orderDate: readRangeFilter(query, "orderDate"),
+    medState: readListFilter(query, "medState", BILL_STATES),
+    medDate: readRangeFilter(query, "medDate"),
+    chargeDate: readRangeFilter(query, "chargeDate"),
+    invoiceStatus: readListFilter(query, "invoiceStatus", INVOICE_STATUSES),
+    invoiceDate: readRangeFilter(query, "invoiceDate"),
+  };
   const t = await getTranslations("billing.bill");
   return (
     <BillingGate>
       {async () => {
         const result = await loadForPage(() => getPatientBillingController(patientId));
         if (result.error) return <FormServerError error={result.error} />;
-        const { patient, billing } = result.data;
+        const { patient } = result.data;
+        const billing = filterBilling(result.data.billing, filters);
         return (
           <div className="flex flex-col gap-6">
             <header className="flex flex-col gap-2">

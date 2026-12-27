@@ -25,7 +25,7 @@ export function DataTableCard<TData extends RowData>({ table, row }: { table: Re
   const rest = content.filter((cell) => cell !== title);
   const isBadge = (cell: (typeof rest)[number]) => {
     const meta = cell.column.columnDef.meta;
-    return meta?.card === "badge" || (meta?.card === undefined && meta?.filter !== undefined);
+    return meta?.card === "badge" || (meta?.card === undefined && meta?.filter?.variant === "multiSelect");
   };
   const badges = rest.filter(isBadge);
   const fields = rest.filter((cell) => !isBadge(cell));

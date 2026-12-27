@@ -7,6 +7,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("title") };
 }
 
-export default function NurseOutpatientPage() {
-  return <OutpatientPage />;
+export default function NurseOutpatientPage({ searchParams }: PageProps<"/[locale]/nurse/outpatient">) {
+  return <OutpatientPage searchParams={searchParams} />;
 }

@@ -12,14 +12,14 @@ import { Link } from "@/i18n/navigation";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { useDateTime } from "@/modules/shared/client/datetime/use-date-time";
-import { DataTable, DataTableColumnHeader, DataTableToolbar, createDataTableColumnHelper, useDataTable } from "@/modules/shared/client/table";
+import { DataTable, DataTableColumnHeader, DataTableToolbar, DataTableUrlFilters, createDataTableColumnHelper, useDataTable } from "@/modules/shared/client/table";
 import { humanizeCode } from "@/modules/shared/entities/humanize";
 import type { ActionError } from "@/modules/shared/entities/errors";
 import { statusTone } from "@/modules/shared/entities/status-tone";
 import type { Discipline } from "@/modules/shared/entities/diagnostics/order";
 import { laboratoryPaths } from "../entities/paths";
 import { ReportQuickViewMenu, ViewReportButton } from "./report-view";
-import type { LabOrder, RespondToOrderInput } from "../entities/lab-order";
+import { PAYMENT_STATES, type LabOrder, type RespondToOrderInput } from "../entities/lab-order";
 
 type ActionResult = { serverError?: ActionError; validationErrors?: unknown } | undefined;
 const helper = createDataTableColumnHelper<LabOrder>();
@@ -91,7 +91,7 @@ function DeclineDialog({ order, respond, onClose }: { order: LabOrder | null; re
   );
 }
 
-function Rows({ orders, mode, respond, onDecline, hidePatient, discipline }: { orders: LabOrder[]; mode: "new" | "accepted" | "completed" | "rejected"; respond: RespondAction; onDecline: (order: LabOrder) => void; hidePatient: boolean; discipline: Discipline }) {
+function Rows({ orders, mode, respond, onDecline, hidePatient, discipline, dateFilter }: { orders: LabOrder[]; mode: "new" | "accepted" | "completed" | "rejected"; respond: RespondAction; onDecline: (order: LabOrder) => void; hidePatient: boolean; discipline: Discipline; dateFilter: boolean }) {
   const t = useTranslations("laboratory.orders");
   const failure = useFailureText();
   const clock = useDateTime();
@@ -221,14 +221,26 @@ function Rows({ orders, mode, respond, onDecline, hidePatient, discipline }: { o
         grid
         layoutKey={`layout-${mode}`}
         emptyState={orders.length === 0 ? <p className="p-8 text-center text-sm text-muted-foreground">{t(`empty.${mode}`)}</p> : undefined}
-        toolbar={<DataTableToolbar table={table} searchPlaceholder={t("searchPlaceholder")} />}
+        toolbar={
+          <DataTableToolbar table={table} searchPlaceholder={t("searchPlaceholder")}>
+            {/* The filters are in the address: the server reads and sends only the matching orders. */}
+            {dateFilter ? (
+              <DataTableUrlFilters
+                filters={[
+                  { kind: "range", param: "ordered", title: t("columns.ordered") },
+                  { kind: "list", param: "payment", title: t("columns.payment"), options: PAYMENT_STATES.map((state) => ({ value: state, label: t(`payment.${state}`) })) },
+                ]}
+              />
+            ) : null}
+          </DataTableToolbar>
+        }
       />
     </div>
   );
 }
 
 /** One patient's orders at a desk, sorted into To accept, Accepted, Completed and Declined. `hidePatient` leaves the patient column out when the page already names the patient. */
-export function OrdersList({ orders, respond, hidePatient = false, discipline = "pathology" }: { orders: LabOrder[]; respond: RespondAction; hidePatient?: boolean; discipline?: Discipline }) {
+export function OrdersList({ orders, respond, hidePatient = false, discipline = "pathology", dateFilter = false }: { orders: LabOrder[]; respond: RespondAction; hidePatient?: boolean; discipline?: Discipline; dateFilter?: boolean }) {
   const t = useTranslations("laboratory.orders");
   const [declining, setDeclining] = useState<LabOrder | null>(null);
   const fresh = orders.filter((order) => !order.response);
@@ -246,16 +258,16 @@ export function OrdersList({ orders, respond, hidePatient = false, discipline = 
           <TabsTrigger value="rejected">{t("tabs.rejected", { count: declined.length })}</TabsTrigger>
         </TabsList>
         <TabsContent value="new">
-          <Rows orders={fresh} mode="new" respond={respond} onDecline={setDeclining} hidePatient={hidePatient} discipline={discipline} />
+          <Rows orders={fresh} mode="new" respond={respond} onDecline={setDeclining} hidePatient={hidePatient} discipline={discipline} dateFilter={dateFilter} />
         </TabsContent>
         <TabsContent value="accepted">
-          <Rows orders={accepted} mode="accepted" respond={respond} onDecline={setDeclining} hidePatient={hidePatient} discipline={discipline} />
+          <Rows orders={accepted} mode="accepted" respond={respond} onDecline={setDeclining} hidePatient={hidePatient} discipline={discipline} dateFilter={dateFilter} />
         </TabsContent>
         <TabsContent value="completed">
-          <Rows orders={completed} mode="completed" respond={respond} onDecline={setDeclining} hidePatient={hidePatient} discipline={discipline} />
+          <Rows orders={completed} mode="completed" respond={respond} onDecline={setDeclining} hidePatient={hidePatient} discipline={discipline} dateFilter={dateFilter} />
         </TabsContent>
         <TabsContent value="rejected">
-          <Rows orders={declined} mode="rejected" respond={respond} onDecline={setDeclining} hidePatient={hidePatient} discipline={discipline} />
+          <Rows orders={declined} mode="rejected" respond={respond} onDecline={setDeclining} hidePatient={hidePatient} discipline={discipline} dateFilter={dateFilter} />
         </TabsContent>
       </Tabs>
       <DeclineDialog order={declining} respond={respond} onClose={() => setDeclining(null)} />

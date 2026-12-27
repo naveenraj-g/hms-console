@@ -7,6 +7,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("title") };
 }
 
-export default function PharmacyPatient({ params }: PageProps<"/[locale]/pharmacy/patients/[patientId]">) {
-  return <PharmacyPatientPage params={params} />;
+export default function PharmacyPatient({ params, searchParams }: PageProps<"/[locale]/pharmacy/patients/[patientId]">) {
+  return <PharmacyPatientPage params={params} searchParams={searchParams} />;
 }
