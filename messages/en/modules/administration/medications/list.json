@@ -4,6 +4,7 @@
   },
   "title": "Medication",
   "intro": "The drug products the clinic prescribes and dispenses: what each one is, its form and its ingredients.",
+  "new": "New medication",
   "searchPlaceholder": "Search by name, ingredient or maker…",
   "columns": {
     "name": "Medication",
@@ -28,5 +29,14 @@
     "batch": "Batch",
     "lotNumber": "Lot number",
     "expirationDate": "Expiry date"
+  },
+  "delete": {
+    "title": "Delete medication?",
+    "description": "This will permanently delete \"{name}\" from the server.",
+    "confirm": "Delete",
+    "deleting": "Deleting…",
+    "cancel": "Cancel",
+    "done": "Medication deleted",
+    "doneDetail": "\"{name}\" has been deleted."
   }
 }

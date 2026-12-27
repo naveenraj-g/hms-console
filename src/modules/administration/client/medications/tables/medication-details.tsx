@@ -12,7 +12,12 @@ import {
   ViewReference,
   ViewSection,
 } from "@/modules/shared/client/quick-view";
-import { isMedicationStatus, type Medication } from "../../../entities/medication";
+import {
+  isMedicationStatus,
+  medicationIngredientLabel,
+  medicationIngredientStrength,
+  type Medication,
+} from "../../../entities/medication";
 
 /** The read-only "Details" tab of a medication's quick view. */
 export function MedicationDetails({ medication }: { medication: Medication }) {
@@ -46,13 +51,19 @@ export function MedicationDetails({ medication }: { medication: Medication }) {
 
       <ViewSection title={t("details.ingredients")}>
         <ViewList
-          items={medication.ingredients.map((ingredient) => (
-            <span key={ingredient.item}>
-              {ingredient.item}
-              {ingredient.strength ? <span className="ms-1.5 text-muted-foreground">{ingredient.strength}</span> : null}
-              {ingredient.isActive ? null : <span className="ms-1.5 text-muted-foreground">({t("details.inactiveIngredient")})</span>}
-            </span>
-          ))}
+          items={medication.ingredients.map((ingredient, index) => {
+            const label = medicationIngredientLabel(ingredient);
+            const strength = medicationIngredientStrength(ingredient);
+            return (
+              <span key={`${label}-${index}`}>
+                {label}
+                {strength ? <span className="ms-1.5 text-muted-foreground">{strength}</span> : null}
+                {ingredient.isActive ? null : (
+                  <span className="ms-1.5 text-muted-foreground">({t("details.inactiveIngredient")})</span>
+                )}
+              </span>
+            );
+          })}
         />
       </ViewSection>
 

@@ -20,6 +20,7 @@ function toDomainQuery(query: TableQuery): ListMedicationsQuery {
   const first = query.sort[0];
   return {
     search: query.q,
+    statuses: query.filters.status ?? [],
     page: query.page,
     pageSize: query.pageSize,
     sort:

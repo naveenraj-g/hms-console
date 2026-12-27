@@ -1,0 +1,14 @@
+{
+  "edit": {
+    "meta": {
+      "title": "Edit medication"
+    },
+    "title": "Edit medication",
+    "intro": "Update the medication code, dosage form, ingredients, or batch details.",
+    "submit": "Save changes",
+    "submitting": "Saving…",
+    "cancel": "Cancel",
+    "saved": "Medication updated",
+    "savedDetail": "\"{name}\" has been updated."
+  }
+}

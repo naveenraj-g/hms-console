@@ -4,10 +4,15 @@ import { useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { useDateTime } from "@/modules/shared/client/datetime/use-date-time";
-import { DataTableColumnHeader, createDataTableColumnHelper } from "@/modules/shared/client/table";
+import {
+  DataTableColumnHeader,
+  createDataTableColumnHelper,
+  multiSelectFilterFn,
+} from "@/modules/shared/client/table";
 import { statusTone } from "@/modules/shared/entities/status-tone";
-import { isMedicationStatus, type MedicationRow } from "../../../entities/medication";
-import { MedicationRowActions } from "./medication-row-actions";
+import { MEDICATION_STATUSES, isMedicationStatus, type MedicationRow } from "../../../entities/medication";
+import type { deleteMedicationAction } from "../../../server/actions/medications";
+import { MedicationRowActions, type MedicationRowPermissions } from "./medication-row-actions";
 
 const helper = createDataTableColumnHelper<MedicationRow>();
 
@@ -20,8 +25,12 @@ function UpdatedAt({ iso }: { iso: string }) {
 const dash = <span className="text-muted-foreground">-</span>;
 
 /** Columns need translated labels, so they are built in a hook and memoised. */
-export function useMedicationColumns() {
+export function useMedicationColumns(
+  deleteAction: typeof deleteMedicationAction,
+  permissions: MedicationRowPermissions,
+) {
   const t = useTranslations("administration.medications");
+  const { canUpdate, canDelete } = permissions;
 
   return useMemo(
     () =>
@@ -44,7 +53,15 @@ export function useMedicationColumns() {
             );
           },
           enableSorting: false,
-          meta: { label: t("columns.status"), card: "badge" },
+          filterFn: multiSelectFilterFn,
+          meta: {
+            label: t("columns.status"),
+            card: "badge",
+            filter: {
+              variant: "multiSelect",
+              options: MEDICATION_STATUSES.map((value) => ({ value, label: t(`statuses.${value}`) })),
+            },
+          },
         }),
         helper.accessor("form", {
           header: t("columns.form"),
@@ -72,11 +89,18 @@ export function useMedicationColumns() {
         helper.display({
           id: "actions",
           header: () => <span className="sr-only">{t("columns.actions")}</span>,
-          cell: (info) => <MedicationRowActions row={info.row.original} />,
+          cell: (info) => (
+            <MedicationRowActions
+              row={info.row.original}
+              canUpdate={canUpdate}
+              canDelete={canDelete}
+              deleteAction={deleteAction}
+            />
+          ),
           enableSorting: false,
           meta: { label: t("columns.actions") },
         }),
       ]),
-    [t],
+    [t, deleteAction, canUpdate, canDelete],
   );
 }

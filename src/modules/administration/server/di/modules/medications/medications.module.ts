@@ -1,5 +1,13 @@
 import type { TypedContainer } from "@evyweb/ioctopus";
-import { listMedicationsUseCase, viewMedicationUseCase } from "../../../application/medications";
+import {
+  createMedicationFromJsonUseCase,
+  createMedicationUseCase,
+  deleteMedicationUseCase,
+  getMedicationUseCase,
+  listMedicationsUseCase,
+  updateMedicationUseCase,
+  viewMedicationUseCase,
+} from "../../../application/medications";
 import { MedicationsGraphqlService } from "../../../infrastructure/medications";
 import type { AdministrationRegistry } from "../../types";
 
@@ -7,5 +15,12 @@ import type { AdministrationRegistry } from "../../types";
 export function registerMedicationsModule(container: TypedContainer<AdministrationRegistry>) {
   container.bind("MedicationsService").toClass(MedicationsGraphqlService, ["GraphQLClient"]);
   container.bind("ListMedications").toHigherOrderFunction(listMedicationsUseCase, ["MedicationsService"]);
+  container.bind("GetMedication").toHigherOrderFunction(getMedicationUseCase, ["MedicationsService"]);
   container.bind("ViewMedication").toHigherOrderFunction(viewMedicationUseCase, ["MedicationsService"]);
+  container.bind("CreateMedication").toHigherOrderFunction(createMedicationUseCase, ["MedicationsService"]);
+  container
+    .bind("CreateMedicationFromJson")
+    .toHigherOrderFunction(createMedicationFromJsonUseCase, ["MedicationsService"]);
+  container.bind("UpdateMedication").toHigherOrderFunction(updateMedicationUseCase, ["MedicationsService"]);
+  container.bind("DeleteMedication").toHigherOrderFunction(deleteMedicationUseCase, ["MedicationsService"]);
 }
