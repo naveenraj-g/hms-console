@@ -1,0 +1,14 @@
+{
+  "create": {
+    "meta": {
+      "title": "New care team"
+    },
+    "title": "New care team",
+    "intro": "Define a care team with its category, patient or group, members, and managing organizations.",
+    "submit": "Create care team",
+    "submitting": "Creating…",
+    "cancel": "Cancel",
+    "saved": "Care team created",
+    "savedDetail": "\"{name}\" has been saved."
+  }
+}

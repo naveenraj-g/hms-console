@@ -1,0 +1,14 @@
+{
+  "edit": {
+    "meta": {
+      "title": "Edit care team"
+    },
+    "title": "Edit care team",
+    "intro": "Update the care team details, members, or managing organizations.",
+    "submit": "Save changes",
+    "submitting": "Saving…",
+    "cancel": "Cancel",
+    "saved": "Care team updated",
+    "savedDetail": "\"{name}\" has been updated."
+  }
+}
