@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useFieldArray, type UseFormReturn } from "react-hook-form";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ConceptListField, IdentifierFields, RowList } from "@/modules/shared/client/fhir";
+import { ConceptListField, IdentifierFields, PeriodFields, RowList } from "@/modules/shared/client/fhir";
 import { FormInput, FormSelect, useErrorTab } from "@/modules/shared/client/forms";
 import { emptyIdentifier, emptyReference } from "@/modules/shared/entities/fhir";
 import {
@@ -108,14 +108,9 @@ export function CareTeamFormFields({
           />
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          <FormInput
-            control={control}
-            name="period.start"
-            label={f("basic.periodStart")}
-            description={f("basic.periodHelp")}
-          />
-          <FormInput control={control} name="period.end" label={f("basic.periodEnd")} />
+        <div className="space-y-2">
+          <p className="text-sm text-muted-foreground">{f("basic.periodHelp")}</p>
+          <PeriodFields control={control as never} base="period" />
         </div>
 
         <ConceptListField
@@ -175,18 +170,7 @@ export function CareTeamFormFields({
                   label={f("participants.onBehalfOfReference")}
                 />
               </div>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <FormInput
-                  control={control}
-                  name={`participants.${index}.period.start`}
-                  label={f("participants.periodStart")}
-                />
-                <FormInput
-                  control={control}
-                  name={`participants.${index}.period.end`}
-                  label={f("participants.periodEnd")}
-                />
-              </div>
+              <PeriodFields control={control as never} base={`participants.${index}.period`} />
             </div>
           )}
         </RowList>

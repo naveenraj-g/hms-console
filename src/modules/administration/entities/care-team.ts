@@ -2,7 +2,9 @@ import { z } from "zod";
 import {
   CodeableConceptSchema,
   IdentifierSchema,
+  PeriodSchema,
   ReferenceSchema,
+  emptyPeriod,
   emptyReference,
 } from "@/modules/shared/entities/fhir";
 import type { TableQueryConfig } from "@/modules/shared/entities/table/search-params";
@@ -12,16 +14,11 @@ export type CareTeamStatus = (typeof CARE_TEAM_STATUSES)[number];
 export const isCareTeamStatus = (value: string): value is CareTeamStatus =>
   (CARE_TEAM_STATUSES as readonly string[]).includes(value);
 
-export const CareTeamPeriodSchema = z.object({
-  start: z.string().trim().max(40),
-  end: z.string().trim().max(40),
-});
-
 export const CareTeamParticipantSchema = z.object({
   role: z.array(CodeableConceptSchema).max(10),
   member: ReferenceSchema,
   onBehalfOf: ReferenceSchema,
-  period: CareTeamPeriodSchema,
+  period: PeriodSchema,
 });
 export type CareTeamParticipant = z.infer<typeof CareTeamParticipantSchema>;
 
@@ -33,7 +30,7 @@ export const CareTeamFormSchema = z.object({
   name: z.string().trim().min(1).max(200),
   category: z.array(CodeableConceptSchema).max(20),
   subject: ReferenceSchema,
-  period: CareTeamPeriodSchema,
+  period: PeriodSchema,
   participants: z.array(CareTeamParticipantSchema).max(50),
   reasons: z.array(CodeableConceptSchema).max(20),
   managingOrganization: z.array(ReferenceSchema).max(20),
@@ -77,7 +74,7 @@ export const emptyCareTeamParticipant = (): CareTeamParticipant => ({
   role: [],
   member: emptyReference(),
   onBehalfOf: emptyReference(),
-  period: { start: "", end: "" },
+  period: emptyPeriod(),
 });
 
 /** A new CareTeam: active by default, fresh arrays. */
@@ -86,7 +83,7 @@ export const emptyCareTeamForm = (): TCareTeamForm => ({
   name: "",
   category: [],
   subject: emptyReference(),
-  period: { start: "", end: "" },
+  period: emptyPeriod(),
   participants: [],
   reasons: [],
   managingOrganization: [],
