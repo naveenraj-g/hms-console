@@ -1,0 +1,14 @@
+{
+  "edit": {
+    "meta": {
+      "title": "Edit device definition"
+    },
+    "title": "Edit device definition",
+    "intro": "Update the device names, manufacturer, capabilities, or UDI details.",
+    "submit": "Save changes",
+    "submitting": "Saving…",
+    "cancel": "Cancel",
+    "saved": "Device definition updated",
+    "savedDetail": "\"{name}\" has been updated."
+  }
+}

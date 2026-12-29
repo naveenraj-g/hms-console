@@ -1,0 +1,77 @@
+{
+  "form": {
+    "tabs": {
+      "label": "Device definition sections",
+      "needsAttention": "Needs attention",
+      "basic": "Basic",
+      "capabilities": "Capabilities & Specs",
+      "udi": "UDI & Contact",
+      "identifiers": "Identifiers"
+    },
+    "basic": {
+      "deviceName": "Device names",
+      "deviceNameHelp": "Names used to identify this device model or product.",
+      "addDeviceName": "Add device name",
+      "nameValue": "Name",
+      "nameType": "Name type",
+      "noneOption": "Not specified",
+      "nameTypes": {
+        "udi-label-name": "UDI label name",
+        "user-friendly-name": "User-friendly name",
+        "patient-reported-name": "Patient-reported name",
+        "manufacturer-name": "Manufacturer name",
+        "model-name": "Model name",
+        "other": "Other"
+      },
+      "type": "Device type",
+      "typeHelp": "Kind or category of device (for example Hematology analyzer).",
+      "modelNumber": "Model number",
+      "manufacturerString": "Manufacturer name",
+      "manufacturerHelp": "Manufacturer name as text, or link an Organization reference.",
+      "manufacturerReferenceDisplay": "Manufacturer org name",
+      "manufacturerReference": "Manufacturer org reference",
+      "version": "Versions",
+      "addVersion": "Add version",
+      "versionItem": "Version",
+      "ownerDisplay": "Owner organization name",
+      "owner": "Owner reference (Organization/123)",
+      "parentDeviceDisplay": "Parent device name",
+      "parentDevice": "Parent device reference (DeviceDefinition/123)",
+      "safety": "Safety characteristics",
+      "safetyHelp": "Safety alerts or MRI/radiation compatibility information.",
+      "addSafety": "Add safety note",
+      "note": "Notes"
+    },
+    "capabilities": {
+      "specialization": "Specializations",
+      "specializationHelp": "Standards or technical capabilities supported by this device.",
+      "addSpecialization": "Add specialization",
+      "systemType": "System type",
+      "specVersion": "Standard version",
+      "capability": "Capabilities",
+      "capabilityHelp": "Clinical or operational functions this device can perform.",
+      "addCapability": "Add capability",
+      "capabilityType": "Capability type",
+      "capabilityDescription": "Capability descriptions",
+      "capabilityDescriptionHelp": "Details of what this capability supports.",
+      "addDescription": "Add description"
+    },
+    "udi": {
+      "udiDeviceIdentifier": "UDI device identifiers",
+      "udiHelp": "Unique Device Identification (UDI) carrier details.",
+      "addUdi": "Add UDI",
+      "deviceIdentifier": "Device identifier (DI)",
+      "issuer": "Issuer URI",
+      "jurisdiction": "Jurisdiction URI",
+      "contact": "Contact points",
+      "addContact": "Add contact",
+      "onlineInformation": "Online documentation URL",
+      "url": "Device specification URL"
+    },
+    "identifiers": {
+      "title": "Identifiers",
+      "help": "External or local catalog codes assigned to this device definition.",
+      "add": "Add identifier"
+    }
+  }
+}

@@ -16,6 +16,7 @@ import {
   registerPlanDefinitionsModule,
   registerMedicationsModule,
   registerCareTeamsModule,
+  registerDeviceDefinitionsModule,
 } from "./modules";
 import type { AdministrationRegistry } from "./types";
 
@@ -41,6 +42,7 @@ registerActivityDefinitionsModule(container);
 registerPlanDefinitionsModule(container);
 registerMedicationsModule(container);
 registerCareTeamsModule(container);
+registerDeviceDefinitionsModule(container);
 
 /**
  * Resolve a dependency of this module: `administration("ListOrganizations")`. The signature is the typed part (key in,

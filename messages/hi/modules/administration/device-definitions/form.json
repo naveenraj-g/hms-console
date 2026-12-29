@@ -1,0 +1,77 @@
+{
+  "form": {
+    "tabs": {
+      "label": "डिवाइस परिभाषा अनुभाग",
+      "needsAttention": "ध्यान देने योग्य",
+      "basic": "मूल",
+      "capabilities": "क्षमताएँ और विनिर्देश",
+      "udi": "UDI और संपर्क",
+      "identifiers": "पहचानकर्ता"
+    },
+    "basic": {
+      "deviceName": "डिवाइस नाम",
+      "deviceNameHelp": "इस डिवाइस मॉडल या उत्पाद की पहचान करने वाले नाम।",
+      "addDeviceName": "डिवाइस नाम जोड़ें",
+      "nameValue": "नाम",
+      "nameType": "नाम प्रकार",
+      "noneOption": "निर्दिष्ट नहीं",
+      "nameTypes": {
+        "udi-label-name": "UDI लेबल नाम",
+        "user-friendly-name": "उपयोगकर्ता-अनुकूल नाम",
+        "patient-reported-name": "रोगी द्वारा बताया गया नाम",
+        "manufacturer-name": "निर्माता नाम",
+        "model-name": "मॉडल नाम",
+        "other": "अन्य"
+      },
+      "type": "डिवाइस प्रकार",
+      "typeHelp": "डिवाइस का प्रकार या श्रेणी (उदाहरण के लिए Hematology analyzer)।",
+      "modelNumber": "मॉडल नंबर",
+      "manufacturerString": "निर्माता का नाम",
+      "manufacturerHelp": "टेक्स्ट के रूप में निर्माता का नाम, या संगठन संदर्भ लिंक करें।",
+      "manufacturerReferenceDisplay": "निर्माता संगठन नाम",
+      "manufacturerReference": "निर्माता संगठन संदर्भ",
+      "version": "संस्करण",
+      "addVersion": "संस्करण जोड़ें",
+      "versionItem": "संस्करण",
+      "ownerDisplay": "मालिक संगठन का नाम",
+      "owner": "मालिक संदर्भ (Organization/123)",
+      "parentDeviceDisplay": "मूल डिवाइस का नाम",
+      "parentDevice": "मूल डिवाइस संदर्भ (DeviceDefinition/123)",
+      "safety": "सुरक्षा विशेषताएँ",
+      "safetyHelp": "सुरक्षा चेतावनियाँ या MRI/विकिरण संगतता जानकारी।",
+      "addSafety": "सुरक्षा नोट जोड़ें",
+      "note": "टिप्पणियाँ"
+    },
+    "capabilities": {
+      "specialization": "विशेषज्ञताएँ",
+      "specializationHelp": "इस डिवाइस द्वारा समर्थित मानक या तकनीकी क्षमताएँ।",
+      "addSpecialization": "विशेषज्ञता जोड़ें",
+      "systemType": "सिस्टम प्रकार",
+      "specVersion": "मानक संस्करण",
+      "capability": "क्षमताएँ",
+      "capabilityHelp": "क्लिनिकल या परिचालन कार्य जो यह डिवाइस कर सकता है।",
+      "addCapability": "क्षमता जोड़ें",
+      "capabilityType": "क्षमता प्रकार",
+      "capabilityDescription": "क्षमता विवरण",
+      "capabilityDescriptionHelp": "यह क्षमता क्या समर्थन करती है, इसका विवरण।",
+      "addDescription": "विवरण जोड़ें"
+    },
+    "udi": {
+      "udiDeviceIdentifier": "UDI डिवाइस पहचानकर्ता",
+      "udiHelp": "यूनिक डिवाइस आइडेंटिफिकेशन (UDI) विवरण।",
+      "addUdi": "UDI जोड़ें",
+      "deviceIdentifier": "डिवाइस पहचानकर्ता (DI)",
+      "issuer": "जारीकर्ता URI",
+      "jurisdiction": "अधिकार क्षेत्र URI",
+      "contact": "संपर्क बिंदु",
+      "addContact": "संपर्क जोड़ें",
+      "onlineInformation": "ऑनलाइन दस्तावेज़ URL",
+      "url": "डिवाइस विनिर्देश URL"
+    },
+    "identifiers": {
+      "title": "पहचानकर्ता",
+      "help": "इस डिवाइस परिभाषा को सौंपे गए बाहरी या स्थानीय कैटलॉग कोड।",
+      "add": "पहचानकर्ता जोड़ें"
+    }
+  }
+}

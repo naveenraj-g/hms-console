@@ -1,0 +1,77 @@
+{
+  "form": {
+    "tabs": {
+      "label": "சாதன வரையறை பிரிவுகள்",
+      "needsAttention": "கவனம் தேவை",
+      "basic": "அடிப்படை",
+      "capabilities": "திறன்கள் மற்றும் விவரக்குறிப்புகள்",
+      "udi": "UDI மற்றும் தொடர்பு",
+      "identifiers": "அடையாளங்காட்டிகள்"
+    },
+    "basic": {
+      "deviceName": "சாதனப் பெயர்கள்",
+      "deviceNameHelp": "இந்த சாதன மாடல் அல்லது பொருளை அடையாளம் காணப் பயன்படும் பெயர்கள்.",
+      "addDeviceName": "சாதனப் பெயர் சேர்",
+      "nameValue": "பெயர்",
+      "nameType": "பெயர் வகை",
+      "noneOption": "குறிப்பிடப்படவில்லை",
+      "nameTypes": {
+        "udi-label-name": "UDI லேபிள் பெயர்",
+        "user-friendly-name": "பயனர்-நட்பு பெயர்",
+        "patient-reported-name": "நோயாளி கூறிய பெயர்",
+        "manufacturer-name": "தயாரிப்பாளர் பெயர்",
+        "model-name": "மாடல் பெயர்",
+        "other": "மற்றவை"
+      },
+      "type": "சாதன வகை",
+      "typeHelp": "சாதனத்தின் வகை (எடுத்துக்காட்டாக Hematology analyzer).",
+      "modelNumber": "மாடல் எண்",
+      "manufacturerString": "தயாரிப்பாளர் பெயர்",
+      "manufacturerHelp": "உரையாக தயாரிப்பாளர் பெயர், அல்லது நிறுவனக் குறிப்பை இணைக்கவும்.",
+      "manufacturerReferenceDisplay": "தயாரிப்பாளர் நிறுவனப் பெயர்",
+      "manufacturerReference": "தயாரிப்பாளர் நிறுவனக் குறிப்பு",
+      "version": "பதிப்புகள்",
+      "addVersion": "பதிப்பு சேர்",
+      "versionItem": "பதிப்பு",
+      "ownerDisplay": "உரிமையாளர் நிறுவனப் பெயர்",
+      "owner": "உரிமையாளர் குறிப்பு (Organization/123)",
+      "parentDeviceDisplay": "மூல சாதனப் பெயர்",
+      "parentDevice": "மூல சாதனக் குறிப்பு (DeviceDefinition/123)",
+      "safety": "பாதுகாப்பு அம்சங்கள்",
+      "safetyHelp": "பாதுகாப்பு எச்சரிக்கைகள் அல்லது MRI/கதிர்வீச்சு இணக்கத்தன்மை தகவல்.",
+      "addSafety": "பாதுகாப்பு குறிப்பு சேர்",
+      "note": "குறிப்புகள்"
+    },
+    "capabilities": {
+      "specialization": "சிறப்புத் தகுதிகள்",
+      "specializationHelp": "இந்தச் சாதனம் ஆதரிக்கும் தரநிலைகள் அல்லது தொழில்நுட்பத் திறன்கள்.",
+      "addSpecialization": "சிறப்புத் தகுதி சேர்",
+      "systemType": "கணினி வகை",
+      "specVersion": "தரநிலை பதிப்பு",
+      "capability": "திறன்கள்",
+      "capabilityHelp": "இந்தச் சாதனம் செய்யக்கூடிய மருத்துவ அல்லது செயல்பாட்டுப் பணிகள்.",
+      "addCapability": "திறன் சேர்",
+      "capabilityType": "திறன் வகை",
+      "capabilityDescription": "திறன் விளக்கங்கள்",
+      "capabilityDescriptionHelp": "இந்தத் திறன் எதை ஆதரிக்கிறது என்பதற்கான விவரங்கள்.",
+      "addDescription": "விளக்கம் சேர்"
+    },
+    "udi": {
+      "udiDeviceIdentifier": "UDI சாதன அடையாளங்காட்டிகள்",
+      "udiHelp": "தனித்துவ சாதன அடையாள (UDI) விவரங்கள்.",
+      "addUdi": "UDI சேர்",
+      "deviceIdentifier": "சாதன அடையாளங்காட்டி (DI)",
+      "issuer": "வழங்குநர் URI",
+      "jurisdiction": "அதிகார எல்லை URI",
+      "contact": "தொடர்பு விவரங்கள்",
+      "addContact": "தொடர்பு சேர்",
+      "onlineInformation": "ஆன்லைன் ஆவண URL",
+      "url": "சாதன விவரக்குறிப்பு URL"
+    },
+    "identifiers": {
+      "title": "அடையாளங்காட்டிகள்",
+      "help": "இந்தச் சாதன வரையறைக்கு ஒதுக்கப்பட்ட வெளிப்புற அல்லது உள்ளூர் பட்டியல் குறியீடுகள்.",
+      "add": "அடையாளங்காட்டி சேர்"
+    }
+  }
+}

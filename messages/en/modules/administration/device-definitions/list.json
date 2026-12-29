@@ -1,8 +1,27 @@
 {
   "meta": {
-    "title": "Device definition"
+    "title": "Device definitions"
   },
-  "title": "Device definition",
+  "title": "Device definitions",
   "intro": "The kinds of equipment and devices the clinic uses, such as analysers, scanners and monitors.",
-  "notBuilt": "This page is not built yet."
+  "new": "New device definition",
+  "searchPlaceholder": "Search by device name, model, manufacturer, or type…",
+  "columns": {
+    "name": "Device",
+    "type": "Type",
+    "manufacturer": "Manufacturer",
+    "modelNumber": "Model",
+    "capabilities": "Capabilities",
+    "updated": "Updated",
+    "actions": "Actions"
+  },
+  "delete": {
+    "title": "Delete device definition?",
+    "description": "This will permanently delete \"{name}\" from the server.",
+    "confirm": "Delete",
+    "deleting": "Deleting…",
+    "cancel": "Cancel",
+    "done": "Device definition deleted",
+    "doneDetail": "\"{name}\" has been deleted."
+  }
 }
