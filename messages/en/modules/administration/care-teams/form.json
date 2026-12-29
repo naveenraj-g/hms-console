@@ -1,0 +1,57 @@
+{
+  "form": {
+    "tabs": {
+      "label": "Care team sections",
+      "needsAttention": "Needs attention",
+      "basic": "Basic",
+      "participants": "Members",
+      "organizations": "Organizations",
+      "identifiers": "Identifiers"
+    },
+    "basic": {
+      "name": "Team name",
+      "nameHelp": "Human-friendly name for this care team (for example ICU Rapid Response Team).",
+      "status": "Status",
+      "noneOption": "Not specified",
+      "category": "Kind of team",
+      "categoryHelp": "Type of care team (for example longitudinal, clinical, or episode).",
+      "addCategory": "Add category",
+      "subjectDisplay": "Patient / group name",
+      "subjectHelp": "Optional display name of the patient or group this team cares for.",
+      "subjectReference": "Patient / group reference",
+      "subjectReferenceHelp": "Optional FHIR reference (for example Patient/123 or Group/456).",
+      "periodStart": "Start date",
+      "periodHelp": "ISO date or date-time when the care team began.",
+      "periodEnd": "End date",
+      "reasons": "Reasons",
+      "reasonsHelp": "Clinical reasons or conditions why this care team was formed.",
+      "addReason": "Add reason"
+    },
+    "participants": {
+      "title": "Team members",
+      "help": "Practitioners, organizations, or related persons participating in this care team.",
+      "add": "Add member",
+      "memberDisplay": "Member name",
+      "memberReference": "Member reference (for example Practitioner/123)",
+      "role": "Member roles",
+      "roleHelp": "Roles this member plays in the team (for example Attending Physician, Nurse).",
+      "addRole": "Add role",
+      "onBehalfOfDisplay": "On behalf of (organization name)",
+      "onBehalfOfReference": "On behalf of reference (for example Organization/123)",
+      "periodStart": "Participation start",
+      "periodEnd": "Participation end"
+    },
+    "organizations": {
+      "title": "Managing organizations",
+      "help": "Organizations responsible for the care team.",
+      "add": "Add organization",
+      "display": "Organization name",
+      "reference": "Organization reference (for example Organization/123)"
+    },
+    "identifiers": {
+      "title": "Identifiers",
+      "help": "External or local identifiers assigned to this care team.",
+      "add": "Add identifier"
+    }
+  }
+}

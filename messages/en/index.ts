@@ -40,6 +40,9 @@ import administrationMedicationsForm from "./modules/administration/medications/
 import administrationMedicationsCreate from "./modules/administration/medications/create.json";
 import administrationMedicationsEdit from "./modules/administration/medications/edit.json";
 import administrationCareTeamsList from "./modules/administration/care-teams/list.json";
+import administrationCareTeamsForm from "./modules/administration/care-teams/form.json";
+import administrationCareTeamsCreate from "./modules/administration/care-teams/create.json";
+import administrationCareTeamsEdit from "./modules/administration/care-teams/edit.json";
 import administrationPlanDefinitionsList from "./modules/administration/plan-definitions/list.json";
 import administrationPlanDefinitionsForm from "./modules/administration/plan-definitions/form.json";
 import administrationPlanDefinitionsCreate from "./modules/administration/plan-definitions/create.json";
@@ -244,6 +247,9 @@ const messages = {
     },
     careTeams: {
       ...administrationCareTeamsList,
+      ...administrationCareTeamsForm,
+      ...administrationCareTeamsCreate,
+      ...administrationCareTeamsEdit,
     },
     planDefinitions: {
       ...administrationPlanDefinitionsList,

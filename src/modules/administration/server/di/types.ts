@@ -138,7 +138,15 @@ import type {
   ViewMedication,
 } from "../application/medications";
 import type { MedicationsService } from "../domain/medications.service";
-import type { ListCareTeams, ViewCareTeam } from "../application/care-teams";
+import type {
+  CreateCareTeam,
+  CreateCareTeamFromJson,
+  DeleteCareTeam,
+  GetCareTeam,
+  ListCareTeams,
+  UpdateCareTeam,
+  ViewCareTeam,
+} from "../application/care-teams";
 import type { CareTeamsService } from "../domain/care-teams.service";
 
 /**
@@ -275,8 +283,13 @@ export interface AdministrationRegistry {
   CreateMedicationFromJson: CreateMedicationFromJson;
   UpdateMedication: UpdateMedication;
   DeleteMedication: DeleteMedication;
-  // CareTeams (read-only so far)
+  // CareTeams
   CareTeamsService: CareTeamsService;
   ListCareTeams: ListCareTeams;
+  GetCareTeam: GetCareTeam;
   ViewCareTeam: ViewCareTeam;
+  CreateCareTeam: CreateCareTeam;
+  CreateCareTeamFromJson: CreateCareTeamFromJson;
+  UpdateCareTeam: UpdateCareTeam;
+  DeleteCareTeam: DeleteCareTeam;
 }

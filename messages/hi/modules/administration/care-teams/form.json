@@ -1,0 +1,57 @@
+{
+  "form": {
+    "tabs": {
+      "label": "केयर टीम अनुभाग",
+      "needsAttention": "ध्यान देने योग्य",
+      "basic": "मूल",
+      "participants": "सदस्य",
+      "organizations": "संगठन",
+      "identifiers": "पहचानकर्ता"
+    },
+    "basic": {
+      "name": "टीम का नाम",
+      "nameHelp": "इस केयर टीम का मानव-पठनीय नाम (उदाहरण के लिए ICU Rapid Response Team)।",
+      "status": "स्थिति",
+      "noneOption": "निर्दिष्ट नहीं",
+      "category": "टीम का प्रकार",
+      "categoryHelp": "केयर टीम का प्रकार (उदाहरण के लिए longitudinal, clinical, या episode)।",
+      "addCategory": "श्रेणी जोड़ें",
+      "subjectDisplay": "रोगी / समूह का नाम",
+      "subjectHelp": "जिस रोगी या समूह की यह टीम देखभाल करती है, उसका वैकल्पिक नाम।",
+      "subjectReference": "रोगी / समूह संदर्भ",
+      "subjectReferenceHelp": "वैकल्पिक FHIR संदर्भ (उदाहरण के लिए Patient/123 या Group/456)।",
+      "periodStart": "प्रारंभ तिथि",
+      "periodHelp": "ISO तिथि या तिथि-समय जब केयर टीम शुरू हुई।",
+      "periodEnd": "समाप्ति तिथि",
+      "reasons": "कारण",
+      "reasonsHelp": "इस केयर टीम के गठन के क्लिनिकल कारण या स्थितियाँ।",
+      "addReason": "कारण जोड़ें"
+    },
+    "participants": {
+      "title": "टीम सदस्य",
+      "help": "इस केयर टीम में भाग लेने वाले चिकित्सक, संगठन या संबंधित व्यक्ति।",
+      "add": "सदस्य जोड़ें",
+      "memberDisplay": "सदस्य का नाम",
+      "memberReference": "सदस्य संदर्भ (उदाहरण के लिए Practitioner/123)",
+      "role": "सदस्य भूमिकाएँ",
+      "roleHelp": "टीम में इस सदस्य की भूमिकाएँ (उदाहरण के लिए Attending Physician, Nurse)।",
+      "addRole": "भूमिका जोड़ें",
+      "onBehalfOfDisplay": "किसकी ओर से (संगठन का नाम)",
+      "onBehalfOfReference": "संगठन संदर्भ (उदाहरण के लिए Organization/123)",
+      "periodStart": "भागीदारी प्रारंभ",
+      "periodEnd": "भागीदारी समाप्ति"
+    },
+    "organizations": {
+      "title": "प्रबंधन संगठन",
+      "help": "केयर टीम के लिए जिम्मेदार संगठन।",
+      "add": "संगठन जोड़ें",
+      "display": "संगठन का नाम",
+      "reference": "संगठन संदर्भ (उदाहरण के लिए Organization/123)"
+    },
+    "identifiers": {
+      "title": "पहचानकर्ता",
+      "help": "इस केयर टीम को सौंपे गए बाहरी या स्थानीय पहचानकर्ता।",
+      "add": "पहचानकर्ता जोड़ें"
+    }
+  }
+}

@@ -14,7 +14,7 @@ import {
   ViewReferences,
   ViewSection,
 } from "@/modules/shared/client/quick-view";
-import { isCareTeamStatus, type CareTeam } from "../../../entities/care-team";
+import { careTeamParticipantRoles, isCareTeamStatus, type CareTeam } from "../../../entities/care-team";
 
 /** The read-only "Details" tab of a care team's quick view. */
 export function CareTeamDetails({ careTeam }: { careTeam: CareTeam }) {
@@ -55,14 +55,25 @@ export function CareTeamDetails({ careTeam }: { careTeam: CareTeam }) {
 
       <ViewSection title={t("details.participants")}>
         <ViewList
-          items={careTeam.participants.map((participant, index) => (
-            <span key={index}>
-              <ViewReference value={participant.member} />
-              {participant.roles.length > 0 ? (
-                <span className="ms-1.5 text-muted-foreground">{participant.roles.join(", ")}</span>
-              ) : null}
-            </span>
-          ))}
+          items={careTeam.participants.map((participant, index) => {
+            const roles = careTeamParticipantRoles(participant);
+            const hasOnBehalfOf = Boolean(participant.onBehalfOf.display || participant.onBehalfOf.reference);
+            const hasPeriod = Boolean(participant.period.start || participant.period.end);
+            return (
+              <div key={index} className="space-y-0.5">
+                <div>
+                  <ViewReference value={participant.member} />
+                  {roles.length > 0 ? <span className="ms-1.5 text-muted-foreground">{roles.join(", ")}</span> : null}
+                </div>
+                {hasOnBehalfOf || hasPeriod ? (
+                  <div className="flex flex-wrap gap-x-3 text-xs text-muted-foreground">
+                    {hasOnBehalfOf ? <ViewReference value={participant.onBehalfOf} /> : null}
+                    {hasPeriod ? <ViewPeriod value={participant.period} /> : null}
+                  </div>
+                ) : null}
+              </div>
+            );
+          })}
         />
       </ViewSection>
     </div>

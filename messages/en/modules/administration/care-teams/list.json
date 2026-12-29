@@ -4,6 +4,7 @@
   },
   "title": "Care team",
   "intro": "The people and organisations who look after a patient or a group of patients, and the role each one plays.",
+  "new": "New care team",
   "searchPlaceholder": "Search by team, patient, member or role…",
   "columns": {
     "name": "Care team",
@@ -28,5 +29,14 @@
     "managingOrganization": "Managing organisation",
     "identifiers": "Identifiers",
     "participants": "Members"
+  },
+  "delete": {
+    "title": "Delete care team?",
+    "description": "This will permanently delete \"{name}\" from the server.",
+    "confirm": "Delete",
+    "deleting": "Deleting…",
+    "cancel": "Cancel",
+    "done": "Care team deleted",
+    "doneDetail": "\"{name}\" has been deleted."
   }
 }

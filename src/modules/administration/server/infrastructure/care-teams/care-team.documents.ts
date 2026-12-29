@@ -10,7 +10,7 @@ import {
 import type { GraphQLOperation } from "@/modules/shared/server/graphql";
 
 /** GraphQL documents for CareTeam on the FHIR gateway (FHIR R4 element names). */
-const PARTICIPANT = `role { ${CODEABLE_CONCEPT} } member { ${REFERENCE} } onBehalfOf { ${REFERENCE} }`;
+const PARTICIPANT = `role { ${CODEABLE_CONCEPT} } member { ${REFERENCE} } onBehalfOf { ${REFERENCE} } period { ${PERIOD} }`;
 
 const LIST_FIELDS = `
   id
@@ -51,6 +51,7 @@ export const CareTeamNodeSchema = z.object({
         role: z.array(CodeableConceptNodeSchema).nullish(),
         member: ReferenceNodeSchema.nullish(),
         onBehalfOf: ReferenceNodeSchema.nullish(),
+        period: PeriodNodeSchema.nullish(),
       }),
     )
     .nullish(),
@@ -63,15 +64,19 @@ const SearchDataSchema = z.object({
   searchFhirCareTeams: z.object({ total: z.number().nullish(), careTeams: z.array(CareTeamNodeSchema) }),
 });
 const GetDataSchema = z.object({ getFhirCareTeam: CareTeamNodeSchema.nullable() });
+const CreateDataSchema = z.object({ createFhirCareTeam: CareTeamNodeSchema });
+const UpdateDataSchema = z.object({ updateFhirCareTeam: CareTeamNodeSchema });
+const DeleteDataSchema = z.object({ deleteFhirCareTeam: z.boolean() });
 
 export const searchCareTeams = (variables: {
+  params?: { name: string; value: string }[];
   count: number;
   offset: number;
   sort?: string;
 }): GraphQLOperation<z.infer<typeof SearchDataSchema>> => ({
   name: "SearchCareTeams",
-  query: `query SearchCareTeams($count: Int!, $offset: Int!, $sort: String) {
-    searchFhirCareTeams(count: $count, offset: $offset, sort: $sort, total: ACCURATE) {
+  query: `query SearchCareTeams($params: [FhirSearchParamInput!], $count: Int!, $offset: Int!, $sort: String) {
+    searchFhirCareTeams(params: $params, count: $count, offset: $offset, sort: $sort, total: ACCURATE) {
       total
       careTeams { ${LIST_FIELDS} }
     }
@@ -85,4 +90,31 @@ export const getCareTeam = (id: string): GraphQLOperation<z.infer<typeof GetData
   query: `query GetCareTeam($id: String!) { getFhirCareTeam(id: $id) { ${FIELDS} } }`,
   variables: { id },
   schema: GetDataSchema,
+});
+
+export const createCareTeam = (
+  input: Record<string, unknown>,
+): GraphQLOperation<z.infer<typeof CreateDataSchema>> => ({
+  name: "CreateCareTeam",
+  query: `mutation CreateCareTeam($input: FhirCareTeamInput!) { createFhirCareTeam(input: $input) { ${FIELDS} } }`,
+  variables: { input },
+  schema: CreateDataSchema,
+});
+
+/** Merge-patch: an element sent as `null` is removed from the record, an element left out is kept. */
+export const updateCareTeam = (
+  id: string,
+  input: Record<string, unknown>,
+): GraphQLOperation<z.infer<typeof UpdateDataSchema>> => ({
+  name: "UpdateCareTeam",
+  query: `mutation UpdateCareTeam($id: String!, $input: FhirCareTeamPatchInput!) { updateFhirCareTeam(id: $id, input: $input) { ${FIELDS} } }`,
+  variables: { id, input },
+  schema: UpdateDataSchema,
+});
+
+export const deleteCareTeam = (id: string): GraphQLOperation<z.infer<typeof DeleteDataSchema>> => ({
+  name: "DeleteCareTeam",
+  query: `mutation DeleteCareTeam($id: String!) { deleteFhirCareTeam(id: $id) }`,
+  variables: { id },
+  schema: DeleteDataSchema,
 });

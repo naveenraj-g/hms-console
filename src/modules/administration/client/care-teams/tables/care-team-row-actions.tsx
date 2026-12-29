@@ -1,42 +1,50 @@
 "use client";
 
-import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { EyeIcon, MoreHorizontalIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { QuickViewDrawer } from "@/modules/shared/client/quick-view";
+import { EntityRowActions } from "@/modules/shared/client/forms";
 import type { CareTeam, CareTeamRow } from "../../../entities/care-team";
+import type { deleteCareTeamAction } from "../../../server/actions/care-teams";
 import { CareTeamDetails } from "./care-team-details";
 
-/**
- * The "⋯" menu of one care team row: Quick view only for now. When edit and delete are built, switch this to
- * `EntityRowActions` (see the specimen definitions' row actions) and pass `editHref`, `canDelete`, `action`, `labels`.
- */
-export function CareTeamRowActions({ row }: { row: CareTeamRow }) {
-  const t = useTranslations("fhirForm.rowActions");
-  const [open, setOpen] = useState(false);
+export interface CareTeamRowPermissions {
+  canUpdate: boolean;
+  canDelete: boolean;
+}
+
+/** Quick view, edit and delete of one care team row. */
+export function CareTeamRowActions({
+  row,
+  canUpdate,
+  canDelete,
+  deleteAction,
+}: {
+  row: CareTeamRow;
+  deleteAction: typeof deleteCareTeamAction;
+} & CareTeamRowPermissions) {
+  const t = useTranslations("administration.careTeams");
+  const name = row.name;
 
   return (
-    <div className="flex justify-end">
-      <DropdownMenu>
-        <DropdownMenuTrigger render={<Button type="button" variant="ghost" size="icon-sm" aria-label={t("menu", { name: row.name })} />}>
-          <MoreHorizontalIcon />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="min-w-44">
-          <DropdownMenuItem onClick={() => setOpen(true)}>
-            <EyeIcon /> {t("quickView")}
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-      <QuickViewDrawer
-        open={open}
-        onOpenChange={setOpen}
-        endpoint={`/api/administration/care-teams/${row.id}`}
-        title={row.name}
-        reference={`CareTeam/${row.id}`}
-        render={(entity: CareTeam) => <CareTeamDetails careTeam={entity} />}
-      />
-    </div>
+    <EntityRowActions
+      id={row.id}
+      name={name}
+      editHref={canUpdate ? `/administration/care-teams/${row.id}` : undefined}
+      canDelete={canDelete}
+      action={deleteAction}
+      quickView={{
+        endpoint: `/api/administration/care-teams/${row.id}`,
+        reference: `CareTeam/${row.id}`,
+        render: (entity: CareTeam) => <CareTeamDetails careTeam={entity} />,
+      }}
+      labels={{
+        title: t("delete.title"),
+        description: t("delete.description", { name }),
+        confirm: t("delete.confirm"),
+        deleting: t("delete.deleting"),
+        cancel: t("delete.cancel"),
+        done: t("delete.done"),
+        doneDetail: t("delete.doneDetail", { name }),
+      }}
+    />
   );
 }
