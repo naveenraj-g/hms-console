@@ -11,3 +11,4 @@ export { registerActivityDefinitionsModule } from "./activity-definitions/activi
 export { registerPlanDefinitionsModule } from "./plan-definitions/plan-definitions.module";
 export { registerMedicationsModule } from "./medications/medications.module";
 export { registerCareTeamsModule } from "./care-teams/care-teams.module";
+export { registerDeviceDefinitionsModule } from "./device-definitions/device-definitions.module";

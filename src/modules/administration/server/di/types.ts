@@ -151,6 +151,16 @@ import type {
   ViewCareTeam,
 } from "../application/care-teams";
 import type { CareTeamsService } from "../domain/care-teams.service";
+import type {
+  CreateDeviceDefinition,
+  CreateDeviceDefinitionFromJson,
+  DeleteDeviceDefinition,
+  GetDeviceDefinition,
+  ListDeviceDefinitions,
+  UpdateDeviceDefinition,
+  ViewDeviceDefinition,
+} from "../application/device-definitions";
+import type { DeviceDefinitionsService } from "../domain/device-definitions.service";
 
 /**
  * Everything this module can resolve, by name. Typed: a wrong name or a wrong dependency is a compile
@@ -298,4 +308,13 @@ export interface AdministrationRegistry {
   CreateCareTeamFromJson: CreateCareTeamFromJson;
   UpdateCareTeam: UpdateCareTeam;
   DeleteCareTeam: DeleteCareTeam;
+  // DeviceDefinitions
+  DeviceDefinitionsService: DeviceDefinitionsService;
+  ListDeviceDefinitions: ListDeviceDefinitions;
+  GetDeviceDefinition: GetDeviceDefinition;
+  ViewDeviceDefinition: ViewDeviceDefinition;
+  CreateDeviceDefinition: CreateDeviceDefinition;
+  CreateDeviceDefinitionFromJson: CreateDeviceDefinitionFromJson;
+  UpdateDeviceDefinition: UpdateDeviceDefinition;
+  DeleteDeviceDefinition: DeleteDeviceDefinition;
 }
