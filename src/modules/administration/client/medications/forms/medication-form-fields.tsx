@@ -5,22 +5,25 @@ import { useTranslations } from "next-intl";
 import { useFieldArray, useWatch, type UseFormReturn } from "react-hook-form";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { IdentifierFields, RowList } from "@/modules/shared/client/fhir";
+import { IdentifierFields, RowList, TypedReferenceField } from "@/modules/shared/client/fhir";
 import {
   FormConcept,
   FormInput,
-  FormSelect,
+  FormCode,
   FormSwitch,
   useErrorTab,
 } from "@/modules/shared/client/forms";
 import { emptyIdentifier } from "@/modules/shared/entities/fhir";
 import {
-  MEDICATION_STATUSES,
   emptyMedicationIngredient,
   type TMedicationForm,
 } from "../../../entities/medication";
 
 const RESOURCE = "Medication";
+
+/** What FHIR R4 lets these references point at (Substance cannot be searched yet). */
+const ORGANIZATION_TYPES = ["Organization"] as const;
+const INGREDIENT_TYPES = ["Medication"] as const;
 
 /**
  * A unit's code (UCUM) is kept hidden so an edit does not strip it. It belongs to the unit the record had, so when the
@@ -58,7 +61,6 @@ export function MedicationFormFields({
   form: UseFormReturn<TMedicationForm>;
   serverError: unknown;
 }) {
-  const t = useTranslations("administration.medications");
   const f = useTranslations("administration.medications.form");
   const { control, formState } = form;
   const [tab, setTab] = useState<TabId>("basic");
@@ -101,14 +103,7 @@ export function MedicationFormFields({
             label={f("basic.code")}
             description={f("basic.codeHelp")}
           />
-          <FormSelect control={control} name="status" label={f("basic.status")}>
-            <option value="">{f("basic.noneOption")}</option>
-            {MEDICATION_STATUSES.map((s) => (
-              <option key={s} value={s}>
-                {t(`statuses.${s}`)}
-              </option>
-            ))}
-          </FormSelect>
+          <FormCode control={control} name="status" label={f("basic.status")} resource="Medication" field="status" />
         </div>
 
         <FormConcept
@@ -120,20 +115,13 @@ export function MedicationFormFields({
           description={f("basic.formHelp")}
         />
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          <FormInput
-            control={control}
-            name="manufacturer.display"
-            label={f("basic.manufacturerDisplay")}
-            description={f("basic.manufacturerHelp")}
-          />
-          <FormInput
-            control={control}
-            name="manufacturer.reference"
-            label={f("basic.manufacturerReference")}
-            description={f("basic.manufacturerReferenceHelp")}
-          />
-        </div>
+        <TypedReferenceField
+          control={control}
+          name="manufacturer"
+          label={f("basic.manufacturer")}
+          description={f("basic.manufacturerHelp")}
+          types={ORGANIZATION_TYPES}
+        />
 
         <div className="space-y-2">
           <h3 className="text-sm font-medium">{f("basic.amount")}</h3>
@@ -169,18 +157,13 @@ export function MedicationFormFields({
                 field="ingredient.item"
                 label={f("ingredients.item")}
               />
-              <div className="grid gap-4 sm:grid-cols-2">
-                <FormInput
-                  control={control}
-                  name={`ingredients.${index}.itemReference.display`}
-                  label={f("ingredients.itemReferenceDisplay")}
-                />
-                <FormInput
-                  control={control}
-                  name={`ingredients.${index}.itemReference.reference`}
-                  label={f("ingredients.itemReference")}
-                />
-              </div>
+              <TypedReferenceField
+                control={control}
+                name={`ingredients.${index}.itemReference`}
+                label={f("ingredients.itemReference")}
+                description={f("ingredients.itemReferenceHelp")}
+                types={INGREDIENT_TYPES}
+              />
               <FormSwitch
                 control={control}
                 name={`ingredients.${index}.isActive`}

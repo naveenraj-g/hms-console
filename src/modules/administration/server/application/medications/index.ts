@@ -6,5 +6,6 @@ export {
   createMedicationFromJsonUseCase,
   type CreateMedicationFromJson,
 } from "./create-medication-from-json.usecase";
+export { searchMedicationOptionsUseCase, type SearchMedicationOptions } from "./search-medications.usecase";
 export { updateMedicationUseCase, type UpdateMedication } from "./update-medication.usecase";
 export { deleteMedicationUseCase, type DeleteMedication } from "./delete-medication.usecase";

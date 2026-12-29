@@ -8,12 +8,10 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ConceptListField, IdentifierFields, RowList } from "@/modules/shared/client/fhir";
-import { FormConcept, FormInput, FormSelect, FormSwitch, useErrorTab, useErrorText } from "@/modules/shared/client/forms";
+import { FormConcept, FormCode, FormInput, FormSwitch, useErrorTab, useErrorText } from "@/modules/shared/client/forms";
 import { emptyIdentifier } from "@/modules/shared/entities/fhir";
 import {
   OBSERVATION_DATA_TYPES,
-  OBSERVATION_INTERVAL_GENDERS,
-  OBSERVATION_RANGE_CATEGORIES,
   emptyQualifiedInterval,
   type TObservationDefinitionForm,
 } from "../../../entities/observation-definition";
@@ -212,30 +210,8 @@ export function ObservationDefinitionFormFields({
           {(index) => (
             <div className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
-                <FormSelect
-                  control={control}
-                  name={`qualifiedInterval.${index}.category`}
-                  label={t("intervals.category")}
-                >
-                  <option value="">{t("intervals.anyOption")}</option>
-                  {OBSERVATION_RANGE_CATEGORIES.map((cat) => (
-                    <option key={cat} value={cat}>
-                      {t(`intervals.categories.${cat}`)}
-                    </option>
-                  ))}
-                </FormSelect>
-                <FormSelect
-                  control={control}
-                  name={`qualifiedInterval.${index}.gender`}
-                  label={t("intervals.gender")}
-                >
-                  <option value="">{t("intervals.anyOption")}</option>
-                  {OBSERVATION_INTERVAL_GENDERS.map((g) => (
-                    <option key={g} value={g}>
-                      {t(`intervals.genders.${g}`)}
-                    </option>
-                  ))}
-                </FormSelect>
+                <FormCode control={control} name={`qualifiedInterval.${index}.category`} label={t("intervals.category")} resource="ObservationDefinition" field="qualifiedInterval.category" />
+                <FormCode control={control} name={`qualifiedInterval.${index}.gender`} label={t("intervals.gender")} resource="ObservationDefinition" field="qualifiedInterval.gender" />
               </div>
 
               <div className="grid gap-4 sm:grid-cols-4">

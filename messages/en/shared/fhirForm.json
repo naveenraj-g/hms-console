@@ -62,7 +62,19 @@
       "clear": "Remove link",
       "searching": "Searching…",
       "empty": "No results",
-      "error": "Could not load the list. Try again."
+      "error": "Could not load the list. Try again.",
+      "kind": "Kind of record",
+      "types": {
+        "Organization": "Organization",
+        "Location": "Location",
+        "HealthcareService": "Service",
+        "Endpoint": "Endpoint",
+        "Practitioner": "Practitioner",
+        "PractitionerRole": "Practitioner role",
+        "CareTeam": "Care team",
+        "Patient": "Patient",
+        "Medication": "Medication"
+      }
     },
     "days": {
       "mon": "Mon",

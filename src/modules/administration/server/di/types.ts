@@ -66,6 +66,7 @@ import type { MembersService } from "@/modules/shared/server/members";
 import type { GetPractitionerAccount } from "../application/practitioners";
 import type {
   ListPractitionerRoles,
+  SearchPractitionerRoleOptions,
   GetPractitionerRole,
   CreatePractitionerRole,
   CreatePractitionerRoleFromJson,
@@ -134,6 +135,7 @@ import type {
   DeleteMedication,
   GetMedication,
   ListMedications,
+  SearchMedicationOptions,
   UpdateMedication,
   ViewMedication,
 } from "../application/medications";
@@ -144,6 +146,7 @@ import type {
   DeleteCareTeam,
   GetCareTeam,
   ListCareTeams,
+  SearchCareTeamOptions,
   UpdateCareTeam,
   ViewCareTeam,
 } from "../application/care-teams";
@@ -219,6 +222,7 @@ export interface AdministrationRegistry {
   // PractitionerRoles
   PractitionerRolesService: PractitionerRolesService;
   ListPractitionerRoles: ListPractitionerRoles;
+  SearchPractitionerRoleOptions: SearchPractitionerRoleOptions;
   GetPractitionerRole: GetPractitionerRole;
   CreatePractitionerRole: CreatePractitionerRole;
   CreatePractitionerRoleFromJson: CreatePractitionerRoleFromJson;
@@ -277,6 +281,7 @@ export interface AdministrationRegistry {
   // Medications
   MedicationsService: MedicationsService;
   ListMedications: ListMedications;
+  SearchMedicationOptions: SearchMedicationOptions;
   GetMedication: GetMedication;
   ViewMedication: ViewMedication;
   CreateMedication: CreateMedication;
@@ -286,6 +291,7 @@ export interface AdministrationRegistry {
   // CareTeams
   CareTeamsService: CareTeamsService;
   ListCareTeams: ListCareTeams;
+  SearchCareTeamOptions: SearchCareTeamOptions;
   GetCareTeam: GetCareTeam;
   ViewCareTeam: ViewCareTeam;
   CreateCareTeam: CreateCareTeam;

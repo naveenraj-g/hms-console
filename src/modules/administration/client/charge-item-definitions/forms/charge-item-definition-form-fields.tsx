@@ -9,15 +9,13 @@ import { IdentifierFields, PeriodFields, ReferenceField, RowList } from "@/modul
 import {
   FormConcept,
   FormInput,
-  FormSelect,
+  FormCode,
   FormSwitch,
   FormTextarea,
   useErrorTab,
 } from "@/modules/shared/client/forms";
 import { emptyIdentifier, emptyReference } from "@/modules/shared/entities/fhir";
 import {
-  CHARGE_ITEM_DEFINITION_STATUSES,
-  PRICE_COMPONENT_TYPES,
   emptyApplicability,
   emptyPriceComponent,
   emptyPropertyGroup,
@@ -57,17 +55,7 @@ function GroupPriceComponents({
       {(cIndex) => (
         <div className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-4">
-            <FormSelect
-              control={control}
-              name={`propertyGroup.${groupIndex}.priceComponent.${cIndex}.type`}
-              label={f("type")}
-            >
-              {PRICE_COMPONENT_TYPES.map((type) => (
-                <option key={type} value={type}>
-                  {f(`types.${type}`)}
-                </option>
-              ))}
-            </FormSelect>
+            <FormCode control={control} name={`propertyGroup.${groupIndex}.priceComponent.${cIndex}.type`} label={f("type")} resource="ChargeItemDefinition" field="propertyGroup.priceComponent.type" />
             <FormInput
               control={control}
               name={`propertyGroup.${groupIndex}.priceComponent.${cIndex}.amountValue`}
@@ -106,7 +94,6 @@ export function ChargeItemDefinitionFormFields({
   form: UseFormReturn<TChargeItemDefinitionForm>;
   serverError: unknown;
 }) {
-  const t = useTranslations("administration.chargeItemDefinitions");
   const f = useTranslations("administration.chargeItemDefinitions.form");
   const { control, formState } = form;
   const [tab, setTab] = useState<TabId>("basic");
@@ -145,13 +132,7 @@ export function ChargeItemDefinitionFormFields({
       <TabsContent value="basic" keepMounted className="space-y-6 pt-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <FormInput control={control} name="title" label={f("basic.title")} description={f("basic.titleHelp")} />
-          <FormSelect control={control} name="status" label={f("basic.status")}>
-            {CHARGE_ITEM_DEFINITION_STATUSES.map((s) => (
-              <option key={s} value={s}>
-                {t(`statuses.${s}`)}
-              </option>
-            ))}
-          </FormSelect>
+          <FormCode control={control} name="status" label={f("basic.status")} resource="ChargeItemDefinition" field="status" />
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">

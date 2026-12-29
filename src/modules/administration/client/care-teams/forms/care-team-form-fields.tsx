@@ -5,16 +5,17 @@ import { useTranslations } from "next-intl";
 import { useFieldArray, type UseFormReturn } from "react-hook-form";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ConceptListField, IdentifierFields, PeriodFields, ReferenceField, RowList } from "@/modules/shared/client/fhir";
-import { FormInput, FormSelect, useErrorTab } from "@/modules/shared/client/forms";
+import { ConceptListField, IdentifierFields, PeriodFields, RowList, TypedReferenceField } from "@/modules/shared/client/fhir";
+import { FormCode, FormInput, useErrorTab } from "@/modules/shared/client/forms";
 import { emptyIdentifier, emptyReference } from "@/modules/shared/entities/fhir";
-import {
-  CARE_TEAM_STATUSES,
-  emptyCareTeamParticipant,
-  type TCareTeamForm,
-} from "../../../entities/care-team";
+import { emptyCareTeamParticipant, type TCareTeamForm } from "../../../entities/care-team";
 
 const RESOURCE = "CareTeam";
+
+/** What FHIR R4 lets each reference point at (RelatedPerson and Group are left out until they can be searched). */
+const SUBJECT_TYPES = ["Patient"] as const;
+const MEMBER_TYPES = ["Practitioner", "PractitionerRole", "Patient", "Organization", "CareTeam"] as const;
+const ORGANIZATION_TYPES = ["Organization"] as const;
 
 type TabId = "basic" | "participants" | "organizations" | "identifiers";
 
@@ -36,7 +37,6 @@ export function CareTeamFormFields({
   form: UseFormReturn<TCareTeamForm>;
   serverError: unknown;
 }) {
-  const t = useTranslations("administration.careTeams");
   const f = useTranslations("administration.careTeams.form");
   const { control, formState } = form;
   const [tab, setTab] = useState<TabId>("basic");
@@ -73,14 +73,7 @@ export function CareTeamFormFields({
       <TabsContent value="basic" keepMounted className="space-y-6 pt-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <FormInput control={control} name="name" label={f("basic.name")} description={f("basic.nameHelp")} />
-          <FormSelect control={control} name="status" label={f("basic.status")}>
-            <option value="">{f("basic.noneOption")}</option>
-            {CARE_TEAM_STATUSES.map((s) => (
-              <option key={s} value={s}>
-                {t(`statuses.${s}`)}
-              </option>
-            ))}
-          </FormSelect>
+          <FormCode control={control} name="status" label={f("basic.status")} resource={RESOURCE} field="status" />
         </div>
 
         <ConceptListField
@@ -94,17 +87,12 @@ export function CareTeamFormFields({
         />
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <FormInput
+          <TypedReferenceField
             control={control}
-            name="subject.display"
-            label={f("basic.subjectDisplay")}
+            name="subject"
+            label={f("basic.subject")}
             description={f("basic.subjectHelp")}
-          />
-          <FormInput
-            control={control}
-            name="subject.reference"
-            label={f("basic.subjectReference")}
-            description={f("basic.subjectReferenceHelp")}
+            types={SUBJECT_TYPES}
           />
         </div>
 
@@ -138,19 +126,19 @@ export function CareTeamFormFields({
           {(index) => (
             <div className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
-                <ReferenceField
+                <TypedReferenceField
                   control={control}
                   name={`participants.${index}.member`}
                   label={f("participants.member")}
                   description={f("participants.memberHelp")}
-                  endpoint="/api/administration/practitioners/search"
+                  types={MEMBER_TYPES}
                 />
-                <ReferenceField
+                <TypedReferenceField
                   control={control}
                   name={`participants.${index}.onBehalfOf`}
                   label={f("participants.onBehalfOf")}
                   description={f("participants.onBehalfOfHelp")}
-                  endpoint="/api/administration/organizations/search"
+                  types={ORGANIZATION_TYPES}
                 />
               </div>
               <ConceptListField
@@ -180,11 +168,11 @@ export function CareTeamFormFields({
           onRemove={managingOrgs.remove}
         >
           {(index) => (
-            <ReferenceField
+            <TypedReferenceField
               control={control}
               name={`managingOrganization.${index}`}
               label={f("organizations.organization")}
-              endpoint="/api/administration/organizations/search"
+              types={ORGANIZATION_TYPES}
             />
           )}
         </RowList>

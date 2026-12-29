@@ -5,6 +5,7 @@ import {
   deleteMedicationUseCase,
   getMedicationUseCase,
   listMedicationsUseCase,
+  searchMedicationOptionsUseCase,
   updateMedicationUseCase,
   viewMedicationUseCase,
 } from "../../../application/medications";
@@ -14,6 +15,7 @@ import type { AdministrationRegistry } from "../../types";
 /** Medications: the service (built on the gateway client), then each use case. */
 export function registerMedicationsModule(container: TypedContainer<AdministrationRegistry>) {
   container.bind("MedicationsService").toClass(MedicationsGraphqlService, ["GraphQLClient"]);
+  container.bind("SearchMedicationOptions").toHigherOrderFunction(searchMedicationOptionsUseCase, ["MedicationsService"]);
   container.bind("ListMedications").toHigherOrderFunction(listMedicationsUseCase, ["MedicationsService"]);
   container.bind("GetMedication").toHigherOrderFunction(getMedicationUseCase, ["MedicationsService"]);
   container.bind("ViewMedication").toHigherOrderFunction(viewMedicationUseCase, ["MedicationsService"]);

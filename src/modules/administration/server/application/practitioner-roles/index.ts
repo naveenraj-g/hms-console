@@ -4,5 +4,6 @@ export * from "./create-practitioner-role.usecase";
 export * from "./delete-practitioner-role.usecase";
 export * from "./get-practitioner-role.usecase";
 export * from "./list-practitioner-roles.usecase";
+export * from "./search-practitioner-roles.usecase";
 export * from "./update-practitioner-role.usecase";
 export * from "./view-practitioner-role.usecase";

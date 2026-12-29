@@ -62,7 +62,19 @@
       "clear": "लिंक हटाएँ",
       "searching": "खोज रहे हैं…",
       "empty": "कोई परिणाम नहीं",
-      "error": "सूची लोड नहीं हो सकी। फिर कोशिश करें।"
+      "error": "सूची लोड नहीं हो सकी। फिर कोशिश करें।",
+      "kind": "रिकॉर्ड का प्रकार",
+      "types": {
+        "Organization": "संगठन",
+        "Location": "स्थान",
+        "HealthcareService": "सेवा",
+        "Endpoint": "एंडपॉइंट",
+        "Practitioner": "चिकित्सक",
+        "PractitionerRole": "चिकित्सक की भूमिका",
+        "CareTeam": "देखभाल टीम",
+        "Patient": "रोगी",
+        "Medication": "दवा"
+      }
     },
     "days": {
       "mon": "सोम",

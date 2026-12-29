@@ -4,7 +4,13 @@ import type { ResourceView } from "@/modules/shared/server/fhir/resource-service
 import { getActor } from "@/modules/shared/server/auth/actor";
 import type { PractitionerRole, TPractitionerRoleForm, TPractitionerRoleUpdate } from "../../../entities/practitioner-role";
 import { administration } from "../../di";
+import type { PractitionerRoleOption } from "./practitioner-role.option";
 import { practitionerRoleLabel } from "./practitioner-role.presenter";
+
+/** Entry point for the "practitioner role" picker (search as you type). */
+export async function searchPractitionerRoleOptionsController(text: string): Promise<PractitionerRoleOption[]> {
+  return administration("SearchPractitionerRoleOptions")(await getActor(), text);
+}
 
 /** Entry point for the create action: validated form in, `{ id, label }` out. */
 export async function createPractitionerRoleController(form: TPractitionerRoleForm): Promise<{ id: string; label: string }> {

@@ -4,6 +4,7 @@ export {
   createCareTeamFromJsonController,
   deleteCareTeamController,
   getCareTeamController,
+  searchCareTeamOptionsController,
   updateCareTeamController,
   viewCareTeamController,
 } from "./care-team.controllers";

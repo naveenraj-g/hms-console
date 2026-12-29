@@ -9,6 +9,7 @@ import { ConceptListField, IdentifierFields, ReferenceField, RowList } from "@/m
 import {
   FormConcept,
   FormInput,
+  FormCode,
   FormSelect,
   FormSwitch,
   FormTextarea,
@@ -16,13 +17,6 @@ import {
 } from "@/modules/shared/client/forms";
 import { emptyIdentifier } from "@/modules/shared/entities/fhir";
 import {
-  PLAN_CARDINALITY_BEHAVIORS,
-  PLAN_GROUPING_BEHAVIORS,
-  PLAN_PRECHECK_BEHAVIORS,
-  PLAN_PRIORITIES,
-  PLAN_REQUIRED_BEHAVIORS,
-  PLAN_SELECTION_BEHAVIORS,
-  PLAN_STATUSES,
   PLAN_TYPES,
   emptyPlanAction,
   emptyPlanGoal,
@@ -52,7 +46,6 @@ export function PlanDefinitionFormFields({
   form: UseFormReturn<TPlanDefinitionForm>;
   serverError: unknown;
 }) {
-  const t = useTranslations("administration.planDefinitions");
   const f = useTranslations("administration.planDefinitions.form");
   const { control, formState } = form;
   const [tab, setTab] = useState<TabId>("basic");
@@ -90,13 +83,7 @@ export function PlanDefinitionFormFields({
       <TabsContent value="basic" keepMounted className="space-y-6 pt-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <FormInput control={control} name="title" label={f("basic.title")} description={f("basic.titleHelp")} />
-          <FormSelect control={control} name="status" label={f("basic.status")}>
-            {PLAN_STATUSES.map((s) => (
-              <option key={s} value={s}>
-                {t(`statuses.${s}`)}
-              </option>
-            ))}
-          </FormSelect>
+          <FormCode control={control} name="status" label={f("basic.status")} resource="PlanDefinition" field="status" />
         </div>
 
         <div className="grid gap-4 sm:grid-cols-3">
@@ -162,76 +149,14 @@ export function PlanDefinitionFormFields({
                 add={f("actions.addCode")}
               />
               <div className="grid gap-4 sm:grid-cols-3">
-                <FormSelect control={control} name={`action.${index}.priority`} label={f("actions.priority")}>
-                  <option value="">{f("basic.noneOption")}</option>
-                  {PLAN_PRIORITIES.map((p) => (
-                    <option key={p} value={p}>
-                      {f(`actions.priorities.${p}`)}
-                    </option>
-                  ))}
-                </FormSelect>
-                <FormSelect
-                  control={control}
-                  name={`action.${index}.requiredBehavior`}
-                  label={f("actions.requiredBehavior")}
-                >
-                  <option value="">{f("basic.noneOption")}</option>
-                  {PLAN_REQUIRED_BEHAVIORS.map((rb) => (
-                    <option key={rb} value={rb}>
-                      {f(`actions.requiredBehaviors.${rb}`)}
-                    </option>
-                  ))}
-                </FormSelect>
-                <FormSelect
-                  control={control}
-                  name={`action.${index}.selectionBehavior`}
-                  label={f("actions.selectionBehavior")}
-                >
-                  <option value="">{f("basic.noneOption")}</option>
-                  {PLAN_SELECTION_BEHAVIORS.map((sb) => (
-                    <option key={sb} value={sb}>
-                      {f(`actions.selectionBehaviors.${sb}`)}
-                    </option>
-                  ))}
-                </FormSelect>
+                <FormCode control={control} name={`action.${index}.priority`} label={f("actions.priority")} resource="PlanDefinition" field="action.priority" />
+                <FormCode control={control} name={`action.${index}.requiredBehavior`} label={f("actions.requiredBehavior")} resource="PlanDefinition" field="action.requiredBehavior" />
+                <FormCode control={control} name={`action.${index}.selectionBehavior`} label={f("actions.selectionBehavior")} resource="PlanDefinition" field="action.selectionBehavior" />
               </div>
               <div className="grid gap-4 sm:grid-cols-3">
-                <FormSelect
-                  control={control}
-                  name={`action.${index}.groupingBehavior`}
-                  label={f("actions.groupingBehavior")}
-                >
-                  <option value="">{f("basic.noneOption")}</option>
-                  {PLAN_GROUPING_BEHAVIORS.map((gb) => (
-                    <option key={gb} value={gb}>
-                      {f(`actions.groupingBehaviors.${gb}`)}
-                    </option>
-                  ))}
-                </FormSelect>
-                <FormSelect
-                  control={control}
-                  name={`action.${index}.precheckBehavior`}
-                  label={f("actions.precheckBehavior")}
-                >
-                  <option value="">{f("basic.noneOption")}</option>
-                  {PLAN_PRECHECK_BEHAVIORS.map((pb) => (
-                    <option key={pb} value={pb}>
-                      {f(`actions.precheckBehaviors.${pb}`)}
-                    </option>
-                  ))}
-                </FormSelect>
-                <FormSelect
-                  control={control}
-                  name={`action.${index}.cardinalityBehavior`}
-                  label={f("actions.cardinalityBehavior")}
-                >
-                  <option value="">{f("basic.noneOption")}</option>
-                  {PLAN_CARDINALITY_BEHAVIORS.map((cb) => (
-                    <option key={cb} value={cb}>
-                      {f(`actions.cardinalityBehaviors.${cb}`)}
-                    </option>
-                  ))}
-                </FormSelect>
+                <FormCode control={control} name={`action.${index}.groupingBehavior`} label={f("actions.groupingBehavior")} resource="PlanDefinition" field="action.groupingBehavior" />
+                <FormCode control={control} name={`action.${index}.precheckBehavior`} label={f("actions.precheckBehavior")} resource="PlanDefinition" field="action.precheckBehavior" />
+                <FormCode control={control} name={`action.${index}.cardinalityBehavior`} label={f("actions.cardinalityBehavior")} resource="PlanDefinition" field="action.cardinalityBehavior" />
               </div>
             </div>
           )}

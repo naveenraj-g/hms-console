@@ -9,17 +9,13 @@ import { ConceptListField, IdentifierFields, ReferenceField, RowList } from "@/m
 import {
   FormConcept,
   FormInput,
-  FormSelect,
+  FormCode,
   FormSwitch,
   FormTextarea,
   useErrorTab,
 } from "@/modules/shared/client/forms";
 import { emptyIdentifier, emptyReference } from "@/modules/shared/entities/fhir";
 import {
-  ACTIVITY_INTENTS,
-  ACTIVITY_KINDS,
-  ACTIVITY_PRIORITIES,
-  ACTIVITY_STATUSES,
   type TActivityDefinitionForm,
 } from "../../../entities/activity-definition";
 
@@ -58,7 +54,6 @@ export function ActivityDefinitionFormFields({
   form: UseFormReturn<TActivityDefinitionForm>;
   serverError: unknown;
 }) {
-  const t = useTranslations("administration.activityDefinitions");
   const f = useTranslations("administration.activityDefinitions.form");
   const { control, formState, watch } = form;
   const [tab, setTab] = useState<TabId>("basic");
@@ -98,13 +93,7 @@ export function ActivityDefinitionFormFields({
       <TabsContent value="basic" keepMounted className="space-y-6 pt-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <FormInput control={control} name="title" label={f("basic.title")} description={f("basic.titleHelp")} />
-          <FormSelect control={control} name="status" label={f("basic.status")}>
-            {ACTIVITY_STATUSES.map((s) => (
-              <option key={s} value={s}>
-                {t(`statuses.${s}`)}
-              </option>
-            ))}
-          </FormSelect>
+          <FormCode control={control} name="status" label={f("basic.status")} resource="ActivityDefinition" field="status" />
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
@@ -122,30 +111,9 @@ export function ActivityDefinitionFormFields({
         />
 
         <div className="grid gap-4 sm:grid-cols-3">
-          <FormSelect control={control} name="kind" label={f("basic.kind")}>
-            <option value="">{f("basic.noneOption")}</option>
-            {ACTIVITY_KINDS.map((k) => (
-              <option key={k} value={k}>
-                {t(`kinds.${k}`)}
-              </option>
-            ))}
-          </FormSelect>
-          <FormSelect control={control} name="intent" label={f("basic.intent")}>
-            <option value="">{f("basic.noneOption")}</option>
-            {ACTIVITY_INTENTS.map((i) => (
-              <option key={i} value={i}>
-                {t(`intents.${i}`)}
-              </option>
-            ))}
-          </FormSelect>
-          <FormSelect control={control} name="priority" label={f("basic.priority")}>
-            <option value="">{f("basic.noneOption")}</option>
-            {ACTIVITY_PRIORITIES.map((p) => (
-              <option key={p} value={p}>
-                {t(`priorities.${p}`)}
-              </option>
-            ))}
-          </FormSelect>
+          <FormCode control={control} name="kind" label={f("basic.kind")} resource="ActivityDefinition" field="kind" />
+          <FormCode control={control} name="intent" label={f("basic.intent")} resource="ActivityDefinition" field="intent" />
+          <FormCode control={control} name="priority" label={f("basic.priority")} resource="ActivityDefinition" field="priority" />
         </div>
 
         <FormSwitch

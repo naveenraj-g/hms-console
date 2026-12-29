@@ -4,11 +4,17 @@ import type { ResourceView } from "@/modules/shared/server/fhir/resource-service
 import { getActor } from "@/modules/shared/server/auth/actor";
 import type { CareTeam, TCareTeamForm, TCareTeamUpdate } from "../../../entities/care-team";
 import { administration } from "../../di";
+import type { CareTeamOption } from "./care-team.option";
 import { careTeamName } from "./care-team.presenter";
 
 /** Entry point for the edit page. */
 export async function getCareTeamController(id: string): Promise<CareTeam> {
   return administration("GetCareTeam")(await getActor(), id);
+}
+
+/** Entry point for the "care team" picker (search as you type). */
+export async function searchCareTeamOptionsController(text: string): Promise<CareTeamOption[]> {
+  return administration("SearchCareTeamOptions")(await getActor(), text);
 }
 
 /** Entry point for the quick-view drawer: one care team, and its FHIR JSON. */

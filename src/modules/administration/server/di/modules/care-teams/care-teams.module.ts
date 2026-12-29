@@ -5,6 +5,7 @@ import {
   deleteCareTeamUseCase,
   getCareTeamUseCase,
   listCareTeamsUseCase,
+  searchCareTeamOptionsUseCase,
   updateCareTeamUseCase,
   viewCareTeamUseCase,
 } from "../../../application/care-teams";
@@ -15,6 +16,7 @@ import type { AdministrationRegistry } from "../../types";
 export function registerCareTeamsModule(container: TypedContainer<AdministrationRegistry>) {
   container.bind("CareTeamsService").toClass(CareTeamsGraphqlService, ["GraphQLClient"]);
   container.bind("ListCareTeams").toHigherOrderFunction(listCareTeamsUseCase, ["CareTeamsService"]);
+  container.bind("SearchCareTeamOptions").toHigherOrderFunction(searchCareTeamOptionsUseCase, ["CareTeamsService"]);
   container.bind("GetCareTeam").toHigherOrderFunction(getCareTeamUseCase, ["CareTeamsService"]);
   container.bind("ViewCareTeam").toHigherOrderFunction(viewCareTeamUseCase, ["CareTeamsService"]);
   container.bind("CreateCareTeam").toHigherOrderFunction(createCareTeamUseCase, ["CareTeamsService"]);

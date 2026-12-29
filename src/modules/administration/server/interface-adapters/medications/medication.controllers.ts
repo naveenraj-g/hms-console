@@ -4,7 +4,13 @@ import type { ResourceView } from "@/modules/shared/server/fhir/resource-service
 import { getActor } from "@/modules/shared/server/auth/actor";
 import type { Medication, TMedicationForm, TMedicationUpdate } from "../../../entities/medication";
 import { administration } from "../../di";
+import type { MedicationOption } from "./medication.option";
 import { medicationName } from "./medication.presenter";
+
+/** Entry point for the "medication" picker (search as you type). */
+export async function searchMedicationOptionsController(text: string): Promise<MedicationOption[]> {
+  return administration("SearchMedicationOptions")(await getActor(), text);
+}
 
 /** Entry point for the edit page. */
 export async function getMedicationController(id: string): Promise<Medication> {

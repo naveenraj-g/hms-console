@@ -1,6 +1,7 @@
 import type { TypedContainer } from "@evyweb/ioctopus";
 import {
   listPractitionerRolesUseCase,
+  searchPractitionerRoleOptionsUseCase,
   getPractitionerRoleUseCase,
   createPractitionerRoleUseCase,
   createPractitionerRoleFromJsonUseCase,
@@ -15,6 +16,7 @@ import type { AdministrationRegistry } from "../../types";
 export function registerPractitionerRolesModule(container: TypedContainer<AdministrationRegistry>) {
   container.bind("PractitionerRolesService").toClass(PractitionerRolesGraphqlService, ["GraphQLClient"]);
   container.bind("ListPractitionerRoles").toHigherOrderFunction(listPractitionerRolesUseCase, ["PractitionerRolesService"]);
+  container.bind("SearchPractitionerRoleOptions").toHigherOrderFunction(searchPractitionerRoleOptionsUseCase, ["PractitionerRolesService"]);
   container.bind("GetPractitionerRole").toHigherOrderFunction(getPractitionerRoleUseCase, ["PractitionerRolesService"]);
   container.bind("CreatePractitionerRole").toHigherOrderFunction(createPractitionerRoleUseCase, ["PractitionerRolesService"]);
   container.bind("CreatePractitionerRoleFromJson").toHigherOrderFunction(createPractitionerRoleFromJsonUseCase, ["PractitionerRolesService"]);

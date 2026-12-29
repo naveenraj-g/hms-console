@@ -39,6 +39,7 @@ export function ReferenceField<T extends FieldValues>({
   endpoint,
   excludeReference,
   params,
+  leading,
 }: {
   control: Control<T>;
   name: string;
@@ -49,6 +50,8 @@ export function ReferenceField<T extends FieldValues>({
   excludeReference?: string;
   /** More query parameters for the endpoint (for example the record being edited, so it and what is inside it are left out). */
   params?: Record<string, string>;
+  /** Something shown to the left of the picker, for example the choice of which kind of record to search. */
+  leading?: ReactNode;
 }) {
   const t = useTranslations("fhirForm.reference");
   const text = useErrorText();
@@ -82,6 +85,7 @@ export function ReferenceField<T extends FieldValues>({
         }}
       >
         <div className="flex gap-1">
+          {leading}
           <PopoverTrigger
             render={
               <Button id={id} type="button" variant="outline" role="combobox" aria-expanded={open} aria-invalid={reference.fieldState.invalid} aria-describedby={message ? `${id}-error` : undefined} className="min-w-0 flex-1 justify-between font-normal" />

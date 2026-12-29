@@ -9,13 +9,12 @@ import { ConceptListField, IdentifierFields, RowList } from "@/modules/shared/cl
 import {
   FormConcept,
   FormInput,
-  FormSelect,
+  FormCode,
   FormSwitch,
   FormTextarea,
   useErrorTab,
 } from "@/modules/shared/client/forms";
 import {
-  SPECIMEN_PREFERENCES,
   emptySpecimenAdditive,
   emptySpecimenHandling,
   emptySpecimenTypeTested,
@@ -235,17 +234,7 @@ export function SpecimenDefinitionFormFields({
           {(index) => (
             <div className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
-                <FormSelect
-                  control={control}
-                  name={`typeTested.${index}.preference`}
-                  label={t("tested.preference")}
-                >
-                  {SPECIMEN_PREFERENCES.map((pref) => (
-                    <option key={pref} value={pref}>
-                      {t(`tested.preferences.${pref}`)}
-                    </option>
-                  ))}
-                </FormSelect>
+                <FormCode control={control} name={`typeTested.${index}.preference`} label={t("tested.preference")} resource="SpecimenDefinition" field="typeTested.preference" />
                 <FormSwitch
                   control={control}
                   name={`typeTested.${index}.isDerived`}
