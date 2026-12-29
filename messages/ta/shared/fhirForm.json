@@ -73,7 +73,8 @@
         "PractitionerRole": "மருத்துவர் பணி",
         "CareTeam": "பராமரிப்புக் குழு",
         "Patient": "நோயாளி",
-        "Medication": "மருந்து"
+        "Medication": "மருந்து",
+        "DeviceDefinition": "சாதன வரையறை"
       }
     },
     "days": {

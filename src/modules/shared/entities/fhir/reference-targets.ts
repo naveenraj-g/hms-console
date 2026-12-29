@@ -11,6 +11,7 @@ export const REFERENCE_TARGETS = {
   PractitionerRole: "/api/administration/practitioner-roles/search",
   CareTeam: "/api/administration/care-teams/search",
   Medication: "/api/administration/medications/search",
+  DeviceDefinition: "/api/administration/device-definitions/search",
   Patient: "/api/patients/patients/search",
 } as const;
 

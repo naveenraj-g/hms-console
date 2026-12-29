@@ -8,11 +8,7 @@ import {
   identifierToFhir,
   listToFhir,
 } from "@/modules/shared/server/fhir/mappers";
-import {
-  isDeviceNameType,
-  type DeviceDefinition,
-  type TDeviceDefinitionForm,
-} from "../../../entities/device-definition";
+import type { DeviceDefinition, TDeviceDefinitionForm } from "../../../entities/device-definition";
 import type { ListDeviceDefinitionsQuery } from "../../domain/device-definitions.service";
 import type { DeviceDefinitionNode } from "./device-definition.documents";
 
@@ -36,7 +32,7 @@ export function toDeviceDefinition(raw: DeviceDefinitionNode): DeviceDefinition 
     lastUpdated: node.meta?.lastUpdated ?? undefined,
     deviceName: (node.deviceName ?? []).map((d) => ({
       name: d.name ?? "",
-      type: d.type && isDeviceNameType(d.type) ? d.type : "",
+      type: d.type ?? "",
     })),
     type: codeableConceptFromFhir(node.type),
     manufacturerString: node.manufacturerString ?? "",

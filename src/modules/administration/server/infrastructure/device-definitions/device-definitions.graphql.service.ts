@@ -135,8 +135,8 @@ export class DeviceDefinitionsGraphqlService implements DeviceDefinitionsService
     return toDeviceDefinition(data.createFhirDeviceDefinition);
   }
 
-  async createFromJson(actor: Actor, fhir: Record<string, unknown>): Promise<DeviceDefinition> {
-    const data = await this.gateway.execute(createDeviceDefinition(fhir), actor);
+  async createFromFhir(actor: Actor, resource: Record<string, unknown>): Promise<DeviceDefinition> {
+    const data = await this.gateway.execute(createDeviceDefinition(resource), actor);
     return toDeviceDefinition(data.createFhirDeviceDefinition);
   }
 

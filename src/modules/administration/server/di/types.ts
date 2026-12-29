@@ -159,6 +159,7 @@ import type {
   ListDeviceDefinitions,
   UpdateDeviceDefinition,
   ViewDeviceDefinition,
+  SearchDeviceDefinitionOptions,
 } from "../application/device-definitions";
 import type { DeviceDefinitionsService } from "../domain/device-definitions.service";
 
@@ -311,6 +312,7 @@ export interface AdministrationRegistry {
   // DeviceDefinitions
   DeviceDefinitionsService: DeviceDefinitionsService;
   ListDeviceDefinitions: ListDeviceDefinitions;
+  SearchDeviceDefinitionOptions: SearchDeviceDefinitionOptions;
   GetDeviceDefinition: GetDeviceDefinition;
   ViewDeviceDefinition: ViewDeviceDefinition;
   CreateDeviceDefinition: CreateDeviceDefinition;

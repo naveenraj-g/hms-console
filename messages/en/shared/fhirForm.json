@@ -73,7 +73,8 @@
         "PractitionerRole": "Practitioner role",
         "CareTeam": "Care team",
         "Patient": "Patient",
-        "Medication": "Medication"
+        "Medication": "Medication",
+        "DeviceDefinition": "Device definition"
       }
     },
     "days": {

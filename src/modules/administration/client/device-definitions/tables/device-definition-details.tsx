@@ -13,6 +13,7 @@ import {
   ViewReference,
   ViewSection,
 } from "@/modules/shared/client/quick-view";
+import { humanizeCode } from "@/modules/shared/entities/humanize";
 import type { DeviceDefinition } from "../../../entities/device-definition";
 
 /** The read-only "Details" tab of a device definition's quick view. */
@@ -28,7 +29,7 @@ export function DeviceDefinitionDetails({ definition }: { definition: DeviceDefi
               items={definition.deviceName.map((d, index) => (
                 <span key={index} className="inline-flex flex-wrap items-center gap-2">
                   <span>{d.name}</span>
-                  {d.type ? <Badge variant="secondary">{f(`basic.nameTypes.${d.type}`)}</Badge> : null}
+                  {d.type ? <Badge variant="secondary">{humanizeCode(d.type)}</Badge> : null}
                 </span>
               ))}
             />

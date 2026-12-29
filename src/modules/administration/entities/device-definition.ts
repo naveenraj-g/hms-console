@@ -9,28 +9,17 @@ import {
 } from "@/modules/shared/entities/fhir";
 import type { TableQueryConfig } from "@/modules/shared/entities/table/search-params";
 
-export const DEVICE_NAME_TYPES = [
-  "udi-label-name",
-  "user-friendly-name",
-  "patient-reported-name",
-  "manufacturer-name",
-  "model-name",
-  "other",
-] as const;
-export type DeviceNameType = (typeof DEVICE_NAME_TYPES)[number];
-export const isDeviceNameType = (value: string): value is DeviceNameType =>
-  (DEVICE_NAME_TYPES as readonly string[]).includes(value);
-
 const hasConcept = (c: z.infer<typeof CodeableConceptSchema>): boolean =>
   Boolean(c.text.trim() || c.coding.some((item) => Boolean(item.code.trim() || item.display.trim())));
 
+/** The name type is a FHIR code (required binding "device-nametype"), picked from the terminology search. */
 export const DeviceNameSchema = z
   .object({
     name: z.string().trim().max(200),
-    type: z.enum(["", ...DEVICE_NAME_TYPES]),
+    type: z.string().trim().max(60),
   })
   .refine((d) => !d.name || Boolean(d.type), {
-    message: "Device name type is required",
+    message: "validation.required",
     path: ["type"],
   });
 export type DeviceNameForm = z.infer<typeof DeviceNameSchema>;
@@ -41,7 +30,7 @@ export const DeviceSpecializationSchema = z
     version: z.string().trim().max(50),
   })
   .refine((s) => !s.version || Boolean(s.systemType), {
-    message: "System type is required when version is specified",
+    message: "validation.required",
     path: ["systemType"],
   });
 export type DeviceSpecializationForm = z.infer<typeof DeviceSpecializationSchema>;
@@ -52,26 +41,24 @@ export const DeviceCapabilitySchema = z
     description: z.array(CodeableConceptSchema).max(10),
   })
   .refine((c) => !c.description.some(hasConcept) || hasConcept(c.type), {
-    message: "Capability type is required when description is set",
+    message: "validation.required",
     path: ["type"],
   });
 export type DeviceCapabilityForm = z.infer<typeof DeviceCapabilitySchema>;
 
+/** A UDI entry needs all three parts (FHIR R4: deviceIdentifier, issuer and jurisdiction are each 1..1). */
 export const DeviceUdiSchema = z
   .object({
     deviceIdentifier: z.string().trim().max(200),
     issuer: z.string().trim().max(300),
     jurisdiction: z.string().trim().max(300),
   })
-  .refine(
-    (u) =>
-      !(u.deviceIdentifier || u.issuer || u.jurisdiction) ||
-      (Boolean(u.deviceIdentifier) && Boolean(u.issuer) && Boolean(u.jurisdiction)),
-    {
-      message: "Device identifier, issuer, and jurisdiction are all required",
-      path: ["deviceIdentifier"],
-    },
-  );
+  .superRefine((u, ctx) => {
+    if (!(u.deviceIdentifier || u.issuer || u.jurisdiction)) return;
+    for (const key of ["deviceIdentifier", "issuer", "jurisdiction"] as const) {
+      if (!u[key]) ctx.addIssue({ code: "custom", message: "validation.required", path: [key] });
+    }
+  });
 export type DeviceUdiForm = z.infer<typeof DeviceUdiSchema>;
 
 /**
@@ -103,7 +90,7 @@ export const DeviceDefinitionFormSchema = z
       Boolean(d.modelNumber.trim()) ||
       hasConcept(d.type),
     {
-      message: "Provide at least a device name, model number, or device type",
+      message: "validation.deviceIdentity",
       path: ["deviceName"],
     },
   )
@@ -114,7 +101,7 @@ export const DeviceDefinitionFormSchema = z
         Boolean(d.manufacturerReference.reference.trim() || d.manufacturerReference.display.trim())
       ),
     {
-      message: "Specify either manufacturer name or manufacturer reference, not both",
+      message: "validation.manufacturerEither",
       path: ["manufacturerString"],
     },
   );

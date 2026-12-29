@@ -5,6 +5,7 @@ import {
   deleteDeviceDefinitionUseCase,
   getDeviceDefinitionUseCase,
   listDeviceDefinitionsUseCase,
+  searchDeviceDefinitionOptionsUseCase,
   updateDeviceDefinitionUseCase,
   viewDeviceDefinitionUseCase,
 } from "../../../application/device-definitions";
@@ -14,6 +15,9 @@ import type { AdministrationRegistry } from "../../types";
 /** Device definitions: the service (built on the gateway client), then each use case. */
 export function registerDeviceDefinitionsModule(container: TypedContainer<AdministrationRegistry>) {
   container.bind("DeviceDefinitionsService").toClass(DeviceDefinitionsGraphqlService, ["GraphQLClient"]);
+  container
+    .bind("SearchDeviceDefinitionOptions")
+    .toHigherOrderFunction(searchDeviceDefinitionOptionsUseCase, ["DeviceDefinitionsService"]);
   container.bind("ListDeviceDefinitions").toHigherOrderFunction(listDeviceDefinitionsUseCase, ["DeviceDefinitionsService"]);
   container.bind("GetDeviceDefinition").toHigherOrderFunction(getDeviceDefinitionUseCase, ["DeviceDefinitionsService"]);
   container.bind("ViewDeviceDefinition").toHigherOrderFunction(viewDeviceDefinitionUseCase, ["DeviceDefinitionsService"]);

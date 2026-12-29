@@ -23,7 +23,7 @@ export interface DeviceDefinitionsService {
   /** One record for the quick-view drawer: the entity and its FHIR JSON, from one read. */
   view(actor: Actor, id: string): Promise<ResourceView<DeviceDefinition>>;
   create(actor: Actor, input: DeviceDefinitionCommand): Promise<DeviceDefinition>;
-  createFromJson(actor: Actor, fhir: Record<string, unknown>): Promise<DeviceDefinition>;
+  createFromFhir(actor: Actor, resource: Record<string, unknown>): Promise<DeviceDefinition>;
   update(actor: Actor, id: string, input: DeviceDefinitionCommand): Promise<DeviceDefinition>;
   delete(actor: Actor, id: string): Promise<void>;
 }

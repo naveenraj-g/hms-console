@@ -4,6 +4,7 @@ export {
   createDeviceDefinitionFromJsonController,
   deleteDeviceDefinitionController,
   getDeviceDefinitionController,
+  searchDeviceDefinitionOptionsController,
   updateDeviceDefinitionController,
   viewDeviceDefinitionController,
 } from "./device-definition.controllers";

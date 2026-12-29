@@ -6,5 +6,9 @@ export {
   createDeviceDefinitionFromJsonUseCase,
   type CreateDeviceDefinitionFromJson,
 } from "./create-device-definition-from-json.usecase";
+export {
+  searchDeviceDefinitionOptionsUseCase,
+  type SearchDeviceDefinitionOptions,
+} from "./search-device-definitions.usecase";
 export { updateDeviceDefinitionUseCase, type UpdateDeviceDefinition } from "./update-device-definition.usecase";
 export { deleteDeviceDefinitionUseCase, type DeleteDeviceDefinition } from "./delete-device-definition.usecase";

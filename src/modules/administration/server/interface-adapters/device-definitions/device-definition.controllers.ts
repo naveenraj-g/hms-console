@@ -8,7 +8,13 @@ import type {
   TDeviceDefinitionUpdate,
 } from "../../../entities/device-definition";
 import { administration } from "../../di";
+import type { DeviceDefinitionOption } from "./device-definition.option";
 import { deviceDefinitionName } from "./device-definition.presenter";
+
+/** Entry point for the "device definition" picker (search as you type). */
+export async function searchDeviceDefinitionOptionsController(text: string): Promise<DeviceDefinitionOption[]> {
+  return administration("SearchDeviceDefinitionOptions")(await getActor(), text);
+}
 
 /** Entry point for the edit page. */
 export async function getDeviceDefinitionController(id: string): Promise<DeviceDefinition> {
@@ -27,10 +33,8 @@ export async function createDeviceDefinitionController(
   return { id: created.id, name: deviceDefinitionName(created) };
 }
 
-export async function createDeviceDefinitionFromJsonController(
-  fhir: Record<string, unknown>,
-): Promise<{ id: string; name: string }> {
-  const created = await administration("CreateDeviceDefinitionFromJson")(await getActor(), fhir);
+export async function createDeviceDefinitionFromJsonController(json: string): Promise<{ id: string; name: string }> {
+  const created = await administration("CreateDeviceDefinitionFromJson")(await getActor(), json);
   return { id: created.id, name: deviceDefinitionName(created) };
 }
 

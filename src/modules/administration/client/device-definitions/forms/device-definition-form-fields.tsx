@@ -10,11 +10,11 @@ import {
   ContactPointFields,
   IdentifierFields,
   RowList,
+  TypedReferenceField,
 } from "@/modules/shared/client/fhir";
-import { FormConcept, FormInput, FormSelect, FormTextarea, useErrorTab } from "@/modules/shared/client/forms";
+import { FormCode, FormConcept, FormInput, FormTextarea, useErrorTab } from "@/modules/shared/client/forms";
 import { emptyContactPoint, emptyIdentifier } from "@/modules/shared/entities/fhir";
 import {
-  DEVICE_NAME_TYPES,
   emptyDeviceCapability,
   emptyDeviceName,
   emptyDeviceSpecialization,
@@ -23,6 +23,10 @@ import {
 } from "../../../entities/device-definition";
 
 const RESOURCE = "DeviceDefinition";
+
+/** What FHIR R4 lets each reference point at (manufacturer[x] and owner: Organization; parentDevice: DeviceDefinition). */
+const ORGANIZATION_TYPES = ["Organization"] as const;
+const DEVICE_DEFINITION_TYPES = ["DeviceDefinition"] as const;
 
 type TabId = "basic" | "capabilities" | "udi" | "identifiers";
 
@@ -59,9 +63,7 @@ export function DeviceDefinitionFormFields({
   const { control, formState } = form;
   const [tab, setTab] = useState<TabId>("basic");
 
-  const manufacturerString = useWatch({ control, name: "manufacturerString" });
   const manufacturerRef = useWatch({ control, name: "manufacturerReference" });
-  const hasManufacturerText = Boolean(manufacturerString?.trim());
   const hasManufacturerRef = Boolean(manufacturerRef?.reference?.trim() || manufacturerRef?.display?.trim());
 
   const deviceNames = useFieldArray({ control, name: "deviceName" });
@@ -110,14 +112,13 @@ export function DeviceDefinitionFormFields({
             {(index) => (
               <div className="grid gap-4 sm:grid-cols-2">
                 <FormInput control={control} name={`deviceName.${index}.name`} label={f("basic.nameValue")} />
-                <FormSelect control={control} name={`deviceName.${index}.type`} label={f("basic.nameType")}>
-                  <option value="">{f("basic.noneOption")}</option>
-                  {DEVICE_NAME_TYPES.map((nt) => (
-                    <option key={nt} value={nt}>
-                      {f(`basic.nameTypes.${nt}`)}
-                    </option>
-                  ))}
-                </FormSelect>
+                <FormCode
+                  control={control}
+                  name={`deviceName.${index}.type`}
+                  resource={RESOURCE}
+                  field="deviceName.type"
+                  label={f("basic.nameType")}
+                />
               </div>
             )}
           </RowList>
@@ -135,7 +136,7 @@ export function DeviceDefinitionFormFields({
           <FormInput control={control} name="modelNumber" label={f("basic.modelNumber")} />
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2">
           <FormInput
             control={control}
             name="manufacturerString"
@@ -143,17 +144,11 @@ export function DeviceDefinitionFormFields({
             description={f("basic.manufacturerHelp")}
             disabled={hasManufacturerRef}
           />
-          <FormInput
+          <TypedReferenceField
             control={control}
-            name="manufacturerReference.display"
-            label={f("basic.manufacturerReferenceDisplay")}
-            disabled={hasManufacturerText}
-          />
-          <FormInput
-            control={control}
-            name="manufacturerReference.reference"
+            name="manufacturerReference"
             label={f("basic.manufacturerReference")}
-            disabled={hasManufacturerText}
+            types={ORGANIZATION_TYPES}
           />
         </div>
 
@@ -170,13 +165,13 @@ export function DeviceDefinitionFormFields({
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <FormInput control={control} name="owner.display" label={f("basic.ownerDisplay")} />
-          <FormInput control={control} name="owner.reference" label={f("basic.owner")} />
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          <FormInput control={control} name="parentDevice.display" label={f("basic.parentDeviceDisplay")} />
-          <FormInput control={control} name="parentDevice.reference" label={f("basic.parentDevice")} />
+          <TypedReferenceField control={control} name="owner" label={f("basic.owner")} types={ORGANIZATION_TYPES} />
+          <TypedReferenceField
+            control={control}
+            name="parentDevice"
+            label={f("basic.parentDevice")}
+            types={DEVICE_DEFINITION_TYPES}
+          />
         </div>
 
         <ConceptListField

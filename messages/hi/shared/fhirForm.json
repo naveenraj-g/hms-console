@@ -73,7 +73,8 @@
         "PractitionerRole": "चिकित्सक की भूमिका",
         "CareTeam": "देखभाल टीम",
         "Patient": "रोगी",
-        "Medication": "दवा"
+        "Medication": "दवा",
+        "DeviceDefinition": "उपकरण परिभाषा"
       }
     },
     "days": {
