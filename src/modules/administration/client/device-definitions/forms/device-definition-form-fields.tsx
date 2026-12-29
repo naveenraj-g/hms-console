@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { useFieldArray, type UseFormReturn } from "react-hook-form";
+import { useFieldArray, useWatch, type UseFormReturn } from "react-hook-form";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
@@ -58,6 +58,11 @@ export function DeviceDefinitionFormFields({
   const f = useTranslations("administration.deviceDefinitions.form");
   const { control, formState } = form;
   const [tab, setTab] = useState<TabId>("basic");
+
+  const manufacturerString = useWatch({ control, name: "manufacturerString" });
+  const manufacturerRef = useWatch({ control, name: "manufacturerReference" });
+  const hasManufacturerText = Boolean(manufacturerString?.trim());
+  const hasManufacturerRef = Boolean(manufacturerRef?.reference?.trim() || manufacturerRef?.display?.trim());
 
   const deviceNames = useFieldArray({ control, name: "deviceName" });
   const versions = useFieldArray({ control, name: "version" as never });
@@ -136,16 +141,19 @@ export function DeviceDefinitionFormFields({
             name="manufacturerString"
             label={f("basic.manufacturerString")}
             description={f("basic.manufacturerHelp")}
+            disabled={hasManufacturerRef}
           />
           <FormInput
             control={control}
             name="manufacturerReference.display"
             label={f("basic.manufacturerReferenceDisplay")}
+            disabled={hasManufacturerText}
           />
           <FormInput
             control={control}
             name="manufacturerReference.reference"
             label={f("basic.manufacturerReference")}
+            disabled={hasManufacturerText}
           />
         </div>
 

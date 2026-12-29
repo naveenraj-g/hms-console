@@ -36,7 +36,7 @@ export function toDeviceDefinition(raw: DeviceDefinitionNode): DeviceDefinition 
     lastUpdated: node.meta?.lastUpdated ?? undefined,
     deviceName: (node.deviceName ?? []).map((d) => ({
       name: d.name ?? "",
-      type: d.type && isDeviceNameType(d.type) ? d.type : "user-friendly-name",
+      type: d.type && isDeviceNameType(d.type) ? d.type : "",
     })),
     type: codeableConceptFromFhir(node.type),
     manufacturerString: node.manufacturerString ?? "",

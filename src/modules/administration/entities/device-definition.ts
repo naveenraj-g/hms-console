@@ -46,17 +46,32 @@ export const DeviceSpecializationSchema = z
   });
 export type DeviceSpecializationForm = z.infer<typeof DeviceSpecializationSchema>;
 
-export const DeviceCapabilitySchema = z.object({
-  type: CodeableConceptSchema,
-  description: z.array(CodeableConceptSchema).max(10),
-});
+export const DeviceCapabilitySchema = z
+  .object({
+    type: CodeableConceptSchema,
+    description: z.array(CodeableConceptSchema).max(10),
+  })
+  .refine((c) => !c.description.some(hasConcept) || hasConcept(c.type), {
+    message: "Capability type is required when description is set",
+    path: ["type"],
+  });
 export type DeviceCapabilityForm = z.infer<typeof DeviceCapabilitySchema>;
 
-export const DeviceUdiSchema = z.object({
-  deviceIdentifier: z.string().trim().max(200),
-  issuer: z.string().trim().max(300),
-  jurisdiction: z.string().trim().max(300),
-});
+export const DeviceUdiSchema = z
+  .object({
+    deviceIdentifier: z.string().trim().max(200),
+    issuer: z.string().trim().max(300),
+    jurisdiction: z.string().trim().max(300),
+  })
+  .refine(
+    (u) =>
+      !(u.deviceIdentifier || u.issuer || u.jurisdiction) ||
+      (Boolean(u.deviceIdentifier) && Boolean(u.issuer) && Boolean(u.jurisdiction)),
+    {
+      message: "Device identifier, issuer, and jurisdiction are all required",
+      path: ["deviceIdentifier"],
+    },
+  );
 export type DeviceUdiForm = z.infer<typeof DeviceUdiSchema>;
 
 /**
@@ -90,6 +105,17 @@ export const DeviceDefinitionFormSchema = z
     {
       message: "Provide at least a device name, model number, or device type",
       path: ["deviceName"],
+    },
+  )
+  .refine(
+    (d) =>
+      !(
+        Boolean(d.manufacturerString.trim()) &&
+        Boolean(d.manufacturerReference.reference.trim() || d.manufacturerReference.display.trim())
+      ),
+    {
+      message: "Specify either manufacturer name or manufacturer reference, not both",
+      path: ["manufacturerString"],
     },
   );
 export type TDeviceDefinitionForm = z.infer<typeof DeviceDefinitionFormSchema>;
