@@ -24,7 +24,7 @@ export interface CareTeamsService {
   /** One record for the quick-view drawer: the entity and its FHIR JSON, from one read. */
   view(actor: Actor, id: string): Promise<ResourceView<CareTeam>>;
   create(actor: Actor, input: CareTeamCommand): Promise<CareTeam>;
-  createFromJson(actor: Actor, fhir: Record<string, unknown>): Promise<CareTeam>;
+  createFromFhir(actor: Actor, resource: Record<string, unknown>): Promise<CareTeam>;
   update(actor: Actor, id: string, input: CareTeamCommand): Promise<CareTeam>;
   delete(actor: Actor, id: string): Promise<void>;
 }

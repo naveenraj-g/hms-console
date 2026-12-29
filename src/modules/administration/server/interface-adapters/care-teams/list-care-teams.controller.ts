@@ -3,7 +3,7 @@ import "server-only";
 import { getActor } from "@/modules/shared/server/auth/actor";
 import type { TableQuery } from "@/modules/shared/entities/table/search-params";
 import { lastPage } from "@/modules/shared/entities/table/search-params";
-import type { CareTeamRow } from "../../../entities/care-team";
+import { isCareTeamStatus, type CareTeamRow } from "../../../entities/care-team";
 import type { CareTeamSortField, ListCareTeamsQuery } from "../../domain/care-teams.service";
 import { administration } from "../../di";
 import { toCareTeamRow } from "./care-team.presenter";
@@ -20,7 +20,7 @@ function toDomainQuery(query: TableQuery): ListCareTeamsQuery {
   const first = query.sort[0];
   return {
     search: query.q,
-    statuses: query.filters.status ?? [],
+    statuses: (query.filters.status ?? []).filter(isCareTeamStatus),
     page: query.page,
     pageSize: query.pageSize,
     sort:

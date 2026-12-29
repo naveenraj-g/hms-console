@@ -125,8 +125,8 @@ export class CareTeamsGraphqlService implements CareTeamsService {
     return toCareTeam(data.createFhirCareTeam);
   }
 
-  async createFromJson(actor: Actor, fhir: Record<string, unknown>): Promise<CareTeam> {
-    const data = await this.gateway.execute(createCareTeam(fhir), actor);
+  async createFromFhir(actor: Actor, resource: Record<string, unknown>): Promise<CareTeam> {
+    const data = await this.gateway.execute(createCareTeam(resource), actor);
     return toCareTeam(data.createFhirCareTeam);
   }
 

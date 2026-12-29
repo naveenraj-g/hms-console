@@ -31,13 +31,13 @@
       "title": "Team members",
       "help": "Practitioners, organizations, or related persons participating in this care team.",
       "add": "Add member",
-      "memberDisplay": "Member name",
-      "memberReference": "Member reference (for example Practitioner/123)",
+      "member": "Member",
+      "memberHelp": "Choose the practitioner who is part of this team.",
       "role": "Member roles",
       "roleHelp": "Roles this member plays in the team (for example Attending Physician, Nurse).",
       "addRole": "Add role",
-      "onBehalfOfDisplay": "On behalf of (organization name)",
-      "onBehalfOfReference": "On behalf of reference (for example Organization/123)",
+      "onBehalfOf": "On behalf of",
+      "onBehalfOfHelp": "Optional organization this member represents.",
       "periodStart": "Participation start",
       "periodEnd": "Participation end"
     },
@@ -45,8 +45,7 @@
       "title": "Managing organizations",
       "help": "Organizations responsible for the care team.",
       "add": "Add organization",
-      "display": "Organization name",
-      "reference": "Organization reference (for example Organization/123)"
+      "organization": "Organization"
     },
     "identifiers": {
       "title": "Identifiers",

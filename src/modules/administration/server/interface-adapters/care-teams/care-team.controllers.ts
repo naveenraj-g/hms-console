@@ -21,10 +21,8 @@ export async function createCareTeamController(input: TCareTeamForm): Promise<{ 
   return { id: created.id, name: careTeamName(created) };
 }
 
-export async function createCareTeamFromJsonController(
-  fhir: Record<string, unknown>,
-): Promise<{ id: string; name: string }> {
-  const created = await administration("CreateCareTeamFromJson")(await getActor(), fhir);
+export async function createCareTeamFromJsonController(json: string): Promise<{ id: string; name: string }> {
+  const created = await administration("CreateCareTeamFromJson")(await getActor(), json);
   return { id: created.id, name: careTeamName(created) };
 }
 

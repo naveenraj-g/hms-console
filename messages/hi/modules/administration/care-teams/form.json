@@ -31,13 +31,13 @@
       "title": "टीम सदस्य",
       "help": "इस केयर टीम में भाग लेने वाले चिकित्सक, संगठन या संबंधित व्यक्ति।",
       "add": "सदस्य जोड़ें",
-      "memberDisplay": "सदस्य का नाम",
-      "memberReference": "सदस्य संदर्भ (उदाहरण के लिए Practitioner/123)",
+      "member": "सदस्य",
+      "memberHelp": "इस टीम के चिकित्सक को चुनें।",
       "role": "सदस्य भूमिकाएँ",
       "roleHelp": "टीम में इस सदस्य की भूमिकाएँ (उदाहरण के लिए Attending Physician, Nurse)।",
       "addRole": "भूमिका जोड़ें",
-      "onBehalfOfDisplay": "किसकी ओर से (संगठन का नाम)",
-      "onBehalfOfReference": "संगठन संदर्भ (उदाहरण के लिए Organization/123)",
+      "onBehalfOf": "किसकी ओर से",
+      "onBehalfOfHelp": "वैकल्पिक: वह संगठन जिसका यह सदस्य प्रतिनिधित्व करता है।",
       "periodStart": "भागीदारी प्रारंभ",
       "periodEnd": "भागीदारी समाप्ति"
     },
@@ -45,8 +45,7 @@
       "title": "प्रबंधन संगठन",
       "help": "केयर टीम के लिए जिम्मेदार संगठन।",
       "add": "संगठन जोड़ें",
-      "display": "संगठन का नाम",
-      "reference": "संगठन संदर्भ (उदाहरण के लिए Organization/123)"
+      "organization": "संगठन"
     },
     "identifiers": {
       "title": "पहचानकर्ता",

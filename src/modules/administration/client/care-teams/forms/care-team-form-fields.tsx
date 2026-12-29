@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useFieldArray, type UseFormReturn } from "react-hook-form";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ConceptListField, IdentifierFields, PeriodFields, RowList } from "@/modules/shared/client/fhir";
+import { ConceptListField, IdentifierFields, PeriodFields, ReferenceField, RowList } from "@/modules/shared/client/fhir";
 import { FormInput, FormSelect, useErrorTab } from "@/modules/shared/client/forms";
 import { emptyIdentifier, emptyReference } from "@/modules/shared/entities/fhir";
 import {
@@ -138,15 +138,19 @@ export function CareTeamFormFields({
           {(index) => (
             <div className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
-                <FormInput
+                <ReferenceField
                   control={control}
-                  name={`participants.${index}.member.display`}
-                  label={f("participants.memberDisplay")}
+                  name={`participants.${index}.member`}
+                  label={f("participants.member")}
+                  description={f("participants.memberHelp")}
+                  endpoint="/api/administration/practitioners/search"
                 />
-                <FormInput
+                <ReferenceField
                   control={control}
-                  name={`participants.${index}.member.reference`}
-                  label={f("participants.memberReference")}
+                  name={`participants.${index}.onBehalfOf`}
+                  label={f("participants.onBehalfOf")}
+                  description={f("participants.onBehalfOfHelp")}
+                  endpoint="/api/administration/organizations/search"
                 />
               </div>
               <ConceptListField
@@ -158,18 +162,6 @@ export function CareTeamFormFields({
                 help={f("participants.roleHelp")}
                 add={f("participants.addRole")}
               />
-              <div className="grid gap-4 sm:grid-cols-2">
-                <FormInput
-                  control={control}
-                  name={`participants.${index}.onBehalfOf.display`}
-                  label={f("participants.onBehalfOfDisplay")}
-                />
-                <FormInput
-                  control={control}
-                  name={`participants.${index}.onBehalfOf.reference`}
-                  label={f("participants.onBehalfOfReference")}
-                />
-              </div>
               <PeriodFields control={control as never} base={`participants.${index}.period`} />
             </div>
           )}
@@ -188,18 +180,12 @@ export function CareTeamFormFields({
           onRemove={managingOrgs.remove}
         >
           {(index) => (
-            <div className="grid gap-4 sm:grid-cols-2">
-              <FormInput
-                control={control}
-                name={`managingOrganization.${index}.display`}
-                label={f("organizations.display")}
-              />
-              <FormInput
-                control={control}
-                name={`managingOrganization.${index}.reference`}
-                label={f("organizations.reference")}
-              />
-            </div>
+            <ReferenceField
+              control={control}
+              name={`managingOrganization.${index}`}
+              label={f("organizations.organization")}
+              endpoint="/api/administration/organizations/search"
+            />
           )}
         </RowList>
       </TabsContent>
