@@ -70,7 +70,11 @@ export function PatientDashboard() {
             </Link>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="flex items-center gap-3">
+            <div
+              className="flex items-center gap-3"
+              role="img"
+              aria-label={t("summary.chartAlt", { pending: pendingPct, completed: completedPct })}
+            >
               <div className="h-3 flex-1 overflow-hidden rounded-full bg-muted">
                 <div className="flex h-full">
                   <div className="bg-amber-500" style={{ width: `${pendingPct}%` }} />
@@ -103,7 +107,12 @@ export function PatientDashboard() {
             <CardDescription>{t("chart.subtitle")}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="grid grid-cols-7 items-end gap-3 pt-2" style={{ height: 150 }}>
+            <div
+              role="img"
+              aria-label={t("chart.chartAlt")}
+              className="grid grid-cols-7 items-end gap-3 pt-2"
+              style={{ height: 150 }}
+            >
               {SAMPLE_MONTHLY_STATS.map((m) => (
                 <div key={m.month} className="flex h-full flex-col items-center justify-end gap-1.5">
                   <div className="flex w-full items-end justify-center gap-1" style={{ height: 110 }}>
@@ -170,11 +179,13 @@ export function PatientDashboard() {
               <CardTitle>{t("vitals.title")}</CardTitle>
               <CardDescription>{t("vitals.subtitle")}</CardDescription>
             </div>
-            <div className="flex gap-1 rounded-md border p-0.5">
+            <div className="flex gap-1 rounded-md border p-0.5" role="tablist" aria-label={t("vitals.title")}>
               {RANGES.map((r) => (
                 <button
                   key={r}
                   type="button"
+                  role="tab"
+                  aria-selected={range === r}
                   onClick={() => setRange(r)}
                   className={`rounded px-2 py-1 text-xs font-medium ${
                     range === r ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
@@ -185,7 +196,10 @@ export function PatientDashboard() {
               ))}
             </div>
           </CardHeader>
-          <CardContent className="flex min-h-44 flex-col items-center justify-center gap-2 text-center text-sm text-muted-foreground">
+          <CardContent
+            aria-live="polite"
+            className="flex min-h-44 flex-col items-center justify-center gap-2 text-center text-sm text-muted-foreground"
+          >
             <ActivityIcon className="size-8 opacity-40" aria-hidden="true" />
             <p>{t("vitals.empty", { range })}</p>
           </CardContent>

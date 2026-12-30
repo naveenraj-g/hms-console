@@ -50,10 +50,17 @@ export function PatientBotPanel({
           <CardTitle>{title}</CardTitle>
           <CardDescription>{subtitle}</CardDescription>
         </div>
-        <Badge variant={active ? "default" : "secondary"}>{active ? t("online") : t("offline")}</Badge>
+        <Badge variant={active ? "default" : "secondary"} aria-live="polite">
+          {active ? t("online") : t("offline")}
+        </Badge>
       </CardHeader>
       <CardContent className="flex flex-1 flex-col gap-4 pt-6">
-        <div className="flex flex-1 flex-col space-y-3 rounded-lg border bg-muted/20 p-4">
+        <div
+          role="log"
+          aria-live="polite"
+          aria-label={title}
+          className="flex flex-1 flex-col space-y-3 rounded-lg border bg-muted/20 p-4"
+        >
           {messages.length === 0 ? (
             <div className="flex flex-1 flex-col items-center justify-center gap-2 text-center text-sm text-muted-foreground">
               {mode === "voice" ? (
@@ -105,6 +112,7 @@ export function PatientBotPanel({
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder={placeholder}
+              aria-label={placeholder}
               disabled={!active}
               className="flex-1"
             />

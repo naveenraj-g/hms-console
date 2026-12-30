@@ -103,11 +103,17 @@ function NavLeaf({ item, active }: { item: NavItem; active: boolean }) {
 
 function NavBranch({ item, activeId }: { item: NavItem; activeId?: string }) {
   const containsActive = !!item.items?.some((sub) => sub.id === activeId);
-  const [open, setOpen] = useState<boolean | null>(null);
+  const [open, setOpen] = useState(containsActive);
+  const [prevActive, setPrevActive] = useState(containsActive);
+
+  if (containsActive !== prevActive) {
+    setPrevActive(containsActive);
+    if (containsActive) setOpen(true);
+  }
 
   return (
     <Collapsible
-      open={open ?? containsActive}
+      open={open}
       onOpenChange={setOpen}
       className="group/collapsible"
       render={<SidebarMenuItem />}

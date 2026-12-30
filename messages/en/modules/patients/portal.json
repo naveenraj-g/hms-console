@@ -42,11 +42,13 @@
       },
       "summary": {
         "title": "Appointments Summary",
-        "subtitle": "Pending vs completed visits"
+        "subtitle": "Pending vs completed visits",
+        "chartAlt": "{pending}% pending and {completed}% completed appointments"
       },
       "chart": {
         "title": "Appointments Chart",
         "subtitle": "Monthly booked vs completed visits",
+        "chartAlt": "Monthly bar chart comparing booked and completed appointments from July to January",
         "booked": "Booked",
         "completed": "Completed"
       },
@@ -151,7 +153,9 @@
       "title": "Appointment Details",
       "back": "Back",
       "intakeTab": "Intake Report",
-      "doctorTab": "Doctor Report"
+      "doctorTab": "Doctor Report",
+      "notFoundTitle": "Appointment not found",
+      "notFoundDescription": "The requested appointment could not be found."
     },
     "book": {
       "metaTitle": "Book Appointment",

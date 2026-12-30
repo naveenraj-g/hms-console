@@ -39,7 +39,11 @@ export async function getNavigation(): Promise<NavApp[]> {
     (app) => navAppFromIam(app, (href) => servedAppPath(href, routing.locales)) ?? [],
   );
 
-  if (!modules.some((app) => app.slug === "patient")) {
+  const hasPatientAccess =
+    Boolean(iam) &&
+    (granted.has("patient:read") || granted.has("patients:read") || granted.has("patient-portal:read"));
+
+  if (hasPatientAccess && !modules.some((app) => app.slug === "patient")) {
     modules.push({
       id: "patient-portal",
       slug: "patient",

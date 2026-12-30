@@ -14,7 +14,24 @@ import { SAMPLE_APPOINTMENTS } from "./mock-data";
 export function PatientAppointmentDetails({ id }: { id: string }) {
   const t = useTranslations("patients.portal.appointmentDetail");
   const s = useTranslations("patients.portal.statuses");
-  const apt = SAMPLE_APPOINTMENTS.find((item) => item.id === id) ?? SAMPLE_APPOINTMENTS[0];
+  const apt = SAMPLE_APPOINTMENTS.find((item) => item.id === id);
+
+  if (!apt) {
+    return (
+      <div className="space-y-6">
+        <Link href="/patient/appointments" className={cn(buttonVariants({ variant: "outline", size: "sm" }))}>
+          <ArrowLeftIcon className="me-1.5 size-4" />
+          {t("back")}
+        </Link>
+        <Card>
+          <CardHeader>
+            <CardTitle>{t("notFoundTitle")}</CardTitle>
+            <CardDescription>{t("notFoundDescription")}</CardDescription>
+          </CardHeader>
+        </Card>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">

@@ -66,6 +66,7 @@ export function PatientBookAppointment() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder={t("searchPlaceholder")}
+                aria-label={t("searchPlaceholder")}
                 className="w-full sm:w-64"
               />
               <select
@@ -91,10 +92,20 @@ export function PatientBookAppointment() {
               return (
                 <Card
                   key={doc.id}
-                  className={`cursor-pointer transition-colors ${active ? "border-primary ring-1 ring-primary" : ""}`}
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={active}
+                  className={`cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${active ? "border-primary ring-1 ring-primary" : ""}`}
                   onClick={() => {
                     setSelectedDoctor(doc);
                     setSlot(doc.slots[0]);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setSelectedDoctor(doc);
+                      setSlot(doc.slots[0]);
+                    }
                   }}
                 >
                   <CardHeader className="flex flex-row items-center gap-3">
