@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { ChevronRightIcon, ChevronsUpDownIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
@@ -102,9 +103,15 @@ function NavLeaf({ item, active }: { item: NavItem; active: boolean }) {
 
 function NavBranch({ item, activeId }: { item: NavItem; activeId?: string }) {
   const containsActive = !!item.items?.some((sub) => sub.id === activeId);
+  const [open, setOpen] = useState<boolean | null>(null);
 
   return (
-    <Collapsible defaultOpen={containsActive} className="group/collapsible" render={<SidebarMenuItem />}>
+    <Collapsible
+      open={open ?? containsActive}
+      onOpenChange={setOpen}
+      className="group/collapsible"
+      render={<SidebarMenuItem />}
+    >
       <CollapsibleTrigger render={<SidebarMenuButton tooltip={item.label} />}>
         <NavIcon name={item.icon} />
         <span>{item.label}</span>

@@ -1,0 +1,201 @@
+{
+  "portal": {
+    "nav": {
+      "label": "Patient portal navigation",
+      "moduleName": "Patient Portal",
+      "groupLabel": "Patient",
+      "dashboard": "Dashboard",
+      "appointmentsGroup": "Appointments",
+      "appointments": "All Appointments",
+      "book": "Book Appointment",
+      "medicalRecords": "Medical Records",
+      "intakeGroup": "Intake",
+      "askAiGroup": "Ask AI",
+      "voice": "Voice",
+      "chat": "Chat",
+      "intakeChat": "Intake (Chat)",
+      "intakeVoice": "Intake (Voice)",
+      "askAiChat": "Ask AI (Chat)",
+      "askAiVoice": "Ask AI (Voice)",
+      "profile": "Profile"
+    },
+    "statuses": {
+      "pending": "Pending",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    },
+    "dashboard": {
+      "metaTitle": "Patient Dashboard",
+      "title": "Welcome back, {name}",
+      "intro": "Here's an overview of your appointments and health records.",
+      "seeDetails": "See details",
+      "seeAll": "See all",
+      "kpi": {
+        "total": "Total",
+        "totalHint": "All appointments on record",
+        "pending": "Pending",
+        "pendingHint": "Awaiting or upcoming",
+        "completed": "Completed",
+        "completedHint": "Fulfilled consultations",
+        "cancelled": "Cancelled",
+        "cancelledHint": "Cancelled or no-show"
+      },
+      "summary": {
+        "title": "Appointments Summary",
+        "subtitle": "Pending vs completed visits"
+      },
+      "chart": {
+        "title": "Appointments Chart",
+        "subtitle": "Monthly booked vs completed visits",
+        "booked": "Booked",
+        "completed": "Completed"
+      },
+      "recent": {
+        "title": "Recent Appointments",
+        "subtitle": "Your latest scheduled and completed visits"
+      },
+      "vitals": {
+        "title": "Vitals",
+        "subtitle": "Recorded vital signs over time",
+        "empty": "No vitals recorded for this patient in the {range} range."
+      }
+    },
+    "profile": {
+      "metaTitle": "Patient Profile",
+      "title": "Patient Profile",
+      "intro": "Your health information on file.",
+      "photo": {
+        "title": "Profile photo",
+        "hint": "JPEG, PNG, WebP or GIF · Max 5 MB",
+        "change": "Change profile photo"
+      },
+      "personal": {
+        "title": "Personal details",
+        "firstName": "First / given name",
+        "lastName": "Last / family name",
+        "dob": "Date of birth",
+        "gender": "Gender",
+        "genders": {
+          "male": "Male",
+          "female": "Female",
+          "other": "Other"
+        }
+      },
+      "contact": {
+        "title": "Contact information",
+        "mobile": "Mobile number",
+        "altMobile": "Alternative mobile",
+        "email": "Email address",
+        "altEmail": "Alternative email"
+      },
+      "address": {
+        "title": "Address",
+        "street": "Street address",
+        "city": "City",
+        "state": "State / Province",
+        "postalCode": "Postal code"
+      },
+      "save": "Save changes",
+      "saved": "Profile updated",
+      "savedDetail": "Your profile details have been saved."
+    },
+    "medicalRecords": {
+      "metaTitle": "Medical Records",
+      "title": "Medical Records",
+      "intro": "Select a completed appointment to view and upload your test results.",
+      "sectionLabel": "Completed appointments",
+      "searchPlaceholder": "Search doctor...",
+      "dateFilter": "Date",
+      "clearDate": "Clear",
+      "columnsButton": "Columns",
+      "tableView": "Table view",
+      "gridView": "Grid view",
+      "viewOrders": "View Orders",
+      "back": "Back to Appointments",
+      "ordersHeading": "Test orders & uploads",
+      "noOrders": "No lab or imaging orders for this appointment.",
+      "openBadge": "Open",
+      "uploadedBadge": "Uploaded",
+      "noUploads": "No uploads yet",
+      "uploadButton": "Upload Result",
+      "uploadDone": "Result uploaded",
+      "uploadDoneDetail": "Attached result file for {name}.",
+      "table": {
+        "date": "Date",
+        "time": "Time",
+        "doctor": "Doctor",
+        "status": "Status",
+        "actions": "Actions"
+      }
+    },
+    "appointments": {
+      "metaTitle": "My Appointments",
+      "title": "My Appointments",
+      "intro": "View and manage your upcoming and past appointments.",
+      "searchPlaceholder": "Search doctor or specialty…",
+      "allStatuses": "All statuses",
+      "tableView": "Table view",
+      "gridView": "Grid view",
+      "book": "Book Appointment",
+      "view": "View",
+      "columns": {
+        "doctor": "Doctor",
+        "date": "Date",
+        "time": "Time",
+        "status": "Status",
+        "actions": "Actions"
+      }
+    },
+    "appointmentDetail": {
+      "metaTitle": "Appointment Details",
+      "title": "Appointment Details",
+      "back": "Back",
+      "intakeTab": "Intake Report",
+      "doctorTab": "Doctor Report"
+    },
+    "book": {
+      "metaTitle": "Book Appointment",
+      "title": "Book an Appointment",
+      "intro": "Find and book with verified specialists.",
+      "steps": {
+        "selectDoctor": "Select Doctor",
+        "chooseTime": "Choose Time",
+        "confirm": "Confirm"
+      },
+      "searchPlaceholder": "Search name or specialty…",
+      "specialtyLabel": "Specialty",
+      "allSpecialties": "All specialties",
+      "availableCount": "{count} available",
+      "continueTime": "Continue to Time Selection",
+      "dateLabel": "Preferred date",
+      "slotLabel": "Available time slots",
+      "continueConfirm": "Continue to Confirm",
+      "confirmTitle": "Confirm appointment",
+      "reasonLabel": "Reason for visit",
+      "reasonPlaceholder": "Briefly describe your symptoms or reason for visiting…",
+      "back": "Back",
+      "confirmButton": "Confirm Booking",
+      "booked": "Appointment booked",
+      "bookedDetail": "Booked with {doctor} on {date} at {slot}."
+    },
+    "bot": {
+      "intakeTitle": "Pre-Visit Intake Bot",
+      "intakeSubtitle": "Share your symptoms and medical history before your visit.",
+      "intakePlaceholder": "Type your message…",
+      "intakeReply": "Thank you for sharing. I have noted this in your pre-visit intake summary.",
+      "consultationTitle": "Consultation Bot",
+      "consultationSubtitle": "Ask general health questions or describe your symptoms.",
+      "consultationPlaceholder": "Describe your symptoms or ask a question…",
+      "consultationReply": "Thanks for your question. Based on what you described, consider discussing this with your clinician during your visit.",
+      "online": "Online",
+      "offline": "Offline",
+      "emptyTitle": "Start the conversation",
+      "emptyHint": "Messages will appear here as the conversation progresses.",
+      "startCall": "Start Call",
+      "endCall": "End Call",
+      "send": "Send",
+      "endChat": "End Chat",
+      "resumeChat": "Resume Chat"
+    }
+  }
+}

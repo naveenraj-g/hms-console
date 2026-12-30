@@ -1,0 +1,201 @@
+{
+  "portal": {
+    "nav": {
+      "label": "रोगी पोर्टल नेविगेशन",
+      "moduleName": "रोगी पोर्टल",
+      "groupLabel": "रोगी",
+      "dashboard": "डैशबोर्ड",
+      "appointmentsGroup": "अपॉइंटमेंट",
+      "appointments": "सभी अपॉइंटमेंट",
+      "book": "अपॉइंटमेंट बुक करें",
+      "medicalRecords": "मेडिकल रिकॉर्ड",
+      "intakeGroup": "इंटेक",
+      "askAiGroup": "AI से पूछें",
+      "voice": "वॉयस",
+      "chat": "चैट",
+      "intakeChat": "इंटेक (चैट)",
+      "intakeVoice": "इंटेक (वॉयस)",
+      "askAiChat": "AI से पूछें (चैट)",
+      "askAiVoice": "AI से पूछें (वॉयस)",
+      "profile": "प्रोफ़ाइल"
+    },
+    "statuses": {
+      "pending": "लंबित",
+      "completed": "पूर्ण",
+      "cancelled": "रद्द"
+    },
+    "dashboard": {
+      "metaTitle": "रोगी डैशबोर्ड",
+      "title": "वापस स्वागत है, {name}",
+      "intro": "यहाँ आपके अपॉइंटमेंट और स्वास्थ्य रिकॉर्ड का सारांश है।",
+      "seeDetails": "विवरण देखें",
+      "seeAll": "सभी देखें",
+      "kpi": {
+        "total": "कुल",
+        "totalHint": "रिकॉर्ड में सभी अपॉइंटमेंट",
+        "pending": "लंबित",
+        "pendingHint": "प्रतीक्षारत या आगामी",
+        "completed": "पूर्ण",
+        "completedHint": "संपन्न परामर्श",
+        "cancelled": "रद्द",
+        "cancelledHint": "रद्द या अनुपस्थित"
+      },
+      "summary": {
+        "title": "अपॉइंटमेंट सारांश",
+        "subtitle": "लंबित बनाम पूर्ण विज़िट"
+      },
+      "chart": {
+        "title": "अपॉइंटमेंट चार्ट",
+        "subtitle": "मासिक बुक बनाम पूर्ण विज़िट",
+        "booked": "बुक किए गए",
+        "completed": "पूर्ण"
+      },
+      "recent": {
+        "title": "हाल के अपॉइंटमेंट",
+        "subtitle": "आपकी नवीनतम निर्धारित और पूर्ण विज़िट"
+      },
+      "vitals": {
+        "title": "वाइटल्स",
+        "subtitle": "समय के साथ दर्ज किए गए वाइटल संकेत",
+        "empty": "{range} अवधि में इस रोगी के लिए कोई वाइटल दर्ज नहीं है।"
+      }
+    },
+    "profile": {
+      "metaTitle": "रोगी प्रोफ़ाइल",
+      "title": "रोगी प्रोफ़ाइल",
+      "intro": "फ़ाइल में दर्ज आपकी स्वास्थ्य जानकारी।",
+      "photo": {
+        "title": "प्रोफ़ाइल फ़ोटो",
+        "hint": "JPEG, PNG, WebP या GIF · अधिकतम 5 MB",
+        "change": "प्रोफ़ाइल फ़ोटो बदलें"
+      },
+      "personal": {
+        "title": "व्यक्तिगत विवरण",
+        "firstName": "पहला नाम",
+        "lastName": "अंतिम नाम",
+        "dob": "जन्म तिथि",
+        "gender": "लिंग",
+        "genders": {
+          "male": "पुरुष",
+          "female": "महिला",
+          "other": "अन्य"
+        }
+      },
+      "contact": {
+        "title": "संपर्क जानकारी",
+        "mobile": "मोबाइल नंबर",
+        "altMobile": "वैकल्पिक मोबाइल",
+        "email": "ईमेल पता",
+        "altEmail": "वैकल्पिक ईमेल"
+      },
+      "address": {
+        "title": "पता",
+        "street": "सड़क का पता",
+        "city": "शहर",
+        "state": "राज्य / प्रांत",
+        "postalCode": "पिन कोड"
+      },
+      "save": "परिवर्तन सहेजें",
+      "saved": "प्रोफ़ाइल अपडेट की गई",
+      "savedDetail": "आपकी प्रोफ़ाइल विवरण सहेजी गई है।"
+    },
+    "medicalRecords": {
+      "metaTitle": "मेडिकल रिकॉर्ड",
+      "title": "मेडिकल रिकॉर्ड",
+      "intro": "अपने परीक्षण परिणाम देखने और अपलोड करने के लिए एक पूर्ण अपॉइंटमेंट चुनें।",
+      "sectionLabel": "पूर्ण अपॉइंटमेंट",
+      "searchPlaceholder": "डॉक्टर खोजें...",
+      "dateFilter": "तिथि",
+      "clearDate": "साफ़ करें",
+      "columnsButton": "कॉलम",
+      "tableView": "तालिका दृश्य",
+      "gridView": "ग्रिड दृश्य",
+      "viewOrders": "ऑर्डर देखें",
+      "back": "अपॉइंटमेंट पर वापस जाएँ",
+      "ordersHeading": "परीक्षण ऑर्डर और अपलोड",
+      "noOrders": "इस अपॉइंटमेंट के लिए कोई लैब या इमेजिंग ऑर्डर नहीं है।",
+      "openBadge": "खुला",
+      "uploadedBadge": "अपलोड किया गया",
+      "noUploads": "अभी तक कोई अपलोड नहीं",
+      "uploadButton": "परिणाम अपलोड करें",
+      "uploadDone": "परिणाम अपलोड किया गया",
+      "uploadDoneDetail": "{name} के लिए परिणाम फ़ाइल संलग्न की गई।",
+      "table": {
+        "date": "तिथि",
+        "time": "समय",
+        "doctor": "डॉक्टर",
+        "status": "स्थिति",
+        "actions": "कार्रवाइयाँ"
+      }
+    },
+    "appointments": {
+      "metaTitle": "मेरे अपॉइंटमेंट",
+      "title": "मेरे अपॉइंटमेंट",
+      "intro": "अपने आगामी और पिछले अपॉइंटमेंट देखें और प्रबंधित करें।",
+      "searchPlaceholder": "डॉक्टर या विशेषज्ञता खोजें…",
+      "allStatuses": "सभी स्थितियाँ",
+      "tableView": "तालिका दृश्य",
+      "gridView": "ग्रिड दृश्य",
+      "book": "अपॉइंटमेंट बुक करें",
+      "view": "देखें",
+      "columns": {
+        "doctor": "डॉक्टर",
+        "date": "तिथि",
+        "time": "समय",
+        "status": "स्थिति",
+        "actions": "कार्रवाइयाँ"
+      }
+    },
+    "appointmentDetail": {
+      "metaTitle": "अपॉइंटमेंट विवरण",
+      "title": "अपॉइंटमेंट विवरण",
+      "back": "वापस",
+      "intakeTab": "इंटेक रिपोर्ट",
+      "doctorTab": "डॉक्टर रिपोर्ट"
+    },
+    "book": {
+      "metaTitle": "अपॉइंटमेंट बुक करें",
+      "title": "अपॉइंटमेंट बुक करें",
+      "intro": "सत्यापित विशेषज्ञों के साथ खोजें और बुक करें।",
+      "steps": {
+        "selectDoctor": "डॉक्टर चुनें",
+        "chooseTime": "समय चुनें",
+        "confirm": "पुष्टि करें"
+      },
+      "searchPlaceholder": "नाम या विशेषज्ञता खोजें…",
+      "specialtyLabel": "विशेषज्ञता",
+      "allSpecialties": "सभी विशेषज्ञताएँ",
+      "availableCount": "{count} उपलब्ध",
+      "continueTime": "समय चयन पर जाएँ",
+      "dateLabel": "पसंदीदा तिथि",
+      "slotLabel": "उपलब्ध समय स्लॉट",
+      "continueConfirm": "पुष्टि पर जाएँ",
+      "confirmTitle": "अपॉइंटमेंट की पुष्टि करें",
+      "reasonLabel": "विज़िट का कारण",
+      "reasonPlaceholder": "अपने लक्षण या आने का कारण संक्षेप में लिखें…",
+      "back": "वापस",
+      "confirmButton": "बुकिंग की पुष्टि करें",
+      "booked": "अपॉइंटमेंट बुक हो गया",
+      "bookedDetail": "{doctor} के साथ {date} को {slot} पर बुक किया गया।"
+    },
+    "bot": {
+      "intakeTitle": "विज़िट-पूर्व इंटेक बॉट",
+      "intakeSubtitle": "अपनी विज़िट से पहले अपने लक्षण और चिकित्सा इतिहास साझा करें।",
+      "intakePlaceholder": "अपना संदेश लिखें…",
+      "intakeReply": "साझा करने के लिए धन्यवाद। मैंने इसे आपके विज़िट-पूर्व इंटेक सारांश में दर्ज कर लिया है।",
+      "consultationTitle": "परामर्श बॉट",
+      "consultationSubtitle": "सामान्य स्वास्थ्य प्रश्न पूछें या अपने लक्षण बताएँ।",
+      "consultationPlaceholder": "अपने लक्षण बताएँ या प्रश्न पूछें…",
+      "consultationReply": "आपके प्रश्न के लिए धन्यवाद। आपके विवरण के आधार पर, अपनी विज़िट के दौरान अपने चिकित्सक से इस पर चर्चा करें।",
+      "online": "ऑनलाइन",
+      "offline": "ऑफ़लाइन",
+      "emptyTitle": "बातचीत शुरू करें",
+      "emptyHint": "बातचीत आगे बढ़ने पर संदेश यहाँ दिखाई देंगे।",
+      "startCall": "कॉल शुरू करें",
+      "endCall": "कॉल समाप्त करें",
+      "send": "भेजें",
+      "endChat": "चैट समाप्त करें",
+      "resumeChat": "चैट फिर शुरू करें"
+    }
+  }
+}
