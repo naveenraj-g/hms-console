@@ -72,6 +72,7 @@ import patientsPatientsWorkspace from "./modules/patients/patients/workspace.jso
 import patientsMedicalRecordsList from "./modules/patients/medical-records/list.json";
 import patientsMedicalRecordsUpload from "./modules/patients/medical-records/upload.json";
 import patientsMedicalRecordsDetails from "./modules/patients/medical-records/details.json";
+import patientsPortal from "./modules/patients/portal.json";
 import practitionerWorklist from "./modules/practitioner/worklist.json";
 import practitionerChart from "./modules/practitioner/chart.json";
 import practitionerConsultation from "./modules/practitioner/consultation.json";
@@ -194,6 +195,7 @@ const messages = {
       ...patientsMedicalRecordsUpload,
       ...patientsMedicalRecordsDetails,
     },
+    ...patientsPortal,
   },
   // Administration module: one folder per resource under modules/administration, one file per page or concern.
   administration: {

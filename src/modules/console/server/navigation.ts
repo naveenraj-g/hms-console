@@ -16,7 +16,11 @@ import { CONSOLE_NAV, navAppFromIam, type NavApp } from "../entities/navigation"
  * reached only pages without a permission requirement are shown (fail closed).
  */
 export async function getNavigation(): Promise<NavApp[]> {
-  const [t, iam] = await Promise.all([getTranslations("nav"), getRequestIamContext()]);
+  const [t, pt, iam] = await Promise.all([
+    getTranslations("nav"),
+    getTranslations("patients.portal.nav"),
+    getRequestIamContext(),
+  ]);
   const granted = new Set(iam?.permissions ?? []);
 
   const consoleApp: NavApp = {
@@ -34,6 +38,52 @@ export async function getNavigation(): Promise<NavApp[]> {
   const modules = (iam?.apps ?? []).flatMap(
     (app) => navAppFromIam(app, (href) => servedAppPath(href, routing.locales)) ?? [],
   );
+
+  if (!modules.some((app) => app.slug === "patient")) {
+    modules.push({
+      id: "patient-portal",
+      slug: "patient",
+      name: pt("moduleName"),
+      groups: [
+        {
+          id: "patient-main",
+          label: pt("groupLabel"),
+          items: [
+            { id: "patient-dashboard", label: pt("dashboard"), href: "/patient", icon: "layout-dashboard" },
+            { id: "patient-profile", label: pt("profile"), href: "/patient/profile", icon: "user-cog" },
+            { id: "patient-records", label: pt("medicalRecords"), href: "/patient/medical-records", icon: "file-text" },
+            {
+              id: "patient-appointments",
+              label: pt("appointmentsGroup"),
+              icon: "calendar-clock",
+              items: [
+                { id: "patient-appointments-all", label: pt("appointments"), href: "/patient/appointments" },
+                { id: "patient-appointments-book", label: pt("book"), href: "/patient/appointments/book" },
+              ],
+            },
+            {
+              id: "patient-intake",
+              label: pt("intakeGroup"),
+              icon: "clipboard-list",
+              items: [
+                { id: "patient-intake-voice", label: pt("voice"), href: "/patient/appointments/intake" },
+                { id: "patient-intake-chat", label: pt("chat"), href: "/patient/intake" },
+              ],
+            },
+            {
+              id: "patient-ask-ai",
+              label: pt("askAiGroup"),
+              icon: "heart-pulse",
+              items: [
+                { id: "patient-ask-ai-voice", label: pt("voice"), href: "/patient/consultation/voice" },
+                { id: "patient-ask-ai-chat", label: pt("chat"), href: "/patient/consultation/chat" },
+              ],
+            },
+          ],
+        },
+      ],
+    });
+  }
 
   return [consoleApp, ...modules];
 }
