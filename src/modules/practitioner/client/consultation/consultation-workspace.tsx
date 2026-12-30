@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useMemo, useState, type CSSProperties } from "react";
-import { ArrowLeftIcon, CircleCheckIcon, PencilIcon, SparklesIcon, TriangleAlertIcon } from "lucide-react";
+import { ArrowLeftIcon, BedDoubleIcon, CircleCheckIcon, PencilIcon, SparklesIcon, TriangleAlertIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -21,6 +21,7 @@ import { useChartFormat } from "../use-chart-format";
 import { AcceptDialog } from "./accept-dialog";
 import type { ConsultationActions } from "./actions";
 import { ConversationDialog } from "./conversation-dialog";
+import { AdmissionDialog, type AdmissionAction } from "@/modules/shared/client/admission/admission-dialog";
 import { VitalsSummary } from "@/modules/shared/client/vitals/vitals-summary";
 import type { Lifestyle } from "@/modules/shared/entities/lifestyle";
 import { latestReading, type Vitals } from "@/modules/shared/entities/vitals";
@@ -34,6 +35,9 @@ import { useDraftAutosave } from "./use-draft-autosave";
 import type { Turn } from "./pcm";
 
 type Phase = "start" | "record" | "work";
+
+/** The doctor only asks: the coordinator admits the patient when they arrive. */
+const ADMIT_MODES = ["planned"] as const;
 
 const initialPhase = (note: Note | null): Phase => (note === null ? "start" : note.status === "waiting_for_ai" && note.latestTranscriptId === null ? "record" : "work");
 
@@ -50,6 +54,8 @@ export function ConsultationWorkspace({
   vitals,
   lifestyle,
   actions,
+  admitAction,
+  openAdmission,
 }: {
   visit: Visit;
   appointmentId: string;
@@ -60,6 +66,10 @@ export function ConsultationWorkspace({
   /** The habits the nurse recorded for the visit; null when they could not be read. */
   lifestyle: Lifestyle | null;
   actions: ConsultationActions;
+  /** Asks for the patient to be admitted (a planned inpatient encounter); passed in by the page. */
+  admitAction: AdmissionAction;
+  /** The patient's inpatient stay that is open now: asked for, or in the hospital (null: none, so the doctor may ask). */
+  openAdmission: { status: "planned" | "in-progress" } | null;
 }) {
   const t = useTranslations("practitioner.consultation");
   const chart = useTranslations("practitioner.chart");
@@ -78,6 +88,8 @@ export function ConsultationWorkspace({
   const [working, setWorking] = useState(false);
   const [accepting, setAccepting] = useState(false);
   const [acceptOpen, setAcceptOpen] = useState(false);
+  const [admitOpen, setAdmitOpen] = useState(false);
+  const [admitted, setAdmitted] = useState(false);
   const [acceptError, setAcceptError] = useState<string | null>(null);
   const [acceptKey, setAcceptKey] = useState("");
 
@@ -226,6 +238,22 @@ export function ConsultationWorkspace({
             </Badge>
           ) : (
             <Badge variant="success">{chart("noAllergies")}</Badge>
+          )}
+          {openAdmission?.status === "in-progress" ? (
+            <Badge variant="success">
+              <BedDoubleIcon aria-hidden="true" />
+              {t("admit.inHospital")}
+            </Badge>
+          ) : admitted || openAdmission?.status === "planned" ? (
+            <Badge variant="info">
+              <BedDoubleIcon aria-hidden="true" />
+              {t("admit.requested")}
+            </Badge>
+          ) : upcoming ? null : (
+            <Button type="button" variant="outline" size="sm" onClick={() => setAdmitOpen(true)}>
+              <BedDoubleIcon aria-hidden="true" />
+              {t("admit.button")}
+            </Button>
           )}
           <Badge variant={statusTone(status)}>{humanizeCode(status)}</Badge>
         </div>
@@ -392,6 +420,20 @@ export function ConsultationWorkspace({
         </div>
       ) : null}
 
+      <AdmissionDialog
+        open={admitOpen}
+        onOpenChange={setAdmitOpen}
+        patient={{ id: visit.patient.id, name: visit.patient.name }}
+        appointmentId={appointmentId}
+        modes={ADMIT_MODES}
+        action={admitAction}
+        onDone={() => {
+          setAdmitted(true);
+          toast.add({ type: "success", title: t("admit.done") });
+          // The visit is over (the Appointment is fulfilled): back to today's list.
+          router.push({ pathname: practitionerPaths.appointments, query: { when: "today" } });
+        }}
+      />
       <AcceptDialog open={acceptOpen} amending={(note?.version ?? 0) > 0} empty={emptyNote} busy={accepting} error={acceptError} onOpenChange={setAcceptOpen} onConfirm={accept} />
     </div>
   );

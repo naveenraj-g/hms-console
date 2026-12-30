@@ -1,0 +1,55 @@
+{
+  "admission": {
+    "place": {
+      "none": "Choose a ward, room or bed",
+      "search": "Search by name",
+      "searching": "Loading places…",
+      "error": "The places could not be loaded.",
+      "empty": "No ward, room or bed found.",
+      "inside": "In {parent}",
+      "kinds": {
+        "wa": "Ward",
+        "ro": "Room",
+        "bd": "Bed"
+      },
+      "occupancy": {
+        "occupied": "Occupied",
+        "unavailable": "Not available"
+      },
+      "tree": "Wards, rooms and beds",
+      "chosen": "Chosen:",
+      "collapse": "Collapse {name}",
+      "expand": "Expand {name}",
+      "freeBeds": "{free} of {total, plural, one {# bed} other {# beds}} free",
+      "status": {
+        "free": "Free",
+        "occupied": "Occupied",
+        "unavailable": "Not available",
+        "H": "Being cleaned",
+        "C": "Closed",
+        "I": "Isolated",
+        "K": "Contaminated"
+      }
+    },
+    "dialog": {
+      "title": "Admit {name}",
+      "descriptionDoctor": "Ask for the patient to be admitted. The inpatient coordinator confirms when the patient arrives.",
+      "descriptionCoordinator": "Admit the patient now, or plan the admission for later.",
+      "mode": {
+        "label": "When",
+        "planned": "Planned: the patient will come later",
+        "now": "Admitted now: the patient is here"
+      },
+      "place": "Ward, room or bed",
+      "placeHint": "Beds and rooms that are taken or being cleaned cannot be chosen. A room goes to one patient; in a ward, choose a bed.",
+      "plannedStart": "Planned admission",
+      "plannedEnd": "Planned discharge",
+      "optional": "Optional",
+      "reason": "Reason for admission",
+      "cancel": "Cancel",
+      "saving": "Saving…",
+      "submitPlanned": "Request admission",
+      "submitNow": "Admit now"
+    }
+  }
+}

@@ -54,6 +54,9 @@ export function QuickViewDrawer<TEntity>({
     queryKey: quickViewKeys.record(endpoint),
     queryFn: ({ signal }) => fetchRecord<TEntity>(endpoint, signal),
     enabled: open,
+    // A quick view is read when it opens and never kept: the app's 5 minute cache would show a record from before the last change.
+    staleTime: 0,
+    gcTime: 0,
   });
   const json = query.data ? JSON.stringify(query.data.fhir, null, 2) : "";
   const related = query.data?.related ?? [];

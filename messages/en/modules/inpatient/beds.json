@@ -1,0 +1,63 @@
+{
+  "beds": {
+    "title": "Wards and beds",
+    "intro": "Every ward, room and bed, and who is in it. Mark a bed free, being cleaned, closed or isolated. A bed with a patient is freed by discharging the patient.",
+    "searchPlaceholder": "Search ward, room, bed or patient",
+    "columns": {
+      "place": "Place",
+      "kind": "Kind",
+      "status": "Status",
+      "patient": "Patient",
+      "actions": "Actions"
+    },
+    "inside": "In {parent}",
+    "kinds": {
+      "wa": "Ward",
+      "ro": "Room",
+      "bd": "Bed"
+    },
+    "statuses": {
+      "U": "Free",
+      "O": "Occupied",
+      "H": "Being cleaned",
+      "C": "Closed",
+      "I": "Isolated",
+      "K": "Contaminated"
+    },
+    "filter": {
+      "free": "Free",
+      "occupied": "Occupied",
+      "unavailable": "Not available"
+    },
+    "set": "Set status",
+    "setFor": "Set the status of {name}",
+    "done": "{name} updated.",
+    "failed": "The status could not be changed.",
+    "empty": "No wards, rooms or beds found. Add them in Administration, Locations.",
+    "view": "View",
+    "tree": "Hierarchy",
+    "table": "Table",
+    "treeLabel": "Wards, rooms and beds",
+    "expand": "Expand {name}",
+    "collapse": "Collapse {name}",
+    "detail": {
+      "empty": "Select a ward, room or bed to see its details.",
+      "where": "Where",
+      "status": "Status",
+      "free": "{free} of {total, plural, one {# bed} other {# beds}} free",
+      "patient": "Patient",
+      "noPatient": "No patient",
+      "since": "Since",
+      "stayLength": "Time here",
+      "viewStay": "View stay",
+      "transfer": "Transfer",
+      "bedsInRoom": "Beds in this room",
+      "setStatus": "Set status"
+    },
+    "duration": {
+      "days": "{n, plural, one {# day} other {# days}}",
+      "hours": "{n, plural, one {# hour} other {# hours}}",
+      "minutes": "{n, plural, one {# minute} other {# minutes}}"
+    }
+  }
+}

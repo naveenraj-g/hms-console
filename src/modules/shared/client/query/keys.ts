@@ -23,3 +23,9 @@ export const hierarchyKeys = {
   /** One record with its place in the tree (`.../<id>/context`). */
   context: (endpoint: string, id: string) => ["hierarchy", "context", endpoint, id] as const,
 };
+
+export const stayKeys = {
+  all: ["stay"] as const,
+  /** The clinic's wards, rooms and beds (small, so they are read once and filtered on screen). */
+  places: () => ["stay", "places"] as const,
+};

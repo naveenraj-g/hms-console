@@ -76,6 +76,12 @@ import patientsMedicalRecordsDetails from "./modules/patients/medical-records/de
 import practitionerWorklist from "./modules/practitioner/worklist.json";
 import practitionerChart from "./modules/practitioner/chart.json";
 import practitionerConsultation from "./modules/practitioner/consultation.json";
+import inpatient_notLinked from "./modules/inpatient/not-linked.json";
+import inpatient_admissions from "./modules/inpatient/admissions.json";
+import inpatient_patients from "./modules/inpatient/patients.json";
+import inpatient_patient from "./modules/inpatient/patient.json";
+import inpatient_stays from "./modules/inpatient/stays.json";
+import inpatient_beds from "./modules/inpatient/beds.json";
 import nurseOutpatient from "./modules/nurse/outpatient.json";
 import nurseLifestyle from "./modules/nurse/lifestyle.json";
 import nurseVitals from "./modules/nurse/vitals.json";
@@ -110,6 +116,7 @@ import notices from "./shared/notices.json";
 import diagnostics from "./shared/diagnostics.json";
 import lifestyle from "./shared/lifestyle.json";
 import vitals from "./shared/vitals.json";
+import admission from "./shared/admission.json";
 import orderable from "./shared/orderable.json";
 import medications from "./shared/medications.json";
 import categories from "./categories.json";
@@ -155,6 +162,8 @@ const messages = {
   ...nav,
   // The doctor's module.
   practitioner: { ...practitionerWorklist, ...practitionerChart, ...practitionerConsultation },
+  // The inpatient coordinator's module: admissions and beds.
+  inpatient: { ...inpatient_notLinked, ...inpatient_admissions, ...inpatient_patients, ...inpatient_patient, ...inpatient_stays, ...inpatient_beds },
   nurse: { ...nurseOutpatient, ...nurseVitals, ...nurseLifestyle },
   // Pathology and radiology.
   laboratory: { ...laboratoryWorklist, ...laboratoryBench, ...laboratoryOrders },
@@ -280,6 +289,7 @@ const messages = {
   ...userLink,
   ...diagnostics,
   ...vitals,
+  ...admission,
   ...orderable,
   ...medications,
   ...lifestyle,

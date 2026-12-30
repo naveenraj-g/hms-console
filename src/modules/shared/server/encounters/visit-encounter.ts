@@ -2,7 +2,7 @@ import "server-only";
 
 import type { Actor } from "@/modules/shared/entities/auth/actor";
 import type { GraphQLClient } from "@/modules/shared/server/graphql";
-import { createEncounter, getVisitAppointment, searchEncounters, type EncounterNode, type VisitAppointmentNode } from "./encounters.documents";
+import { createEncounter, getVisitAppointment, searchEncounters, updateVisitAppointment, updateVisitEncounter, type EncounterNode, type VisitAppointmentNode } from "./encounters.documents";
 
 export type { EncounterNode, VisitAppointmentNode };
 
@@ -39,6 +39,20 @@ export async function ensureVisitEncounter(gateway: GraphQLClient, actor: Actor,
   if (existing) return existing;
   const created = await gateway.execute(createEncounter(newEncounter(patientId, appointment.id, participantId(appointment, "Practitioner"))), actor, { timeoutMs: 60_000 });
   return created.createFhirEncounter;
+}
+
+/**
+ * The visit is over (the patient goes on to be admitted): the Encounter is finished, with its end, and the Appointment is
+ * fulfilled, with its end. Either one already closed is left as it is.
+ */
+export async function completeVisit(gateway: GraphQLClient, actor: Actor, appointment: VisitAppointmentNode, encounter: EncounterNode): Promise<void> {
+  const now = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
+  if (encounter.status !== "finished") {
+    await gateway.execute(updateVisitEncounter(encounter.id, { status: "finished", period: { start: encounter.period?.start ?? now, end: now } }), actor, { timeoutMs: 60_000 });
+  }
+  if (appointment.status !== "fulfilled") {
+    await gateway.execute(updateVisitAppointment(appointment.id, { status: "fulfilled", end: now }), actor, { timeoutMs: 60_000 });
+  }
 }
 
 /** An ambulatory Encounter, in progress, for the visit (class AMB; the doctor is the practitioner of the appointment). */

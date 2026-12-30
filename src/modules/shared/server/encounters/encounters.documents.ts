@@ -33,6 +33,22 @@ export const getVisitAppointment = (id: string): GraphQLOperation<{ getFhirAppoi
   schema: z.object({ getFhirAppointment: AppointmentSchema }),
 });
 
+/** Merge-patch of the visit's Encounter (finish it). */
+export const updateVisitEncounter = (id: string, input: Record<string, unknown>): GraphQLOperation<{ updateFhirEncounter: { id: string } }> => ({
+  name: "UpdateVisitEncounter",
+  query: `mutation UpdateVisitEncounter($id: String!, $input: FhirEncounterPatchInput!) { updateFhirEncounter(id: $id, input: $input) { id } }`,
+  variables: { id, input },
+  schema: z.object({ updateFhirEncounter: z.object({ id: z.string() }) }),
+});
+
+/** Merge-patch of the visit's Appointment (fulfilled, with its end). */
+export const updateVisitAppointment = (id: string, input: Record<string, unknown>): GraphQLOperation<{ updateFhirAppointment: { id: string } }> => ({
+  name: "UpdateVisitAppointment",
+  query: `mutation UpdateVisitAppointment($id: String!, $input: FhirAppointmentPatchInput!) { updateFhirAppointment(id: $id, input: $input) { id } }`,
+  variables: { id, input },
+  schema: z.object({ updateFhirAppointment: z.object({ id: z.string() }) }),
+});
+
 export const createEncounter = (input: Record<string, unknown>): GraphQLOperation<{ createFhirEncounter: EncounterNode }> => ({
   name: "CreateVisitEncounter",
   query: `mutation CreateVisitEncounter($input: FhirEncounterInput!) { createFhirEncounter(input: $input) { ${ENCOUNTER} } }`,

@@ -1,0 +1,15 @@
+{
+  "patients": {
+    "title": "நோயாளிகள்",
+    "searchPlaceholder": "பெயர் அல்லது முழு நோயாளி ID மூலம் தேடுங்கள்",
+    "columns": {
+      "name": "பெயர்",
+      "identifier": "நோயாளி ID",
+      "gender": "பாலினம்",
+      "age": "வயது",
+      "actions": "செயல்கள்"
+    },
+    "open": "திற",
+    "openLabel": "{name} இன் அனுமதிகளைத் திற"
+  }
+}

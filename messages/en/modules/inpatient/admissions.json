@@ -1,0 +1,11 @@
+{
+  "admissions": {
+    "title": "Admissions",
+    "intro": "Patients waiting for a bed, and the patients you can admit directly. When the patient arrives, open the request and admit them.",
+    "tabs": {
+      "waiting": "Waiting ({count})",
+      "inHospital": "In hospital ({count})",
+      "patients": "Patients"
+    }
+  }
+}

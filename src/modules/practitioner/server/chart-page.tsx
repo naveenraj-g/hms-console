@@ -7,7 +7,9 @@ import { loadForPage } from "@/modules/shared/server/errors/page-query";
 import { ChartWorkspace } from "../client/chart-workspace";
 import { ConsultationWorkspace } from "../client/consultation/consultation-workspace";
 import { periodOf, type Visit } from "../entities/chart";
+import { requestAdmissionAction } from "./actions/admissions";
 import { acceptNoteAction, addItemAction, analyzeNoteAction, saveDraftAction, startNoteAction, updateItemAction } from "./actions/notes";
+import { getOpenAdmissionController } from "./interface-adapters/admissions";
 import { getNoteController } from "./interface-adapters/notes";
 import { getMyVisitController } from "./interface-adapters/visits";
 import { getVisitLifestyleController } from "./interface-adapters/lifestyle";
@@ -22,6 +24,16 @@ import { PractitionerGate } from "./practitioner-gate";
 async function readVitals(appointmentId: string) {
   try {
     return await getVisitVitalsController(appointmentId);
+  } catch (error) {
+    unstable_rethrow(error);
+    return null;
+  }
+}
+
+/** The patient's open inpatient stay, or null when there is none or it cannot be read (then the Admit button is simply offered). */
+async function readOpenAdmission(patientId: string) {
+  try {
+    return await getOpenAdmissionController(patientId);
   } catch (error) {
     unstable_rethrow(error);
     return null;
@@ -53,7 +65,7 @@ export async function ChartPage({ params, kind }: { params: Promise<{ id: string
 
         if (kind === "outpatient") {
           // The doctor's consultation note lives on the HMS server; the page only hands over what it has now.
-          const [note, vitals, lifestyle] = await Promise.all([loadForPage(() => getNoteController(id)), readVitals(id), readLifestyle(id)]);
+          const [note, vitals, lifestyle, openAdmission] = await Promise.all([loadForPage(() => getNoteController(id)), readVitals(id), readLifestyle(id), readOpenAdmission(visit.patient.id)]);
           if (note.error) return <FormServerError error={note.error} />;
           return (
             <FreshOnNavigation resetKey={id}>
@@ -65,6 +77,8 @@ export async function ChartPage({ params, kind }: { params: Promise<{ id: string
                 vitals={vitals}
                 lifestyle={lifestyle}
                 actions={{ start: startNoteAction, saveDraft: saveDraftAction, addItem: addItemAction, updateItem: updateItemAction, analyze: analyzeNoteAction, accept: acceptNoteAction }}
+                admitAction={requestAdmissionAction}
+                openAdmission={openAdmission}
               />
             </FreshOnNavigation>
           );

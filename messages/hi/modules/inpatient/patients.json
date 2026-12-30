@@ -1,0 +1,15 @@
+{
+  "patients": {
+    "title": "मरीज़",
+    "searchPlaceholder": "नाम या पूरे मरीज़ ID से खोजें",
+    "columns": {
+      "name": "नाम",
+      "identifier": "मरीज़ ID",
+      "gender": "लिंग",
+      "age": "आयु",
+      "actions": "कार्रवाई"
+    },
+    "open": "खोलें",
+    "openLabel": "{name} की भर्ती खोलें"
+  }
+}

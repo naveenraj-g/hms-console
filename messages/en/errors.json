@@ -64,7 +64,10 @@
       "partOfTypeNotAllowed": "This kind of place cannot be placed inside the chosen parent.",
       "baseAmountRequired": "An active price needs a base amount.",
       "deviceIdentity": "Enter a device name, a model number or a device type.",
-      "manufacturerEither": "Enter the manufacturer's name or choose an organization, not both."
+      "manufacturerEither": "Enter the manufacturer's name or choose an organization, not both.",
+      "placeNotFound": "This ward, room or bed cannot be used.",
+      "placeOccupied": "This bed is not free.",
+      "placeNeedsBed": "This ward has no bed chosen. Choose a bed in the ward, or a room."
     },
     "form": {
       "reference": "Reference {reference}"

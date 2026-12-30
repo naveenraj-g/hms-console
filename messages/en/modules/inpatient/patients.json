@@ -1,0 +1,15 @@
+{
+  "patients": {
+    "title": "Patients",
+    "searchPlaceholder": "Search by name or full patient ID",
+    "columns": {
+      "name": "Name",
+      "identifier": "Patient ID",
+      "gender": "Gender",
+      "age": "Age",
+      "actions": "Actions"
+    },
+    "open": "Open",
+    "openLabel": "Open admissions of {name}"
+  }
+}

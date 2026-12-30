@@ -1,0 +1,8 @@
+{
+  "patient": {
+    "back": "Back to admissions",
+    "years": "{age} years",
+    "newAdmission": "New admission",
+    "saved": "Admission saved."
+  }
+}

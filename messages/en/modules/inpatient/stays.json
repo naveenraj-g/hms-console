@@ -1,0 +1,77 @@
+{
+  "stays": {
+    "title": "Admissions",
+    "searchPlaceholder": "Search patient, place or reason",
+    "age": "{age} years",
+    "columns": {
+      "patient": "Patient",
+      "status": "Status",
+      "place": "Ward, room or bed",
+      "when": "Admission",
+      "requested": "Requested",
+      "reason": "Reason",
+      "requestedBy": "Requested by",
+      "actions": "Actions",
+      "type": "Type"
+    },
+    "plannedFor": "Planned",
+    "since": "In hospital since",
+    "stayed": "Stay",
+    "start": "Admit",
+    "cancel": "Cancel request",
+    "discharge": "Discharge",
+    "menu": "More actions for {name}",
+    "working": "Working…",
+    "failed": "This could not be done. Try again.",
+    "empty": {
+      "patient": "This patient has no admissions yet.",
+      "waiting": "No one is waiting for a bed.",
+      "inHospital": "No one is in the hospital now."
+    },
+    "dialog": {
+      "back": "Back",
+      "start": {
+        "title": "Admit {name}",
+        "description": "The patient has arrived. The bed is marked as occupied.",
+        "place": "Ward, room or bed",
+        "placeHint": "Keep the planned place, or choose another if it is not free.",
+        "confirm": "Admit patient"
+      },
+      "cancel": {
+        "title": "Cancel the request for {name}",
+        "description": "The patient will not be admitted for this request. This cannot be undone.",
+        "confirm": "Cancel request"
+      },
+      "discharge": {
+        "title": "Discharge {name}",
+        "description": "The stay ends and the bed goes to cleaning until you mark it free.",
+        "confirm": "Discharge patient"
+      },
+      "transfer": {
+        "title": "Transfer {name}",
+        "description": "Now in {place}. Choose where the patient moves to. The new place is taken and the old one is freed.",
+        "place": "Move to",
+        "placeHint": "Only a free bed or room can be chosen.",
+        "confirm": "Transfer patient"
+      }
+    },
+    "done": {
+      "start": "Patient admitted.",
+      "cancel": "Request cancelled.",
+      "discharge": "Patient discharged.",
+      "transfer": "Patient transferred."
+    },
+    "view": {
+      "stay": "Stay",
+      "dates": "Dates",
+      "plannedStart": "Planned admission",
+      "plannedEnd": "Planned discharge",
+      "start": "Admitted",
+      "end": "Discharged",
+      "history": "Status history",
+      "title": "Admission of {name}"
+    },
+    "transfer": "Transfer",
+    "typeValue": "Inpatient ({code})"
+  }
+}

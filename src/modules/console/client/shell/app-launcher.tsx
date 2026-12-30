@@ -16,6 +16,7 @@ const APP_ICONS: Record<string, string> = {
   "front-office": "hospital",
   practitioner: "stethoscope",
   nurse: "heart-pulse",
+  inpatient: "bed-double",
   telemedicine: "stethoscope",
   pharmacy: "pill",
   laboratory: "flask-conical",

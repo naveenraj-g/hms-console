@@ -3,6 +3,8 @@ import type { GetMe, GetMyVisit, ListMyVisits } from "../application/visits";
 import type { AcceptNote, AddItem, AnalyzeNote, GetConversation, GetNote, SaveDraft, StartNote, UpdateItem } from "../application/notes";
 import type { GetVisitVitals, ViewVisitReading } from "../application/vitals";
 import type { GetVisitLifestyle, ViewVisitEntry } from "../application/lifestyle";
+import type { GetOpenAdmission, RequestAdmission } from "../application/admissions";
+import type { AdmissionsService } from "../domain/admissions.service";
 import type { VisitLifestyleService } from "../domain/lifestyle.service";
 import type { VisitEncountersService } from "../domain/encounters.service";
 import type { NotesService } from "../domain/notes.service";
@@ -32,4 +34,7 @@ export interface PractitionerRegistry {
   VisitLifestyleService: VisitLifestyleService;
   GetVisitLifestyle: GetVisitLifestyle;
   ViewVisitEntry: ViewVisitEntry;
+  AdmissionsService: AdmissionsService;
+  RequestAdmission: RequestAdmission;
+  GetOpenAdmission: GetOpenAdmission;
 }

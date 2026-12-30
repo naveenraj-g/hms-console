@@ -312,6 +312,12 @@
       "unavailable": "The lifestyle could not be loaded. The note still works; reload the page to try again.",
       "readOnly": "Recorded by the nurse. They are part of this visit's record and cannot be changed here.",
       "fromEarlierVisit": "From an earlier visit, recorded {when}. Nothing has been recorded at this visit yet."
+    },
+    "admit": {
+      "button": "Admit patient",
+      "requested": "Admission requested",
+      "done": "Admission requested. The inpatient coordinator will confirm it.",
+      "inHospital": "Already in the hospital"
     }
   }
 }
