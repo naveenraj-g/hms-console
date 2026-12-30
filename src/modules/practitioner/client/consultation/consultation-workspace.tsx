@@ -56,6 +56,7 @@ export function ConsultationWorkspace({
   actions,
   admitAction,
   openAdmission,
+  stay,
 }: {
   visit: Visit;
   appointmentId: string;
@@ -70,6 +71,12 @@ export function ConsultationWorkspace({
   admitAction: AdmissionAction;
   /** The patient's inpatient stay that is open now: asked for, or in the hospital (null: none, so the doctor may ask). */
   openAdmission: { status: "planned" | "in-progress" } | null;
+  /**
+   * Set when this is the note of an INPATIENT STAY (the inpatient Encounter) and not of an appointment: no AI scribe, no
+   * admission button, no visit to close. `readOnly` is a stay that is over (finished or cancelled): what was written can
+   * be read, nothing can be changed.
+   */
+  stay?: { id: string; status: string; readOnly: boolean };
 }) {
   const t = useTranslations("practitioner.consultation");
   const chart = useTranslations("practitioner.chart");
@@ -96,6 +103,7 @@ export function ConsultationWorkspace({
   const autosave = useDraftAutosave({ noteId: note?.id ?? null, soap, version: initialNote?.draft.version ?? 0, save: actions.saveDraft });
 
   const upcoming = period === "upcoming";
+  const readOnly = stay?.readOnly ?? false;
   const confirmed = useMemo(() => (note?.items ?? []).filter((item) => item.state === "confirmed"), [note]);
   const countOf = (kind: NoteKind) => confirmed.filter((item) => item.kind === kind).length;
 
@@ -105,7 +113,7 @@ export function ConsultationWorkspace({
   /** Reads the note again after something failed half way (the AI, or a draft saved elsewhere). */
   const reload = useCallback(async () => {
     try {
-      const response = await fetch(`/api/practitioner/notes/${encodeURIComponent(appointmentId)}`, { cache: "no-store" });
+      const response = await fetch(stay ? `/api/practitioner/notes/stay/${encodeURIComponent(stay.id)}` : `/api/practitioner/notes/${encodeURIComponent(appointmentId)}`, { cache: "no-store" });
       if (!response.ok) return;
       const fresh = (await response.json()) as Note;
       setNote(fresh);
@@ -113,12 +121,12 @@ export function ConsultationWorkspace({
     } catch {
       return undefined;
     }
-  }, [appointmentId]);
+  }, [appointmentId, stay]);
 
   const startNote = async (withAi: boolean) => {
     setStarting(true);
     setProblem(null);
-    const result = await actions.start({ appointmentId, patientId: visit.patient.id, withAi });
+    const result = await actions.start(stay ? { stayId: stay.id, patientId: visit.patient.id, withAi: false } : { appointmentId, patientId: visit.patient.id, withAi });
     setStarting(false);
     if (!result?.data) {
       setProblem(failed(result));
@@ -202,12 +210,13 @@ export function ConsultationWorkspace({
     take(result.data);
     setAcceptOpen(false);
     toast.add({ type: "success", title: t("accept.done"), description: t("accept.doneVersion", { version: result.data.version }) });
-    if (first) router.push(practitionerPaths.appointments);
+    // A visit ends with its note; a stay goes on, so the doctor stays on the chart.
+    if (first && !stay) router.push(practitionerPaths.appointments);
   };
 
   // -- screen --------------------------------------------------------------------
 
-  const status = note === null ? "arrived" : note.version > 0 && note.status === "accepted" ? "finished" : "in-progress";
+  const status = stay ? stay.status : note === null ? "arrived" : note.version > 0 && note.status === "accepted" ? "finished" : "in-progress";
   const recordState = note === null || note.version === 0 ? t("accept.never") : note.status === "accepted" ? t("accept.state", { version: note.version }) : t("accept.unsaved");
   const emptyNote = soapIsEmpty(soap) && confirmed.length === 0;
   // A note the doctor chose to write alone shows nothing about the AI: no panel, the editor takes the whole width.
@@ -222,14 +231,14 @@ export function ConsultationWorkspace({
       style={{ "--chart-offset": latest ? "13rem" : "11rem" } as CSSProperties}
     >
       <header className="flex flex-wrap items-center gap-3 rounded-xl border bg-card px-3 py-2">
-        <Link href={{ pathname: practitionerPaths.appointments, query: period === "today" ? {} : { when: period } }} aria-label={chart("back")} className={cn(buttonVariants({ variant: "ghost", size: "icon" }))}>
+        <Link href={stay ? { pathname: practitionerPaths.inpatients, query: stay.readOnly ? { when: "past" } : {} } : { pathname: practitionerPaths.appointments, query: period === "today" ? {} : { when: period } }} aria-label={chart("back")} className={cn(buttonVariants({ variant: "ghost", size: "icon" }))}>
           <ArrowLeftIcon aria-hidden="true" />
         </Link>
         <Avatar className="size-9">
           <AvatarFallback className="bg-primary/10 font-semibold text-primary">{visit.patient.name.slice(0, 2).toUpperCase()}</AvatarFallback>
         </Avatar>
         <h1 className="text-lg font-semibold">{visit.patient.name}</h1>
-        <p className="text-sm text-muted-foreground">{[visit.patient.identifier, format.patient(visit.patient), format.dateTime(visit.start), visit.reason].filter(Boolean).join(" · ")}</p>
+        <p className="text-sm text-muted-foreground">{[visit.patient.identifier, format.patient(visit.patient), visit.ward, format.dateTime(visit.start), visit.reason].filter(Boolean).join(" · ")}</p>
         <div className="ms-auto flex flex-wrap items-center gap-2">
           {!visit.patient.allergies ? null : visit.patient.allergies.length > 0 ? (
             <Badge variant="destructive">
@@ -239,7 +248,7 @@ export function ConsultationWorkspace({
           ) : (
             <Badge variant="success">{chart("noAllergies")}</Badge>
           )}
-          {openAdmission?.status === "in-progress" ? (
+          {stay ? null : openAdmission?.status === "in-progress" ? (
             <Badge variant="success">
               <BedDoubleIcon aria-hidden="true" />
               {t("admit.inHospital")}
@@ -264,14 +273,16 @@ export function ConsultationWorkspace({
         <section aria-label={t("start.title")} className="flex flex-col gap-3 rounded-xl border border-primary/30 bg-primary/5 p-4">
           <div>
             <h2 className="font-semibold">{t("start.title")}</h2>
-            <p className="text-sm text-muted-foreground">{upcoming ? t("start.notToday") : t("start.description")}</p>
+            <p className="text-sm text-muted-foreground">{readOnly ? t("start.stayOver") : stay ? t("start.stayDescription") : upcoming ? t("start.notToday") : t("start.description")}</p>
           </div>
-          {upcoming ? null : (
+          {upcoming || readOnly ? null : (
             <div className="flex flex-wrap gap-2">
-              <Button type="button" size="lg" disabled={starting} onClick={() => startNote(true)}>
-                {starting ? <Spinner /> : <SparklesIcon aria-hidden="true" />}
-                {starting ? t("start.starting") : t("start.ai")}
-              </Button>
+              {stay ? null : (
+                <Button type="button" size="lg" disabled={starting} onClick={() => startNote(true)}>
+                  {starting ? <Spinner /> : <SparklesIcon aria-hidden="true" />}
+                  {starting ? t("start.starting") : t("start.ai")}
+                </Button>
+              )}
               <Button type="button" size="lg" variant="outline" disabled={starting} onClick={() => startNote(false)}>
                 <PencilIcon aria-hidden="true" />
                 {t("start.manual")}
@@ -311,15 +322,17 @@ export function ConsultationWorkspace({
                       {countOf(kind) > 0 ? <span className="text-xs text-muted-foreground">{countOf(kind)}</span> : null}
                     </TabsTrigger>
                   ))}
-                  <TabsTrigger value="intake">
-                    {t("tabs.intake")}
-                    {intakeCount > 0 ? <span className="text-xs text-muted-foreground">{intakeCount}</span> : null}
-                  </TabsTrigger>
+                  {stay ? null : (
+                    <TabsTrigger value="intake">
+                      {t("tabs.intake")}
+                      {intakeCount > 0 ? <span className="text-xs text-muted-foreground">{intakeCount}</span> : null}
+                    </TabsTrigger>
+                  )}
                 </TabsList>
                 {/* Beside the tabs, and below them when the row is too narrow. */}
                 <div className="flex flex-wrap items-center gap-2">
                   {/* Starting the scribe makes no sense once the visit is in the record. */}
-                  {showAi || note.version > 0 ? null : (
+                  {stay || showAi || note.version > 0 ? null : (
                     <Button type="button" variant="outline" onClick={() => setPhase("record")}>
                       <SparklesIcon aria-hidden="true" />
                       {t("switchToAi")}
@@ -330,25 +343,32 @@ export function ConsultationWorkspace({
               </div>
               {/* Kept mounted: half-typed text survives a look at another tab. */}
               <TabsContent value="note" keepMounted className="min-h-0 overflow-y-auto pe-1 pt-3">
-                <SoapEditor soap={soap} onChange={setSoap} />
+                {/* A stay that is over can be read, not changed: a disabled fieldset turns off every field and button inside. */}
+                <fieldset disabled={readOnly} className="min-w-0 border-0 p-0">
+                  <SoapEditor soap={soap} onChange={setSoap} />
+                </fieldset>
               </TabsContent>
               {NOTE_KINDS.map((kind) => (
                 <TabsContent key={kind} value={kind} keepMounted className="min-h-0 overflow-y-auto pe-1 pt-3">
-                  <ItemsTab
-                    kind={kind}
-                    items={confirmed.filter((item) => item.kind === kind)}
-                    suggestions={note.items.filter((item) => item.state === "suggested" && item.kind === kind)}
-                    disabled={working}
-                    onAdd={addItem}
-                    onUpdate={editItem}
-                    onRemove={removeItem}
-                    onReview={setState}
-                  />
+                  <fieldset disabled={readOnly} className="min-w-0 border-0 p-0">
+                    <ItemsTab
+                      kind={kind}
+                      items={confirmed.filter((item) => item.kind === kind)}
+                      suggestions={note.items.filter((item) => item.state === "suggested" && item.kind === kind)}
+                      disabled={working}
+                      onAdd={addItem}
+                      onUpdate={editItem}
+                      onRemove={removeItem}
+                      onReview={setState}
+                    />
+                  </fieldset>
                 </TabsContent>
               ))}
-              <TabsContent value="intake" className="min-h-0 overflow-y-auto pe-1 pt-3">
-                <IntakePanel appointmentId={appointmentId} vitals={vitals} lifestyle={lifestyle} />
-              </TabsContent>
+              {stay ? null : (
+                <TabsContent value="intake" className="min-h-0 overflow-y-auto pe-1 pt-3">
+                  <IntakePanel appointmentId={appointmentId} vitals={vitals} lifestyle={lifestyle} />
+                </TabsContent>
+              )}
             </Tabs>
 
             <div className="flex shrink-0 flex-wrap items-center gap-3 border-t pt-3">
@@ -388,7 +408,7 @@ export function ConsultationWorkspace({
                   {recordState}
                 </p>
               </div>
-              {note.status === "accepted" ? null : (
+              {note.status === "accepted" || readOnly ? null : (
                 <Button type="button" size="lg" disabled={accepting || working} onClick={openAccept}>
                   {note.version > 0 ? t("accept.amend") : t("accept.button")}
                 </Button>

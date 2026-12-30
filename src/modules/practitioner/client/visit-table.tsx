@@ -131,7 +131,7 @@ export function VisitTable({ visits, view, today, period, counts }: { visits: Vi
 
   const table = useDataTable({ columns, data: rows, getRowId });
 
-  const emptyText = view === "inpatients" ? t("inpatients.empty") : t(`appointments.empty.${period}`);
+  const emptyText = view === "inpatients" ? t("inpatients.empty.progress") : t(`appointments.empty.${period}`);
 
   return (
     <div className="flex flex-col gap-4">

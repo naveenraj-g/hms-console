@@ -5,8 +5,11 @@ import type { Conversation, ItemData, Note, NoteKind, Soap } from "../../entitie
 export interface NotesService {
   /** The note of an appointment, or null when it has not been started. */
   find(actor: Actor, appointmentId: string): Promise<Note | null>;
+  /** The note of an inpatient stay, or null when it has not been started. */
+  findForStay(actor: Actor, stayId: string): Promise<Note | null>;
   get(actor: Actor, noteId: number): Promise<Note>;
-  start(actor: Actor, input: { appointmentId: string; patientId: string; withAi: boolean; encounterId?: string }): Promise<Note>;
+  /** Without `appointmentId` the note belongs to the inpatient stay given as `encounterId`. */
+  start(actor: Actor, input: { appointmentId?: string; patientId: string; withAi: boolean; encounterId?: string }): Promise<Note>;
   /** Returns the draft's new version; a stale `expectedVersion` is a CONFLICT. */
   saveDraft(actor: Actor, noteId: number, soap: Soap, expectedVersion: number): Promise<number>;
   addItem(actor: Actor, noteId: number, input: { key: string; kind: NoteKind; data: ItemData }): Promise<void>;

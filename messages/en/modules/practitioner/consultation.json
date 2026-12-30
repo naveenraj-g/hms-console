@@ -6,7 +6,9 @@
       "ai": "Start with AI scribe",
       "manual": "Write it myself",
       "starting": "Starting...",
-      "notToday": "This appointment is not today, so its consultation cannot be started yet."
+      "notToday": "This appointment is not today, so its consultation cannot be started yet.",
+      "stayDescription": "Write your note for this stay, and add observations, medicines and tests as you go. Nothing is saved to the patient record until you press Save to patient record.",
+      "stayOver": "This stay is over. No note was written for it."
     },
     "record": {
       "title": "Listening to the consultation",

@@ -8,3 +8,10 @@ export const getNoteUseCase =
   (actor: Actor, appointmentId: string): Promise<Note | null> =>
     service.find(actor, appointmentId);
 export type GetNote = ReturnType<typeof getNoteUseCase>;
+
+/** The note of an inpatient stay, or null when the doctor has not started it. */
+export const getStayNoteUseCase =
+  (service: NotesService) =>
+  (actor: Actor, stayId: string): Promise<Note | null> =>
+    service.findForStay(actor, stayId);
+export type GetStayNote = ReturnType<typeof getStayNoteUseCase>;

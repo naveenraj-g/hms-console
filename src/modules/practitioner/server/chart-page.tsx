@@ -4,17 +4,17 @@ import { notFound, unstable_rethrow } from "next/navigation";
 import { FormServerError, FreshOnNavigation } from "@/modules/shared/client/forms";
 import { requirePermission } from "@/modules/shared/server/auth/require-permission";
 import { loadForPage } from "@/modules/shared/server/errors/page-query";
-import { ChartWorkspace } from "../client/chart-workspace";
 import { ConsultationWorkspace } from "../client/consultation/consultation-workspace";
-import { periodOf, type Visit } from "../entities/chart";
+import { emptyChart, periodOf, type Visit } from "../entities/chart";
+import type { Admission } from "@/modules/shared/entities/admission";
 import { requestAdmissionAction } from "./actions/admissions";
 import { acceptNoteAction, addItemAction, analyzeNoteAction, saveDraftAction, startNoteAction, updateItemAction } from "./actions/notes";
-import { getOpenAdmissionController } from "./interface-adapters/admissions";
-import { getNoteController } from "./interface-adapters/notes";
+import { getMyStayController, getOpenAdmissionController } from "./interface-adapters/admissions";
+import { getNoteController, getStayNoteController } from "./interface-adapters/notes";
 import { getMyVisitController } from "./interface-adapters/visits";
 import { getVisitLifestyleController } from "./interface-adapters/lifestyle";
 import { getVisitVitalsController } from "./interface-adapters/vitals";
-import { getClinicToday, getInpatientVisits } from "./mock/worklist";
+import { getClinicToday } from "./mock/worklist";
 import { PractitionerGate } from "./practitioner-gate";
 
 /**
@@ -50,6 +50,26 @@ async function readLifestyle(appointmentId: string) {
   }
 }
 
+/** An inpatient stay as the chart screen's header knows a visit: the patient, when the stay began, why, and where the patient is. */
+function visitFromStay(stay: Admission): Visit {
+  const gender = stay.patient.gender;
+  return {
+    id: stay.id,
+    kind: "inpatient",
+    patient: {
+      id: stay.patient.id,
+      name: stay.patient.name,
+      identifier: stay.patient.identifier || undefined,
+      gender: gender === "male" || gender === "female" || gender === "other" ? gender : "unknown",
+      age: stay.patient.age ? Number(stay.patient.age) : undefined,
+    },
+    start: stay.start || stay.requestedAt,
+    reason: stay.reason,
+    ward: stay.place?.name,
+    chart: emptyChart(stay.status === "finished" ? "finished" : "in-progress"),
+  };
+}
+
 /** One encounter's chart. Check order: permission first, then whether the encounter exists. */
 export async function ChartPage({ params, kind }: { params: Promise<{ id: string }>; kind: Visit["kind"] }) {
   const { id } = await params;
@@ -58,36 +78,52 @@ export async function ChartPage({ params, kind }: { params: Promise<{ id: string
   return (
     <PractitionerGate>
       {async (doctor) => {
-        // Outpatients are this doctor's real appointments; the ward round is still a demo.
-        const visit = kind === "inpatient" ? getInpatientVisits().find((item) => item.id === id) : await getMyVisitController(doctor.id, id);
-        if (!visit) notFound();
-        const period = periodOf(visit.start, getClinicToday());
-
-        if (kind === "outpatient") {
-          // The doctor's consultation note lives on the HMS server; the page only hands over what it has now.
-          const [note, vitals, lifestyle, openAdmission] = await Promise.all([loadForPage(() => getNoteController(id)), readVitals(id), readLifestyle(id), readOpenAdmission(visit.patient.id)]);
+        if (kind === "inpatient") {
+          // An inpatient stay (the inpatient Encounter) this doctor asked for; any other id is "not found".
+          const found = await loadForPage(() => getMyStayController(doctor.id, id));
+          if (found.error) return <FormServerError error={found.error} />;
+          const stay = found.data;
+          const note = await loadForPage(() => getStayNoteController(id));
           if (note.error) return <FormServerError error={note.error} />;
           return (
             <FreshOnNavigation resetKey={id}>
               <ConsultationWorkspace
-                visit={visit}
-                appointmentId={id}
-                period={period}
+                visit={visitFromStay(stay)}
+                appointmentId=""
+                period="today"
                 initialNote={note.data}
-                vitals={vitals}
-                lifestyle={lifestyle}
+                vitals={null}
+                lifestyle={null}
                 actions={{ start: startNoteAction, saveDraft: saveDraftAction, addItem: addItemAction, updateItem: updateItemAction, analyze: analyzeNoteAction, accept: acceptNoteAction }}
                 admitAction={requestAdmissionAction}
-                openAdmission={openAdmission}
+                openAdmission={null}
+                stay={{ id, status: stay.status, readOnly: stay.status !== "in-progress" }}
               />
             </FreshOnNavigation>
           );
         }
 
+        // Outpatients are this doctor's real appointments.
+        const visit = await getMyVisitController(doctor.id, id);
+        if (!visit) notFound();
+        const period = periodOf(visit.start, getClinicToday());
+
+        // The doctor's consultation note lives on the HMS server; the page only hands over what it has now.
+        const [note, vitals, lifestyle, openAdmission] = await Promise.all([loadForPage(() => getNoteController(id)), readVitals(id), readLifestyle(id), readOpenAdmission(visit.patient.id)]);
+        if (note.error) return <FormServerError error={note.error} />;
         return (
-          // A new visit to the page starts with an empty form.
           <FreshOnNavigation resetKey={id}>
-            <ChartWorkspace visit={visit} doctor={doctor.name} period={period} />
+            <ConsultationWorkspace
+              visit={visit}
+              appointmentId={id}
+              period={period}
+              initialNote={note.data}
+              vitals={vitals}
+              lifestyle={lifestyle}
+              actions={{ start: startNoteAction, saveDraft: saveDraftAction, addItem: addItemAction, updateItem: updateItemAction, analyze: analyzeNoteAction, accept: acceptNoteAction }}
+              admitAction={requestAdmissionAction}
+              openAdmission={openAdmission}
+            />
           </FreshOnNavigation>
         );
       }}

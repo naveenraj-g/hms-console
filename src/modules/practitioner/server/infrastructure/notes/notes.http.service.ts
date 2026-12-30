@@ -49,11 +49,20 @@ export class NotesHttpService implements NotesService {
     }
   }
 
+  async findForStay(actor: Actor, stayId: string): Promise<Note | null> {
+    try {
+      return noteFromServer(await this.call(actor, "note.findByStay", `/by-stay/${encodeURIComponent(stayId)}`, { schema: NoteOut }));
+    } catch (error) {
+      if (error instanceof AppError && error.code === "NOT_FOUND") return null;
+      throw error;
+    }
+  }
+
   async get(actor: Actor, noteId: number): Promise<Note> {
     return noteFromServer(await this.call(actor, "note.get", `/${noteId}`, { schema: NoteOut }));
   }
 
-  async start(actor: Actor, input: { appointmentId: string; patientId: string; withAi: boolean; encounterId?: string }): Promise<Note> {
+  async start(actor: Actor, input: { appointmentId?: string; patientId: string; withAi: boolean; encounterId?: string }): Promise<Note> {
     const json = { appointment_id: input.appointmentId, patient_id: input.patientId, with_ai: input.withAi, encounter_id: input.encounterId };
     return noteFromServer(await this.call(actor, "note.start", "", { method: "POST", json, schema: NoteOut }));
   }

@@ -19,7 +19,7 @@ export const soapToServer = (soap: Soap): SoapOutType => ({
 
 export const noteFromServer = (note: NoteOutType): Note => ({
   id: note.note_id,
-  appointmentId: note.appointment_id,
+  appointmentId: note.appointment_id ?? null,
   patientId: note.patient_id,
   status: note.status,
   version: note.version_no,

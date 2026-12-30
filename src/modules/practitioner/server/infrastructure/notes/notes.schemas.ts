@@ -14,7 +14,7 @@ const SoapOut = z.object({
 
 export const NoteOut = z.object({
   note_id: z.number(),
-  appointment_id: z.string(),
+  appointment_id: z.string().nullish(),
   patient_id: z.string(),
   status: z.enum(["waiting_for_ai", "ai_ready", "ai_failed", "in_review", "accepted"]),
   version_no: z.number(),

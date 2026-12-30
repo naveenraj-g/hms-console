@@ -325,6 +325,7 @@ export function toAdmissions(encounters: StayEncounterNode[], included: Raw[] | 
       requestedAt: asText(asRecord(first.period).start),
       reason: node.reasonCode?.map((concept) => concept.text || concept.coding?.[0]?.display || "").find(Boolean) ?? "",
       requestedBy: node.participant?.map((item) => item.individual?.display ?? "").find(Boolean) ?? "",
+      practitionerId: idFrom(node.participant?.[0]?.individual?.reference, "Practitioner"),
       outpatientEncounterId: idFrom(node.partOf?.reference, "Encounter"),
       classCode: node.class?.code ?? "",
       history: (node.statusHistory ?? []).map((entry) => ({ status: entry.status, start: entry.period?.start ?? "", end: entry.period?.end ?? "" })),

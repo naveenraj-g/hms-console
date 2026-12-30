@@ -63,6 +63,8 @@ export interface Admission {
   reason: string;
   /** The doctor who asked for it, as written on the Encounter. */
   requestedBy: string;
+  /** That doctor's Practitioner id (the stay's participant), "" when none is recorded. */
+  practitionerId: string;
   /** The visit's outpatient Encounter, when there is one. */
   outpatientEncounterId: string;
   /** The Encounter's class code: IMP for every inpatient stay. */

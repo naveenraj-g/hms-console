@@ -7,10 +7,12 @@ import { requirePermission } from "@/modules/shared/server/auth/require-permissi
 import { loadForPage } from "@/modules/shared/server/errors/page-query";
 import { FormServerError } from "@/modules/shared/client/forms";
 import { readListFilter, readRangeFilter, type UrlParams } from "@/modules/shared/entities/table/url-filters";
+import { StayTable } from "../client/stay-table";
 import { VisitTable } from "../client/visit-table";
 import { PERIODS, VISIT_STATUSES, countByPeriod, filterAppointments, type VisitFilters } from "../entities/chart";
+import { STAY_PAST_STATUSES, STAY_PERIODS, countByStayPeriod, filterStays } from "../entities/stays";
+import { listMyStaysController } from "./interface-adapters/admissions";
 import { listMyVisitsController } from "./interface-adapters/visits";
-import { getClinicToday, getInpatientVisits } from "./mock/worklist";
 import { PractitionerGate } from "./practitioner-gate";
 
 type View = "appointments" | "inpatients";
@@ -46,7 +48,13 @@ async function List({ view, searchParams }: { view: View; searchParams: Promise<
     <PractitionerGate>
       {async (doctor) => {
         // The clinic's day is decided on the server, so it and the browser agree on what "today" is.
-        if (view === "inpatients") return <VisitTable view={view} today={getClinicToday()} visits={getInpatientVisits()} period="today" counts={{ today: 0, upcoming: 0, past: 0 }} />;
+        if (view === "inpatients") {
+          // The doctor's own stays; the tab and the status filter are in the address and applied here, before the rows are sent.
+          const stays = await loadForPage(() => listMyStaysController(doctor.id));
+          if (stays.error) return <FormServerError error={stays.error} />;
+          const period = STAY_PERIODS.find((value) => value === when) ?? "progress";
+          return <StayTable stays={filterStays(stays.data, period, readListFilter(query, "status", STAY_PAST_STATUSES))} period={period} counts={countByStayPeriod(stays.data)} />;
+        }
         const result = await loadForPage(() => listMyVisitsController(doctor.id));
         if (result.error) return <FormServerError error={result.error} />;
         const { today, visits } = result.data;

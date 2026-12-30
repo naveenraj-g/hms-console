@@ -11,8 +11,17 @@
     },
     "inpatients": {
       "title": "Inpatients",
-      "intro": "Your admitted patients. Order tests and medicines from their chart.",
-      "empty": "No inpatients."
+      "intro": "The patients you admitted. Open a stay to write notes, add observations, medicines and tests.",
+      "empty": {
+        "progress": "No one you admitted is in the hospital now.",
+        "past": "No past stays."
+      },
+      "periods": {
+        "label": "Which stays",
+        "progress": "In progress",
+        "past": "Past"
+      },
+      "search": "Search patient name or ID"
     },
     "notLinked": {
       "title": "Your account is not linked to a doctor",
@@ -28,7 +37,9 @@
       "bed": "Bed",
       "ward": "Ward",
       "status": "Status",
-      "actions": "Actions"
+      "actions": "Actions",
+      "place": "Ward, room or bed",
+      "requested": "Requested"
     },
     "open": {
       "start": "Start",
@@ -41,6 +52,7 @@
       "today": "Today",
       "upcoming": "Upcoming",
       "past": "Past"
-    }
+    },
+    "age": "{age} years"
   }
 }

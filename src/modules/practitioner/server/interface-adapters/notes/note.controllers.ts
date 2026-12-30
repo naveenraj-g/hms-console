@@ -9,6 +9,10 @@ export async function getNoteController(appointmentId: string) {
   return practitioner("GetNote")(await getActor(), appointmentId);
 }
 
+export async function getStayNoteController(stayId: string) {
+  return practitioner("GetStayNote")(await getActor(), stayId);
+}
+
 /** The stored conversation behind the appointment's note: diarized turns and the text as heard. */
 export async function getConversationController(appointmentId: string) {
   return practitioner("GetConversation")(await getActor(), appointmentId);

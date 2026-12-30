@@ -56,7 +56,8 @@ export type NoteStatus = "waiting_for_ai" | "ai_ready" | "ai_failed" | "in_revie
 
 export interface Note {
   id: number;
-  appointmentId: string;
+  /** The appointment of an outpatient visit; null for the note of an inpatient stay. */
+  appointmentId: string | null;
   patientId: string;
   status: NoteStatus;
   /** The newest accepted version; 0 = never accepted. */
@@ -79,11 +80,15 @@ export const ITEM_FIELDS: Record<NoteKind, readonly string[]> = {
 
 // -- What the browser sends to the actions -------------------------------------------
 
-export const StartNoteSchema = z.object({
-  appointmentId: z.string().min(1).max(64),
-  patientId: z.string().min(1).max(64),
-  withAi: z.boolean(),
-});
+/** An outpatient visit gives its `appointmentId`; an inpatient stay gives its `stayId` (the inpatient Encounter). Exactly one of them. */
+export const StartNoteSchema = z
+  .object({
+    appointmentId: z.string().min(1).max(64).optional(),
+    stayId: z.string().min(1).max(64).optional(),
+    patientId: z.string().min(1).max(64),
+    withAi: z.boolean(),
+  })
+  .refine((value) => (value.appointmentId === undefined) !== (value.stayId === undefined), { message: "validation.required" });
 
 export const SaveDraftSchema = z.object({ noteId: z.number().int().positive(), soap: SoapSchema, expectedVersion: z.number().int().min(0) });
 

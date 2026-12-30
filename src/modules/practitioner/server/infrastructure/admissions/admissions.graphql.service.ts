@@ -1,9 +1,10 @@
 import { unstable_rethrow } from "next/navigation";
 import { logger } from "@/modules/shared/server/logging";
+import type { Admission } from "@/modules/shared/entities/admission";
 import type { Actor } from "@/modules/shared/entities/auth/actor";
 import { ConflictError, ForbiddenError, ValidationError } from "@/modules/shared/server/errors";
 import { completeVisit, ensureVisitEncounter, participantId, readVisitAppointment } from "@/modules/shared/server/encounters/visit-encounter";
-import { createStay, readStays, requireFreePlace } from "@/modules/shared/server/encounters/inpatient";
+import { createStay, readStays, requireFreePlace, viewStay } from "@/modules/shared/server/encounters/inpatient";
 import type { GraphQLClient } from "@/modules/shared/server/graphql";
 import type { AdmissionRequest, AdmissionsService } from "../../domain/admissions.service";
 
@@ -13,6 +14,16 @@ import type { AdmissionRequest, AdmissionsService } from "../../domain/admission
  */
 export class AdmissionsGraphqlService implements AdmissionsService {
   constructor(private readonly gateway: GraphQLClient) {}
+
+  async listMine(actor: Actor, doctorId: string): Promise<Admission[]> {
+    // The newest 100 stays of the clinic, then the doctor's own: the clinic has one or two doctors.
+    return (await readStays(this.gateway, actor, [])).filter((stay) => stay.practitionerId === doctorId);
+  }
+
+  async findMine(actor: Actor, doctorId: string, id: string): Promise<Admission | null> {
+    const found = await viewStay(this.gateway, actor, id);
+    return found && found.entity.practitionerId === doctorId ? found.entity : null;
+  }
 
   async openStay(actor: Actor, patientId: string): Promise<{ status: "planned" | "in-progress" } | null> {
     const stays = await readStays(this.gateway, actor, [
