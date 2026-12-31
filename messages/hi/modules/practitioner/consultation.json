@@ -232,7 +232,26 @@
           "morningNight": "सुबह और रात",
           "morningAfternoonNight": "सुबह, दोपहर और रात",
           "fourTimes": "सुबह, दोपहर, शाम और रात"
-        }
+        },
+        "quantityPharmacy": "खाली छोड़ें तो मात्रा फ़ार्मेसी तय करेगी।"
+      },
+      "order": {
+        "startedAt": "{when} से शुरू",
+        "untilStopped": "बंद करने तक",
+        "stopped": "बंद",
+        "stoppedAt": "{when} को बंद किया",
+        "reason": "कारण: {reason}",
+        "stop": "बंद करें",
+        "stopTitle": "{name} क्यों बंद की जा रही है?",
+        "stopConfirm": "दवा बंद करें",
+        "reasonRequired": "बताइए कि इसे क्यों बंद किया जा रहा है।",
+        "cancel": "रद्द करें",
+        "replace": "बदलें",
+        "replaceHint": "वह दवा लिखिए जो {name} की जगह लेगी। मरीज़ के रिकॉर्ड में सहेजने पर {name} बंद हो जाएगी।",
+        "replaceConfirm": "दवा बदलें",
+        "replaces": "{name} की जगह",
+        "replacedBy": "{name} से बदली गई",
+        "replacedReason": "{name} से बदली गई"
       }
     },
     "ai": {

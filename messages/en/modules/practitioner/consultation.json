@@ -232,7 +232,26 @@
           "morningNight": "Morning and night",
           "morningAfternoonNight": "Morning, afternoon and night",
           "fourTimes": "Morning, afternoon, evening and night"
-        }
+        },
+        "quantityPharmacy": "Leave empty and the pharmacy decides the quantity."
+      },
+      "order": {
+        "startedAt": "Started {when}",
+        "untilStopped": "Until stopped",
+        "stopped": "Stopped",
+        "stoppedAt": "Stopped {when}",
+        "reason": "Why: {reason}",
+        "stop": "Stop",
+        "stopTitle": "Why is {name} being stopped?",
+        "stopConfirm": "Stop medicine",
+        "reasonRequired": "Say why it is stopped.",
+        "cancel": "Cancel",
+        "replace": "Replace",
+        "replaceHint": "Write the medicine that takes the place of {name}. {name} is stopped when you save to the patient record.",
+        "replaceConfirm": "Replace medicine",
+        "replaces": "Replaces {name}",
+        "replacedBy": "Replaced by {name}",
+        "replacedReason": "Replaced by {name}"
       }
     },
     "ai": {

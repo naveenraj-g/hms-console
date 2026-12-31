@@ -20,6 +20,7 @@ import {
   isPeriodUnit,
   joinWhen,
   presetOf,
+  quantityUnit,
   routeByCode,
   whenOf,
 } from "../../entities/medicine-dosage";
@@ -58,6 +59,10 @@ export function MedicineFields({ values, onChange, disabled }: { values: ItemDat
       if (worked) next.quantity = String(worked);
       else delete next.quantity;
     }
+    // The total is counted in tablets when the dose was in mg of a tablet; the server writes this unit on the supply request.
+    const counted = next.quantity ? quantityUnit(next) : undefined;
+    if (counted) next.quantity_unit = counted;
+    else delete next.quantity_unit;
     onChange(next);
   };
 
@@ -251,13 +256,16 @@ export function MedicineFields({ values, onChange, disabled }: { values: ItemDat
                 if (again) next.quantity = String(again);
                 else delete next.quantity;
               }
+              const counted = next.quantity ? quantityUnit(next) : undefined;
+              if (counted) next.quantity_unit = counted;
+              else delete next.quantity_unit;
               onChange(next);
             }}
           />
-          {values.dose_unit && isDoseUnit(values.dose_unit) ? <span className="text-sm text-muted-foreground">{t(`units.${values.dose_unit}`)}</span> : null}
+          {quantityUnit(values) && isDoseUnit(quantityUnit(values) ?? "") ? <span className="text-sm text-muted-foreground">{t(`units.${quantityUnit(values) as "tablet"}`)}</span> : null}
         </div>
         <p id={`${formId}-quantity-hint`} className="mt-1 text-xs text-muted-foreground">
-          {asNeeded ? t("quantityAsNeeded") : worked && !manual ? t("quantityWorked") : t("quantityHint")}
+          {asNeeded ? t("quantityAsNeeded") : worked && !manual ? t("quantityWorked") : manual ? t("quantityHint") : t("quantityPharmacy")}
         </p>
       </Row>
       </div>
@@ -304,7 +312,10 @@ export function useMedicineDetails() {
     if (data.duration_value && data.duration_unit && isDurationUnit(data.duration_unit)) parts.push(t(`summary.duration.${data.duration_unit}`, { value: Number(data.duration_value) }));
     else if (data.duration) parts.push(data.duration);
     if (data.as_needed === "true") parts.push(t("summary.asNeeded"));
-    if (data.quantity) parts.push(t("summary.total", { count: data.quantity, unit }));
+    if (data.quantity) {
+      const counted = data.quantity_unit ?? data.dose_unit;
+      parts.push(t("summary.total", { count: data.quantity, unit: counted && isDoseUnit(counted) ? t(`units.${counted}`) : (counted ?? "") }));
+    }
     if (data.patient_instruction) parts.push(data.patient_instruction);
     return parts.join(" · ");
   };

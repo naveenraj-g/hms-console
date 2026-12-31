@@ -5,6 +5,7 @@ import { findMyPractitionerId } from "@/modules/shared/server/vitals/vitals.docu
 import type { LabOrder, RespondToOrderInput } from "../../../entities/lab-order";
 import type { LabOrdersService } from "../../domain/orders.service";
 import { createTask } from "./order.documents";
+import { updateRequestStatus } from "../work/work.documents";
 import { LAB_TASK_SYSTEM } from "./order.mapper";
 import { readOrders } from "./order.reader";
 
@@ -15,15 +16,15 @@ export class LabOrdersGraphqlService implements LabOrdersService {
   constructor(private readonly gateway: GraphQLClient) {}
 
   async listActive(actor: Actor): Promise<LabOrder[]> {
-    // Finished orders stay on the desk (their own tab), so completed ones are read too.
-    return (await readOrders(this.gateway, actor, [{ name: "status", value: "active,completed" }], PAGE)).orders;
+    // Finished orders stay on the desk (their own tab), so completed ones are read too; declined ones are revoked and keep their tab.
+    return (await readOrders(this.gateway, actor, [{ name: "status", value: "active,completed,revoked" }], PAGE)).orders;
   }
 
   async listForPatient(actor: Actor, patientId: string, ordered?: { from?: string; to?: string }): Promise<LabOrder[]> {
     // The date range is part of the FHIR search (ServiceRequest.authoredOn), so only the orders in it are read.
     const params = [
       { name: "patient", value: `Patient/${patientId}` },
-      { name: "status", value: "active,completed" },
+      { name: "status", value: "active,completed,revoked" },
       ...(ordered?.from ? [{ name: "authored", value: `ge${ordered.from}` }] : []),
       ...(ordered?.to ? [{ name: "authored", value: `le${ordered.to}` }] : []),
     ];
@@ -51,6 +52,8 @@ export class LabOrdersGraphqlService implements LabOrdersService {
       actor,
       WRITE,
     );
+    // A declined order is stopped before it was fulfilled: the doctor's request says so too (the reason stays on the Task).
+    if (input.decision === "rejected") await this.gateway.execute(updateRequestStatus(order.id, "revoked"), actor, WRITE);
   }
 
   async me(actor: Actor): Promise<{ id: string } | null> {

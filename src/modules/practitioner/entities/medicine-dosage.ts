@@ -99,10 +99,41 @@ export function presetOf(data: ItemData) {
 
 const DAYS_IN: Record<PeriodUnit | DurationUnit, number> = { h: 1 / 24, d: 1, wk: 7, mo: 30 };
 
+/**
+ * What the picked product is, read from its name: "Pantoprazole 40 mg tablet (delayed release)" is a tablet of 40 mg.
+ * Only solid forms that are counted (tablet, capsule) are recognised; a combination ("A 40 mg + B 30 mg") is not, since one
+ * strength cannot stand for it.
+ */
+export function productOf(name: string | undefined): { form: "tablet" | "capsule"; strengthMg: number } | null {
+  if (!name || name.includes("+")) return null;
+  const match = /(\d+(?:\.\d+)?)\s*(mg|g)\b[^()]*?\b(tablet|capsule)s?\b/i.exec(name);
+  if (!match) return null;
+  const strength = Number(match[1]) * (match[2].toLowerCase() === "g" ? 1000 : 1);
+  return strength > 0 ? { form: match[3].toLowerCase() as "tablet" | "capsule", strengthMg: strength } : null;
+}
+
 const positive = (value: string | undefined): number | null => {
   const parsed = Number(value);
   return value && Number.isFinite(parsed) && parsed > 0 ? parsed : null;
 };
+
+/**
+ * One dose counted in what is handed over. A dose written in mg or g of a tablet or capsule of known strength becomes that many
+ * tablets or capsules ("40 mg" of a "40 mg tablet" is 1 tablet); anything else stays as written.
+ */
+function doseInUnits(data: ItemData): { value: number; unit: string | undefined } | null {
+  const dose = positive(data.dose_value);
+  if (!dose) return null;
+  const unit = data.dose_unit;
+  if (unit === "mg" || unit === "g") {
+    const product = productOf(data.display);
+    if (product) return { value: (unit === "g" ? dose * 1000 : dose) / product.strengthMg, unit: product.form };
+  }
+  return { value: dose, unit };
+}
+
+/** What the total to give is counted in: tablets or capsules when the dose was in mg of such a product, else the dose's unit. */
+export const quantityUnit = (data: ItemData): string | undefined => doseInUnits(data)?.unit ?? data.dose_unit;
 
 /**
  * The total to give, worked out the way a pharmacist would: dose x times per day x days, rounded up to a whole unit.
@@ -110,7 +141,7 @@ const positive = (value: string | undefined): number | null => {
  */
 export function derivedQuantity(data: ItemData): number | null {
   if (data.as_needed === "true") return null;
-  const dose = positive(data.dose_value);
+  const dose = doseInUnits(data)?.value ?? null;
   const count = positive(data.frequency_count);
   const period = positive(data.period_value) ?? 1;
   const length = positive(data.duration_value);

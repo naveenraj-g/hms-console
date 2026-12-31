@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { ArrowLeftIcon, BedDoubleIcon, CircleCheckIcon, PencilIcon, SparklesIcon, TriangleAlertIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -138,6 +138,15 @@ export function ConsultationWorkspace({
     setPhase(withAi ? "record" : "work");
   };
 
+  // A stay in the hospital has no scribe and no choice to make: open its note at once, the doctor goes straight to the chart.
+  const autoStarted = useRef(false);
+  useEffect(() => {
+    if (!stay || stay.readOnly || phase !== "start" || autoStarted.current) return;
+    autoStarted.current = true;
+    void startNote(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stay, phase]);
+
   /** Hands the conversation to the AI. A failure keeps what was heard, so the doctor can ask again. */
   const readConversation = async (turns: Turn[] | undefined, source: "in_person" | "typed", language?: string, rawText?: string) => {
     if (!note) return;
@@ -167,7 +176,9 @@ export function ConsultationWorkspace({
     return null;
   };
 
-  const addItem = (kind: NoteKind, data: ItemData) => itemCall(() => actions.addItem({ noteId: note!.id, kind, data, key: crypto.randomUUID() }));
+  // An inpatient medicine starts when it is ordered and goes on until the doctor stops it (or its end, when a length is given).
+  const addItem = (kind: NoteKind, data: ItemData) =>
+    itemCall(() => actions.addItem({ noteId: note!.id, kind, data: stay && kind === "medication_request" && !data.start ? { ...data, start: new Date().toISOString() } : data, key: crypto.randomUUID() }));
   const editItem = (key: string, data: ItemData) => itemCall(() => actions.updateItem({ noteId: note!.id, key, data }));
   const setState = (key: string, state: "suggested" | "confirmed" | "rejected") => itemCall(() => actions.updateItem({ noteId: note!.id, key, state }));
 
@@ -269,7 +280,7 @@ export function ConsultationWorkspace({
         {latest ? <VitalsSummary reading={latest} className="basis-full ps-12 text-sm font-medium" /> : null}
       </header>
 
-      {phase === "start" ? (
+      {phase === "start" && !(stay && !readOnly && !problem) ? (
         <section aria-label={t("start.title")} className="flex flex-col gap-3 rounded-xl border border-primary/30 bg-primary/5 p-4">
           <div>
             <h2 className="font-semibold">{t("start.title")}</h2>
@@ -355,6 +366,8 @@ export function ConsultationWorkspace({
                       kind={kind}
                       items={confirmed.filter((item) => item.kind === kind)}
                       suggestions={note.items.filter((item) => item.state === "suggested" && item.kind === kind)}
+                      stay={Boolean(stay)}
+                      readOnly={readOnly}
                       disabled={working}
                       onAdd={addItem}
                       onUpdate={editItem}

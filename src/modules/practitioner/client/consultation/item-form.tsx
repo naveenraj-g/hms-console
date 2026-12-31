@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { ConceptPicker } from "@/modules/shared/client/terminology/concept-picker";
+import { productOf } from "../../entities/medicine-dosage";
 import { MedicationPicker } from "@/modules/shared/client/terminology/medication-picker";
 import { OrderablePicker } from "@/modules/shared/client/terminology/orderable-picker";
 import { orderableCategory } from "@/modules/shared/entities/terminology/orderable-services";
@@ -145,6 +146,9 @@ export function ItemForm({
                       next.display_system = medicine.system;
                       // The code system's own wording goes on the coding; the clinic's name above stays the prescription's text.
                       next.display_official = medicine.officialName;
+                      // A tablet or capsule is counted in tablets or capsules: the dose unit starts as that.
+                      const product = productOf(medicine.name);
+                      if (product && !next.dose_unit) next.dose_unit = product.form;
                     } else {
                       next.display = choice.text;
                     }

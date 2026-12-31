@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDownIcon, ListChecksIcon, PencilIcon, PlusIcon, SparklesIcon, XIcon } from "lucide-react";
+import { ChevronDownIcon, ListChecksIcon, PencilIcon, PlusIcon, ReplaceIcon, SparklesIcon, SquareIcon, XIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
+import { useDateTime } from "@/modules/shared/client/datetime/use-date-time";
 import { OrderableBrowseDialog } from "@/modules/shared/client/terminology/orderable-browse-dialog";
 import { orderableCategory, type OrderableConcept } from "@/modules/shared/entities/terminology/orderable-services";
 import type { ItemData, NoteItem, NoteKind } from "../../entities/note";
@@ -23,11 +25,51 @@ const fieldsLine = (data: ItemData): string =>
     .map(([, value]) => value)
     .join(" · ");
 
+/** The reason a doctor gives for stopping a medicine, asked in the row itself. */
+function StopForm({ name, onCancel, onConfirm }: { name: string; onCancel: () => void; onConfirm: (reason: string) => Promise<string | null> }) {
+  const t = useTranslations("practitioner.consultation.items.order");
+  const [reason, setReason] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  return (
+    <form
+      className="flex flex-col gap-2"
+      onSubmit={async (event) => {
+        event.preventDefault();
+        if (!reason.trim()) return setError(t("reasonRequired"));
+        setError(await onConfirm(reason.trim()));
+      }}
+    >
+      <label className="text-sm font-medium" htmlFor={`stop-${name}`}>
+        {t("stopTitle", { name })}
+      </label>
+      <Textarea id={`stop-${name}`} value={reason} onChange={(event) => {
+          setReason(event.target.value);
+          setError(null);
+        }} rows={2} autoFocus aria-invalid={error ? true : undefined} />
+      {error ? (
+        <p role="alert" className="text-sm text-destructive">
+          {error}
+        </p>
+      ) : null}
+      <div className="flex gap-2">
+        <Button type="submit" size="sm" variant="destructive">
+          {t("stopConfirm")}
+        </Button>
+        <Button type="button" size="sm" variant="ghost" onClick={onCancel}>
+          {t("cancel")}
+        </Button>
+      </div>
+    </form>
+  );
+}
+
 /** One kind of entry in the note (diagnoses, findings, tests or medicines): the list, adding, editing and removing. */
 export function ItemsTab({
   kind,
   items,
   suggestions,
+  stay,
+  readOnly,
   disabled,
   onAdd,
   onUpdate,
@@ -38,6 +80,10 @@ export function ItemsTab({
   items: NoteItem[];
   /** What the AI suggested for this kind and the doctor has not decided on yet. */
   suggestions: NoteItem[];
+  /** The note belongs to an inpatient stay: a medicine goes on until it is stopped, and is stopped or replaced, not edited. */
+  stay?: boolean;
+  /** The stay is over: what was written is shown, with no button that adds, edits, stops or replaces. */
+  readOnly?: boolean;
   disabled?: boolean;
   onAdd: (kind: NoteKind, data: ItemData) => Promise<string | null>;
   onUpdate: (key: string, data: ItemData) => Promise<string | null>;
@@ -48,11 +94,18 @@ export function ItemsTab({
   const t = useTranslations("practitioner.consultation.items");
   const ai = useTranslations("practitioner.consultation.ai");
   const orderable = useTranslations("orderable");
+  const order = useTranslations("practitioner.consultation.items.order");
+  const clock = useDateTime();
   const medicineDetails = useMedicineDetails();
+  const orders = stay && kind === "medication_request";
   // A medicine's line is built from its numbers; the other kinds list their fields.
   const detailsOf = (data: ItemData) => (kind === "medication_request" ? medicineDetails(data) : fieldsLine(data));
   const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState<string | null>(null);
+  const [stopping, setStopping] = useState<string | null>(null);
+  const [replacing, setReplacing] = useState<string | null>(null);
+  const nameOf = (key: string | undefined) => items.find((candidate) => candidate.key === key)?.data.display ?? "";
+  const stoppedNow = (item: NoteItem, reason: string): ItemData => ({ ...item.data, status: "stopped", stop_reason: reason, stopped_at: new Date().toISOString() });
   const [problem, setProblem] = useState<string | null>(null);
   const [aiOpen, setAiOpen] = useState(false);
   const [browsing, setBrowsing] = useState(false);
@@ -91,13 +144,13 @@ export function ItemsTab({
     <div className="flex flex-col gap-3">
       {adding && suggestions.length === 0 ? null : (
         <div className="flex flex-wrap items-center gap-2">
-          {adding ? null : (
+          {adding || readOnly ? null : (
             <Button type="button" variant="outline" disabled={disabled} onClick={() => setAdding(true)}>
               <PlusIcon aria-hidden="true" />
               {t(`add.${kind}`)}
             </Button>
           )}
-          {kind === "service_request" && !adding ? (
+          {kind === "service_request" && !adding && !readOnly ? (
             <Button type="button" variant="outline" disabled={disabled} onClick={() => setBrowsing(true)}>
               <ListChecksIcon aria-hidden="true" />
               {orderable("browse")}
@@ -184,11 +237,42 @@ export function ItemsTab({
           {problem}
         </p>
       ) : null}
+      {replacing ? (
+        <div className="flex flex-col gap-2 rounded-lg border border-primary/50 p-3">
+          <p className="text-sm text-muted-foreground">{order("replaceHint", { name: nameOf(replacing) })}</p>
+          <ItemForm
+            kind={kind}
+            initial={Object.fromEntries(Object.entries(items.find((candidate) => candidate.key === replacing)?.data ?? {}).filter(([name]) => !["start", "status", "stop_reason", "stopped_at", "replaces"].includes(name)))}
+            submitLabel={order("replaceConfirm")}
+            autoFocus
+            onCancel={() => setReplacing(null)}
+            onSubmit={async (data) => {
+              const old = items.find((candidate) => candidate.key === replacing);
+              if (!old) return null;
+              const added = await onAdd(kind, { ...data, replaces: old.key, start: new Date().toISOString() });
+              if (added) return added;
+              const stopped = await onUpdate(old.key, stoppedNow(old, order("replacedReason", { name: data.display ?? "" })));
+              if (!stopped) setReplacing(null);
+              return stopped;
+            }}
+          />
+        </div>
+      ) : null}
       {items.length === 0 && !adding ? <p className="text-sm text-muted-foreground">{t(`empty.${kind}`)}</p> : null}
       <ul className="flex flex-col gap-2">
         {items.map((item) => (
-          <li key={item.key} className="rounded-lg border bg-card p-3">
-            {editing === item.key ? (
+          <li key={item.key} className={cn("rounded-lg border bg-card p-3", orders && item.data.status === "stopped" && "bg-muted/40")}>
+            {stopping === item.key ? (
+              <StopForm
+                name={item.data.display ?? ""}
+                onCancel={() => setStopping(null)}
+                onConfirm={async (reason) => {
+                  const error = await onUpdate(item.key, stoppedNow(item, reason));
+                  if (!error) setStopping(null);
+                  return error;
+                }}
+              />
+            ) : editing === item.key ? (
               <ItemForm
                 kind={kind}
                 initial={item.data}
@@ -205,7 +289,8 @@ export function ItemsTab({
               <div className="flex items-start gap-2">
                 <div className="min-w-0 flex-1">
                   <p className="flex flex-wrap items-center gap-2 font-medium">
-                    <span className="break-words">{item.data.display}</span>
+                    <span className={cn("break-words", orders && item.data.status === "stopped" && "text-muted-foreground line-through")}>{item.data.display}</span>
+                    {orders && item.data.status === "stopped" ? <Badge variant="outline">{order("stopped")}</Badge> : null}
                     {item.origin === "ai" ? (
                       <Badge variant="secondary">
                         <SparklesIcon aria-hidden="true" />
@@ -215,9 +300,33 @@ export function ItemsTab({
                     {item.inRecord ? <Badge variant="outline">{t("inRecord")}</Badge> : null}
                   </p>
                   {detailsOf(item.data) ? <p className="text-sm text-muted-foreground break-words">{detailsOf(item.data)}</p> : null}
+                  {orders ? (
+                    <p className="text-sm text-muted-foreground">
+                      {[
+                        item.data.start ? order("startedAt", { when: clock.dateTime(item.data.start) }) : null,
+                        item.data.status === "stopped" ? order("stoppedAt", { when: clock.dateTime(item.data.stopped_at) }) : item.data.duration_value ? null : order("untilStopped"),
+                        item.data.replaces ? order("replaces", { name: nameOf(item.data.replaces) }) : null,
+                        items.some((other) => other.data.replaces === item.key) ? order("replacedBy", { name: items.find((other) => other.data.replaces === item.key)?.data.display ?? "" }) : null,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </p>
+                  ) : null}
+                  {orders && item.data.status === "stopped" ? <p className="text-sm break-words">{order("reason", { reason: item.data.stop_reason ?? "" })}</p> : null}
                   {item.data.note ? <p className="text-sm break-words">{item.data.note}</p> : null}
                 </div>
-                {disabled ? null : (
+                {disabled || readOnly || (orders && item.data.status === "stopped") ? null : orders && item.inRecord ? (
+                  <div className="flex shrink-0 gap-1">
+                    <Button type="button" variant="outline" size="sm" onClick={() => setReplacing(item.key)}>
+                      <ReplaceIcon aria-hidden="true" />
+                      {order("replace")}
+                    </Button>
+                    <Button type="button" variant="outline" size="sm" onClick={() => setStopping(item.key)}>
+                      <SquareIcon aria-hidden="true" />
+                      {order("stop")}
+                    </Button>
+                  </div>
+                ) : (
                   <div className="flex shrink-0 gap-1">
                     <Button type="button" variant="ghost" size="icon-sm" aria-label={t("edit")} onClick={() => setEditing(item.key)}>
                       <PencilIcon aria-hidden="true" />
