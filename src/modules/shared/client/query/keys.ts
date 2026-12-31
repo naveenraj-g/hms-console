@@ -29,3 +29,10 @@ export const stayKeys = {
   /** The clinic's wards, rooms and beds (small, so they are read once and filtered on screen). */
   places: () => ["stay", "places"] as const,
 };
+
+/** The nurse's inpatient pages. */
+export const nurseKeys = {
+  all: ["nurse"] as const,
+  /** One stay's medication chart for one chart day. */
+  medicines: (stayId: string, day: string) => ["nurse", "medicines", stayId, day] as const,
+};

@@ -323,10 +323,11 @@ export function ConsultationWorkspace({
         <div className={cn("grid items-start gap-4", showAi && "@min-[56rem]/chart:grid-cols-[minmax(0,1fr)_23rem]")}>
           {/* The card takes the height left on the page; the tab content scrolls inside it and the save row stays at the bottom. */}
           <section className="flex h-[calc(100svh-var(--chart-offset))] min-h-96 min-w-0 flex-col gap-3 rounded-xl border bg-card p-4">
-            <Tabs defaultValue="note" className="min-h-0 flex-1">
+            <Tabs defaultValue={stay ? "observation" : "note"} className="min-h-0 flex-1">
               <div className="flex shrink-0 flex-wrap items-center justify-between gap-2">
                 <TabsList className="max-w-full shrink-0 flex-wrap">
-                  <TabsTrigger value="note">{t("tabs.note")}</TabsTrigger>
+                  {/* A hospital stay has no SOAP note: its record is the findings, tests and medicines (and the nurses' charts). */}
+                  {stay ? null : <TabsTrigger value="note">{t("tabs.note")}</TabsTrigger>}
                   {NOTE_KINDS.map((kind) => (
                     <TabsTrigger key={kind} value={kind}>
                       {t(`tabs.${kind}`)}
@@ -353,12 +354,13 @@ export function ConsultationWorkspace({
                 </div>
               </div>
               {/* Kept mounted: half-typed text survives a look at another tab. */}
-              <TabsContent value="note" keepMounted className="min-h-0 overflow-y-auto pe-1 pt-3">
-                {/* A stay that is over can be read, not changed: a disabled fieldset turns off every field and button inside. */}
-                <fieldset disabled={readOnly} className="min-w-0 border-0 p-0">
-                  <SoapEditor soap={soap} onChange={setSoap} />
-                </fieldset>
-              </TabsContent>
+              {stay ? null : (
+                <TabsContent value="note" keepMounted className="min-h-0 overflow-y-auto pe-1 pt-3">
+                  <fieldset className="min-w-0 border-0 p-0">
+                    <SoapEditor soap={soap} onChange={setSoap} />
+                  </fieldset>
+                </TabsContent>
+              )}
               {NOTE_KINDS.map((kind) => (
                 <TabsContent key={kind} value={kind} keepMounted className="min-h-0 overflow-y-auto pe-1 pt-3">
                   <fieldset disabled={readOnly} className="min-w-0 border-0 p-0">

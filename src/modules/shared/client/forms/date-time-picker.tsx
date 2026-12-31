@@ -26,6 +26,9 @@ export interface DateTimePickerProps {
   describedBy?: string;
   disabled?: boolean;
   placeholder?: string;
+  /** The first and last day that can be picked ("2026-05-17"); other days are greyed out. Empty = no limit. */
+  minDate?: string;
+  maxDate?: string;
 }
 
 const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
@@ -72,13 +75,15 @@ function withTime(date: Date, time: string) {
  * dateTime. Times are always Indian Standard Time, whatever the browser's time zone, so the text is the same on the
  * server and in the browser.
  */
-export function DateTimePicker({ value, onChange, mode = "datetime", id, invalid, describedBy, disabled, placeholder }: DateTimePickerProps) {
+export function DateTimePicker({ value, onChange, mode = "datetime", id, invalid, describedBy, disabled, placeholder, minDate, maxDate }: DateTimePickerProps) {
   const t = useTranslations("fhirForm.datetime");
   const clock = useDateTime();
   const locale = useLocale() as keyof typeof CALENDAR_LOCALES;
   const [open, setOpen] = useState(false);
 
   const date = parseValue(value);
+  const first = minDate && DATE_ONLY.test(minDate) ? parseValue(minDate) : undefined;
+  const last = maxDate && DATE_ONLY.test(maxDate) ? parseValue(maxDate) : undefined;
   const time = date && mode === "datetime" ? format(date, "HH:mm") : "00:00";
   const shown =
     value === ""
@@ -122,8 +127,9 @@ export function DateTimePicker({ value, onChange, mode = "datetime", id, invalid
           selected={date}
           defaultMonth={date}
           captionLayout="dropdown"
-          startMonth={new Date(1900, 0)}
-          endMonth={new Date(2100, 11)}
+          startMonth={first ?? new Date(1900, 0)}
+          endMonth={last ?? new Date(2100, 11)}
+          disabled={first || last ? [...(first ? [{ before: first }] : []), ...(last ? [{ after: last }] : [])] : undefined}
           onSelect={(day) => {
             if (!day) return;
             onChange(serialise(mode === "date" ? day : withTime(day, time), mode));

@@ -1,0 +1,68 @@
+{
+  "mar": {
+    "loading": "Loading the medicines",
+    "intro": "The doctor's medicines for this stay and the doses due in this chart day. Tap a dose to record it.",
+    "locked": "The stay is over, so doses can no longer be recorded.",
+    "empty": "The doctor has not ordered any medicine for this stay yet.",
+    "scheduled": "Doses due",
+    "medicine": "Medicine",
+    "overdueCount": "{count, plural, one {# dose overdue} other {# doses overdue}}",
+    "unscheduled": "As needed and unscheduled",
+    "unscheduledHint": "Medicines with no fixed times, such as fluids that run until stopped, or only when needed. Record each dose when it is given.",
+    "recordDose": "Record a dose",
+    "stopped": "Stopped",
+    "asNeeded": "Only when needed",
+    "state": {
+      "given": "Given",
+      "not-given": "Not given",
+      "due": "Due",
+      "overdue": "Overdue"
+    },
+    "reasons": {
+      "refused": "Patient refused",
+      "nil-by-mouth": "Nil by mouth",
+      "vomiting": "Patient vomiting",
+      "not-available": "Medicine not available",
+      "off-ward": "Patient off the ward",
+      "doctor-hold": "Held on the doctor's advice",
+      "other": "Other reason"
+    },
+    "dialog": {
+      "dueAt": "Due at {time}",
+      "outsideSchedule": "A dose outside the schedule",
+      "outcome": "What happened",
+      "givenAt": "Time",
+      "givenAtHint": "Leave empty to use the time you save.",
+      "by": "Recorded by",
+      "reason": "Why it was not given",
+      "chooseReason": "Choose a reason",
+      "rate": "Infusion rate (ml/h)",
+      "remark": "Remark",
+      "save": "Save",
+      "saving": "Saving...",
+      "saved": "Dose recorded",
+      "cancel": "Cancel",
+      "close": "Close",
+      "withdraw": "Entered by mistake: withdraw",
+      "withdrawn": "Record withdrawn",
+      "duePart": "Due in the {part}, {date}. Give it any time in the {part}.",
+      "linked": "Linked records"
+    },
+    "dispense": {
+      "none": "Not dispensed yet in the pharmacy",
+      "preparation": "Prepared, not handed over",
+      "on-hold": "On hold in the pharmacy",
+      "declined": "Declined by the pharmacy",
+      "completed": "Handed over by the pharmacy",
+      "waiting": "Waiting for the pharmacy to hand this medicine over. Doses can be recorded after that."
+    },
+    "noDoseToday": "No dose is due in this chart day.",
+    "parts": {
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "evening": "Evening",
+      "night": "Night"
+    },
+    "nextDose": "Next dose: {when}"
+  }
+}

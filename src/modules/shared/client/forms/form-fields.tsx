@@ -93,7 +93,7 @@ export function FormInput<T extends FieldValues>({
 }
 
 /** A date or a date and time chosen with a calendar (and a time field), not typed. The value is an ISO string. */
-export function FormDateTime<T extends FieldValues>({ mode = "datetime", placeholder, disabled, ...rest }: BaseProps<T> & { mode?: "date" | "datetime" }) {
+export function FormDateTime<T extends FieldValues>({ mode = "datetime", placeholder, disabled, minDate, maxDate, ...rest }: BaseProps<T> & { mode?: "date" | "datetime"; minDate?: string; maxDate?: string }) {
   return (
     <FormField {...rest}>
       {({ id, invalid, describedBy, field }) => (
@@ -106,6 +106,8 @@ export function FormDateTime<T extends FieldValues>({ mode = "datetime", placeho
           describedBy={describedBy}
           disabled={disabled}
           placeholder={placeholder}
+          minDate={minDate}
+          maxDate={maxDate}
         />
       )}
     </FormField>

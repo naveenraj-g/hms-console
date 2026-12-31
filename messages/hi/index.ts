@@ -84,6 +84,8 @@ import inpatient_beds from "./modules/inpatient/beds.json";
 import nurseOutpatient from "./modules/nurse/outpatient.json";
 import nurseLifestyle from "./modules/nurse/lifestyle.json";
 import nurseVitals from "./modules/nurse/vitals.json";
+import nurseStay from "./modules/nurse/stay.json";
+import nurseMar from "./modules/nurse/mar.json";
 import laboratoryWorklist from "./modules/laboratory/worklist.json";
 import laboratoryBench from "./modules/laboratory/bench.json";
 import laboratoryOrders from "./modules/laboratory/orders.json";
@@ -163,7 +165,7 @@ const messages = {
   practitioner: { ...practitionerWorklist, ...practitionerChart, ...practitionerConsultation },
   // The inpatient coordinator's module: admissions and beds.
   inpatient: { ...inpatient_notLinked, ...inpatient_admissions, ...inpatient_patients, ...inpatient_patient, ...inpatient_stays, ...inpatient_beds },
-  nurse: { ...nurseOutpatient, ...nurseVitals, ...nurseLifestyle },
+  nurse: { ...nurseOutpatient, ...nurseVitals, ...nurseLifestyle, ...nurseStay, ...nurseMar },
   // Pathology and radiology.
   laboratory: { ...laboratoryWorklist, ...laboratoryBench, ...laboratoryOrders },
   billing: { ...billingPatients, ...billingBill },

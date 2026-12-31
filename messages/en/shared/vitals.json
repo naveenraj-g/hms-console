@@ -57,7 +57,11 @@
       "nasal-cannula": "Nasal cannula",
       "face-mask": "Face mask",
       "non-rebreather": "Non-rebreather mask",
-      "ventilator": "Ventilator"
+      "ventilator": "Ventilator",
+      "alert": "Alert",
+      "voice": "Responds to voice",
+      "pain": "Responds to pain",
+      "unresponsive": "Unresponsive"
     },
     "menu": "Actions for the reading taken {time}",
     "edit": "Edit",
