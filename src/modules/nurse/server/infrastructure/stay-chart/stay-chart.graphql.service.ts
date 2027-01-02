@@ -3,13 +3,13 @@ import type { Actor } from "@/modules/shared/entities/auth/actor";
 import { ConflictError, NotFoundError, ValidationError } from "@/modules/shared/server/errors";
 import type { GraphQLClient } from "@/modules/shared/server/graphql";
 import { readStays, viewStay } from "@/modules/shared/server/encounters/inpatient";
-import { observationJson } from "@/modules/shared/server/vitals/vitals.mapping";
 import { createObservation, updateObservation } from "@/modules/shared/server/vitals/vitals.documents";
 import { WRITE, findPerformer, inGroups, instant, newSetId } from "@/modules/shared/server/vitals/write-helpers";
-import { chartDayOf, chartDayWindow, type SaveRoundInput, type StayChart, type StayHeader, type WardStay, type RoundValues } from "../../../entities/stay-chart";
+import { chartDayOf, type SaveRoundInput, type StayChart, type StayHeader, type WardStay, type RoundValues } from "../../../entities/stay-chart";
+import { readStayChart, readStayObservations, readStayRound } from "@/modules/shared/server/stay-chart/stay-chart.reader";
 import type { StayChartService } from "../../domain/stay-chart.service";
-import { PAGE, searchRecentRounds, searchStayObservations } from "./stay-chart.documents";
-import { isRoundObservation, keyOf, newObservation, readValues, roundIdOf, roundsOf, valueBody, wantedOf, withEditor } from "./stay-chart.mapping";
+import { PAGE, searchRecentRounds } from "@/modules/shared/server/stay-chart/stay-chart.documents";
+import { isRoundObservation, keyOf, newObservation, readValues, roundIdOf, valueBody, wantedOf, withEditor } from "@/modules/shared/server/stay-chart/stay-chart.mapping";
 
 /** Pages read at most: a chart day has a few dozen Observations, so this is only a ceiling. */
 const PAGES_MAX = 6;
@@ -63,30 +63,18 @@ export class StayChartGraphqlService implements StayChartService {
     return { id: entity.id, status: entity.status, patient: entity.patient, place: entity.place?.name ?? "", since: entity.start, end: entity.end, reason: entity.reason, doctor: entity.requestedBy };
   }
 
-  private async observationsOf(actor: Actor, stayId: string, day: string) {
-    const { from, to } = chartDayWindow(day);
-    const all = [];
-    for (let page = 0; page < PAGES_MAX; page++) {
-      const found = (await this.gateway.execute(searchStayObservations(stayId, from, to, page * PAGE), actor)).searchFhirObservations.observations;
-      all.push(...found);
-      if (found.length < PAGE) break;
-    }
-    return all;
+  private observationsOf(actor: Actor, stayId: string, day: string) {
+    return readStayObservations(this.gateway, actor, stayId, day);
   }
 
   async chart(actor: Actor, stayId: string, day: string): Promise<StayChart> {
     const stay = await this.header(actor, stayId);
     if (!stay) throw new NotFoundError("No such stay");
-    const rounds = roundsOf((await this.observationsOf(actor, stayId, day)).filter(isRoundObservation));
-    const weight = rounds.map((round) => round.values.weight).find((value) => value !== "") ?? "";
-    return { stayId, day, rounds, locked: stay.status !== "in-progress", weight };
+    return readStayChart(this.gateway, actor, stay, day);
   }
 
-  async view(actor: Actor, stayId: string, roundId: string, day: string) {
-    const mine = (await this.observationsOf(actor, stayId, day)).filter((observation) => isRoundObservation(observation) && roundIdOf(observation) === roundId);
-    const [round] = roundsOf(mine);
-    if (!round) throw new NotFoundError("No such round");
-    return { round, observations: mine.map(observationJson) };
+  view(actor: Actor, stayId: string, roundId: string, day: string) {
+    return readStayRound(this.gateway, actor, stayId, roundId, day);
   }
 
   async save(actor: Actor, input: SaveRoundInput, takenAt: string | null): Promise<void> {

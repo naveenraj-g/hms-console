@@ -4,7 +4,9 @@ import type { AcceptNote, AddItem, AnalyzeNote, GetConversation, GetNote, GetSta
 import type { GetVisitVitals, ViewVisitReading } from "../application/vitals";
 import type { GetVisitLifestyle, ViewVisitEntry } from "../application/lifestyle";
 import type { GetMyStay, GetOpenAdmission, ListMyStays, RequestAdmission } from "../application/admissions";
+import type { GetStayMedicines, GetStayNursing, ViewStayRound } from "../application/nursing";
 import type { AdmissionsService } from "../domain/admissions.service";
+import type { StayNursingService } from "../domain/nursing.service";
 import type { VisitLifestyleService } from "../domain/lifestyle.service";
 import type { VisitEncountersService } from "../domain/encounters.service";
 import type { NotesService } from "../domain/notes.service";
@@ -36,6 +38,10 @@ export interface PractitionerRegistry {
   GetVisitLifestyle: GetVisitLifestyle;
   ViewVisitEntry: ViewVisitEntry;
   AdmissionsService: AdmissionsService;
+  StayNursingService: StayNursingService;
+  GetStayNursing: GetStayNursing;
+  ViewStayRound: ViewStayRound;
+  GetStayMedicines: GetStayMedicines;
   RequestAdmission: RequestAdmission;
   GetOpenAdmission: GetOpenAdmission;
   ListMyStays: ListMyStays;

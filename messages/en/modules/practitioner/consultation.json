@@ -54,6 +54,7 @@
       "observation": "Findings",
       "service_request": "Lab tests",
       "medication_request": "Medicines",
+      "nursing": "Nursing",
       "vitals": "Vitals",
       "lifestyle": "Lifestyle",
       "intake": "Intake"
@@ -339,6 +340,37 @@
       "requested": "Admission requested",
       "done": "Admission requested. The inpatient coordinator will confirm it.",
       "inHospital": "Already in the hospital"
+    },
+    "nursing": {
+      "intro": "Read only. What the nurses recorded for this stay, one chart day at a time.",
+      "loading": "Loading the nursing chart"
+    },
+    "doses": {
+      "today": "Doses today",
+      "noDoseToday": "No dose is due today.",
+      "last": "Last given {when}",
+      "by": "by {name}",
+      "neverGiven": "Not given yet",
+      "outsideSchedule": "Outside the schedule",
+      "state": {
+        "given": "Given",
+        "not-given": "Not given",
+        "due": "Due",
+        "overdue": "Overdue"
+      },
+      "parts": {
+        "morning": "Morning",
+        "afternoon": "Afternoon",
+        "evening": "Evening",
+        "night": "Night"
+      },
+      "pharmacy": {
+        "none": "Pharmacy: not prepared yet",
+        "preparation": "Pharmacy: prepared, not handed over",
+        "on-hold": "Pharmacy: on hold",
+        "declined": "Pharmacy: declined",
+        "completed": "Pharmacy: handed over"
+      }
     }
   }
 }

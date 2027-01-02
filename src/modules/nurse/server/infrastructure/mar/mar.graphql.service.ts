@@ -2,14 +2,13 @@ import type { Actor } from "@/modules/shared/entities/auth/actor";
 import { ConflictError, NotFoundError, ValidationError } from "@/modules/shared/server/errors";
 import type { GraphQLClient } from "@/modules/shared/server/graphql";
 import { WRITE, findPerformer, instant, newSetId } from "@/modules/shared/server/vitals/write-helpers";
-import { chartDayOf, chartDayWindow } from "../../../entities/stay-chart";
-import { slotsOf, type MarChart, type MarRecord, type RecordDoseInput, type WithdrawDoseInput } from "../../../entities/mar";
+import { chartDayOf } from "../../../entities/stay-chart";
+import { slotsOf, type MarChart, type RecordDoseInput, type WithdrawDoseInput } from "../../../entities/mar";
+import { readMarChart, readPatientDispenses } from "@/modules/shared/server/mar/mar.reader";
 import type { MarService } from "../../domain/mar.service";
 import { StayChartGraphqlService } from "../stay-chart";
-import { PAGE, type DispenseNode, createAdministration, getAdministration, getStayRequest, searchDoseByIdentifier, searchPatientDispenses, searchStayAdministrations, searchStayRequests, updateAdministration, type AdministrationNode } from "./mar.documents";
-import { MAR_SYSTEM, dispensesOf, doseIdentifier, newAdministration, orderOf, recordOf, slotInstant } from "./mar.mapping";
-
-const PAGES_MAX = 6;
+import { createAdministration, getAdministration, getStayRequest, searchDoseByIdentifier, updateAdministration } from "@/modules/shared/server/mar/mar.documents";
+import { MAR_SYSTEM, dispensesOf, doseIdentifier, newAdministration, orderOf, slotInstant } from "@/modules/shared/server/mar/mar.mapping";
 
 export class MarGraphqlService implements MarService {
   private readonly stays: StayChartGraphqlService;
@@ -20,39 +19,7 @@ export class MarGraphqlService implements MarService {
   async chart(actor: Actor, stayId: string, day: string): Promise<MarChart> {
     const stay = await this.stays.header(actor, stayId);
     if (!stay) throw new NotFoundError("No such stay");
-    const requests = [];
-    for (let page = 0; page < PAGES_MAX; page++) {
-      const found = (await this.gateway.execute(searchStayRequests(stayId, page * PAGE), actor)).searchFhirMedicationRequests.medicationRequests;
-      requests.push(...found);
-      if (found.length < PAGE) break;
-    }
-    const administrations: AdministrationNode[] = [];
-    for (let page = 0; page < PAGES_MAX; page++) {
-      const found = (await this.gateway.execute(searchStayAdministrations(stayId, page * PAGE), actor)).searchFhirMedicationAdministrations.medicationAdministrations;
-      administrations.push(...found);
-      if (found.length < PAGE) break;
-    }
-
-    // What the pharmacy did about each medicine (read with the nurse's own token; without `medication_dispense:read` the chart cannot say).
-    const dispenseNodes = await this.dispensesOfPatient(actor, stay.patient.id);
-
-    // The records of this chart day: a scheduled dose belongs to the day of its due time, any other to the day it was given.
-    const window = { from: Date.parse(chartDayWindow(day).from), to: Date.parse(chartDayWindow(day).to) };
-    const records = administrations
-      .map(recordOf)
-      .filter((record): record is MarRecord => record !== null)
-      .filter((record) => {
-        const at = Date.parse(record.slot !== "" ? slotInstant(record.slot) : record.at);
-        return at >= window.from && at < window.to;
-      });
-
-    const orders = requests
-      .map(orderOf)
-      .filter((order) => order.name !== "")
-      .map((order) => ({ order, slots: slotsOf(order, day) }))
-      // A stopped or finished medicine stays on the chart only for a day it has a record in.
-      .filter(({ order }) => order.status === "active" || records.some((record) => record.requestId === order.id));
-    return { stayId, day, now: Date.now(), locked: stay.status !== "in-progress", orders, records, dispenses: dispensesOf(dispenseNodes) };
+    return readMarChart(this.gateway, actor, { id: stay.id, status: stay.status, patientId: stay.patient.id }, day);
   }
 
   async record(actor: Actor, input: RecordDoseInput, givenAt: string | null): Promise<void> {
@@ -73,7 +40,7 @@ export class MarGraphqlService implements MarService {
       if (!slotsOf(order, chartDayOf(due)).some((slot) => slot.key === input.slot)) throw new ValidationError("That is not a dose due for this medicine", { slot: ["validation.invalidType"] });
     }
     // A dose is recorded only for a medicine the pharmacy has handed over: without that nobody knows it reached the ward.
-    const dispense = dispensesOf(await this.dispensesOfPatient(actor, stay.patient.id))[input.requestId];
+    const dispense = dispensesOf(await readPatientDispenses(this.gateway, actor, stay.patient.id))[input.requestId];
     if (dispense?.status !== "completed") throw new ConflictError("The pharmacy has not handed this medicine over yet");
     const identifier = doseIdentifier(input.requestId, input.slot, newSetId());
     if (input.slot !== "") {
@@ -86,16 +53,6 @@ export class MarGraphqlService implements MarService {
       actor,
       WRITE,
     );
-  }
-
-  private async dispensesOfPatient(actor: Actor, patientId: string): Promise<DispenseNode[]> {
-    const all: DispenseNode[] = [];
-    for (let page = 0; page < PAGES_MAX; page++) {
-      const found = (await this.gateway.execute(searchPatientDispenses(patientId, page * PAGE), actor)).searchFhirMedicationDispenses.medicationDispenses;
-      all.push(...found);
-      if (found.length < PAGE) break;
-    }
-    return all;
   }
 
   async withdraw(actor: Actor, input: WithdrawDoseInput): Promise<void> {

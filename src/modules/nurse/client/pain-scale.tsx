@@ -9,7 +9,7 @@ const SCORES = Array.from({ length: 11 }, (_, score) => String(score));
 
 /** The comparative pain scale of the paper chart: tap a number from 0 (pain free) to 10 (unspeakable); tap it again to clear. */
 export function PainScale<T extends FieldValues>({ control, name, label }: { control: Control<T>; name: FieldPath<T>; label: string }) {
-  const t = useTranslations("nurse.stay.pain");
+  const t = useTranslations("stayChart.pain");
   return (
     <Controller
       control={control}

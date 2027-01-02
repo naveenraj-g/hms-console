@@ -58,7 +58,8 @@ export function RoundForm({
   action: typeof saveRoundAction;
 }) {
   const t = useTranslations("nurse.stay");
-  const tf = useTranslations("nurse.stay.fields");
+  const tf = useTranslations("stayChart.fields");
+  const tc = useTranslations("stayChart");
   const tv = useTranslations("vitals");
   const router = useRouter();
   const clock = useDateTime();
@@ -147,11 +148,11 @@ export function RoundForm({
             <Section title={t("groups.intake")} description={t("groups.intakeHint")}>
               {number("intakeOral")}
               {number("intakeIv")}
-              {total(t("totalIntake"), intake)}
+              {total(tc("totalIntake"), intake)}
               {number("outputUrine")}
               {number("outputDrain")}
               {number("outputOther")}
-              {total(t("totalOutput"), output)}
+              {total(tc("totalOutput"), output)}
             </Section>
 
             <Section title={t("groups.notes")}>

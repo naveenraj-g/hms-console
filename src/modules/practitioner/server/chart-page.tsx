@@ -97,7 +97,7 @@ export async function ChartPage({ params, kind }: { params: Promise<{ id: string
                 actions={{ start: startNoteAction, saveDraft: saveDraftAction, addItem: addItemAction, updateItem: updateItemAction, analyze: analyzeNoteAction, accept: acceptNoteAction }}
                 admitAction={requestAdmissionAction}
                 openAdmission={null}
-                stay={{ id, status: stay.status, readOnly: stay.status !== "in-progress" }}
+                stay={{ id, status: stay.status, readOnly: stay.status !== "in-progress", start: stay.start || stay.requestedAt }}
               />
             </FreshOnNavigation>
           );

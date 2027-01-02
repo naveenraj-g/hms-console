@@ -9,8 +9,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { useDateTime } from "@/modules/shared/client/datetime/use-date-time";
 import { OrderableBrowseDialog } from "@/modules/shared/client/terminology/orderable-browse-dialog";
+import type { MarChart } from "@/modules/shared/entities/mar";
 import { orderableCategory, type OrderableConcept } from "@/modules/shared/entities/terminology/orderable-services";
 import type { ItemData, NoteItem, NoteKind } from "../../entities/note";
+import { DoseLine } from "./dose-line";
 import { ItemForm } from "./item-form";
 import { useMedicineDetails } from "./medicine-fields";
 
@@ -75,6 +77,7 @@ export function ItemsTab({
   onUpdate,
   onRemove,
   onReview,
+  doses,
 }: {
   kind: NoteKind;
   items: NoteItem[];
@@ -90,6 +93,8 @@ export function ItemsTab({
   onRemove: (key: string) => Promise<string | null>;
   /** Adds (confirms) or dismisses (rejects) one suggestion. */
   onReview: (key: string, state: "confirmed" | "rejected") => Promise<string | null>;
+  /** A stay's medication chart (what the pharmacy did, the doses given): shown under each medicine that is in the record. Null when it could not be read. */
+  doses?: MarChart | null;
 }) {
   const t = useTranslations("practitioner.consultation.items");
   const ai = useTranslations("practitioner.consultation.ai");
@@ -314,6 +319,7 @@ export function ItemsTab({
                   ) : null}
                   {orders && item.data.status === "stopped" ? <p className="text-sm break-words">{order("reason", { reason: item.data.stop_reason ?? "" })}</p> : null}
                   {item.data.note ? <p className="text-sm break-words">{item.data.note}</p> : null}
+                  {orders && item.inRecord && doses ? <DoseLine chart={doses} itemKey={item.key} /> : null}
                 </div>
                 {disabled || readOnly || (orders && item.data.status === "stopped") ? null : orders && item.inRecord ? (
                   <div className="flex shrink-0 gap-1">

@@ -1,18 +1,17 @@
 "use client";
 
-import { PlusIcon } from "lucide-react";
+import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { buttonVariants } from "@/components/ui/button";
-import { Link } from "@/i18n/navigation";
-import { cn } from "@/lib/utils";
 import { useDateTime } from "@/modules/shared/client/datetime/use-date-time";
-import { nursePaths } from "../entities/paths";
 import { RoundActions } from "./round-actions";
-import { SHIFTS, shiftOf, shiftTotals, type Round } from "../entities/stay-chart";
+import { SHIFTS, shiftOf, shiftTotals, type Round } from "@/modules/shared/entities/stay-chart";
 
-/** The nurses' report chart: the chart day in its three shifts (7-1, 1-7, 7-7), each with what the nurse wrote and the shift's intake and output. */
-export function StayShiftReport({ rounds, stayId, day, locked }: { rounds: Round[]; stayId: string; day: string; locked: boolean }) {
-  const t = useTranslations("nurse.stay");
+/**
+ * The nurses' report chart: the chart day in its three shifts (7-1, 1-7, 7-7), each with what the nurse wrote and the shift's intake
+ * and output. `action` is the nurse's "Add shift report" button; `editHref` gives each entry its "Change" link.
+ */
+export function StayShiftReport({ rounds, viewBase, day, action, editHref }: { rounds: Round[]; viewBase: string; day: string; action?: ReactNode; editHref?: (roundId: string) => string }) {
+  const t = useTranslations("stayChart");
   const clock = useDateTime();
   const totals = shiftTotals(rounds);
 
@@ -20,12 +19,7 @@ export function StayShiftReport({ rounds, stayId, day, locked }: { rounds: Round
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm text-muted-foreground">{t("shiftIntro")}</p>
-        {locked ? null : (
-          <Link href={nursePaths.addRound(stayId, { day, tab: "shift", mode: "shift" })} className={cn(buttonVariants())}>
-            <PlusIcon aria-hidden="true" />
-            {t("addShiftReport")}
-          </Link>
-        )}
+        {action}
       </div>
       <div className="grid gap-4 lg:grid-cols-3">
         {SHIFTS.map((shift) => {
@@ -46,7 +40,7 @@ export function StayShiftReport({ rounds, stayId, day, locked }: { rounds: Round
                       <p className="whitespace-pre-wrap text-sm">{round.values.shiftReport}</p>
                       <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
                         <span>{[clock.dateTime(round.recordedAt), round.takenBy?.name].filter(Boolean).join(" · ")}</span>
-                        <RoundActions stayId={stayId} day={day} round={round} editHref={locked ? undefined : nursePaths.editRound(stayId, round.id, { day, tab: "shift", mode: "shift" })} />
+                        <RoundActions viewBase={viewBase} day={day} round={round} editHref={editHref?.(round.id)} />
                       </div>
                     </li>
                   ))}

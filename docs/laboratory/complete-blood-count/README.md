@@ -1,5 +1,9 @@
 # Complete blood count (CBC): example definitions (FHIR R4)
 
+> **Early example, kept for reading only.** The loaded definition is `fhir-server/data/Kumaran/definitions/`
+> (`test-complete-blood-count.json`, `obs-hemoglobin.json` and the other `obs-*.json`, sample `spec-edta-blood.json`),
+> loaded by `just kumaran-definitions-seed`. Those files win if this folder differs. See [`../lab-definitions.md`](../lab-definitions.md).
+
 Same layout as `../liver-function-test`.
 
 - `ActivityDefinition.json`: the orderable test (LOINC 57021-8, CBC with differential).
@@ -14,5 +18,5 @@ Differences from the liver function test
 
 Notes
 - Ranges, methods, volumes and stability times are typical values. Replace them with the lab's own analyser and SOP values.
-- Codes (LOINC, SNOMED, v2-0487) are from memory and not yet checked against the terminology loaded on our FHIR server.
-- Not loaded on any server yet.
+- The codes in THIS folder are from memory and were not checked. (The loaded files are.)
+- This folder itself is not loaded anywhere.

@@ -116,6 +116,7 @@ import files from "./shared/files.json";
 import notices from "./shared/notices.json";
 import diagnostics from "./shared/diagnostics.json";
 import lifestyle from "./shared/lifestyle.json";
+import stayChart from "./shared/stayChart.json";
 import vitals from "./shared/vitals.json";
 import admission from "./shared/admission.json";
 import orderable from "./shared/orderable.json";
@@ -289,6 +290,7 @@ const messages = {
   ...fhirForm,
   ...userLink,
   ...diagnostics,
+  ...stayChart,
   ...vitals,
   ...admission,
   ...orderable,

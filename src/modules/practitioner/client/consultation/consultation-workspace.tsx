@@ -25,11 +25,14 @@ import { AdmissionDialog, type AdmissionAction } from "@/modules/shared/client/a
 import { VitalsSummary } from "@/modules/shared/client/vitals/vitals-summary";
 import type { Lifestyle } from "@/modules/shared/entities/lifestyle";
 import { latestReading, type Vitals } from "@/modules/shared/entities/vitals";
+import { currentChartDay } from "@/modules/shared/entities/stay-chart";
 import { ItemsTab } from "./items-tab";
 import { ScribeSession } from "./scribe-session";
 import { SoapEditor } from "./soap-editor";
 import { SuggestionsPanel } from "./suggestions-panel";
 import { IntakePanel } from "./intake-panel";
+import { NursingPanel } from "./nursing-panel";
+import { useStayMedicines, useStayNursing } from "./use-stay-nursing";
 import { useActionText } from "./use-action-text";
 import { useDraftAutosave } from "./use-draft-autosave";
 import type { Turn } from "./pcm";
@@ -76,7 +79,7 @@ export function ConsultationWorkspace({
    * admission button, no visit to close. `readOnly` is a stay that is over (finished or cancelled): what was written can
    * be read, nothing can be changed.
    */
-  stay?: { id: string; status: string; readOnly: boolean };
+  stay?: { id: string; status: string; readOnly: boolean; /** When the stay began (ISO): the nurses' chart starts that day. */ start: string };
 }) {
   const t = useTranslations("practitioner.consultation");
   const chart = useTranslations("practitioner.chart");
@@ -99,6 +102,11 @@ export function ConsultationWorkspace({
   const [admitted, setAdmitted] = useState(false);
   const [acceptError, setAcceptError] = useState<string | null>(null);
   const [acceptKey, setAcceptKey] = useState("");
+
+  // The nurses' records of a stay, read only: today's rounds (their count is on the Nursing tab) and the stay's medicines (doses under each one).
+  const [chartToday] = useState(() => currentChartDay());
+  const nursing = useStayNursing(stay?.id ?? null, chartToday);
+  const stayMedicines = useStayMedicines(stay?.id ?? null, chartToday);
 
   const autosave = useDraftAutosave({ noteId: note?.id ?? null, soap, version: initialNote?.draft.version ?? 0, save: actions.saveDraft });
 
@@ -334,6 +342,12 @@ export function ConsultationWorkspace({
                       {countOf(kind) > 0 ? <span className="text-xs text-muted-foreground">{countOf(kind)}</span> : null}
                     </TabsTrigger>
                   ))}
+                  {stay ? (
+                    <TabsTrigger value="nursing">
+                      {t("tabs.nursing")}
+                      {nursing.data && nursing.data.rounds.length > 0 ? <span className="text-xs text-muted-foreground">{nursing.data.rounds.length}</span> : null}
+                    </TabsTrigger>
+                  ) : null}
                   {stay ? null : (
                     <TabsTrigger value="intake">
                       {t("tabs.intake")}
@@ -375,10 +389,16 @@ export function ConsultationWorkspace({
                       onUpdate={editItem}
                       onRemove={removeItem}
                       onReview={setState}
+                      doses={stayMedicines.data ?? null}
                     />
                   </fieldset>
                 </TabsContent>
               ))}
+              {stay ? (
+                <TabsContent value="nursing" keepMounted className="min-h-0 overflow-y-auto pe-1 pt-3">
+                  <NursingPanel stayId={stay.id} since={stay.start} />
+                </TabsContent>
+              ) : null}
               {stay ? null : (
                 <TabsContent value="intake" className="min-h-0 overflow-y-auto pe-1 pt-3">
                   <IntakePanel appointmentId={appointmentId} vitals={vitals} lifestyle={lifestyle} />

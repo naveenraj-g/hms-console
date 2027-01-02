@@ -4,7 +4,12 @@ Draft list of what a doctor can order at Kumaran Gastro and Liver Care Center, f
 
 - **Listed**: named in the clinic's public directory profiles (Justdial and similar). Not an official menu.
 - **Added**: typical for a gastro and liver clinic, not listed publicly. To confirm with the client.
-- LOINC codes are not matched yet.
+- **Status now**: the list has been built. Every test and scan has a LOINC code in three value sets (40 lab, 10 imaging,
+  50 together), an ActivityDefinition, its sample and result definitions, and a draft price; the doctor picks from it.
+  The tables below are the first planning draft (by topic); the codes and final names are in
+  `fhir-server/data/Kumaran/README.md`, and how it all fits is in
+  [`../terminology/how-the-clinic-lists-work.md`](../terminology/how-the-clinic-lists-work.md) and [`lab-definitions.md`](./lab-definitions.md).
+  The clinic has NOT confirmed the list yet, so the questions at the end still stand.
 
 ## Pathology
 
@@ -61,6 +66,13 @@ The first six pathology items (LFT, bilirubin, ALP, amylase, AFP, bleeding time)
 
 ## Next steps
 
-- Match each test to a LOINC code from the terminology loaded on the FHIR server (about 102,000 LOINC codes are loaded; SNOMED is not).
-- Build two value sets for `ServiceRequest.code`: "Pathology tests" and "Imaging studies". HL7's default for that field (SNOMED procedure codes) is empty on this server.
-- Write the ActivityDefinition, SpecimenDefinition and ObservationDefinitions per test, as in `liver-function-test/` and `complete-blood-count/`.
+Done (kept as a record):
+
+- Each test matched to a LOINC code from the terminology loaded on the FHIR server.
+- Value sets built for `ServiceRequest.code` ("Pathology tests", "Imaging studies" and both together). HL7's default for that field (SNOMED procedure codes) is empty on this server, so the console reads the clinic's value sets by their canonical URL instead of through the field binding.
+- ActivityDefinition, SpecimenDefinition and ObservationDefinitions written for all 50 tests and scans, with a draft price each (see `lab-definitions.md`).
+
+Still open:
+
+- Confirm the list with the clinic (questions above), then replace the draft names, ranges, volumes and prices with theirs.
+- Procedures (endoscopy, colonoscopy and the rest): a list of their own, not on either desk.

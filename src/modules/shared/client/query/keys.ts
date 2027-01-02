@@ -36,3 +36,12 @@ export const nurseKeys = {
   /** One stay's medication chart for one chart day. */
   medicines: (stayId: string, day: string) => ["nurse", "medicines", stayId, day] as const,
 };
+
+/** The doctor's inpatient chart: what the nurses recorded for a stay, read only. */
+export const practitionerKeys = {
+  all: ["practitioner"] as const,
+  /** One stay's nursing rounds for one chart day. */
+  stayNursing: (stayId: string, day: string) => ["practitioner", "stay-nursing", stayId, day] as const,
+  /** One stay's medication chart (doses due and given, the pharmacy's answer) for one chart day. */
+  stayMedicines: (stayId: string, day: string) => ["practitioner", "stay-medicines", stayId, day] as const,
+};

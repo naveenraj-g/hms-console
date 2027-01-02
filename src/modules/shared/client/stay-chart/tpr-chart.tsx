@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { CartesianGrid, Line, LineChart, ReferenceLine, XAxis, YAxis } from "recharts";
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart";
 import { useDateTime } from "@/modules/shared/client/datetime/use-date-time";
-import { chartDayWindow, type Round } from "../entities/stay-chart";
+import { chartDayWindow, type Round } from "@/modules/shared/entities/stay-chart";
 
 const HOUR = 3_600_000;
 const num = (text: string): number | null => (text.trim() !== "" && Number.isFinite(Number(text)) ? Number(text) : null);
@@ -53,8 +53,8 @@ function Panel({ title, unit, data, series, domain, from, to }: { title: string;
 
 /** The paper TPR chart as graphs: temperature, then pulse with breathing, then blood pressure, over the chart day (7 AM to 7 AM). */
 export function StayTprChart({ rounds, day }: { rounds: Round[]; day: string }) {
-  const t = useTranslations("nurse.stay");
-  const tf = useTranslations("nurse.stay.fields");
+  const t = useTranslations("stayChart");
+  const tf = useTranslations("stayChart.fields");
   const window = useMemo(() => chartDayWindow(day), [day]);
   const from = Date.parse(window.from);
   const to = Date.parse(window.to);

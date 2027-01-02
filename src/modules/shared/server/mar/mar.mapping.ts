@@ -1,11 +1,13 @@
 import { clinicLocalToInstant } from "@/modules/shared/entities/datetime";
 import type { ReadingPerson } from "@/modules/shared/entities/vitals";
-import { DISPENSE_STATUSES, NOT_GIVEN_REASONS, NOT_GIVEN_TEXT, type DispenseStatus, type MarDispense, type MarOrder, type MarRecord, type NotGivenReason } from "../../../entities/mar";
+import { DISPENSE_STATUSES, NOT_GIVEN_REASONS, NOT_GIVEN_TEXT, type DispenseStatus, type MarDispense, type MarOrder, type MarRecord, type NotGivenReason } from "@/modules/shared/entities/mar";
 import type { AdministrationNode, DispenseNode, RequestNode } from "./mar.documents";
 
 export const MAR_SYSTEM = "urn:hms:mar";
 /** The pharmacy's identifier on a dispense: the MedicationRequest it answers (the pharmacy module writes it; kept in step by hand). */
 export const DISPENSE_SYSTEM = "urn:hms:dispense";
+/** The identifier the HMS server puts on every medicine of the doctor's note (its value is the note item's key). */
+export const NOTE_ITEM_SYSTEM = "urn:hms:consultation-note-item";
 
 /** The pharmacy's dispense of each medicine, by MedicationRequest id. A medicine with none has not been dispensed. */
 export function dispensesOf(nodes: DispenseNode[]): Record<string, MarDispense> {
@@ -30,6 +32,7 @@ export function orderOf(node: RequestNode): MarOrder {
   const route = dosage?.route;
   return {
     id: node.id,
+    key: node.identifier?.find((identifier) => identifier.system === NOTE_ITEM_SYSTEM)?.value ?? "",
     name: node.medicationCodeableConcept?.text || node.medicationCodeableConcept?.coding?.[0]?.display || "",
     dose: doseValue === null || !Number.isFinite(doseValue) ? "" : `${doseValue}${dose?.unit ? ` ${dose.unit}` : ""}`,
     doseValue: doseValue !== null && Number.isFinite(doseValue) ? doseValue : null,

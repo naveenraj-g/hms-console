@@ -12,6 +12,7 @@ const Quantity = z.object({ value: z.union([z.number(), z.string()]).nullish(), 
 export const RequestNodeSchema = z.object({
   id: z.string(),
   status: z.string(),
+  identifier: z.array(z.object({ system: z.string().nullish(), value: z.string().nullish() })).nullish(),
   medicationCodeableConcept: CodeableConceptNodeSchema.nullish(),
   subject: ReferenceNodeSchema.nullish(),
   encounter: ReferenceNodeSchema.nullish(),
@@ -42,7 +43,7 @@ export const RequestNodeSchema = z.object({
 });
 export type RequestNode = z.infer<typeof RequestNodeSchema>;
 
-const REQUEST = `id status medicationCodeableConcept { ${CODEABLE_CONCEPT} } subject { ${REFERENCE} } encounter { ${REFERENCE} }
+const REQUEST = `id status identifier { system value } medicationCodeableConcept { ${CODEABLE_CONCEPT} } subject { ${REFERENCE} } encounter { ${REFERENCE} }
   dosageInstruction { text patientInstruction asNeededBoolean route { ${CODEABLE_CONCEPT} } timing { repeat { frequency period periodUnit when boundsPeriod { start end } } } doseAndRate { doseQuantity { value unit } } }`;
 
 const RequestsSchema = z.object({ searchFhirMedicationRequests: z.object({ medicationRequests: z.array(RequestNodeSchema) }) });

@@ -9,12 +9,12 @@ import { Link } from "@/i18n/navigation";
 import { useDateTime } from "@/modules/shared/client/datetime/use-date-time";
 import { QuickViewDrawer, ViewField, ViewGrid, ViewSection } from "@/modules/shared/client/quick-view";
 import { choiceLabel } from "@/modules/shared/client/vitals/choice-label";
-import { ROUND_CHOICES, ROUND_FIELDS, ROUND_NOTES, chartDayOf, shiftOf, type Round } from "../entities/stay-chart";
+import { ROUND_CHOICES, ROUND_FIELDS, ROUND_NOTES, chartDayOf, shiftOf, type Round } from "@/modules/shared/entities/stay-chart";
 
 /** One round, read only: when, which shift, who wrote it (name and references), and everything that was recorded. */
 function RoundDetails({ round }: { round: Round }) {
-  const t = useTranslations("nurse.stay");
-  const tf = useTranslations("nurse.stay.fields");
+  const t = useTranslations("stayChart");
+  const tf = useTranslations("stayChart.fields");
   const tv = useTranslations("vitals");
   const clock = useDateTime();
   const filled = ROUND_FIELDS.filter((field) => round.values[field.name] !== "");
@@ -78,9 +78,12 @@ function RoundDetails({ round }: { round: Round }) {
   );
 }
 
-/** The "⋯" menu of one round: Quick view (details, who wrote it, the FHIR Observations) and, while the stay is open, Change. */
-export function RoundActions({ stayId, day, round, editHref }: { stayId: string; day: string; round: Round; editHref?: string }) {
-  const t = useTranslations("nurse.stay");
+/**
+ * The "⋯" menu of one round: Quick view (details, who wrote it, the FHIR Observations) and, when `editHref` is given (the nurse,
+ * while the stay is open), Change. `viewBase` is the route that answers a round (`<viewBase>/<round id>?day=`): each app has its own.
+ */
+export function RoundActions({ viewBase, day, round, editHref }: { viewBase: string; day: string; round: Round; editHref?: string }) {
+  const t = useTranslations("stayChart");
   const rowActions = useTranslations("fhirForm.rowActions");
   const clock = useDateTime();
   const [viewOpen, setViewOpen] = useState(false);
@@ -107,7 +110,7 @@ export function RoundActions({ stayId, day, round, editHref }: { stayId: string;
         <QuickViewDrawer<Round>
           open={viewOpen}
           onOpenChange={setViewOpen}
-          endpoint={`/api/nurse/stays/${encodeURIComponent(stayId)}/rounds/${encodeURIComponent(round.id)}?day=${encodeURIComponent(day)}`}
+          endpoint={`${viewBase}/${encodeURIComponent(round.id)}?day=${encodeURIComponent(day)}`}
           title={t("view.title", { time: taken })}
           reference={t("view.reference", { id: round.id })}
           render={(entity) => <RoundDetails round={entity} />}

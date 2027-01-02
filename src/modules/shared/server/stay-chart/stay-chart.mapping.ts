@@ -1,6 +1,6 @@
 import type { ReadingPerson } from "@/modules/shared/entities/vitals";
 import type { ObservationNode } from "@/modules/shared/server/vitals/vitals.mapping";
-import { ROUND_CHOICES, ROUND_FIELDS, ROUND_NOTES, emptyRound, type Round, type RoundValues } from "../../../entities/stay-chart";
+import { ROUND_CHOICES, ROUND_FIELDS, ROUND_NOTES, emptyRound, type Round, type RoundValues } from "@/modules/shared/entities/stay-chart";
 
 /**
  * A round of an inpatient stay as FHIR R4 Observations. Pure functions, no I/O.

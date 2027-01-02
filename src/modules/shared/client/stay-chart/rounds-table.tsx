@@ -8,9 +8,8 @@ import { Badge } from "@/components/ui/badge";
 import { useDateTime } from "@/modules/shared/client/datetime/use-date-time";
 import { choiceLabel } from "@/modules/shared/client/vitals/choice-label";
 import { DataTable, DataTableToolbar, createDataTableColumnHelper, useDataTable } from "@/modules/shared/client/table";
-import { nursePaths } from "../entities/paths";
 import { RoundActions } from "./round-actions";
-import { ROUND_FIELDS, roundTotal, shiftOf, type Round, type RoundFieldName, type RoundValues } from "../entities/stay-chart";
+import { ROUND_FIELDS, roundTotal, shiftOf, type Round, type RoundFieldName, type RoundValues } from "@/modules/shared/entities/stay-chart";
 
 /** The charts the nurse's paper has, each a view of the same rounds. */
 export type RoundsView = "vitals" | "bedside" | "notes" | "intake";
@@ -41,10 +40,14 @@ const dash = <span className="text-muted-foreground">-</span>;
 /** The rounds that belong on a chart (a round that is only a shift report is not a row of the vitals). */
 export const roundsFor = (rounds: Round[], view: RoundsView): Round[] => rounds.filter((round) => BELONGS[view].some((name) => round.values[name] !== ""));
 
-/** One chart of the paper as a table (or cards), newest first. `where` says which day and tab the edit link returns to. */
-export function RoundsTable({ rounds, view, stayId, day, locked }: { rounds: Round[]; view: RoundsView; stayId: string; day: string; locked: boolean }) {
-  const t = useTranslations("nurse.stay");
-  const tf = useTranslations("nurse.stay.fields");
+/**
+ * One chart of the paper as a table (or cards), newest first. `viewBase` is the route that answers one round (the quick view);
+ * `editHref` (the nurse's, while the stay is open) makes each row's "Change" link, and must keep its identity between renders
+ * (`useCallback`), because a new function rebuilds the columns.
+ */
+export function RoundsTable({ rounds, view, viewBase, day, editHref }: { rounds: Round[]; view: RoundsView; viewBase: string; day: string; editHref?: (roundId: string) => string }) {
+  const t = useTranslations("stayChart");
+  const tf = useTranslations("stayChart.fields");
   const tv = useTranslations("vitals");
   const clock = useDateTime();
 
@@ -119,13 +122,13 @@ export function RoundsTable({ rounds, view, stayId, day, locked }: { rounds: Rou
             helper.display({
               id: "actions",
               header: () => <span className="sr-only">{t("actions")}</span>,
-              cell: (info) => <RoundActions stayId={stayId} day={day} round={info.row.original} editHref={locked ? undefined : nursePaths.editRound(stayId, info.row.original.id, { day, tab: view })} />,
+              cell: (info) => <RoundActions viewBase={viewBase} day={day} round={info.row.original} editHref={editHref?.(info.row.original.id)} />,
               enableSorting: false,
               meta: { label: t("actions"), card: "footer" },
             }),
           ],
     ]);
-  }, [t, tf, tv, clock, view, stayId, day, locked]);
+  }, [t, tf, tv, clock, view, viewBase, day, editHref]);
 
   const table = useDataTable({ columns, data: rows, getRowId });
   return (
