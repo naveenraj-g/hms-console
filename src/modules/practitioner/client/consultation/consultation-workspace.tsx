@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { ArrowLeftIcon, BedDoubleIcon, CircleCheckIcon, PencilIcon, SparklesIcon, TriangleAlertIcon } from "lucide-react";
+import { ArrowLeftIcon, BedDoubleIcon, CircleCheckIcon, PencilIcon, PenLineIcon, SparklesIcon, TriangleAlertIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -17,6 +17,9 @@ import { NOTE_KINDS, soapIsEmpty, type ItemData, type Note, type NoteItem, type 
 import { applyAllParts, applyPart, type SoapPartId } from "../../entities/soap-parts";
 import type { Period, Visit } from "../../entities/chart";
 import { practitionerPaths } from "../../entities/paths";
+import { pageKindForTab, type HandwrittenPrescription, type PageKind } from "../../entities/handwriting";
+import { HandwritingPad } from "../handwriting/handwriting-pad";
+import { HandwrittenTab } from "../handwriting/handwritten-tab";
 import { useChartFormat } from "../use-chart-format";
 import { AcceptDialog } from "./accept-dialog";
 import type { ConsultationActions } from "./actions";
@@ -102,6 +105,10 @@ export function ConsultationWorkspace({
   const [admitted, setAdmitted] = useState(false);
   const [acceptError, setAcceptError] = useState<string | null>(null);
   const [acceptKey, setAcceptKey] = useState("");
+  const [tab, setTab] = useState<string>(stay ? "observation" : "note");
+  // The pages written by hand for this visit: kept on this screen only for now (not saved to the record yet). `pad` is the writing page when it is open.
+  const [pages, setPages] = useState<HandwrittenPrescription[]>([]);
+  const [pad, setPad] = useState<{ initial: HandwrittenPrescription | null; kind: PageKind } | null>(null);
 
   // The nurses' records of a stay, read only: today's rounds (their count is on the Nursing tab) and the stay's medicines (doses under each one).
   const [chartToday] = useState(() => currentChartDay());
@@ -331,7 +338,7 @@ export function ConsultationWorkspace({
         <div className={cn("grid items-start gap-4", showAi && "@min-[56rem]/chart:grid-cols-[minmax(0,1fr)_23rem]")}>
           {/* The card takes the height left on the page; the tab content scrolls inside it and the save row stays at the bottom. */}
           <section className="flex h-[calc(100svh-var(--chart-offset))] min-h-96 min-w-0 flex-col gap-3 rounded-xl border bg-card p-4">
-            <Tabs defaultValue={stay ? "observation" : "note"} className="min-h-0 flex-1">
+            <Tabs value={tab} onValueChange={(value) => setTab(String(value))} className="min-h-0 flex-1">
               <div className="flex shrink-0 flex-wrap items-center justify-between gap-2">
                 <TabsList className="max-w-full">
                   {/* A hospital stay has no SOAP note: its record is the findings, tests and medicines (and the nurses' charts). */}
@@ -342,6 +349,12 @@ export function ConsultationWorkspace({
                       {countOf(kind) > 0 ? <span className="text-xs text-muted-foreground">{countOf(kind)}</span> : null}
                     </TabsTrigger>
                   ))}
+                  {stay ? null : (
+                    <TabsTrigger value="handwritten">
+                      {t("tabs.handwritten")}
+                      {pages.length > 0 ? <span className="text-xs text-muted-foreground">{pages.length}</span> : null}
+                    </TabsTrigger>
+                  )}
                   {stay ? (
                     <TabsTrigger value="nursing">
                       {t("tabs.nursing")}
@@ -362,6 +375,12 @@ export function ConsultationWorkspace({
                     <Button type="button" variant="outline" onClick={() => setPhase("record")}>
                       <SparklesIcon aria-hidden="true" />
                       {t("switchToAi")}
+                    </Button>
+                  )}
+                  {stay ? null : (
+                    <Button type="button" variant="outline" onClick={() => setPad({ initial: null, kind: pageKindForTab(tab) })}>
+                      <PenLineIcon aria-hidden="true" />
+                      {t("handwriting.write")}
                     </Button>
                   )}
                   {note.latestTranscriptId !== null ? <ConversationDialog appointmentId={appointmentId} /> : null}
@@ -390,11 +409,24 @@ export function ConsultationWorkspace({
                       onRemove={removeItem}
                       onReview={setState}
                       doses={stayMedicines.data ?? null}
-                      patientName={visit.patient.name}
+                      pages={pages.filter((page) => page.kind === pageKindForTab(kind))}
+                      onWrite={() => setPad({ initial: null, kind: pageKindForTab(kind) })}
+                      onEditPage={(page) => setPad({ initial: page, kind: page.kind })}
+                      onRemovePage={(id) => setPages((current) => current.filter((page) => page.id !== id))}
                     />
                   </fieldset>
                 </TabsContent>
               ))}
+              {stay ? null : (
+                <TabsContent value="handwritten" className="min-h-0 overflow-y-auto pe-1 pt-3">
+                  <HandwrittenTab
+                    pages={pages}
+                    onWrite={() => setPad({ initial: null, kind: "notes" })}
+                    onEdit={(page) => setPad({ initial: page, kind: page.kind })}
+                    onRemove={(id) => setPages((current) => current.filter((page) => page.id !== id))}
+                  />
+                </TabsContent>
+              )}
               {stay ? (
                 <TabsContent value="nursing" keepMounted className="min-h-0 overflow-y-auto pe-1 pt-3">
                   <NursingPanel stayId={stay.id} since={stay.start} />
@@ -406,6 +438,19 @@ export function ConsultationWorkspace({
                 </TabsContent>
               )}
             </Tabs>
+            {pad ? (
+              <HandwritingPad
+                initial={pad.initial}
+                defaultKind={pad.kind}
+                patient={visit.patient}
+                onClose={() => setPad(null)}
+                onSave={(page) => {
+                  setPages((current) => (current.some((item) => item.id === page.id) ? current.map((item) => (item.id === page.id ? page : item)) : [...current, page]));
+                  setPad(null);
+                  toast.add({ type: "success", title: t("handwriting.added") });
+                }}
+              />
+            ) : null}
 
             <div className="flex shrink-0 flex-wrap items-center gap-3 border-t pt-3">
               <div className="min-w-0 flex-1 text-sm" aria-live="polite">

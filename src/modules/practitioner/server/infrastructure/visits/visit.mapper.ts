@@ -14,7 +14,9 @@ function toPatient(reference: string, resource: Raw, now: Date): ChartPatient {
   const id = reference.split("/")[1] ?? reference;
   // No `allergies`: they are not read yet, which is different from the patient having none.
   const identifier = patientIdentifier(resource);
-  return { id, name: humanName(resource.name) || id, ...(identifier ? { identifier } : {}), gender, ...(age === null ? {} : { age }) };
+  const phones = asList(resource.telecom).map(asRecord).filter((item) => asText(item.system) === "phone" && asText(item.value));
+  const phone = asText((phones.find((item) => asText(item.use) === "mobile") ?? phones[0])?.value);
+  return { id, name: humanName(resource.name) || id, ...(identifier ? { identifier } : {}), gender, ...(age === null ? {} : { age }), ...(phone ? { phone } : {}) };
 }
 
 function toVisit(node: AppointmentNode, patients: Map<string, Raw>, now: Date): Visit | null {

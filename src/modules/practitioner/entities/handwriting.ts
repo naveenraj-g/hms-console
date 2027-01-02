@@ -74,14 +74,68 @@ export const ZOOM_STEPS = [1, 1.5, 2, 3, 4] as const;
 /** How far from the eraser a stroke is taken away, in page units. */
 export const ERASER_RADIUS = 28;
 
+/** Height of the clinic's heading at the top of the page, in page units. */
+export const HEADER_HEIGHT = 430;
+
+/** The words of the heading: the clinic, and the patient's details filled in from the visit (an empty value leaves a blank line to write on). */
+export interface Letterhead {
+  clinic: string;
+  lines: readonly string[];
+  labels: { name: string; ageSex: string; mobile: string; date: string };
+  values: { name: string; ageSex: string; mobile: string; date: string };
+}
+
+/** How a long prescription is written: on more A5 pages one below the other, or on one page that grows longer. */
+export const PAGE_LAYOUTS = ["pages", "long"] as const;
+export type PageLayout = (typeof PAGE_LAYOUTS)[number];
+
+/** A one-page document is `PAGE_HEIGHT` tall. In "pages" it grows by whole pages, in "long" by this much. */
+export const LONG_STEP = 700;
+/** The most a document can grow to (six pages). */
+export const MAX_HEIGHT = PAGE_HEIGHT * 6;
+/** A stroke that ends this close to the bottom of a long page makes it longer. */
+export const GROW_EDGE = 180;
+
+/**
+ * What a page is for. Most are the consultation's own tabs (a prescription for the Medicines tab, lab tests, diagnosis, findings), so a page
+ * written in a tab starts as that tab's kind; the rest are the doctor's notes and advice for the patient. The pharmacy and billing
+ * will read prescriptions, the laboratory the lab tests.
+ */
+export const PAGE_KINDS = ["prescription", "lab_tests", "diagnosis", "findings", "notes", "advice"] as const;
+export type PageKind = (typeof PAGE_KINDS)[number];
+
+/** The kinds that are printed on the clinic's heading (what goes to another desk); the others are the doctor's own writing. */
+export const HEADING_KINDS: readonly PageKind[] = ["prescription", "lab_tests"];
+
+/** The kind of page a tab starts: its own kind in the four record tabs, notes anywhere else. */
+export function pageKindForTab(tab: string): PageKind {
+  switch (tab) {
+    case "medication_request":
+      return "prescription";
+    case "service_request":
+      return "lab_tests";
+    case "condition":
+      return "diagnosis";
+    case "observation":
+      return "findings";
+    default:
+      return "notes";
+  }
+}
+
 /** What the doctor saved: the strokes (to edit again) and the picture made from them. */
 export interface HandwrittenPrescription {
+  id: string;
+  kind: PageKind;
+  layout: PageLayout;
   strokes: Stroke[];
   /** Page height in page units (the width is `PAGE_WIDTH`); `PAGE_HEIGHT` today, kept so other sizes can come later. */
   height: number;
   paper: PaperKey;
-  /** The page as a PNG data address, with its paper. */
-  image: string;
+  /** The clinic's heading is printed at the top. */
+  letterhead: boolean;
+  /** The pictures (PNG data addresses, with paper and heading): one per A5 page in "pages", one in "long". */
+  images: string[];
   /** When it was saved (ISO). */
   writtenAt: string;
 }

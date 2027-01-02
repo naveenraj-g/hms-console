@@ -14,7 +14,6 @@ import { orderableCategory, type OrderableConcept } from "@/modules/shared/entit
 import type { ItemData, NoteItem, NoteKind } from "../../entities/note";
 import { DoseLine } from "./dose-line";
 import type { HandwrittenPrescription } from "../../entities/handwriting";
-import { HandwritingPad } from "../handwriting/handwriting-pad";
 import { HandwrittenCard } from "../handwriting/handwritten-card";
 import { ItemForm } from "./item-form";
 import { useMedicineDetails } from "./medicine-fields";
@@ -81,7 +80,10 @@ export function ItemsTab({
   onRemove,
   onReview,
   doses,
-  patientName,
+  pages = [],
+  onWrite,
+  onEditPage,
+  onRemovePage,
 }: {
   kind: NoteKind;
   items: NoteItem[];
@@ -99,8 +101,11 @@ export function ItemsTab({
   onReview: (key: string, state: "confirmed" | "rejected") => Promise<string | null>;
   /** A stay's medication chart (what the pharmacy did, the doses given): shown under each medicine that is in the record. Null when it could not be read. */
   doses?: MarChart | null;
-  /** For the handwritten page's heading. */
-  patientName?: string;
+  /** The visit's handwritten pages of THIS tab's kind (a prescription here in Medicines, lab tests in Lab tests...) and what to do with them; the pad itself belongs to the visit. */
+  pages?: HandwrittenPrescription[];
+  onWrite?: () => void;
+  onEditPage?: (page: HandwrittenPrescription) => void;
+  onRemovePage?: (id: string) => void;
 }) {
   const t = useTranslations("practitioner.consultation.items");
   const ai = useTranslations("practitioner.consultation.ai");
@@ -110,9 +115,7 @@ export function ItemsTab({
   const medicineDetails = useMedicineDetails();
   const orders = stay && kind === "medication_request";
   // An outpatient prescription can also be written by hand, on a full-screen page (a tablet and a stylus). Kept on this screen only for now.
-  const handwritable = kind === "medication_request" && !stay;
-  const [writing, setWriting] = useState(false);
-  const [handwritten, setHandwritten] = useState<HandwrittenPrescription | null>(null);
+  const handwritable = !stay && Boolean(onWrite);
   // A medicine's line is built from its numbers; the other kinds list their fields.
   const detailsOf = (data: ItemData) => (kind === "medication_request" ? medicineDetails(data) : fieldsLine(data));
   const [adding, setAdding] = useState(false);
@@ -166,7 +169,7 @@ export function ItemsTab({
             </Button>
           )}
           {handwritable && !adding && !readOnly ? (
-            <Button type="button" variant="outline" disabled={disabled} onClick={() => setWriting(true)}>
+            <Button type="button" variant="outline" disabled={disabled} onClick={onWrite}>
               <PenLineIcon aria-hidden="true" />
               {t("writeByHand")}
             </Button>
@@ -279,19 +282,10 @@ export function ItemsTab({
           />
         </div>
       ) : null}
-      {handwritable && handwritten ? <HandwrittenCard page={handwritten} disabled={readOnly} onEdit={() => setWriting(true)} onRemove={() => setHandwritten(null)} /> : null}
-      {writing ? (
-        <HandwritingPad
-          initial={handwritten}
-          patientName={patientName ?? ""}
-          onClose={() => setWriting(false)}
-          onSave={(page) => {
-            setHandwritten(page);
-            setWriting(false);
-          }}
-        />
-      ) : null}
-      {items.length === 0 && !adding && !(handwritable && handwritten) ? <p className="text-sm text-muted-foreground">{t(`empty.${kind}`)}</p> : null}
+      {handwritable
+        ? pages.map((page) => <HandwrittenCard key={page.id} page={page} disabled={readOnly} onEdit={() => onEditPage?.(page)} onRemove={() => onRemovePage?.(page.id)} />)
+        : null}
+      {items.length === 0 && !adding && !(handwritable && pages.length > 0) ? <p className="text-sm text-muted-foreground">{t(`empty.${kind}`)}</p> : null}
       <ul className="flex flex-col gap-2">
         {items.map((item) => (
           <li key={item.key} className={cn("rounded-lg border bg-card p-3", orders && item.data.status === "stopped" && "bg-muted/40")}>

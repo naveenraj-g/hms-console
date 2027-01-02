@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
-import { CheckIcon, EraserIcon, FileTextIcon, HandIcon, HighlighterIcon, MaximizeIcon, MinimizeIcon, MoveIcon, PenLineIcon, Redo2Icon, Trash2Icon, Undo2Icon, XIcon, ZoomInIcon, ZoomOutIcon } from "lucide-react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
+import { CheckIcon, ChevronDownIcon, EraserIcon, MinusIcon, PlusIcon, FileTextIcon, HandIcon, HighlighterIcon, MaximizeIcon, MinimizeIcon, MoveIcon, PenLineIcon, Redo2Icon, Trash2Icon, Undo2Icon, XIcon, ZoomInIcon, ZoomOutIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -9,8 +9,12 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
-import { INKS, PAGE_HEIGHT, PAPERS, PEN_PRESETS, PEN_WIDTH, ZOOM_STEPS, type HandwrittenPrescription, type PaperKey, type Stroke, type Tool } from "../../entities/handwriting";
-import { renderPageImage } from "./paint";
+import { humanizeCode } from "@/modules/shared/entities/humanize";
+import { LETTERHEAD } from "@/modules/shared/entities/clinic";
+import { useDateTime } from "@/modules/shared/client/datetime/use-date-time";
+import type { ChartPatient } from "../../entities/chart";
+import { HEADING_KINDS, INKS, LONG_STEP, MAX_HEIGHT, PAGE_HEIGHT, PAGE_KINDS, PAGE_LAYOUTS, PAPERS, PEN_PRESETS, PEN_WIDTH, ZOOM_STEPS, type HandwrittenPrescription, type Letterhead, type PageKind, type PageLayout, type PaperKey, type Stroke, type Tool } from "../../entities/handwriting";
+import { renderPageImages } from "./paint";
 import { WritingSurface } from "./writing-surface";
 
 interface History {
@@ -40,7 +44,7 @@ const Divider = () => <span aria-hidden="true" className="h-8 w-px shrink-0 bg-b
 
 function ToolButton({ active, label, onClick, children, disabled }: { active?: boolean; label: string; onClick: () => void; children: ReactNode; disabled?: boolean }) {
   return (
-    <Button type="button" variant={active ? "secondary" : "ghost"} size="icon" aria-pressed={active} aria-label={label} title={label} disabled={disabled} onClick={onClick}>
+    <Button type="button" variant={active ? "default" : "ghost"} size="icon" aria-pressed={active} aria-label={label} title={label} disabled={disabled} onClick={onClick}>
       {children}
     </Button>
   );
@@ -58,21 +62,51 @@ function ToolButton({ active, label, onClick, children, disabled }: { active?: b
  */
 export function HandwritingPad({
   initial,
-  patientName,
+  defaultKind,
+  patient,
   onSave,
   onClose,
 }: {
   /** The page to edit, or null for a new one. */
   initial: HandwrittenPrescription | null;
-  patientName: string;
+  /** What a NEW page is for, by where it was opened: a prescription from the Medicines tab, notes from anywhere else. */
+  defaultKind: PageKind;
+  /** Who the prescription is for: the heading's name, age, sex and mobile are filled in from it. */
+  patient: ChartPatient;
   onSave: (page: HandwrittenPrescription) => void;
   onClose: () => void;
 }) {
   const t = useTranslations("practitioner.consultation.handwriting");
   const popupRef = useRef<HTMLDivElement>(null);
   const [history, setHistory] = useState<History>({ past: [], present: initial?.strokes ?? [], future: [] });
-  const height = initial?.height ?? PAGE_HEIGHT;
+  // The document's length: more A5 pages, or one page that grows (the writer chooses; see `layout`).
+  const [height, setHeight] = useState(initial?.height ?? PAGE_HEIGHT);
+  const [layout, setLayout] = useState<PageLayout>(initial?.layout ?? "pages");
+  const step = layout === "pages" ? PAGE_HEIGHT : LONG_STEP;
   const [paper, setPaper] = useState<PaperKey>(initial?.paper ?? "plain");
+  const [kind, setKind] = useState<PageKind>(initial?.kind ?? defaultKind);
+  const [showHeader, setShowHeader] = useState(initial?.letterhead ?? HEADING_KINDS.includes(defaultKind));
+  /** A new page takes the heading for a prescription and leaves it off for notes and advice (it can be switched either way). */
+  const chooseKind = (next: PageKind) => {
+    setKind(next);
+    if (!initial) setShowHeader(HEADING_KINDS.includes(next));
+  };
+  const clock = useDateTime();
+  const [today] = useState(() => new Date().toISOString());
+  const patientName = patient.name;
+  const sex = patient.gender === "unknown" ? "" : humanizeCode(patient.gender);
+  const letterhead = useMemo<Letterhead | null>(
+    () =>
+      showHeader
+        ? {
+            clinic: LETTERHEAD.name,
+            lines: LETTERHEAD.lines,
+            labels: { name: t("letterhead.name"), ageSex: t("letterhead.ageSex"), mobile: t("letterhead.mobile"), date: t("letterhead.date") },
+            values: { name: patient.name, ageSex: [patient.age === undefined ? "" : String(patient.age), sex].filter(Boolean).join(" / "), mobile: patient.phone ?? "", date: clock.date(today) },
+          }
+        : null,
+    [showHeader, t, patient.name, patient.age, patient.phone, sex, clock, today],
+  );
   const [tool, setTool] = useState<Tool>("pen");
   const [color, setColor] = useState<string>(INKS[0].value);
   const [width, setWidth] = useState<number>(PEN_WIDTH.default);
@@ -85,7 +119,7 @@ export function HandwritingPad({
   const wide = useSyncExternalStore(subscribeWide, () => window.matchMedia("(min-width: 768px)").matches, () => true);
 
   const { past, present, future } = history;
-  const dirty = past.length > 0 || (initial !== null && paper !== initial.paper);
+  const dirty = past.length > 0 || (initial !== null && (paper !== initial.paper || showHeader !== initial.letterhead || kind !== initial.kind || height !== initial.height || layout !== initial.layout));
   const zoom = ZOOM_STEPS[zoomStep];
 
   // Leaving the page also leaves full screen.
@@ -122,12 +156,39 @@ export function HandwritingPad({
   };
 
   const save = () => {
-    onSave({ strokes: present, height, paper, image: renderPageImage(present, paper, height), writtenAt: new Date().toISOString() });
+    onSave({ id: initial?.id ?? crypto.randomUUID(), kind, layout, strokes: present, height, paper, letterhead: showHeader, images: renderPageImages(present, paper, height, letterhead, layout), writtenAt: new Date().toISOString() });
   };
 
   /** A tool that writes also takes the colour or width just picked. */
   const writingTool = tool === "pen" || tool === "marker";
   const popoverSide = wide ? "right" : "top";
+  const grow = () => setHeight((current) => Math.min(MAX_HEIGHT, current + step));
+  /** The lowest point written: the document cannot be made shorter than this. */
+  const lowest = useMemo(() => present.reduce((most, stroke) => stroke.points.reduce((inner, point) => Math.max(inner, point[1]), most), 0), [present]);
+  const canGrow = height + step <= MAX_HEIGHT;
+  const canShrink = height - step >= PAGE_HEIGHT && lowest <= height - step;
+  const chooseLayout = (next: PageLayout) => {
+    setLayout(next);
+    // Pages are whole A5 sheets: a long page is rounded up to the next full sheet.
+    if (next === "pages") setHeight((current) => Math.min(MAX_HEIGHT, Math.ceil(current / PAGE_HEIGHT) * PAGE_HEIGHT));
+  };
+  /** What this page is for: one button showing it, and the list to change it. */
+  const kindMenu = (
+    <Popover>
+      <PopoverTrigger render={<Button type="button" variant="outline" size="sm" className="ms-2" aria-label={t("kinds.title")} />}>
+        {t(`kinds.${kind}`)}
+        <ChevronDownIcon aria-hidden="true" />
+      </PopoverTrigger>
+      <PopoverContent side="bottom" align="start" sideOffset={6} className="w-52 gap-1 p-2">
+        <p className="px-1 pb-1 text-xs text-muted-foreground">{t("kinds.title")}</p>
+        {PAGE_KINDS.map((item) => (
+          <Button key={item} type="button" size="sm" variant={kind === item ? "default" : "ghost"} aria-pressed={kind === item} className="justify-start" onClick={() => chooseKind(item)}>
+            {t(`kinds.${item}`)}
+          </Button>
+        ))}
+      </PopoverContent>
+    </Popover>
+  );
   const swatchActive = (value: string) => color.toLowerCase() === value.toLowerCase();
 
   return (
@@ -146,6 +207,7 @@ export function HandwritingPad({
             <DialogTitle className="truncate text-sm font-semibold">{t("title")}</DialogTitle>
             <DialogDescription className="truncate text-xs text-muted-foreground">{patientName}</DialogDescription>
           </div>
+          {kindMenu}
           <div className="ms-auto flex items-center gap-1">
             <Button type="button" variant="ghost" size="icon" aria-label={t("undo")} title={t("undo")} disabled={past.length === 0} onClick={undo}>
               <Undo2Icon aria-hidden="true" />
@@ -244,7 +306,7 @@ export function HandwritingPad({
                 />
                 <div className="flex gap-1.5">
                   {PEN_PRESETS.map((item) => (
-                    <Button key={item.key} type="button" size="sm" variant={width === item.value ? "secondary" : "outline"} className="flex-1" onClick={() => setWidth(item.value)}>
+                    <Button key={item.key} type="button" size="sm" variant={width === item.value ? "default" : "outline"} className="flex-1" onClick={() => setWidth(item.value)}>
                       {t(`size.${item.key}`)}
                     </Button>
                   ))}
@@ -268,15 +330,30 @@ export function HandwritingPad({
               <PopoverTrigger render={<Button type="button" variant="ghost" size="icon" aria-label={t("paper.title")} title={t("paper.title")} />}>
                 <FileTextIcon aria-hidden="true" />
               </PopoverTrigger>
-              <PopoverContent side={popoverSide} align="center" sideOffset={10} className="w-56">
+              <PopoverContent side={popoverSide} align="center" sideOffset={10} className="w-64">
                 <p className="text-sm font-medium">{t("paper.title")}</p>
                 <div className="grid grid-cols-2 gap-1.5">
                   {PAPERS.map((item) => (
-                    <Button key={item} type="button" size="sm" variant={paper === item ? "secondary" : "outline"} aria-pressed={paper === item} onClick={() => setPaper(item)}>
+                    <Button key={item} type="button" size="sm" variant={paper === item ? "default" : "outline"} aria-pressed={paper === item} onClick={() => setPaper(item)}>
                       {t(`paper.${item}`)}
                     </Button>
                   ))}
                 </div>
+                <p className="text-sm font-medium">{t("layout.title")}</p>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {PAGE_LAYOUTS.map((item) => (
+                    <Button key={item} type="button" size="sm" variant={layout === item ? "default" : "outline"} aria-pressed={layout === item} onClick={() => chooseLayout(item)}>
+                      {t(`layout.${item}`)}
+                    </Button>
+                  ))}
+                </div>
+                <label className="flex items-center justify-between gap-3 text-sm">
+                  <span className="flex flex-col">
+                    {t("letterhead.title")}
+                    <span className="text-xs text-muted-foreground">{t("letterhead.hint")}</span>
+                  </span>
+                  <Switch checked={showHeader} onCheckedChange={setShowHeader} aria-label={t("letterhead.title")} />
+                </label>
               </PopoverContent>
             </Popover>
             <Divider />
@@ -302,7 +379,22 @@ export function HandwritingPad({
           </div>
 
           <div className="relative min-h-0 min-w-0 flex-1">
-            <WritingSurface strokes={present} onChange={commit} height={height} paper={paper} zoom={zoom} tool={tool} color={color} size={width} steady={steady} penOnly={penOnly} label={t("page")} />
+            <WritingSurface strokes={present} onChange={commit} height={height} paper={paper} letterhead={letterhead} layout={layout} onNearEnd={layout === "long" && canGrow ? grow : undefined} pageLabel={(number) => t("layout.pageNumber", { number })}
+              below={
+                <>
+                  <Button type="button" variant="outline" size="sm" disabled={!canGrow} onClick={grow}>
+                    <PlusIcon aria-hidden="true" />
+                    {layout === "pages" ? t("layout.addPage") : t("layout.longer")}
+                  </Button>
+                  {height > PAGE_HEIGHT ? (
+                    <Button type="button" variant="ghost" size="sm" disabled={!canShrink} onClick={() => setHeight((current) => Math.max(PAGE_HEIGHT, current - step))}>
+                      <MinusIcon aria-hidden="true" />
+                      {layout === "pages" ? t("layout.removePage") : t("layout.shorter")}
+                    </Button>
+                  ) : null}
+                </>
+              }
+              zoom={zoom} tool={tool} color={color} size={width} steady={steady} penOnly={penOnly} label={t("page")} />
             {ask ? (
               <div className="absolute inset-0 z-10 grid place-items-center bg-background/60 p-4 backdrop-blur-[2px]">
                 <div role="alertdialog" aria-labelledby="hw-ask-title" aria-describedby="hw-ask-body" className="flex w-full max-w-sm flex-col gap-3 rounded-xl bg-popover p-4 text-popover-foreground shadow-lg ring-1 ring-foreground/10">

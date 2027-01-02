@@ -13,8 +13,21 @@ Later phases below are decided but NOT built.
 
 ## What is built (phase 1)
 
-- **Where:** the outpatient consultation, Medicines tab (`practitioner/client/consultation/items-tab.tsx`): a "Write by hand"
-  button next to "Add a medicine". Not on an inpatient stay yet.
+- **Where (the whole visit, not one tab):** the outpatient consultation (`consultation-workspace.tsx`). A "Write by hand"
+  button in the header row beside "Conversation" (on every tab), a "Handwritten" tab with a count (every page as a card, Edit,
+  Remove, "Write by hand"), and the Medicines tab also has its own "Write by hand" button and shows the PRESCRIPTION pages.
+  Several pages per visit; each has a page type (Prescription, Notes, Advice) chosen in the top bar (the pharmacy and billing
+  will read only prescriptions). The pages are state of the workspace (`pages`), ready to be saved from one place later.
+  Not on an inpatient stay yet.
+- **Length (two ways, the writer picks in the Paper popover):** "More pages" = A5 sheets one below the other in one scrolling
+  column, dashed "Page 2" breaks on screen only, an "Add page" / "Remove last page" button under the sheet (up to 6 pages; the
+  saved pictures are one PNG per page). "Longer page" = one page that grows: a "Make page longer" button, and it also grows by
+  itself when a stroke ends near the bottom (steps of 700 units, same 6-page limit). A document keeps `layout`, `height` and
+  `images[]`; strokes are in document units, so the layout can be switched (pages round up to whole sheets).
+- **Clinic heading:** a layer under the ink (`paintLetterhead` in `paint.ts`, texts in `LETTERHEAD`, `shared/entities/clinic.ts`):
+  clinic name and address, then Name, Age / Sex, Mobile and Date filled in from the visit (`ChartPatient.phone` is read from the
+  patient's telecom in `visit.mapper.ts`). On for a new prescription, off for notes and advice, switchable in the Paper popover.
+  It is part of the saved PNG. No logo yet (add an image to the heading when the clinic supplies one).
 - **The page** (`practitioner/client/handwriting/`):
   - `handwriting-pad.tsx`: the full-screen overlay (a Dialog made full viewport, plus the browser's Fullscreen API where it
     exists). Top bar: Close, title with the patient's name, Undo, Redo, Full screen, Save. A tool rail on the left (bottom on a

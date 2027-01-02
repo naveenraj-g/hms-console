@@ -25,6 +25,8 @@ export interface ChartPatient {
   gender: "male" | "female" | "other" | "unknown";
   /** Absent when the birth date is unknown. */
   age?: number;
+  /** The patient's mobile (else first) phone number; absent when there is none. */
+  phone?: string;
   /** Absent when allergies have not been read, which is not the same as none. */
   allergies?: string[];
 }

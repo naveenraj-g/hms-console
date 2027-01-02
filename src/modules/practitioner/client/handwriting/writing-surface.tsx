@@ -1,13 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { ERASER_RADIUS, MARKER_WIDTH_FACTOR, PAGE_WIDTH, strokeIsNear, type PaperKey, type Point, type Stroke, type Tool } from "../../entities/handwriting";
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { ERASER_RADIUS, GROW_EDGE, MARKER_WIDTH_FACTOR, PAGE_HEIGHT, PAGE_WIDTH, strokeIsNear, type Letterhead, type PageLayout, type PaperKey, type Point, type Stroke, type Tool } from "../../entities/handwriting";
 import { paintPage, paintStrokes } from "./paint";
 
 /** After a pen touches the page, finger touches are ignored for this long: the resting palm must not draw. */
 const PALM_GUARD_MS = 1500;
 /** Space kept around the sheet, in screen pixels. */
 const MARGIN = 12;
+/** Room kept under the sheet for its buttons (Add page...), so a single page still fits whole. */
+const BELOW_SPACE = 52;
 
 type Gesture =
   | { pointerId: number; kind: "stroke"; stroke: Stroke }
@@ -30,6 +32,11 @@ export function WritingSurface({
   onChange,
   height,
   paper,
+  letterhead,
+  layout,
+  onNearEnd,
+  pageLabel,
+  below,
   zoom,
   tool,
   color,
@@ -43,6 +50,15 @@ export function WritingSurface({
   /** The page height in page units (the width is `PAGE_WIDTH`). */
   height: number;
   paper: PaperKey;
+  /** The clinic's heading printed at the top, or null for none. */
+  letterhead: Letterhead | null;
+  layout: PageLayout;
+  /** A stroke ended close to the bottom (the pad makes a long page longer). */
+  onNearEnd?: () => void;
+  /** The name of page `number`, printed at the page breaks of the "pages" layout (on screen only, not in the picture). */
+  pageLabel: (number: number) => string;
+  /** What sits under the sheet (Add page, Make longer...). */
+  below?: ReactNode;
   /** 1 fits the whole page in the area; more zooms in. */
   zoom: number;
   tool: Tool;
@@ -79,7 +95,7 @@ export function WritingSurface({
   // The sheet as large as the area allows (zoom 1), times the zoom.
   let box = { width: 0, height: 0 };
   if (area.width > 0 && area.height > 0) {
-    const fit = Math.min((area.width - MARGIN * 2) / PAGE_WIDTH, (area.height - MARGIN * 2) / height);
+    const fit = Math.min((area.width - MARGIN * 2) / PAGE_WIDTH, (area.height - MARGIN * 2 - (below ? BELOW_SPACE : 0)) / PAGE_HEIGHT);
     box = { width: Math.floor(PAGE_WIDTH * fit * zoom), height: Math.floor(height * fit * zoom) };
   }
 
@@ -89,14 +105,14 @@ export function WritingSurface({
     const live = liveRef.current;
     if (!base || !live || box.width === 0) return;
     const ratio = window.devicePixelRatio || 1;
-    // A canvas has a size limit; beyond it the page is painted a little less sharp instead of not at all.
-    const sharpness = Math.min(ratio, 4096 / Math.max(box.width, box.height));
+    // A canvas has a size limit (and a long document a large area); beyond it the page is painted a little less sharp instead of not at all.
+    const sharpness = Math.min(ratio, 8192 / Math.max(box.width, box.height), Math.sqrt(16_000_000 / (box.width * box.height)));
     for (const canvas of [base, live]) {
       canvas.width = Math.round(box.width * sharpness);
       canvas.height = Math.round(box.height * sharpness);
     }
-    paintPage(base, paper, height, strokes);
-  }, [box.width, box.height, height, paper, strokes]);
+    paintPage(base, paper, height, strokes, letterhead, layout);
+  }, [box.width, box.height, height, paper, letterhead, layout, strokes]);
 
   /** A point of the page from a pointer event. */
   const pointOf = (event: { clientX: number; clientY: number; pressure: number; pointerType: string }, target: HTMLCanvasElement): Point => {
@@ -119,7 +135,7 @@ export function WritingSurface({
   /** Repaints the committed canvas with what is left of the page while the eraser moves. */
   const paintBase = (page: Stroke[]) => {
     const base = baseRef.current;
-    if (base) paintPage(base, paper, height, page);
+    if (base) paintPage(base, paper, height, page, letterhead, layout);
   };
 
   const erase = (active: Extract<Gesture, { kind: "erase" }>, points: Point[]) => {
@@ -243,15 +259,19 @@ export function WritingSurface({
       paintBase(strokes);
       return;
     }
-    if (active.kind === "stroke") onChange([...strokes, active.stroke]);
-    else if (active.remaining.length !== strokes.length) onChange(active.remaining);
+    if (active.kind === "stroke") {
+      onChange([...strokes, active.stroke]);
+      if (onNearEnd && active.stroke.points.some((point) => point[1] > height - GROW_EDGE)) onNearEnd();
+    } else if (active.remaining.length !== strokes.length) {
+      onChange(active.remaining);
+    }
   };
 
   return (
     <div ref={areaRef} className="size-full overflow-auto overscroll-contain">
-      <div className="flex min-h-full min-w-full p-1.5">
+      <div className="flex min-h-full min-w-full flex-col p-1.5">
         {/* The paper is drawn on the canvas, white in both themes: ink does not follow the theme. */}
-        <div className="relative m-auto rounded-sm shadow-[0_1px_2px_rgb(0_0_0/0.12),0_12px_32px_-8px_rgb(0_0_0/0.3)]" style={{ width: box.width, height: box.height }}>
+        <div className="relative mx-auto mt-auto rounded-sm shadow-[0_1px_2px_rgb(0_0_0/0.12),0_12px_32px_-8px_rgb(0_0_0/0.3)]" style={{ width: box.width, height: box.height }}>
           <canvas ref={baseRef} className="absolute inset-0 size-full rounded-sm" aria-hidden="true" />
           <canvas
             ref={liveRef}
@@ -264,7 +284,16 @@ export function WritingSurface({
             onPointerCancel={(event) => finish(event, false)}
             onLostPointerCapture={(event) => finish(event, false)}
           />
+          {/* Where one A5 page ends and the next begins: on screen only. */}
+          {layout === "pages"
+            ? Array.from({ length: Math.round(height / PAGE_HEIGHT) - 1 }, (_, index) => (
+                <div key={index} aria-hidden="true" className="pointer-events-none absolute inset-x-0 border-t-2 border-dashed border-slate-400/70" style={{ top: `${((index + 1) * PAGE_HEIGHT * 100) / height}%` }}>
+                  <span className="absolute start-2 top-1 rounded bg-slate-100 px-1.5 py-0.5 text-[11px] text-slate-600">{pageLabel(index + 2)}</span>
+                </div>
+              ))
+            : null}
         </div>
+        {below ? <div className="mx-auto mb-auto flex shrink-0 flex-wrap justify-center gap-2 pt-3 pb-2">{below}</div> : null}
       </div>
     </div>
   );

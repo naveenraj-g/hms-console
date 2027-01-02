@@ -57,7 +57,8 @@
       "nursing": "Nursing",
       "vitals": "Vitals",
       "lifestyle": "Lifestyle",
-      "intake": "Intake"
+      "intake": "Intake",
+      "handwritten": "Handwritten"
     },
     "soap": {
       "summary": "Summary",
@@ -374,7 +375,7 @@
       }
     },
     "handwriting": {
-      "title": "Handwritten prescription",
+      "title": "Handwritten page",
       "page": "Writing page",
       "tools": "Writing tools",
       "pen": "Pen",
@@ -412,8 +413,8 @@
       "clearBody": "Everything on the page is removed. You can undo it.",
       "clearConfirm": "Clear page",
       "cancel": "Cancel",
-      "cardTitle": "Handwritten prescription",
-      "cardAlt": "The handwritten prescription page",
+      "cardTitle": "Handwritten page",
+      "cardAlt": "The handwritten page",
       "written": "Written {time}",
       "notSaved": "Not saved to the patient record yet.",
       "edit": "Edit",
@@ -434,7 +435,39 @@
         "lined": "Lined",
         "grid": "Grid",
         "dots": "Dotted"
-      }
+      },
+      "letterhead": {
+        "title": "Clinic heading",
+        "hint": "Name, address and the patient's details at the top",
+        "name": "Name:",
+        "ageSex": "Age / Sex:",
+        "mobile": "Mobile:",
+        "date": "Date:"
+      },
+      "kinds": {
+        "title": "Page type",
+        "prescription": "Prescription",
+        "lab_tests": "Lab tests",
+        "diagnosis": "Diagnosis",
+        "findings": "Findings",
+        "notes": "Notes",
+        "advice": "Advice"
+      },
+      "write": "Write by hand",
+      "empty": "Nothing written by hand yet. Write a prescription, your notes or advice for the patient.",
+      "added": "Handwritten page added",
+      "layout": {
+        "title": "Length",
+        "pages": "More pages",
+        "long": "Longer page",
+        "addPage": "Add page",
+        "removePage": "Remove last page",
+        "longer": "Make page longer",
+        "shorter": "Make page shorter",
+        "pageNumber": "Page {number}",
+        "longPage": "One long page"
+      },
+      "pageCount": "{count} pages"
     }
   }
 }

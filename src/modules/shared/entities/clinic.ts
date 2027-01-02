@@ -11,3 +11,9 @@ export const CLINIC = {
   directionsHref:
     "https://www.google.com/maps/search/?api=1&query=Kumaran+Gastro+and+Liver+Care+Center+5%2F4+Dr+Radha+Krishnan+Rd+Teachers+Colony+Erode+638011",
 } as const;
+
+/** The heading of the clinic's own printed paper (as on its prescription pad). Check with the clinic. */
+export const LETTERHEAD = {
+  name: "Kumaran Gastro & Liver Care Centre",
+  lines: ["28, Veeramma Munivar Street, Teacher's Colony, Erode-11.", "Ph: 0424 - 3550477   Cell: 93617 53220"],
+} as const;
