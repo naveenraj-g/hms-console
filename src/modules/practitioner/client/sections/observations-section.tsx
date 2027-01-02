@@ -36,7 +36,7 @@ export function ObservationsSection({
 
   return (
     <Tabs defaultValue="findings">
-      <TabsList variant="line" className="max-w-full flex-wrap">
+      <TabsList variant="line" className="max-w-full">
         {PARTS.map(({ value, kind }) => {
           const count = of(kind).filter((item) => item.status === "final").length;
           return (

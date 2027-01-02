@@ -212,7 +212,7 @@ export function ChartWorkspace({ visit, doctor, period }: { visit: Visit; doctor
 
       <div className="grid items-start gap-4 @min-[48rem]/chart:grid-cols-[minmax(0,1fr)_18rem]">
         <Tabs defaultValue={SECTIONS[visit.kind][0]} className="min-w-0 rounded-xl border bg-card p-4">
-          <TabsList className="max-w-full flex-wrap">
+          <TabsList className="max-w-full">
             {SECTIONS[visit.kind].map((section) => (
               <TabsTrigger key={section} value={section}>
                 {t(`tabs.${section}`)}
