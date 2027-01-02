@@ -445,7 +445,7 @@ export function ConsultationWorkspace({
               </div>
               {note.status === "accepted" || readOnly ? null : (
                 <Button type="button" size="lg" disabled={accepting || working} onClick={openAccept}>
-                  {note.version > 0 ? t("accept.amend") : t("accept.button")}
+                  {note.version > 0 && !stay ? t("accept.amend") : t("accept.button")}
                 </Button>
               )}
             </div>
@@ -489,7 +489,7 @@ export function ConsultationWorkspace({
           router.push({ pathname: practitionerPaths.appointments, query: { when: "today" } });
         }}
       />
-      <AcceptDialog open={acceptOpen} amending={(note?.version ?? 0) > 0} empty={emptyNote} busy={accepting} error={acceptError} onOpenChange={setAcceptOpen} onConfirm={accept} />
+      <AcceptDialog open={acceptOpen} amending={!stay && (note?.version ?? 0) > 0} empty={emptyNote} busy={accepting} error={acceptError} onOpenChange={setAcceptOpen} onConfirm={accept} />
     </div>
   );
 }
