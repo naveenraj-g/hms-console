@@ -119,8 +119,8 @@ export function OrderableBrowseDialog({
                 {byKind[kind].length === 0 ? <p className="p-2 text-sm text-muted-foreground">{t("empty")}</p> : null}
                 <div className="flex flex-col gap-4">
                   {byKind[kind].map((group) => (
-                    <section key={group.id} aria-label={t(`groups.${group.id as "liver"}`)}>
-                      <h3 className="mb-1.5 text-sm font-medium">{t(`groups.${group.id as "liver"}`)}</h3>
+                    <section key={group.id} aria-label={t(`groups.${group.id as "profiles"}`)}>
+                      <h3 className="mb-1.5 text-sm font-medium">{t(`groups.${group.id as "profiles"}`)}</h3>
                       <ul className="grid gap-1 sm:grid-cols-2">
                         {group.items.map((concept) => {
                           const ordered = orderedCodes.has(concept.code);

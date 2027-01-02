@@ -18,7 +18,7 @@ export interface OrderableQuery {
   limit?: number;
 }
 
-/** The value sets are small (tens of tests), so they are read whole; the terminology service's own text search only knows LOINC's names. */
+/** The value sets are small (a few hundred tests), so they are read whole; the terminology service's own text search only knows LOINC's names. */
 const ORDER = new Map(ORDERABLE_CONFIG.groups.flatMap((g) => g.codes).map((e, i) => [e.code, i] as const));
 
 async function readWholeSet(actor: Actor, url: string): Promise<OrderableConcept[]> {
@@ -37,13 +37,15 @@ async function readWholeSet(actor: Actor, url: string): Promise<OrderableConcept
 }
 
 /**
- * The clinic's orderable tests and scans (`ServiceRequest.code`): the combined value set, or the pathology or
- * imaging set alone, in the order of the config file's groups. Search matches the everyday name, the search words
+ * The clinic's orderable tests and scans (`ServiceRequest.code`): the pathology and imaging sets together, or one
+ * of them alone, in the order of the config file's groups. Search matches the everyday name, the search words
  * from the config (LFT, USG...), LOINC's name and the code.
  */
 export async function searchOrderableServices(actor: Actor, query: OrderableQuery = {}): Promise<OrderablePage> {
   const { kind, q = "", offset = 0, limit = 30 } = query;
-  const all = await readWholeSet(actor, ORDERABLE_CONFIG.valueSets[kind ?? "orderable"].url);
+  // Both kinds: the lab tests' set, then the scans' set (each is its own value set on the FHIR server).
+  const kinds: OrderableKind[] = kind ? [kind] : ["pathology", "imaging"];
+  const all = (await Promise.all(kinds.map((k) => readWholeSet(actor, ORDERABLE_CONFIG.valueSets[k].url)))).flat();
 
   const matching = all
     .filter((c) => matchesOrderable(c, q))

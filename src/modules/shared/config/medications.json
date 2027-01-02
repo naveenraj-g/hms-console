@@ -1,812 +1,1003 @@
 {
   "valueSet": {
-    "id": "kumaran-medications",
-    "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-medications"
+    "id": "kumaran-medicines",
+    "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-medicines"
   },
   "groups": [
     {
-      "id": "acidAndStomach",
+      "id": "tablets",
       "codes": [
         {
-          "system": "rxnorm",
-          "code": "314200",
-          "name": "Pantoprazole 40 mg tablet (delayed release)",
-          "brands": [
-            "Pantocid",
-            "Pan 40",
-            "Pantop",
-            "Pantocip"
-          ]
+          "system": "kumaran",
+          "code": "0002",
+          "name": "Udigoat 300",
+          "brands": [],
+          "generic": "ursodeoxychlic acid"
         },
         {
-          "system": "rxnorm",
-          "code": "283669",
-          "name": "Pantoprazole 40 mg injection",
-          "brands": [
-            "Pantocid IV"
-          ]
+          "system": "kumaran",
+          "code": "0003",
+          "name": "Scope-d",
+          "brands": [],
+          "generic": "pan dsr"
         },
         {
-          "system": "rxnorm",
-          "code": "854868",
-          "name": "Rabeprazole 20 mg tablet (delayed release)",
-          "brands": [
-            "Razo",
-            "Rablet",
-            "Veloz"
-          ]
+          "system": "kumaran",
+          "code": "0004",
+          "name": "Rifasmart 550",
+          "brands": [],
+          "generic": "rifaximin 550"
         },
         {
-          "system": "rxnorm",
-          "code": "433787",
-          "name": "Esomeprazole 40 mg tablet (delayed release)",
-          "brands": [
-            "Nexpro",
-            "Sompraz"
-          ]
+          "system": "kumaran",
+          "code": "0005",
+          "name": "Nexpro L",
+          "brands": [],
+          "generic": "esomeprazole & levosulpride"
         },
         {
-          "system": "rxnorm",
-          "code": "198051",
-          "name": "Omeprazole 20 mg capsule (delayed release)",
-          "brands": [
-            "Omez",
-            "Ocid"
-          ]
+          "system": "kumaran",
+          "code": "0007",
+          "name": "Mebiz SR",
+          "brands": [],
+          "generic": "mebeverine hydrochloride"
         },
         {
-          "system": "rxnorm",
-          "code": "311277",
-          "name": "Lansoprazole 30 mg capsule (delayed release)",
-          "brands": [
-            "Lanzol"
-          ]
+          "system": "kumaran",
+          "code": "0010",
+          "name": "Fexuclue",
+          "brands": [],
+          "generic": "fexuprazan hydrochloride"
         },
         {
-          "system": "rxnorm",
-          "code": "310273",
-          "name": "Famotidine 20 mg tablet",
-          "brands": [
-            "Famocid"
-          ]
+          "system": "kumaran",
+          "code": "0012",
+          "name": "Bixify 5MG",
+          "brands": [],
+          "generic": "elobixibat 5 mg"
         },
         {
-          "system": "sct",
-          "code": "1177135000",
-          "name": "Pantoprazole 40 mg + Domperidone 30 mg capsule (extended release)",
-          "brands": [
-            "Pantocid DSR",
-            "Pan-D"
-          ]
+          "system": "kumaran",
+          "code": "0013",
+          "name": "Rebagen",
+          "brands": [],
+          "generic": "rebamipide"
         },
         {
-          "system": "sct",
-          "code": "1252688004",
-          "name": "Rabeprazole 20 mg + Domperidone 30 mg capsule (extended release)",
-          "brands": [
-            "Razo-D",
-            "Veloz-D"
-          ]
+          "system": "kumaran",
+          "code": "0014",
+          "name": "Gastrazole",
+          "brands": [],
+          "generic": "rabeprazole |& levosulpiride"
         },
         {
-          "system": "rxnorm",
-          "code": "314234",
-          "name": "Sucralfate 1 g tablet",
+          "system": "kumaran",
+          "code": "0017",
+          "name": "Mesarem 1200",
+          "brands": [],
+          "generic": "mesalamine 1200 mg"
+        },
+        {
+          "system": "kumaran",
+          "code": "0018",
+          "name": "Ultracet Semi",
+          "brands": [],
+          "generic": "tramadol & acetaminophen"
+        },
+        {
+          "system": "kumaran",
+          "code": "0019",
+          "name": "Emeset",
+          "brands": [],
+          "generic": "ondansetron 4 mg"
+        },
+        {
+          "system": "kumaran",
+          "code": "0020",
+          "name": "Ultracet",
+          "brands": [],
+          "generic": "tramadol & paracetamol"
+        },
+        {
+          "system": "kumaran",
+          "code": "0021",
+          "name": "Esoblok -HP",
+          "brands": [],
+          "generic": "clarithromycin, esomeprazole, amoxicillin"
+        },
+        {
+          "system": "kumaran",
+          "code": "0022",
+          "name": "Esogoat 40",
+          "brands": [],
+          "generic": "esomeprazole"
+        },
+        {
+          "system": "kumaran",
+          "code": "0023",
+          "name": "Oflomac OZ",
+          "brands": [],
+          "generic": "ofloxacin &ornidazole"
+        },
+        {
+          "system": "kumaran",
+          "code": "0025",
+          "name": "Pruwel - 1MG",
+          "brands": [],
+          "generic": "prucalopride 1 mg"
+        },
+        {
+          "system": "kumaran",
+          "code": "0026",
+          "name": "Rifagut 400",
+          "brands": [],
+          "generic": "rifaximin 400"
+        },
+        {
+          "system": "kumaran",
+          "code": "0027",
+          "name": "Udivol 300",
+          "brands": [],
+          "generic": "ursodeoxycholic acid"
+        },
+        {
+          "system": "kumaran",
+          "code": "0029",
+          "name": "Solpreg NT",
+          "brands": [],
+          "generic": "pregabalin, methylcobalamin, nortriptyline"
+        },
+        {
+          "system": "kumaran",
+          "code": "0035",
+          "name": "IB SET",
+          "brands": [],
+          "generic": "ramosetron"
+        },
+        {
+          "system": "kumaran",
+          "code": "0036",
+          "name": "Mebiz CX",
+          "brands": [],
+          "generic": "mebeverine hcl & chlodiaepoxide"
+        },
+        {
+          "system": "kumaran",
+          "code": "0038",
+          "name": "Xidorin 2.5",
+          "brands": [],
+          "generic": "midodrine hcl"
+        },
+        {
+          "system": "kumaran",
+          "code": "0039",
+          "name": "Xidorin 5 mg",
+          "brands": [],
+          "generic": "midodrine hcl"
+        },
+        {
+          "system": "kumaran",
+          "code": "0040",
+          "name": "Dytor Plus 5 mg",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0042",
+          "name": "Aldactone 100",
+          "brands": [],
+          "generic": "spironolactone 100 mg"
+        },
+        {
+          "system": "kumaran",
+          "code": "0045",
+          "name": "Dytor Plus 10",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0046",
+          "name": "Dytor 5 mg",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0047",
+          "name": "Dytor 10",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0048",
+          "name": "Carvil 3.125 mg",
+          "brands": [],
+          "generic": "carvedolil 3.125"
+        },
+        {
+          "system": "kumaran",
+          "code": "0055",
+          "name": "DOLO650",
+          "brands": [],
+          "generic": "paracetamol 650"
+        },
+        {
+          "system": "kumaran",
+          "code": "0056",
+          "name": "Folvite",
+          "brands": [],
+          "generic": "folic acid 5 mg"
+        },
+        {
+          "system": "kumaran",
+          "code": "0059",
+          "name": "Bacwell 10 mg",
+          "brands": [],
+          "generic": "baclofen"
+        },
+        {
+          "system": "kumaran",
+          "code": "0060",
+          "name": "Panwal 40 mg",
+          "brands": [],
+          "generic": "pantoprazole 40"
+        },
+        {
+          "system": "kumaran",
+          "code": "0062",
+          "name": "Rabewide 20 mg",
+          "brands": [],
+          "generic": "rabeprazole sodium 20"
+        },
+        {
+          "system": "kumaran",
+          "code": "0063",
+          "name": "Sensiclav 625",
+          "brands": [],
+          "generic": "amoxycillin and potassium"
+        },
+        {
+          "system": "kumaran",
+          "code": "0064",
+          "name": "Forcan 150 mg",
+          "brands": [],
+          "generic": "amoxycillin and potassium"
+        },
+        {
+          "system": "kumaran",
+          "code": "0065",
+          "name": "Entriase",
+          "brands": [],
+          "generic": "pancreatin&oxbile"
+        },
+        {
+          "system": "kumaran",
+          "code": "0074",
+          "name": "Cefolac 200 mg",
+          "brands": [],
+          "generic": "cefixime 200 mg"
+        },
+        {
+          "system": "kumaran",
+          "code": "0086",
+          "name": "LINVAS.4 mg",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0089",
+          "name": "Immuace Forte",
+          "brands": [],
+          "generic": "l-carnitime, selenium and micronutrients"
+        },
+        {
+          "system": "kumaran",
+          "code": "0094",
+          "name": "Linvas 4 mg",
+          "brands": [],
+          "generic": "saroglitazar 4 mg"
+        },
+        {
+          "system": "kumaran",
+          "code": "0095",
+          "name": "Nexpro RD 40 mg",
+          "brands": [],
+          "generic": "esomeprazole magnesium 40"
+        },
+        {
+          "system": "kumaran",
+          "code": "0101",
+          "name": "Tafnat 25 mg",
+          "brands": [],
+          "generic": "tenofovir"
+        },
+        {
+          "system": "kumaran",
+          "code": "0108",
+          "name": "Neuroplus.lc",
+          "brands": [],
+          "generic": "l-carnitinel-tartrate, methycobalamin with folic acid"
+        },
+        {
+          "system": "kumaran",
+          "code": "0115",
+          "name": "Pilorute-ep Forte",
+          "brands": [],
+          "generic": "euphorbia prostrata&calcium"
+        },
+        {
+          "system": "kumaran",
+          "code": "0117",
+          "name": "TAPALER-50 mg",
+          "brands": [],
+          "generic": "tapentadol extended 50 mg"
+        },
+        {
+          "system": "kumaran",
+          "code": "0121",
+          "name": "Veloz 20MG",
+          "brands": [],
+          "generic": "rabeprazole sodium 20"
+        },
+        {
+          "system": "kumaran",
+          "code": "0131",
+          "name": "Ivoral Forte",
+          "brands": [],
+          "generic": "albendazole&ivermectin"
+        },
+        {
+          "system": "kumaran",
+          "code": "0134",
+          "name": "Nexpro RD 20 mg",
+          "brands": [],
+          "generic": "esomeprazole&domperridone"
+        },
+        {
+          "system": "kumaran",
+          "code": "0152",
+          "name": "Rifguard 550 mg",
+          "brands": [],
+          "generic": "rifaxmine 550 mg"
+        },
+        {
+          "system": "kumaran",
+          "code": "0154",
+          "name": "Orcirab 20MG",
+          "brands": [],
+          "generic": "rabeprazole sodium 20 mg"
+        },
+        {
+          "system": "kumaran",
+          "code": "0156",
+          "name": "Velpanat 100 mg",
+          "brands": [],
+          "generic": "sofosbuvir and velpatasvir"
+        },
+        {
+          "system": "kumaran",
+          "code": "0162",
+          "name": "Ursocol 300 mg",
+          "brands": [],
+          "generic": "ursodeoxycholic acid 300 mg"
+        },
+        {
+          "system": "kumaran",
+          "code": "0164",
+          "name": "Buscogast",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0173",
+          "name": "DDR 60",
+          "brands": [],
+          "generic": "dexlansopazole mr 60 mg"
+        },
+        {
+          "system": "kumaran",
+          "code": "0174",
+          "name": "Cintasol-r",
+          "brands": [],
+          "generic": "rabeprazole"
+        },
+        {
+          "system": "kumaran",
+          "code": "0176",
+          "name": "Rabilife 20 mg",
+          "brands": [],
+          "generic": "rabeprazole gastro-resistant"
+        },
+        {
+          "system": "kumaran",
+          "code": "0182",
+          "name": "Rixy 200",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0194",
+          "name": "Nexpro IT",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0221",
+          "name": "Orcipan 40MG",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0222",
+          "name": "Rablet 20MG",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0223",
+          "name": "Udiliv 300MG",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0224",
+          "name": "Panlipase 10000",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0225",
+          "name": "Budez OD 9MG",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0228",
+          "name": "Aldactone 25 mg",
+          "brands": [],
+          "generic": "spironolactone 25"
+        },
+        {
+          "system": "kumaran",
+          "code": "0242",
+          "name": "Rexite",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0245",
+          "name": "Kabvie 20MG",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0246",
+          "name": "Vonalong- Hpkit",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0247",
+          "name": "Vocab 20MG",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0276",
+          "name": "Luxedra 100MG Tabs",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0279",
+          "name": "Levazeo SR 75 mg",
+          "brands": [],
+          "generic": "levosulpiride"
+        },
+        {
+          "system": "kumaran",
+          "code": "0280",
+          "name": "Shelcal-hd TAB",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0282",
+          "name": "Shelcal 500 TAB",
+          "brands": [],
+          "generic": "calcium d3"
+        },
+        {
+          "system": "kumaran",
+          "code": "0292",
+          "name": "Febustat 40 mg",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0295",
+          "name": "Augmentin DUO 625MG",
+          "brands": [],
+          "generic": "amoxclillin"
+        },
+        {
+          "system": "kumaran",
+          "code": "0297",
+          "name": "Grandem MD",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0300",
+          "name": "Ciplar LA 20 mg",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0301",
+          "name": "Ciplar LA 40 mg",
+          "brands": [],
+          "generic": "propranol"
+        },
+        {
+          "system": "kumaran",
+          "code": "0302",
+          "name": "Neurobion Forte",
+          "brands": [],
+          "generic": "propranol"
+        },
+        {
+          "system": "kumaran",
+          "code": "0307",
+          "name": "Kabvie 10 mg",
+          "brands": [],
+          "generic": "vonoprazan 10 mg"
+        },
+        {
+          "system": "kumaran",
+          "code": "0309",
+          "name": "Alcomax",
+          "brands": [],
+          "generic": "thiamine nitrate, pyridoxine, folic, minarals"
+        },
+        {
+          "system": "kumaran",
+          "code": "0311",
+          "name": "Kreawin 1000 mg",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0312",
+          "name": "Rifalooz 550",
+          "brands": [],
+          "generic": "rifaximin"
+        }
+      ]
+    },
+    {
+      "id": "capsules",
+      "codes": [
+        {
+          "system": "kumaran",
+          "code": "0008",
+          "name": "Imbiota",
+          "brands": [],
+          "generic": "pre&pro-biotic"
+        },
+        {
+          "system": "kumaran",
+          "code": "0009",
+          "name": "Rabecim DSR",
+          "brands": [],
+          "generic": "enteric coated rabeprazole"
+        },
+        {
+          "system": "kumaran",
+          "code": "0016",
+          "name": "Metaliv - Forte",
+          "brands": [],
+          "generic": "metadoxine, l-ornithine, l- aspartate silymarin, vit b6"
+        },
+        {
+          "system": "kumaran",
+          "code": "0088",
+          "name": "Lintide 145 mcg",
+          "brands": [],
+          "generic": "linaclotite 145"
+        },
+        {
+          "system": "kumaran",
+          "code": "0109",
+          "name": "Rabilife-l",
+          "brands": [],
+          "generic": "rabeprazole sodium"
+        },
+        {
+          "system": "kumaran",
+          "code": "0199",
+          "name": "Overzyme 10000 mg",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0281",
+          "name": "D-rise 60 K",
+          "brands": [],
+          "generic": "calcium d3"
+        }
+      ]
+    },
+    {
+      "id": "injections",
+      "codes": [
+        {
+          "system": "kumaran",
+          "code": "0050",
+          "name": "Vomikind",
+          "brands": [],
+          "generic": "ondonsetron"
+        },
+        {
+          "system": "kumaran",
+          "code": "0053",
+          "name": "Tazowin",
+          "brands": [],
+          "generic": "pentazocine"
+        },
+        {
+          "system": "kumaran",
+          "code": "0054",
+          "name": "Phenergan",
+          "brands": [],
+          "generic": "promethozine hcl"
+        },
+        {
+          "system": "kumaran",
+          "code": "0093",
+          "name": "Razo 20 mg",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0145",
+          "name": "Trazograf 76% 20ML",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0147",
+          "name": "Endocryl 0.5 ml",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0169",
+          "name": "Pyrolate(glygo)",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0193",
+          "name": "Dextomid 50MCG 0.5 ml",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0232",
+          "name": "Dexlog 100MCG/0.5ML",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0237",
+          "name": "Paintawin 1ML",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0238",
+          "name": "Ondilon 2ML",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0254",
+          "name": "Biscor 10 mg",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0255",
+          "name": "Metris 100ML",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0256",
+          "name": "Fevanex 1G100ML",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0257",
+          "name": "Livizones 1.5GM Vial",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0258",
+          "name": "Tazmond 4.5GM Vial",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0261",
+          "name": "Trazograf 76% 200 ml",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0277",
+          "name": "Emeset 2ML AMP",
+          "brands": [],
+          "generic": "ondansetron"
+        },
+        {
+          "system": "kumaran",
+          "code": "0278",
+          "name": "Levazeo 2ML AMP",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0283",
+          "name": "Livicef 1 gm Vial",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0285",
+          "name": "Accusure Simple Strip 25,S",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0291",
+          "name": "Terlistat 1MG 10ML",
+          "brands": [],
+          "generic": "terlipressin"
+        },
+        {
+          "system": "kumaran",
+          "code": "0294",
+          "name": "Neurobion Fort 2ML AMP",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0298",
+          "name": "Grandem 1ML",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0310",
+          "name": "Alcomax I.V",
+          "brands": [],
+          "generic": "vitamin b&c"
+        }
+      ]
+    },
+    {
+      "id": "liquids",
+      "codes": [
+        {
+          "system": "kumaran",
+          "code": "0006",
+          "name": "Totalax-plus",
+          "brands": [],
+          "generic": "liquid paraffin, milk of magnesia &sodium picosulfate suspension"
+        },
+        {
+          "system": "kumaran",
+          "code": "0030",
+          "name": "Secrofate",
+          "brands": [],
+          "generic": "sucralfate &oxetacaine"
+        },
+        {
+          "system": "kumaran",
+          "code": "0153",
+          "name": "Lacum 200 ml",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0155",
+          "name": "Looz Enema 275 ml",
+          "brands": [],
+          "generic": "enema"
+        },
+        {
+          "system": "kumaran",
+          "code": "0190",
+          "name": "Gudlax Plus 200ML",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0191",
+          "name": "Topraft 200 ml",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0197",
+          "name": "Peglec-lx",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0198",
+          "name": "Coloprep KIT",
+          "brands": [],
+          "generic": "solu"
+        },
+        {
+          "system": "kumaran",
+          "code": "0217",
+          "name": "Peglec -LX",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0219",
+          "name": "Looz 150 ml",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0220",
+          "name": "Looz 150ML",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0231",
+          "name": "Gutwash 4000 200ML",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0236",
+          "name": "Solariz Nano 60K Solution",
+          "brands": [],
+          "generic": "solu"
+        }
+      ]
+    },
+    {
+      "id": "ivFluids",
+      "codes": [
+        {
+          "system": "kumaran",
+          "code": "0085",
+          "name": "Paracitamol 100 ml",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0103",
+          "name": "NS.500 ml",
+          "brands": [],
+          "generic": "ns"
+        },
+        {
+          "system": "kumaran",
+          "code": "0104",
+          "name": "NS.100 ml",
+          "brands": [],
+          "generic": "ns"
+        },
+        {
+          "system": "kumaran",
+          "code": "0208",
+          "name": "DNS 500ML",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0209",
+          "name": "RL 500ML",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0218",
+          "name": "NS 500 ml",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0230",
+          "name": "NS100ML",
+          "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0241",
+          "name": "Haemaccel 500ML",
           "brands": []
         }
       ]
     },
     {
-      "id": "nauseaAndMotility",
+      "id": "others",
       "codes": [
         {
-          "system": "rxnorm",
-          "code": "199733",
-          "name": "Domperidone 10 mg tablet",
-          "brands": [
-            "Domstal",
-            "Motilium"
-          ]
+          "system": "kumaran",
+          "code": "0001",
+          "name": "Pro- Hepatic",
+          "brands": [],
+          "generic": "multivitamins"
         },
         {
-          "system": "rxnorm",
-          "code": "311666",
-          "name": "Metoclopramide 10 mg tablet",
-          "brands": [
-            "Perinorm"
-          ]
+          "system": "kumaran",
+          "code": "0082",
+          "name": "Livcramp",
+          "brands": [],
+          "generic": "taurine with l-carnitine"
         },
         {
-          "system": "rxnorm",
-          "code": "1740918",
-          "name": "Metoclopramide 10 mg/2 mL injection",
-          "brands": [
-            "Perinorm"
-          ]
+          "system": "kumaran",
+          "code": "0100",
+          "name": "Xylocaine Jelly",
+          "brands": [],
+          "generic": "lignocaine hydrochloride"
         },
         {
-          "system": "rxnorm",
-          "code": "198052",
-          "name": "Ondansetron 4 mg tablet",
-          "brands": [
-            "Emeset",
-            "Vomikind",
-            "Zofer"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "1740468",
-          "name": "Ondansetron 4 mg/2 mL injection",
-          "brands": [
-            "Emeset",
-            "Zofer"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "crampsAndSpasm",
-      "codes": [
-        {
-          "system": "sct",
-          "code": "1173007000",
-          "name": "Drotaverine 80 mg tablet",
-          "brands": [
-            "Drotin",
-            "No-Spa"
-          ]
-        },
-        {
-          "system": "sct",
-          "code": "317117001",
-          "name": "Hyoscine butylbromide 10 mg tablet",
-          "brands": [
-            "Buscopan"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "199580",
-          "name": "Mebeverine 135 mg tablet",
-          "brands": [
-            "Colospa"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "991086",
-          "name": "Dicyclomine 20 mg tablet",
-          "brands": []
-        }
-      ]
-    },
-    {
-      "id": "bowelAndStools",
-      "codes": [
-        {
-          "system": "rxnorm",
-          "code": "391937",
-          "name": "Lactulose 10 g/15 mL oral solution",
-          "brands": [
-            "Duphalac",
-            "Looz"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "308753",
-          "name": "Bisacodyl 5 mg tablet (delayed release)",
-          "brands": [
-            "Dulcolax"
-          ]
-        },
-        {
-          "system": "sct",
-          "code": "772540006",
-          "name": "Psyllium husk 3.5 g powder",
-          "brands": [
-            "Sat Isabgol",
-            "Naturolax"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "876193",
-          "name": "Polyethylene glycol 3350 17 g powder for drinking",
+          "system": "kumaran",
+          "code": "0114",
+          "name": "Aroraft",
           "brands": []
         },
         {
-          "system": "rxnorm",
-          "code": "410316",
-          "name": "Racecadotril 100 mg capsule",
-          "brands": [
-            "Redotil"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "978006",
-          "name": "Loperamide 2 mg capsule",
-          "brands": [
-            "Eldoper"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "430237",
-          "name": "Zinc sulfate 20 mg dispersible tablet",
-          "brands": []
-        }
-      ]
-    },
-    {
-      "id": "liverAndBile",
-      "codes": [
-        {
-          "system": "rxnorm",
-          "code": "858329",
-          "name": "Ursodeoxycholic acid 300 mg tablet",
-          "brands": [
-            "Udiliv",
-            "Ursocol",
-            "Ursofalk"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "858335",
-          "name": "Ursodeoxycholic acid 150 mg tablet",
-          "brands": [
-            "Udiliv",
-            "Ursocol"
-          ]
-        },
-        {
-          "system": "sct",
-          "code": "768321007",
-          "name": "Ursodeoxycholic acid 600 mg tablet",
-          "brands": [
-            "Udiliv",
-            "Ursocol"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "427252",
-          "name": "Silymarin 140 mg tablet",
-          "brands": [
-            "Silybon",
-            "Legalon"
-          ]
-        },
-        {
-          "system": "sct",
-          "code": "715706004",
-          "name": "L-ornithine L-aspartate 3 g granules for drinking",
-          "brands": [
-            "Hepa-Merz"
-          ]
-        },
-        {
-          "system": "sct",
-          "code": "715708003",
-          "name": "L-ornithine L-aspartate 500 mg/mL injection",
-          "brands": [
-            "Hepa-Merz"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "856664",
-          "name": "Rifaximin 550 mg tablet",
-          "brands": [
-            "Rifagut",
-            "Rixmin",
-            "Xifaxan"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "856448",
-          "name": "Propranolol 10 mg tablet",
-          "brands": [
-            "Ciplar",
-            "Inderal"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "856519",
-          "name": "Propranolol 40 mg tablet",
-          "brands": [
-            "Ciplar",
-            "Inderal"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "200031",
-          "name": "Carvedilol 6.25 mg tablet",
-          "brands": [
-            "Cardivas"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "1654351",
-          "name": "Octreotide 100 mcg/mL injection",
-          "brands": [
-            "Sandostatin"
-          ]
-        },
-        {
-          "system": "sct",
-          "code": "1254817000",
-          "name": "Terlipressin 1 mg injection",
-          "brands": [
-            "Glypressin"
-          ]
-        },
-        {
-          "system": "sct",
-          "code": "782060001",
-          "name": "Phytonadione 10 mg/mL injection",
-          "brands": []
-        }
-      ]
-    },
-    {
-      "id": "heartAndFluidBalance",
-      "codes": [
-        {
-          "system": "rxnorm",
-          "code": "198223",
-          "name": "Spironolactone 50 mg tablet",
-          "brands": [
-            "Aldactone"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "198222",
-          "name": "Spironolactone 100 mg tablet",
-          "brands": [
-            "Aldactone"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "313988",
-          "name": "Furosemide 40 mg tablet",
-          "brands": [
-            "Lasix"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "1719287",
-          "name": "Furosemide 20 mg/2 mL injection",
-          "brands": [
-            "Lasix"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "198369",
-          "name": "Torsemide 10 mg tablet",
-          "brands": [
-            "Dytor"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "hepatitisBAndC",
-      "codes": [
-        {
-          "system": "rxnorm",
-          "code": "485434",
-          "name": "Entecavir 0.5 mg tablet",
-          "brands": [
-            "Baraclude",
-            "Entavir"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "349251",
-          "name": "Tenofovir disoproxil fumarate 300 mg tablet",
-          "brands": [
-            "Viread"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "1858261",
-          "name": "Tenofovir alafenamide 25 mg tablet",
-          "brands": [
-            "Vemlidy"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "1484916",
-          "name": "Sofosbuvir 400 mg tablet",
-          "brands": [
-            "Sovaldi",
-            "Hepcvir",
-            "Resof"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "1799212",
-          "name": "Sofosbuvir 400 mg + Velpatasvir 100 mg tablet",
-          "brands": [
-            "Epclusa",
-            "Velpanat"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "1660194",
-          "name": "Daclatasvir 60 mg tablet",
-          "brands": [
-            "Daklinza",
-            "Daclahep"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "infections",
-      "codes": [
-        {
-          "system": "rxnorm",
-          "code": "197517",
-          "name": "Clarithromycin 500 mg tablet",
-          "brands": [
-            "Claribid",
-            "Clarithral"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "308191",
-          "name": "Amoxicillin 500 mg capsule",
-          "brands": [
-            "Mox",
-            "Novamox"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "617296",
-          "name": "Amoxicillin 500 mg + Clavulanate 125 mg tablet",
-          "brands": [
-            "Augmentin",
-            "Clavam"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "199327",
-          "name": "Metronidazole 400 mg tablet",
-          "brands": [
-            "Flagyl",
-            "Metrogyl"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "199519",
-          "name": "Tinidazole 500 mg tablet",
-          "brands": [
-            "Tiniba",
-            "Fasigyn"
-          ]
-        },
-        {
-          "system": "sct",
-          "code": "1172752000",
-          "name": "Ofloxacin 200 mg + Ornidazole 500 mg tablet",
-          "brands": [
-            "Oflox-OZ",
-            "O2"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "309309",
-          "name": "Ciprofloxacin 500 mg tablet",
-          "brands": [
-            "Ciplox",
-            "Cifran"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "248656",
-          "name": "Azithromycin 500 mg tablet",
-          "brands": [
-            "Azithral",
-            "Azee"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "197450",
-          "name": "Cefixime 200 mg tablet",
-          "brands": [
-            "Taxim-O",
-            "Zifi"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "1665021",
-          "name": "Ceftriaxone 1 g injection",
-          "brands": [
-            "Monocef"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "199885",
-          "name": "Levofloxacin 500 mg tablet",
-          "brands": [
-            "Levoflox",
-            "Tavanic"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "105352",
-          "name": "Albendazole 400 mg tablet",
-          "brands": [
-            "Zentel",
-            "Bandy"
-          ]
-        },
-        {
-          "system": "sct",
-          "code": "1197463003",
-          "name": "Ivermectin 12 mg tablet",
+          "system": "kumaran",
+          "code": "0165",
+          "name": "Xylocaine 5 % gm",
           "brands": []
         },
         {
-          "system": "rxnorm",
-          "code": "197699",
-          "name": "Fluconazole 150 mg tablet",
-          "brands": [
-            "Forcan",
-            "Zocon"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "inflammatoryBowelAndSteroids",
-      "codes": [
-        {
-          "system": "rxnorm",
-          "code": "833234",
-          "name": "Mesalazine 800 mg tablet (delayed release)",
-          "brands": [
-            "Mesacol",
-            "Asacol"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "198232",
-          "name": "Sulfasalazine 500 mg tablet",
-          "brands": [
-            "Salazopyrin"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "197388",
-          "name": "Azathioprine 50 mg tablet",
-          "brands": [
-            "Imuran",
-            "Azoran"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "436279",
-          "name": "Prednisolone 10 mg tablet",
-          "brands": [
-            "Wysolone",
-            "Omnacortil"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "198142",
-          "name": "Prednisolone 5 mg tablet",
-          "brands": [
-            "Wysolone",
-            "Omnacortil"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "328161",
-          "name": "Methylprednisolone 16 mg tablet",
-          "brands": [
-            "Medrol"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "pancreasAndDigestion",
-      "codes": [
-        {
-          "system": "sct",
-          "code": "48647005",
-          "name": "Pancrelipase 25000 [USP'U] capsule (delayed release)",
-          "brands": [
-            "Creon"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "vitaminsAndMinerals",
-      "codes": [
-        {
-          "system": "sct",
-          "code": "714607006",
-          "name": "Cholecalciferol 60000 [IU] capsule",
-          "brands": [
-            "Calcirol",
-            "D-Rise",
-            "Uprise-D3"
-          ]
-        },
-        {
-          "system": "sct",
-          "code": "329392007",
-          "name": "Tocopherol 400 [IU] capsule",
-          "brands": [
-            "Evion"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "199318",
-          "name": "Folic acid 5 mg tablet",
-          "brands": [
-            "Folvite"
-          ]
-        },
-        {
-          "system": "sct",
-          "code": "768042001",
-          "name": "Calcium carbonate 500 mg + Cholecalciferol 250 [IU] tablet",
-          "brands": [
-            "Shelcal",
-            "Calcimax"
-          ]
-        },
-        {
-          "system": "sct",
-          "code": "1375940005",
-          "name": "Ferrous ascorbate 100 mg + Folic acid 1.5 mg tablet",
-          "brands": [
-            "Orofer-XT"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "1741264",
-          "name": "Iron sucrose 100 mg/5 mL injection",
-          "brands": [
-            "Venofer",
-            "Orofer-S"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "painAndFever",
-      "codes": [
-        {
-          "system": "rxnorm",
-          "code": "198440",
-          "name": "Paracetamol 500 mg tablet",
-          "brands": [
-            "Dolo",
-            "Calpol",
-            "Crocin"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "198444",
-          "name": "Paracetamol 650 mg tablet",
-          "brands": [
-            "Dolo 650",
-            "Calpol 650"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "855172",
-          "name": "Levocetirizine 5 mg tablet",
-          "brands": [
-            "Levocet",
-            "Xyzal"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "diabetesAndCholesterol",
-      "codes": [
-        {
-          "system": "rxnorm",
-          "code": "861007",
-          "name": "Metformin 500 mg tablet",
-          "brands": [
-            "Glycomet",
-            "Glucophage"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "617312",
-          "name": "Atorvastatin 10 mg tablet",
-          "brands": [
-            "Atorva",
-            "Lipitor"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "617310",
-          "name": "Atorvastatin 20 mg tablet",
-          "brands": [
-            "Atorva",
-            "Lipitor"
-          ]
-        },
-        {
-          "system": "rxnorm",
-          "code": "859747",
-          "name": "Rosuvastatin 10 mg tablet",
-          "brands": [
-            "Rosuvas",
-            "Crestor"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "fluidsAndInjections",
-      "codes": [
-        {
-          "system": "rxnorm",
-          "code": "313002",
-          "name": "Sodium chloride 0.9 g/100 mL infusion",
+          "system": "kumaran",
+          "code": "0178",
+          "name": "Mesacol CR 1 gm",
           "brands": []
         },
         {
-          "system": "rxnorm",
-          "code": "309778",
-          "name": "Dextrose 5 g/100 mL infusion",
+          "system": "kumaran",
+          "code": "0203",
+          "name": "Sarcoviva Plus",
           "brands": []
         },
         {
-          "system": "sct",
-          "code": "1197550006",
-          "name": "Sodium chloride 6 g/L + Potassium chloride 0.4 g/L + Calcium chloride 0.27 g/L + Sodium lactate 3.1 g/L infusion",
+          "system": "kumaran",
+          "code": "0243",
+          "name": "Mesacol 1GM Supposi",
           "brands": []
+        },
+        {
+          "system": "kumaran",
+          "code": "0290",
+          "name": "Pilorute-nt Crem 30GM",
+          "brands": [],
+          "generic": "nifedipine&lidocaine"
+        },
+        {
+          "system": "kumaran",
+          "code": "0303",
+          "name": "Lactifiber 120 gm",
+          "brands": [],
+          "generic": "lactitol"
         }
       ]
     }

@@ -9,20 +9,12 @@
     "more": "{count} और हैं। सूची छोटी करने के लिए और लिखें।",
     "clear": "हटाएँ",
     "groups": {
-      "acidAndStomach": "अम्लता और पेट",
-      "nauseaAndMotility": "मतली और पेट की गति",
-      "crampsAndSpasm": "ऐंठन और मरोड़",
-      "bowelAndStools": "आंत और मल",
-      "liverAndBile": "लिवर और पित्त",
-      "heartAndFluidBalance": "हृदय और शरीर में तरल संतुलन",
-      "hepatitisBAndC": "हेपेटाइटिस बी और सी",
-      "infections": "संक्रमण",
-      "inflammatoryBowelAndSteroids": "आंत की सूजन और स्टेरॉयड",
-      "pancreasAndDigestion": "अग्न्याशय और पाचन",
-      "vitaminsAndMinerals": "विटामिन और खनिज",
-      "painAndFever": "दर्द और बुखार",
-      "diabetesAndCholesterol": "मधुमेह और कोलेस्ट्रॉल",
-      "fluidsAndInjections": "तरल और इंजेक्शन"
+      "tablets": "गोलियाँ",
+      "capsules": "कैप्सूल",
+      "injections": "इंजेक्शन",
+      "liquids": "सिरप और तरल",
+      "ivFluids": "आईवी तरल",
+      "others": "अन्य रूप"
     }
   }
 }

@@ -3,13 +3,14 @@ import config from "@/modules/shared/config/medications.json";
 import type { ValueSetConcept } from "./index";
 
 /**
- * The clinic's own list of medicines (`MedicationRequest.medication`): codes from RxNorm or SNOMED CT in a value set that
- * lives on the FHIR server (fhir-server `data/Kumaran`, made from `medications/formulary.csv`). The list itself (which
+ * The clinic's own list of medicines (`MedicationRequest.medication`): the clinic's own product codes (its code system
+ * `kumaran-medicines`; RxNorm and SNOMED CT codes are still read if a list carries them) in a value set that
+ * lives on the FHIR server (fhir-server `data/Kumaran/client-data/medications`, made from the clinic's stock list `stock.csv`). The list itself (which
  * codes, what each is for) is read from that value set. The config file adds what the terminology service cannot say on
  * its own: for each code the clinic's name, the Indian brand names and the group it is shown under. A SNOMED CT concept
  * arrives with SNOMED's own synonyms, stored before ours, so the clinic's name cannot be told apart there.
  *
- * The file is MADE by fhir-server's `scripts/kumaran_medications/build.py` (`--console <this file>`): do not edit it by hand.
+ * The file is MADE by fhir-server's `scripts/kumaran_client_medications/build.py` (`--console <this file>`): do not edit it by hand.
  * When the clinic changes its list, rebuild and copy it together with the value set files.
  */
 const ConfigSchema = z.object({
@@ -17,7 +18,7 @@ const ConfigSchema = z.object({
   groups: z.array(
     z.object({
       id: z.string(),
-      codes: z.array(z.object({ system: z.enum(["rxnorm", "sct"]), code: z.string(), name: z.string(), brands: z.array(z.string()) })),
+      codes: z.array(z.object({ system: z.enum(["kumaran", "rxnorm", "sct"]), code: z.string(), name: z.string(), brands: z.array(z.string()), generic: z.string().optional() })),
     }),
   ),
 });
@@ -25,17 +26,17 @@ const ConfigSchema = z.object({
 /** Parsed once at start-up, so a typo in the JSON fails loudly instead of showing an empty list. */
 export const MEDICATIONS_CONFIG = ConfigSchema.parse(config);
 
-const SYSTEM_URL = { rxnorm: "http://www.nlm.nih.gov/research/umls/rxnorm", sct: "http://snomed.info/sct" } as const;
+const SYSTEM_URL = { kumaran: "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines", rxnorm: "http://www.nlm.nih.gov/research/umls/rxnorm", sct: "http://snomed.info/sct" } as const;
 
-const placeByKey = new Map<string, { group: string; order: number; name: string; brands: string[] }>(
+const placeByKey = new Map<string, { group: string; order: number; name: string; brands: string[]; generic: string }>(
   MEDICATIONS_CONFIG.groups.flatMap((group, groupIndex) =>
-    group.codes.map((entry, index) => [`${SYSTEM_URL[entry.system]}|${entry.code}`, { group: group.id, order: groupIndex * 1000 + index, name: entry.name, brands: entry.brands }] as const),
+    group.codes.map((entry, index) => [`${SYSTEM_URL[entry.system]}|${entry.code}`, { group: group.id, order: groupIndex * 1000 + index, name: entry.name, brands: entry.brands, generic: entry.generic ?? "" }] as const),
   ),
 );
 
 /**
  * One medicine on the clinic's list. `name` is what the prescription shows (ingredients, strength and form); the code
- * system's own wording is `officialName` and goes on the coding. `system` is RxNorm or SNOMED CT.
+ * system's own wording is `officialName` and goes on the coding. `system` is the clinic's own code system (or RxNorm / SNOMED CT).
  */
 export interface MedicationConcept {
   code: string;
@@ -44,6 +45,8 @@ export interface MedicationConcept {
   officialName: string;
   /** Indian brand names. */
   brands: string[];
+  /** The generic name from the clinic's stock list (searchable; may be empty). */
+  generic: string;
   /** What it is for, in one sentence. */
   definition?: string;
   /** Group id (a translation key under `medications.groups`); absent for a code the config does not list yet. */
@@ -66,6 +69,7 @@ export function toMedicationConcept(concept: ValueSetConcept): MedicationConcept
     name: place?.name ?? concept.display,
     officialName: concept.display,
     brands: place?.brands ?? [],
+    generic: place?.generic ?? "",
     ...(concept.definition && { definition: concept.definition }),
     ...(place && { group: place.group }),
     order: place?.order ?? Number.MAX_SAFE_INTEGER,
@@ -82,7 +86,7 @@ export function matchesMedication(medicine: MedicationConcept, text: string): bo
   const wanted = words(text);
   if (wanted.length === 0) return true;
   if (wanted.length === 1 && wanted[0] === medicine.code.toLowerCase()) return true;
-  const haystack = [medicine.name, ...medicine.brands, medicine.officialName, medicine.definition ?? ""].join(" ").toLowerCase();
+  const haystack = [medicine.name, ...medicine.brands, medicine.generic, medicine.officialName, medicine.definition ?? ""].join(" ").toLowerCase();
   return wanted.every((word) => haystack.includes(word));
 }
 

@@ -9,20 +9,12 @@
     "more": "{count} more. Type more to narrow the list.",
     "clear": "Clear",
     "groups": {
-      "acidAndStomach": "Acid and stomach",
-      "nauseaAndMotility": "Nausea and motility",
-      "crampsAndSpasm": "Cramps and spasm",
-      "bowelAndStools": "Bowel and stools",
-      "liverAndBile": "Liver and bile",
-      "heartAndFluidBalance": "Heart and fluid balance",
-      "hepatitisBAndC": "Hepatitis B and C",
-      "infections": "Infections",
-      "inflammatoryBowelAndSteroids": "Inflammatory bowel and steroids",
-      "pancreasAndDigestion": "Pancreas and digestion",
-      "vitaminsAndMinerals": "Vitamins and minerals",
-      "painAndFever": "Pain and fever",
-      "diabetesAndCholesterol": "Diabetes and cholesterol",
-      "fluidsAndInjections": "Fluids and injections"
+      "tablets": "Tablets",
+      "capsules": "Capsules",
+      "injections": "Injections",
+      "liquids": "Syrups and liquids",
+      "ivFluids": "IV fluids",
+      "others": "Other forms"
     }
   }
 }

@@ -101,7 +101,7 @@ export function OrderablePicker({ value, onPick, onClear, id, invalid, disabled 
               <CommandEmpty>{t("empty")}</CommandEmpty>
             ) : (
               groups.map((group) => (
-                <CommandGroup key={group.id} heading={group.id ? t(`groups.${group.id as "liver"}`) : undefined}>
+                <CommandGroup key={group.id} heading={group.id ? t(`groups.${group.id as "profiles"}`) : undefined}>
                   {group.items.map((concept) => (
                     <CommandItem
                       key={concept.code}

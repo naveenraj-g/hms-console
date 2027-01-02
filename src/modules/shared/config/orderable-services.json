@@ -1,12 +1,8 @@
 {
   "valueSets": {
-    "orderable": {
-      "id": "kumaran-orderable-services",
-      "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-orderable-services"
-    },
     "pathology": {
-      "id": "kumaran-pathology-tests",
-      "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-pathology-tests"
+      "id": "kumaran-lab-tests",
+      "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-lab-tests"
     },
     "imaging": {
       "id": "kumaran-imaging-studies",
@@ -30,65 +26,241 @@
     }
   },
   "groups": [
-    { "id": "liver", "kind": "pathology", "codes": [
-      {"code": "24325-3", "name": "Liver function test", "aliases": ["lft", "liver profile", "liver panel", "hepatic", "sgot sgpt"]},
-      {"code": "34543-9", "name": "Bilirubin, total and direct", "aliases": ["jaundice", "bilirubin"]},
-      {"code": "1975-2", "name": "Bilirubin, total", "aliases": ["jaundice", "tsb"]},
-      {"code": "1968-7", "name": "Bilirubin, direct", "aliases": ["conjugated"]},
-      {"code": "6768-6", "name": "Alkaline phosphatase", "aliases": ["alp"]},
-      {"code": "1920-8", "name": "AST (SGOT)", "aliases": ["sgot", "ast", "liver enzyme"]},
-      {"code": "1742-6", "name": "ALT (SGPT)", "aliases": ["sgpt", "alt", "liver enzyme"]},
-      {"code": "2885-2", "name": "Total protein", "aliases": ["protein"]},
-      {"code": "1751-7", "name": "Albumin", "aliases": ["serum albumin"]}
+    { "id": "profiles", "kind": "pathology", "codes": [
+      {"code": "57021-8", "name": "Complete Blood Count (CBC)", "aliases": ["cbc", "hemogram", "blood count", "haemoglobin", "hemoglobin"]},
+      {"code": "34529-8", "name": "Coagulation Profile", "aliases": []},
+      {"code": "24356-8", "name": "Urine Complete", "aliases": ["urine routine", "urinalysis", "urine"]},
+      {"code": "24326-1", "name": "Electrolytes", "aliases": []},
+      {"code": "31204-1", "name": "IgM HBcAb", "aliases": []},
+      {"code": "24325-3", "name": "Liver Function Test (LFT)", "aliases": ["lft", "liver profile", "liver panel", "hepatic", "sgot sgpt"]},
+      {"code": "24362-6", "name": "Renal Profile", "aliases": ["kft", "rft", "kidney function", "kidney profile"]},
+      {"code": "100898-6", "name": "Lipid Profile", "aliases": ["cholesterol", "lipid panel", "triglycerides", "ldl", "hdl"]}
     ] },
-    { "id": "pancreas", "kind": "pathology", "codes": [
+    { "id": "biochemistry", "kind": "pathology", "codes": [
+      {"code": "14956-7", "name": "24 Hours Urine Microalbuminuria", "aliases": []},
+      {"code": "539-7", "name": "AFB Culture", "aliases": []},
+      {"code": "1839-0", "name": "Ammonia", "aliases": []},
+      {"code": "6968-2", "name": "ANCA-PR3 (C-ANCA)", "aliases": []},
+      {"code": "53027-9", "name": "Anti CCP", "aliases": []},
+      {"code": "32722-1", "name": "Ascitic Fluid : Lipase", "aliases": []},
+      {"code": "34567-8", "name": "Ascitic Fluid : TC/DC", "aliases": []},
+      {"code": "1797-0", "name": "Ascitic Fluid : Amylase", "aliases": []},
+      {"code": "1963-8", "name": "Bicarbonate - HCO3", "aliases": []},
+      {"code": "1986-9", "name": "C-Peptide", "aliases": []},
+      {"code": "4485-9", "name": "C3 (Complement 3)", "aliases": []},
+      {"code": "4498-2", "name": "C4 (Complement 4)", "aliases": []},
+      {"code": "34544-7", "name": "C3 , C4", "aliases": []},
+      {"code": "14556-5", "name": "CB NAAT", "aliases": []},
+      {"code": "32673-6", "name": "CK-MP (Creatine Kinase - Myoglobin)", "aliases": []},
+      {"code": "94547-7", "name": "COVID-19 Antibody (IgG IgM)", "aliases": []},
+      {"code": "48065-7", "name": "D-Dimer", "aliases": []},
+      {"code": "41878-0", "name": "Dengue Abs", "aliases": []},
+      {"code": "25338-5", "name": "Dengue IgM", "aliases": []},
+      {"code": "24336-0", "name": "ABG (Arterial Blood Gas)", "aliases": []},
+      {"code": "14979-9", "name": "Activated Partial Thromboplastin Time (APTT)", "aliases": []},
+      {"code": "1834-1", "name": "AFP (Alpha Feto Protein)", "aliases": ["afp", "tumour marker", "tumor marker"]},
       {"code": "1798-8", "name": "Amylase", "aliases": ["serum amylase", "pancreas"]},
-      {"code": "3040-3", "name": "Lipase", "aliases": ["serum lipase", "pancreas"]}
-    ] },
-    { "id": "kidney", "kind": "pathology", "codes": [
-      {"code": "24362-6", "name": "Renal function test", "aliases": ["kft", "rft", "kidney function", "kidney profile"]},
-      {"code": "3094-0", "name": "Blood urea nitrogen (BUN)", "aliases": ["bun", "urea", "blood urea"]},
+      {"code": "6969-0", "name": "ANCA-MPO (P-ANCA)", "aliases": []},
+      {"code": "16128-1", "name": "Anti HCV", "aliases": []},
+      {"code": "11067-6", "name": "Bleeding Time (BT)", "aliases": ["bt", "clotting"]},
+      {"code": "24108-3", "name": "CA 19.9", "aliases": ["ca19-9", "tumour marker", "tumor marker"]},
+      {"code": "2039-6", "name": "CEA", "aliases": []},
+      {"code": "2098-2", "name": "Cholinesterase", "aliases": []},
+      {"code": "3183-1", "name": "Clotting Time (CT)", "aliases": []},
+      {"code": "2157-6", "name": "CPK", "aliases": []},
+      {"code": "1007-4", "name": "Direct Coombs", "aliases": []},
+      {"code": "2276-4", "name": "Ferritin", "aliases": []},
+      {"code": "2284-8", "name": "Folic Acid", "aliases": []},
+      {"code": "69405-9", "name": "Glomerular Filtration Rate (GFR)", "aliases": []},
+      {"code": "31844-4", "name": "HBeAg", "aliases": []},
+      {"code": "11011-4", "name": "HCV RNA Viral Load - (Quantitative) RT-PCR", "aliases": []},
+      {"code": "72376-7", "name": "Hepatitis C (Card)", "aliases": []},
+      {"code": "4821-5", "name": "HLA B27", "aliases": []},
+      {"code": "30522-7", "name": "HS-CRP", "aliases": []},
+      {"code": "50959-6", "name": "Indirect Coombs Test", "aliases": []},
+      {"code": "1994-3", "name": "Ionized Calcium", "aliases": []},
+      {"code": "14804-9", "name": "LDH", "aliases": []},
+      {"code": "23202-5", "name": "Leptospiral IgM", "aliases": []},
+      {"code": "19123-9", "name": "Magnesium", "aliases": []},
+      {"code": "2744-1", "name": "pH", "aliases": []},
+      {"code": "34528-0", "name": "Prothrombin Time (PT-INR)", "aliases": []},
+      {"code": "71775-1", "name": "Quantiferon TB Gold Test", "aliases": []},
+      {"code": "2143-6", "name": "Serum Cortisol", "aliases": []},
+      {"code": "2064-4", "name": "Serum Ceruloplasmin", "aliases": []},
+      {"code": "6460-0", "name": "Sputum Culture & Sensitivity", "aliases": []},
+      {"code": "38445-3", "name": "Stool (OR) Calprotectin", "aliases": []},
+      {"code": "2270-7", "name": "Stool Fat Globules", "aliases": []},
+      {"code": "11253-2", "name": "TAC Tacrolimus Blood", "aliases": []},
+      {"code": "10839-9", "name": "Troponin - I", "aliases": []},
+      {"code": "2324-2", "name": "Gamma Glutamyl Tranferace (GGTP)", "aliases": []},
+      {"code": "22314-9", "name": "HAV - IgM", "aliases": []},
+      {"code": "11258-1", "name": "HBV DNA Viral Quantity", "aliases": []},
+      {"code": "13955-0", "name": "HCV ELISA", "aliases": ["hcv", "anti hcv", "hepatitis c"]},
+      {"code": "7918-6", "name": "HIV ELISA", "aliases": []},
+      {"code": "13965-9", "name": "Homocysteine", "aliases": []},
+      {"code": "14212-5", "name": "IgM Anti HEV Ab", "aliases": []},
+      {"code": "20448-7", "name": "Insulin (Fasting)", "aliases": []},
+      {"code": "50190-8", "name": "Iron Profile", "aliases": []},
+      {"code": "23200-9", "name": "Leptospiral IgG", "aliases": []},
+      {"code": "3040-3", "name": "Lipase", "aliases": ["serum lipase", "pancreas"]},
+      {"code": "2019-8", "name": "PCO2", "aliases": []},
+      {"code": "2839-9", "name": "Progesterone (P2)", "aliases": []},
+      {"code": "6462-6", "name": "Pus Culture", "aliases": []},
+      {"code": "2524-7", "name": "Serum Lactate", "aliases": []},
+      {"code": "17780-8", "name": "Stool Antigen Test - H Pylori", "aliases": ["h pylori", "helicobacter"]},
+      {"code": "2500-7", "name": "TIBC Test", "aliases": []},
+      {"code": "14957-5", "name": "Urine Microalbumin", "aliases": []},
+      {"code": "2132-9", "name": "Vitamin B12", "aliases": []},
+      {"code": "5763-8", "name": "Zinc", "aliases": []},
+      {"code": "1558-6", "name": "Fasting Blood Sugar (FBS)", "aliases": ["fbs", "fasting sugar", "blood sugar", "glucose", "diabetes"]},
+      {"code": "2345-7", "name": "Random Blood Sugar (RBS)", "aliases": ["rbs", "random sugar", "blood sugar", "glucose"]},
+      {"code": "16915-1", "name": "Post Lunch Blood Sugar", "aliases": []},
+      {"code": "32016-8", "name": "GRBS", "aliases": []},
+      {"code": "3094-0", "name": "BUN", "aliases": ["bun", "urea", "blood urea"]},
+      {"code": "1975-2", "name": "Bilirubin - Total", "aliases": ["jaundice", "tsb"]},
+      {"code": "1971-1", "name": "Bilirubin - Indirect", "aliases": []},
+      {"code": "1751-7", "name": "Serum Albumin", "aliases": ["serum albumin"]},
+      {"code": "1759-0", "name": "Albumin/Globulin Ratio", "aliases": []},
+      {"code": "1920-8", "name": "SGOT", "aliases": ["sgot", "ast", "liver enzyme"]},
+      {"code": "2093-3", "name": "Serum Cholesterol", "aliases": []},
+      {"code": "2085-9", "name": "HDL", "aliases": []},
+      {"code": "13458-5", "name": "VLDL", "aliases": []},
+      {"code": "3084-1", "name": "Uric Acid", "aliases": []},
+      {"code": "2951-2", "name": "Sodium (Na+)", "aliases": ["na", "electrolytes"]},
+      {"code": "2075-0", "name": "Chloride (Cl-)", "aliases": []},
+      {"code": "17861-6", "name": "Calcium (Ca2+)", "aliases": []},
+      {"code": "1521-4", "name": "PP Blood Sugar (PPBS)", "aliases": ["ppbs", "pp sugar", "postprandial", "blood sugar", "glucose"]},
+      {"code": "53049-3", "name": "Pre Lunch Blood Sugar", "aliases": []},
+      {"code": "72171-2", "name": "Glucose Tolerance Test (GTT)", "aliases": []},
+      {"code": "4548-4", "name": "Glycosylated Hb (HbA1c)", "aliases": ["glycated haemoglobin", "a1c", "diabetes", "sugar"]},
+      {"code": "3091-6", "name": "Urea", "aliases": []},
       {"code": "2160-0", "name": "Creatinine", "aliases": ["serum creatinine"]},
-      {"code": "2951-2", "name": "Sodium", "aliases": ["na", "electrolytes"]},
-      {"code": "2823-3", "name": "Potassium", "aliases": ["k", "electrolytes"]}
-    ] },
-    { "id": "sugarLipids", "kind": "pathology", "codes": [
-      {"code": "1558-6", "name": "Fasting blood glucose", "aliases": ["fbs", "fasting sugar", "blood sugar", "glucose", "diabetes"]},
-      {"code": "1521-4", "name": "Post-meal blood glucose", "aliases": ["ppbs", "pp sugar", "postprandial", "blood sugar", "glucose"]},
-      {"code": "2345-7", "name": "Random blood glucose", "aliases": ["rbs", "random sugar", "blood sugar", "glucose"]},
-      {"code": "4548-4", "name": "HbA1c", "aliases": ["glycated haemoglobin", "a1c", "diabetes", "sugar"]},
-      {"code": "100898-6", "name": "Lipid profile", "aliases": ["cholesterol", "lipid panel", "triglycerides", "ldl", "hdl"]}
+      {"code": "1968-7", "name": "Bilirubin - Direct", "aliases": ["conjugated"]},
+      {"code": "2885-2", "name": "Total Protein", "aliases": ["protein"]},
+      {"code": "10834-0", "name": "Serum Globulin", "aliases": []},
+      {"code": "6768-6", "name": "Alkaline Phosphatase (ALP)", "aliases": ["alp"]},
+      {"code": "1742-6", "name": "SGPT", "aliases": ["sgpt", "alt", "liver enzyme"]},
+      {"code": "2571-8", "name": "Triglycerides (TGL)", "aliases": []},
+      {"code": "13457-7", "name": "LDL", "aliases": []},
+      {"code": "11039-5", "name": "CRP (Slide)", "aliases": []},
+      {"code": "2823-3", "name": "Potassium (K+)", "aliases": ["k", "electrolytes"]},
+      {"code": "2498-4", "name": "Iron", "aliases": []}
     ] },
     { "id": "haematology", "kind": "pathology", "codes": [
-      {"code": "57021-8", "name": "Complete blood count", "aliases": ["cbc", "hemogram", "blood count", "haemoglobin", "hemoglobin"]},
-      {"code": "4537-7", "name": "ESR", "aliases": ["erythrocyte sedimentation rate"]}
-    ] },
-    { "id": "coagulation", "kind": "pathology", "codes": [
-      {"code": "5902-2", "name": "Prothrombin time", "aliases": ["pt", "clotting"]},
-      {"code": "6301-6", "name": "INR", "aliases": ["pt inr", "clotting"]},
-      {"code": "11067-6", "name": "Bleeding time", "aliases": ["bt", "clotting"]}
+      {"code": "26449-9", "name": "Absolute Eosinophil Count", "aliases": []},
+      {"code": "718-7", "name": "Hemoglobin (Hb)", "aliases": []},
+      {"code": "6690-2", "name": "Total Leucocyte Count (WBC)", "aliases": []},
+      {"code": "787-2", "name": "MCV", "aliases": []},
+      {"code": "786-4", "name": "MCHC", "aliases": []},
+      {"code": "21000-5", "name": "RDW_SD", "aliases": []},
+      {"code": "51637-7", "name": "PCT", "aliases": []},
+      {"code": "17849-1", "name": "Reticulocytes", "aliases": []},
+      {"code": "5909-7", "name": "Peripheral Smear ( PSS )", "aliases": []},
+      {"code": "883-9", "name": "ABO Grouping with Saline Wash", "aliases": []},
+      {"code": "34530-6", "name": "ABO Blood Grouping & Rh Typing", "aliases": []},
+      {"code": "4544-3", "name": "Packed Cell Volume (HCT)", "aliases": []},
+      {"code": "789-8", "name": "Red Blood Cell Count (RBC Count)", "aliases": []},
+      {"code": "785-6", "name": "MCH", "aliases": []},
+      {"code": "788-0", "name": "RDW", "aliases": []},
+      {"code": "777-3", "name": "Platelets", "aliases": []},
+      {"code": "32207-3", "name": "PDW", "aliases": []},
+      {"code": "4537-7", "name": "ESR - 1/2hr , 1 hr", "aliases": ["erythrocyte sedimentation rate"]}
     ] },
     { "id": "serology", "kind": "pathology", "codes": [
-      {"code": "5196-1", "name": "Hepatitis B surface antigen", "aliases": ["hbsag", "hepatitis b", "hbv"]},
-      {"code": "13955-0", "name": "Hepatitis C antibody", "aliases": ["hcv", "anti hcv", "hepatitis c"]},
-      {"code": "16126-5", "name": "H. pylori antibody (blood)", "aliases": ["h pylori", "helicobacter"]},
-      {"code": "17780-8", "name": "H. pylori antigen (stool)", "aliases": ["h pylori", "helicobacter"]}
+      {"code": "5195-3", "name": "HBsAg ELISA (Confirmation)", "aliases": []},
+      {"code": "89359-4", "name": "HCV ( Hepatitis C ) Test", "aliases": []},
+      {"code": "1988-5", "name": "CRP", "aliases": []},
+      {"code": "11572-5", "name": "RA Factor", "aliases": []},
+      {"code": "73905-2", "name": "HIV Card Test", "aliases": []},
+      {"code": "5292-8", "name": "VDRL", "aliases": []},
+      {"code": "5196-1", "name": "HBsAg ( Hepatitis B )", "aliases": ["hbsag", "hepatitis b", "hbv"]},
+      {"code": "5370-2", "name": "ASO Titre", "aliases": []}
     ] },
-    { "id": "tumourMarkers", "kind": "pathology", "codes": [
-      {"code": "1834-1", "name": "Alpha-fetoprotein", "aliases": ["afp", "tumour marker", "tumor marker"]},
-      {"code": "24108-3", "name": "CA 19-9", "aliases": ["ca19-9", "tumour marker", "tumor marker"]}
+    { "id": "immunology", "kind": "pathology", "codes": [
+      {"code": "8061-4", "name": "ANA (Anti Nuclear Antibody-IFA)", "aliases": []},
+      {"code": "94558-4", "name": "Rapid COVID-19 Antigen Test", "aliases": []},
+      {"code": "10334-1", "name": "CA-125", "aliases": []},
+      {"code": "2462-0", "name": "Total IgE", "aliases": []}
     ] },
-    { "id": "urineStool", "kind": "pathology", "codes": [
-      {"code": "24356-8", "name": "Urine routine examination", "aliases": ["urine routine", "urinalysis", "urine"]},
-      {"code": "57803-9", "name": "Stool occult blood", "aliases": ["fobt", "occult blood", "stool blood", "stool"]},
-      {"code": "10704-5", "name": "Stool routine examination", "aliases": ["stool routine", "stool examination", "ova", "parasites", "worms", "stool"]}
+    { "id": "endocrinology", "kind": "pathology", "codes": [
+      {"code": "2141-0", "name": "ACTH (Adreno Corticotropic Hormone)", "aliases": []},
+      {"code": "21198-7", "name": "Beta HCG", "aliases": []},
+      {"code": "2243-4", "name": "Estradiol (E2)", "aliases": []},
+      {"code": "10501-5", "name": "LH (Luteinizing Hormone)", "aliases": []},
+      {"code": "33959-8", "name": "Serum Procalcitonin", "aliases": []},
+      {"code": "3026-2", "name": "T4", "aliases": []},
+      {"code": "3051-0", "name": "Free T3", "aliases": []},
+      {"code": "38476-8", "name": "Anti Mullerian Hormon", "aliases": []},
+      {"code": "15067-2", "name": "FSH (Follicular Stimulating Hormone)", "aliases": []},
+      {"code": "2842-3", "name": "Prolactin", "aliases": []},
+      {"code": "2986-8", "name": "Testosterone", "aliases": []},
+      {"code": "1989-3", "name": "Vitamin D3 (25-OH)", "aliases": []},
+      {"code": "3053-6", "name": "T3", "aliases": []},
+      {"code": "3016-3", "name": "TSH", "aliases": []},
+      {"code": "3024-7", "name": "Free T4", "aliases": []}
     ] },
-    { "id": "histopathology", "kind": "pathology", "codes": [
-      {"code": "11529-5", "name": "Biopsy (surgical pathology)", "aliases": ["histopathology", "biopsy", "hpe"]},
-      {"code": "65752-8", "name": "Liver biopsy", "aliases": ["histopathology", "hpe"]},
-      {"code": "66114-0", "name": "Stomach biopsy", "aliases": ["gastric biopsy", "histopathology", "hpe"]},
-      {"code": "65755-1", "name": "Rectal biopsy", "aliases": ["colon biopsy", "histopathology", "hpe"]},
-      {"code": "66121-5", "name": "Tissue biopsy", "aliases": ["histopathology", "hpe"]}
+    { "id": "urineExamination", "kind": "pathology", "codes": [
+      {"code": "5811-5", "name": "Specific Gravity", "aliases": []},
+      {"code": "5778-6", "name": "Urine Colour", "aliases": []},
+      {"code": "5804-0", "name": "Urine Protein", "aliases": []},
+      {"code": "5797-6", "name": "Urine Ketone", "aliases": []},
+      {"code": "5818-0", "name": "Urobilinogen", "aliases": []},
+      {"code": "5821-4", "name": "Urine Pus Cells", "aliases": []},
+      {"code": "13945-1", "name": "Urine RBC", "aliases": []},
+      {"code": "87828-0", "name": "Urine Crystals", "aliases": []},
+      {"code": "1754-1", "name": "Urine Spot Albumin", "aliases": []},
+      {"code": "16913-6", "name": "Fasting Urine Sugar", "aliases": []},
+      {"code": "5803-2", "name": "Urine pH", "aliases": []},
+      {"code": "5767-9", "name": "Urine Appearance", "aliases": []},
+      {"code": "5792-7", "name": "Urine Sugar", "aliases": []},
+      {"code": "50949-7", "name": "Urine Albumin", "aliases": []},
+      {"code": "5770-3", "name": "Urine Bilirubin", "aliases": []},
+      {"code": "11277-1", "name": "Urine Epithelial Cells", "aliases": []},
+      {"code": "87827-2", "name": "Urine Cast", "aliases": []},
+      {"code": "5802-4", "name": "Urine Nitrate", "aliases": []},
+      {"code": "105052-5", "name": "Bacteria", "aliases": []}
+    ] },
+    { "id": "stoolExamination", "kind": "pathology", "codes": [
+      {"code": "2335-8", "name": "Stool Occult Blood", "aliases": []},
+      {"code": "17606-5", "name": "Stool Volume", "aliases": []},
+      {"code": "11029-6", "name": "Stool Consistency", "aliases": []},
+      {"code": "33668-5", "name": "Stool RBCs", "aliases": []},
+      {"code": "42524-9", "name": "Stool Mucus", "aliases": []},
+      {"code": "10704-5", "name": "Stool Ova", "aliases": ["stool routine", "stool examination", "ova", "parasites", "worms", "stool"]},
+      {"code": "9397-1", "name": "Stool Color", "aliases": []},
+      {"code": "13655-6", "name": "Stool Pus Cells", "aliases": []}
+    ] },
+    { "id": "microbiology", "kind": "pathology", "codes": [
+      {"code": "600-7", "name": "Blood Culture", "aliases": []},
+      {"code": "91064-6", "name": "Dengue NS1", "aliases": []},
+      {"code": "625-4", "name": "Stool Culture and Sensitivity", "aliases": []},
+      {"code": "51587-4", "name": "MP", "aliases": []},
+      {"code": "8041-6", "name": "T.P.H.A (Treponema Pallidum)", "aliases": []}
+    ] },
+    { "id": "clinicalPathology", "kind": "pathology", "codes": [
+      {"code": "2161-8", "name": "Urine Spot Creatinine", "aliases": []},
+      {"code": "2890-2", "name": "Urine Spot Protein Creatinine Ratio", "aliases": []},
+      {"code": "630-4", "name": "Urine Culture", "aliases": []},
+      {"code": "2888-6", "name": "Urine Spot Protein", "aliases": []},
+      {"code": "3092-4", "name": "Urine Spot Urea", "aliases": []}
+    ] },
+    { "id": "microscopy", "kind": "pathology", "codes": [
+      {"code": "11545-1", "name": "Sputum AFB (Spot)", "aliases": []}
+    ] },
+    { "id": "molecularBiology", "kind": "pathology", "codes": [
+      {"code": "94500-6", "name": "COVID19 (Swab Test)", "aliases": []}
+    ] },
+    { "id": "semenAnalysis", "kind": "pathology", "codes": [
+      {"code": "13361-1", "name": "Semen Analysis", "aliases": []}
+    ] },
+    { "id": "rapidCards", "kind": "pathology", "codes": [
+      {"code": "2106-3", "name": "Urine Pregnancy Test", "aliases": []},
+      {"code": "100964-6", "name": "Dengue", "aliases": []},
+      {"code": "46094-9", "name": "Malaria", "aliases": []},
+      {"code": "106734-7", "name": "Troponin T (Card)", "aliases": []}
+    ] },
+    { "id": "others", "kind": "pathology", "codes": [
+      {"code": "11524-6", "name": "ECG", "aliases": []}
     ] },
     { "id": "elastography", "kind": "imaging", "codes": [
       {"code": "77615-3", "name": "FibroScan (liver stiffness)", "aliases": ["fibroscan", "elastography", "liver stiffness", "fibrosis"]},

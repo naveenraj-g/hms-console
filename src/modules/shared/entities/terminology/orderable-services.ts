@@ -5,7 +5,8 @@ import type { TerminologyConcept } from "./index";
 /**
  * The clinic's own list of orderable services (`ServiceRequest.code`): LOINC codes in value sets that live on the
  * FHIR server (fhir-server `data/Kumaran`), grouped here for the screens. The config file holds the value sets'
- * canonical URLs (stable on every server; the numeric id is not, so it is looked up at run time) and, for every
+ * canonical URLs (stable on every server; the numeric id is not, so it is looked up at run time; tests and scans are
+ * two value sets and the combined list is read from both) and, for every
  * code, the everyday name the doctor and the laboratory use, some search words (LFT, USG...), its group and its kind
  * (pathology or imaging). When the clinic changes its list, change the value set files AND this config together.
  */
@@ -16,7 +17,7 @@ const ValueSetRefSchema = z.object({ id: z.string(), url: z.url() });
 const EntrySchema = z.object({ code: z.string(), name: z.string(), aliases: z.array(z.string()) });
 
 const ConfigSchema = z.object({
-  valueSets: z.object({ orderable: ValueSetRefSchema, pathology: ValueSetRefSchema, imaging: ValueSetRefSchema }),
+  valueSets: z.object({ pathology: ValueSetRefSchema, imaging: ValueSetRefSchema }),
   kinds: z.object({ pathology: z.object({ category: CodingSchema }), imaging: z.object({ category: CodingSchema }) }),
   groups: z.array(z.object({ id: z.string(), kind: z.enum(["pathology", "imaging"]), codes: z.array(EntrySchema) })),
 });

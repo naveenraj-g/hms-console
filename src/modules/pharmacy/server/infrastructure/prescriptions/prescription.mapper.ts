@@ -2,7 +2,11 @@ import { asList, asRecord, conceptText, humanName, keyOf, type Raw } from "@/mod
 import { DISPENSE_SYSTEM, MEDICINE_CHARGE_SYSTEM, isDispenseStatus, type Dispense, type PaymentState, type Prescription } from "../../../entities/pharmacy";
 import type { DispenseNode, PaymentNode, RequestNode } from "./prescription.documents";
 
-const MEDICINE_SYSTEMS = ["http://www.nlm.nih.gov/research/umls/rxnorm", "http://snomed.info/sct"];
+const MEDICINE_SYSTEMS = [
+  "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+  "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "http://snomed.info/sct",
+];
 const number = (value: number | string | null | undefined): number => {
   const parsed = Number(value ?? 0);
   return Number.isFinite(parsed) ? parsed : 0;

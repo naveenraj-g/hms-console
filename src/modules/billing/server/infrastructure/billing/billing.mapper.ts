@@ -89,9 +89,13 @@ function stateOf(charge: Charge | undefined, invoices: Invoice[]): BillState {
   return invoice?.status === "balanced" ? "paid" : "invoiced";
 }
 
-const MEDICINE_SYSTEMS = ["http://www.nlm.nih.gov/research/umls/rxnorm", "http://snomed.info/sct"];
+const MEDICINE_SYSTEMS = [
+  "https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines",
+  "http://www.nlm.nih.gov/research/umls/rxnorm",
+  "http://snomed.info/sct",
+];
 
-/** The code a prescription carries for its medicine (RxNorm or SNOMED CT), the key its price is found with. */
+/** The code a prescription carries for its medicine (the clinic's own code, RxNorm or SNOMED CT), the key its price is found with. */
 export const medicineCoding = (node: MedicineNode): { system: string; code: string } | null => {
   const coding = node.medicationCodeableConcept?.coding?.find((item) => item.system && item.code && MEDICINE_SYSTEMS.includes(item.system));
   return coding?.system && coding.code ? { system: coding.system, code: coding.code } : null;

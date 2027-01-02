@@ -123,7 +123,7 @@ export function MedicationPicker({ value, onPick, onClear, id, invalid, disabled
               </CommandGroup>
             ) : (
               groups.map((group) => (
-                <CommandGroup key={group.id} heading={group.id ? t(`groups.${group.id as "acidAndStomach"}`) : undefined}>
+                <CommandGroup key={group.id} heading={group.id ? t(`groups.${group.id as "tablets"}`) : undefined}>
                   {group.items.map((medicine) => (
                     <MedicineRow key={`${medicine.system}|${medicine.code}`} medicine={medicine} onPick={pick} />
                   ))}
