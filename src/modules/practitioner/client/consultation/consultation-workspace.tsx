@@ -390,6 +390,7 @@ export function ConsultationWorkspace({
                       onRemove={removeItem}
                       onReview={setState}
                       doses={stayMedicines.data ?? null}
+                      patientName={visit.patient.name}
                     />
                   </fieldset>
                 </TabsContent>

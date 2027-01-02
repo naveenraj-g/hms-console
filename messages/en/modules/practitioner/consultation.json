@@ -253,7 +253,8 @@
         "replaces": "Replaces {name}",
         "replacedBy": "Replaced by {name}",
         "replacedReason": "Replaced by {name}"
-      }
+      },
+      "writeByHand": "Write by hand"
     },
     "ai": {
       "title": "AI suggestions",
@@ -370,6 +371,69 @@
         "on-hold": "Pharmacy: on hold",
         "declined": "Pharmacy: declined",
         "completed": "Pharmacy: handed over"
+      }
+    },
+    "handwriting": {
+      "title": "Handwritten prescription",
+      "page": "Writing page",
+      "tools": "Writing tools",
+      "pen": "Pen",
+      "eraser": "Eraser",
+      "ink": {
+        "black": "Black ink",
+        "blue": "Blue ink",
+        "red": "Red ink",
+        "green": "Green ink",
+        "navy": "Navy ink",
+        "orange": "Orange ink",
+        "teal": "Teal ink",
+        "purple": "Purple ink",
+        "brown": "Brown ink",
+        "gray": "Gray ink"
+      },
+      "size": {
+        "fine": "Fine",
+        "medium": "Medium",
+        "bold": "Bold"
+      },
+      "penOnlyHint": "Pen only: a finger moves the page instead of writing",
+      "undo": "Undo",
+      "redo": "Redo",
+      "clear": "Clear page",
+      "save": "Save",
+      "close": "Close",
+      "fullscreen": "Full screen",
+      "exitFullscreen": "Exit full screen",
+      "discardTitle": "Discard what you wrote?",
+      "discardBody": "The writing on this page has not been saved.",
+      "keepWriting": "Keep writing",
+      "discard": "Discard",
+      "clearTitle": "Clear the whole page?",
+      "clearBody": "Everything on the page is removed. You can undo it.",
+      "clearConfirm": "Clear page",
+      "cancel": "Cancel",
+      "cardTitle": "Handwritten prescription",
+      "cardAlt": "The handwritten prescription page",
+      "written": "Written {time}",
+      "notSaved": "Not saved to the patient record yet.",
+      "edit": "Edit",
+      "remove": "Remove",
+      "marker": "Marker",
+      "move": "Move the page",
+      "colour": "Colour",
+      "customColour": "Any colour",
+      "width": "Pen width",
+      "steady": "Steady line",
+      "steadyHint": "The same width, whatever the pressure",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "zoomFit": "Fit the whole page",
+      "paper": {
+        "title": "Paper",
+        "plain": "Plain",
+        "lined": "Lined",
+        "grid": "Grid",
+        "dots": "Dotted"
       }
     }
   }

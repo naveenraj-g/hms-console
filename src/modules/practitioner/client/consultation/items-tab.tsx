@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDownIcon, ListChecksIcon, PencilIcon, PlusIcon, ReplaceIcon, SparklesIcon, SquareIcon, XIcon } from "lucide-react";
+import { ChevronDownIcon, ListChecksIcon, PencilIcon, PenLineIcon, PlusIcon, ReplaceIcon, SparklesIcon, SquareIcon, XIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -13,6 +13,9 @@ import type { MarChart } from "@/modules/shared/entities/mar";
 import { orderableCategory, type OrderableConcept } from "@/modules/shared/entities/terminology/orderable-services";
 import type { ItemData, NoteItem, NoteKind } from "../../entities/note";
 import { DoseLine } from "./dose-line";
+import type { HandwrittenPrescription } from "../../entities/handwriting";
+import { HandwritingPad } from "../handwriting/handwriting-pad";
+import { HandwrittenCard } from "../handwriting/handwritten-card";
 import { ItemForm } from "./item-form";
 import { useMedicineDetails } from "./medicine-fields";
 
@@ -78,6 +81,7 @@ export function ItemsTab({
   onRemove,
   onReview,
   doses,
+  patientName,
 }: {
   kind: NoteKind;
   items: NoteItem[];
@@ -95,6 +99,8 @@ export function ItemsTab({
   onReview: (key: string, state: "confirmed" | "rejected") => Promise<string | null>;
   /** A stay's medication chart (what the pharmacy did, the doses given): shown under each medicine that is in the record. Null when it could not be read. */
   doses?: MarChart | null;
+  /** For the handwritten page's heading. */
+  patientName?: string;
 }) {
   const t = useTranslations("practitioner.consultation.items");
   const ai = useTranslations("practitioner.consultation.ai");
@@ -103,6 +109,10 @@ export function ItemsTab({
   const clock = useDateTime();
   const medicineDetails = useMedicineDetails();
   const orders = stay && kind === "medication_request";
+  // An outpatient prescription can also be written by hand, on a full-screen page (a tablet and a stylus). Kept on this screen only for now.
+  const handwritable = kind === "medication_request" && !stay;
+  const [writing, setWriting] = useState(false);
+  const [handwritten, setHandwritten] = useState<HandwrittenPrescription | null>(null);
   // A medicine's line is built from its numbers; the other kinds list their fields.
   const detailsOf = (data: ItemData) => (kind === "medication_request" ? medicineDetails(data) : fieldsLine(data));
   const [adding, setAdding] = useState(false);
@@ -155,6 +165,12 @@ export function ItemsTab({
               {t(`add.${kind}`)}
             </Button>
           )}
+          {handwritable && !adding && !readOnly ? (
+            <Button type="button" variant="outline" disabled={disabled} onClick={() => setWriting(true)}>
+              <PenLineIcon aria-hidden="true" />
+              {t("writeByHand")}
+            </Button>
+          ) : null}
           {kind === "service_request" && !adding && !readOnly ? (
             <Button type="button" variant="outline" disabled={disabled} onClick={() => setBrowsing(true)}>
               <ListChecksIcon aria-hidden="true" />
@@ -263,7 +279,19 @@ export function ItemsTab({
           />
         </div>
       ) : null}
-      {items.length === 0 && !adding ? <p className="text-sm text-muted-foreground">{t(`empty.${kind}`)}</p> : null}
+      {handwritable && handwritten ? <HandwrittenCard page={handwritten} disabled={readOnly} onEdit={() => setWriting(true)} onRemove={() => setHandwritten(null)} /> : null}
+      {writing ? (
+        <HandwritingPad
+          initial={handwritten}
+          patientName={patientName ?? ""}
+          onClose={() => setWriting(false)}
+          onSave={(page) => {
+            setHandwritten(page);
+            setWriting(false);
+          }}
+        />
+      ) : null}
+      {items.length === 0 && !adding && !(handwritable && handwritten) ? <p className="text-sm text-muted-foreground">{t(`empty.${kind}`)}</p> : null}
       <ul className="flex flex-col gap-2">
         {items.map((item) => (
           <li key={item.key} className={cn("rounded-lg border bg-card p-3", orders && item.data.status === "stopped" && "bg-muted/40")}>
