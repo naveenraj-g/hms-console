@@ -5,9 +5,10 @@ For the agent team. It describes how the consultation agent should read the clin
 
 ## 1. The idea in one minute
 
-- The clinic decides which tests and scans a doctor may order. That list is a FHIR **value set** with a canonical URL, for
-  example `https://hms.drgodly.com/fhir/ValueSet/kumaran-orderable-services` (50 tests and scans, each with a code, a name,
-  a one-sentence definition and everyday synonyms).
+- The clinic decides which tests, scans and medicines a doctor may order. Each list is a FHIR **value set** with a canonical
+  URL, for example `https://hms.drgodly.com/fhir/ValueSet/kumaran-lab-tests` (the clinic's 206 lab tests, each with a LOINC
+  code, a name and the clinic's own wording as a synonym). The lists changed in January 2027: the URLs in section 2 marked
+  **new** are the ones to use; the ones marked **old** still exist on the server but are being retired.
 - The **front end sends the value set URLs** with the consultation request. The agent never has them written in
   its code, so a new list or a second clinic needs no agent change.
 - The agent has a **retrieval tool** that reads a value set from the FHIR GraphQL gateway. It calls the gateway **with the
@@ -33,9 +34,14 @@ doctor's token. **Proposed addition** (to agree with the HMS server team, field 
   "conversation": ["Doctor: What brings you in?", "Patient: ..."],
   "valueSets": [
     {
-      "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-orderable-services",
+      "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-lab-tests",
       "use": "ServiceRequest.code",
-      "description": "Tests and scans the clinic can order"
+      "description": "Lab tests the clinic can order"
+    },
+    {
+      "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-medicines",
+      "use": "MedicationRequest.medication",
+      "description": "Medicines the clinic stocks and prices"
     }
   ]
 }
@@ -45,13 +51,67 @@ doctor's token. **Proposed addition** (to agree with the HMS server team, field 
   id in every database.
 - `use` and `description` tell the model what the list is for. The agent builds the tool description from them.
 - The agent must treat `valueSets` as the **allowlist**: the tool refuses any URL that was not in the request (section 5).
-- The URLs known today:
+- The URLs known today. All start with `https://hms.drgodly.com/fhir/ValueSet/` (shown here as `.../`).
+
+**Lab tests (new)**: for `ServiceRequest.code`. Every code is a LOINC code (system `http://loinc.org`); the display is LOINC's
+own name and the clinic's own name is a synonym (for example "Liver Function Test (LFT)"). Start with the master set; if
+that is too big for a test, use the one section that fits.
 
 | Value set | Canonical URL | Concepts |
 |---|---|---|
-| All orderable services | `https://hms.drgodly.com/fhir/ValueSet/kumaran-orderable-services` | 50 |
-| Pathology tests | `https://hms.drgodly.com/fhir/ValueSet/kumaran-pathology-tests` | 40 |
-| Imaging studies | `https://hms.drgodly.com/fhir/ValueSet/kumaran-imaging-studies` | 10 |
+| **Master: every lab test** | `.../kumaran-lab-tests` | 206 |
+| Profiles (CBC, LFT, lipid, renal ...) | `.../kumaran-lab-profiles` | 8 |
+| Biochemistry | `.../kumaran-lab-biochemistry` | 108 |
+| Haematology | `.../kumaran-lab-haematology` | 18 |
+| Serology | `.../kumaran-lab-serology` | 8 |
+| Immunology | `.../kumaran-lab-immunology` | 4 |
+| Endocrinology (hormones) | `.../kumaran-lab-endocrinology` | 15 |
+| Urine examination | `.../kumaran-lab-urine-examination` | 19 |
+| Stool examination | `.../kumaran-lab-stool-examination` | 8 |
+| Microbiology | `.../kumaran-lab-microbiology` | 5 |
+| Clinical pathology | `.../kumaran-lab-clinical-pathology` | 5 |
+| Microscopy | `.../kumaran-lab-microscopy` | 1 |
+| Molecular biology | `.../kumaran-lab-molecular-biology` | 1 |
+| Semen analysis | `.../kumaran-lab-semen-analysis` | 1 |
+| Rapid card tests | `.../kumaran-lab-rapid-cards` | 4 |
+| Others | `.../kumaran-lab-others` | 1 |
+
+Every test is in exactly one section, so the sections add up to the master set.
+
+**Medicines (new)**: for `MedicationRequest.medication`. These are the clinic's own stock list: a **brand** name with the
+clinic's product number as the code, in the clinic's own code system
+`https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines` (for example code `0056`, display "Folvite"). There is no
+RxNorm or SNOMED CT code for a brand. Only medicines that have a price are listed (147 today; another 62 follow when the
+clinic gives their prices). Supplies such as gloves, stents and syringes are not medicines and are not here.
+
+| Value set | Canonical URL | Concepts |
+|---|---|---|
+| **Master: every medicine** | `.../kumaran-medicines` | 147 |
+| Tablets | `.../kumaran-medicines-tablets` | 84 |
+| Capsules | `.../kumaran-medicines-capsules` | 7 |
+| Injections | `.../kumaran-medicines-injections` | 25 |
+| Syrups and liquids | `.../kumaran-medicines-liquids` | 13 |
+| IV fluids | `.../kumaran-medicines-iv-fluids` | 8 |
+| Other forms (sachets, ointments, suppositories ...) | `.../kumaran-medicines-others` | 10 |
+
+A medicine's `synonyms` hold its generic name from the clinic's stock list (for example "rabeprazole sodium 20 mg"), so a
+search by the generic name finds the brands. That generic name was typed by hand at the clinic and is **not checked**: some
+are wrong. Use it to find a brand, never as the truth about the ingredient.
+
+**Scans (still the old list)**: no new list exists yet, because the clinic has not given one.
+
+| Value set | Canonical URL | Concepts |
+|---|---|---|
+| Imaging studies (LOINC) | `.../kumaran-imaging-studies` | 10 |
+
+**Old value sets (retired, do not use for new work)**: kept on the server for now. Their definitions and prices have been
+deleted or replaced, so a code from them may no longer have a test definition or a price behind it.
+
+| Value set | Canonical URL | Concepts | Replaced by |
+|---|---|---|---|
+| Old: all orderable services | `.../kumaran-orderable-services` | 50 | `kumaran-lab-tests` (lab) and `kumaran-imaging-studies` (scans) |
+| Old: pathology tests | `.../kumaran-pathology-tests` | 40 | `kumaran-lab-tests` |
+| Old: medicines (generic, RxNorm and SNOMED CT) | `.../kumaran-medications` | 87 | `kumaran-medicines` |
 
 ## 3. The endpoint
 
@@ -99,7 +159,7 @@ Variables: `{ "url": "<canonical url>", "q": "liver", "limit": 10, "offset": 0 }
 - `q` is an optional text filter inside the set. Leave it out (`null`) to read the whole list.
 - `total` is the number of matches, so `offset + concepts.length < total` means there is more.
 - Each concept: `code` + `system` identify it (always keep the pair), `display` is the official name,
-  `definition` is one sentence on what it is, `synonyms` are other names of the concept (for example "LFT", "sugar test"; for the clinic's medicines the clinic's own name, for example "Pantoprazole 40 mg tablet (delayed release)", and Indian brand names such as "Pantocid"), in the order they were stored. A SNOMED CT concept also carries SNOMED's own synonyms, so do not treat the first one as the clinic's name; use all of them as names to match.
+  `definition` is one sentence on what it is, `synonyms` are other names of the concept (for a lab test the clinic's own wording, for example "Liver Function Test (LFT)"; for a medicine its generic name from the clinic's stock list, for example "mesalamine 1200 mg"), in the order they were stored. A SNOMED CT concept also carries SNOMED's own synonyms, so do not treat the first one as the clinic's name; use all of them as names to match.
   `definition` may be `null` and `synonyms` may be `[]`.
 - A concept with `definition: null` and `synonyms: []` is still valid. Rarely a concept comes back with an internal id of 0:
   that only means the terminology service has no extra data for it. Use its `code` and `system` as normal.
@@ -110,17 +170,17 @@ Example answer (shortened):
 {
   "data": {
     "expandTerminologyValueSetByUrl": {
-      "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-orderable-services",
-      "title": "Kumaran orderable services",
-      "total": 7,
+      "url": "https://hms.drgodly.com/fhir/ValueSet/kumaran-lab-profiles",
+      "title": "Kumaran laboratory: Profiles",
+      "total": 8,
       "offset": 0,
       "concepts": [
         {
           "code": "24325-3",
           "display": "Hepatic function 2000 panel - Serum or Plasma",
           "system": "http://loinc.org",
-          "definition": "A group of blood tests that show how well the liver is working.",
-          "synonyms": ["Liver function test"]
+          "definition": null,
+          "synonyms": ["Liver Function Test (LFT)"]
         }
       ]
     }
@@ -145,12 +205,13 @@ on the model's final answer, or let the tool run it for you (section 5).
 
 ## 5. Designing the retrieval tool
 
-Give the model **one search tool**, and run the check yourself in code.
+Give the model **one search tool**, and run the check yourself in code. The tool serves every list in the request (lab tests,
+medicines, scans) through its `value_set` argument; say in its description which list is for what.
 
 ```json
 {
   "name": "search_clinic_codes",
-  "description": "Find the clinic's codes for tests and scans. Search by the everyday name or a short term (for example 'liver', 'LFT', 'sugar'). Returns code, system, official name, definition and everyday names. Only codes returned here may be suggested.",
+  "description": "Find the clinic's codes for lab tests and medicines. Search by the everyday name or a short term (for example 'liver', 'LFT', 'sugar', or a brand or generic name such as 'rabeprazole'). Returns code, system, official name, definition and everyday names. Only codes returned here may be suggested.",
   "input_schema": {
     "type": "object",
     "properties": {
@@ -176,10 +237,12 @@ Rules the tool code (not the model) must enforce:
 | Query text | at most 80 characters, clinical terms only | see section 9 |
 | Result size | return at most the 25 concepts and shorten `definition` to about 200 characters in the tool result | token budget |
 
-**Small lists need no tool.** The three sets above have 50 concepts or fewer. If the agent team prefers, read the whole
-set once at the start of the request (`limit: 100`, no `q`) and put it in the prompt: one call, no tool loop, and the
-list is the same for the whole run. Use the tool when a list is too big for the prompt (for example the 6,000 LOINC
-document types, or a future ICD-10 list). Both paths use the same query.
+**Small lists need no tool.** The section sets (from 1 to 108 concepts) and the scan list (10) are small enough to read
+whole at the start of the request (`limit: 100`, no `q`, page on for more) and put in the prompt: one call, no tool loop, and
+the list is the same for the whole run. The two **master** sets (206 lab tests, 147 medicines) are bigger: try them first
+with the tool, and if the agent does better with a section, send only the sections that fit the consultation. Use the tool
+when a list is too big for the prompt (for example the 6,000 LOINC document types, or a future ICD-10 list). Both paths use
+the same query.
 
 **Paging a whole set:** call with `offset` 0, 100, 200 ... until `offset + concepts.length >= total`. The FHIR server allows at most
 200 per page.
@@ -324,8 +387,10 @@ tool result or the "drop the code" decision in the table above.
    them if there are many).
 3. The HMS server checks again when the doctor saves (the doctor presses "Save to patient record"): a code outside the
    value set is rejected. This is the check that counts. The agent's own check only saves the doctor a bad suggestion.
-4. What goes into the saved ServiceRequest is the code and its system (for tests: LOINC `http://loinc.org`). The
-   doctor-facing name is the clinic's everyday name, not the LOINC official name.
+4. What goes into the saved ServiceRequest or MedicationRequest is the code and its system (for tests: LOINC
+   `http://loinc.org`; for medicines: the clinic's `https://hms.drgodly.com/fhir/CodeSystem/kumaran-medicines`). The
+   doctor-facing name is the clinic's everyday name (the test's clinic wording, the medicine's brand), not the official
+   name. The HMS server accepts only those systems for a medicine (RxNorm and SNOMED CT are still accepted for older entries).
 
 ## 9. Privacy
 
@@ -390,22 +455,25 @@ In the gateway's GraphQL playground, or with curl (use a real token; never paste
 curl -s https://hms-api.drgodly.com/gql/fhir \
   -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
   -d '{"query":"query($u:String!){expandTerminologyValueSetByUrl(url:$u,limit:5){total concepts{code display definition synonyms}}}",
-       "variables":{"u":"https://hms.drgodly.com/fhir/ValueSet/kumaran-orderable-services"}}'
+       "variables":{"u":"https://hms.drgodly.com/fhir/ValueSet/kumaran-lab-tests"}}'
 ```
 
 ## 12. Open points to agree
 
 - The request field name and shape for `valueSets` (section 2), and who adds it: the console sends the URLs, the HMS
   server forwards them to the agent.
-- Prefetch or tool for the lists we have today (section 5). Suggested: prefetch for the three small sets, the tool for
-  large ones later.
+- Prefetch or tool for the lists we have today (section 5). Suggested: prefetch for the small section sets and the scan
+  list; test the two master sets (`kumaran-lab-tests`, `kumaran-medicines`) with the tool first, and fall back to one
+  section when the full set does not work well.
+- The clinic's 62 unpriced medicines and the scans are not in the new lists yet; both will arrive as new value sets.
 - Translations (Hindi, Tamil names) exist in the database but are not returned yet. Ask if the agent needs them.
 - Later: client credentials with token exchange instead of the doctor's token (the agent then acts as itself on the
   doctor's behalf).
 
 Where the code lives: the gateway queries are in `fhir-gql/app/gql/fhir/terminology.py`; the console's own use of the
-same query is `hms-console/src/modules/shared/server/terminology/value-sets.ts`; the value set files and loader are in
-`fhir-server/data/Kumaran`.
+same query is `hms-console/src/modules/shared/server/terminology/value-sets.ts`; the value set files are in
+`fhir-server/data/Kumaran/client-data` (`laboratory/generated/valuesets`, `medications/generated/terminology`); the older
+sets are the `ValueSet-*.json` files directly in `fhir-server/data/Kumaran`. The loader is `fhir-server/app/terminology/import_`.
 
 ## 13. The whole flow, step by step
 
